@@ -185,7 +185,7 @@ function dailyItem(list, date) {
 }
 
 const ROUTINE_KEYS = [
-  'fajr_sunnah', 'fajr_fard',
+  'fajr_sunnah', 'fajr_fard', 'fajr_tasbih',
   'morning_dhikr',
   'quran_devotion',
   'intellectual_growth',
@@ -193,15 +193,25 @@ const ROUTINE_KEYS = [
   'nutritional_fuel',
   'horizon_sync',
   'duha_prayer',
-  'dhuhr_sunnah1', 'dhuhr_fard', 'dhuhr_sunnah2',
-  'asr_sunnah', 'asr_fard',
+  'dhuhr_sunnah1', 'dhuhr_fard', 'dhuhr_sunnah2', 'dhuhr_tasbih',
+  'asr_sunnah', 'asr_fard', 'asr_tasbih',
   'evening_dhikr',
-  'maghrib_fard', 'maghrib_sunnah',
-  'isha_sunnah1', 'isha_fard', 'isha_sunnah2',
+  'maghrib_fard', 'maghrib_sunnah', 'maghrib_tasbih',
+  'isha_sunnah1', 'isha_fard', 'isha_sunnah2', 'isha_tasbih',
   'witr_prayer',
   'mind_log',
   'fin_flow'
 ];
+
+// Tesbihat after each fard prayer, tracked from the day it was added. Days before that (and days
+// that never got these fields) keep their original 23-item score, so streaks and perfect days stay.
+const TASBIH_KEYS = ['fajr_tasbih', 'dhuhr_tasbih', 'asr_tasbih', 'maghrib_tasbih', 'isha_tasbih'];
+const TASBIH_SINCE = '2026-10-04';
+
+// The routines that count for a given day record.
+function trackedKeys(dayData) {
+  return ROUTINE_KEYS.filter(k => !TASBIH_KEYS.includes(k) || (dayData && k in dayData));
+}
 
 const HABIT_DISPLAY_NAMES = {
   fajr_sunnah: "Fajr Sunnah",
@@ -225,6 +235,11 @@ const HABIT_DISPLAY_NAMES = {
   isha_fard: "Isha Fard",
   isha_sunnah2: "Isha Post-Sunnah",
   witr_prayer: "Witr Prayer",
+  fajr_tasbih: "Fajr Tasbihat",
+  dhuhr_tasbih: "Dhuhr Tasbihat",
+  asr_tasbih: "Asr Tasbihat",
+  maghrib_tasbih: "Maghrib Tasbihat",
+  isha_tasbih: "Isha Tasbihat",
   mind_log: "Mind Log (Journal)",
   fin_flow: "FinFlow (Expense)"
 };
@@ -235,7 +250,8 @@ const HABIT_ICONS = {
   duha_prayer: "☀️", dhuhr_sunnah1: "🕌", dhuhr_fard: "🕌", dhuhr_sunnah2: "🕌",
   asr_sunnah: "🕌", asr_fard: "🕌", evening_dhikr: "📿", maghrib_fard: "🕌",
   maghrib_sunnah: "🕌", isha_sunnah1: "🕌", isha_fard: "🕌", isha_sunnah2: "🕌",
-  witr_prayer: "🕌", mind_log: "📝", fin_flow: "💰"
+  witr_prayer: "🕌", mind_log: "📝", fin_flow: "💰",
+  fajr_tasbih: "📿", dhuhr_tasbih: "📿", asr_tasbih: "📿", maghrib_tasbih: "📿", isha_tasbih: "📿"
 };
 
 const TRANSLATIONS = {
@@ -532,7 +548,13 @@ const TRANSLATIONS = {
     cur_SAR: "Saudi riyal",
     cur_SYP: "Syrian pound",
     fin_accounts_one: "1 account",
-    fin_accounts_many: "{n} accounts"
+    fin_accounts_many: "{n} accounts",
+    habit_fajr_tasbih_title: "Fajr tasbihat",
+    habit_dhuhr_tasbih_title: "Dhuhr tasbihat",
+    habit_asr_tasbih_title: "Asr tasbihat",
+    habit_maghrib_tasbih_title: "Maghrib tasbihat",
+    habit_isha_tasbih_title: "Isha tasbihat",
+    chip_legend_tasbih: "Tasbihat after the prayer"
   },
   tr: {
     nav_journal: "Günlük",
@@ -827,7 +849,13 @@ const TRANSLATIONS = {
     cur_SAR: "Suudi riyali",
     cur_SYP: "Suriye lirası",
     fin_accounts_one: "1 hesap",
-    fin_accounts_many: "{n} hesap"
+    fin_accounts_many: "{n} hesap",
+    habit_fajr_tasbih_title: "Sabah tesbihatı",
+    habit_dhuhr_tasbih_title: "Öğle tesbihatı",
+    habit_asr_tasbih_title: "İkindi tesbihatı",
+    habit_maghrib_tasbih_title: "Akşam tesbihatı",
+    habit_isha_tasbih_title: "Yatsı tesbihatı",
+    chip_legend_tasbih: "Namaz sonrası tesbihat"
   },
   ar: {
     nav_journal: "اليوميات",
@@ -1122,7 +1150,13 @@ const TRANSLATIONS = {
     cur_SAR: "الريال السعودي",
     cur_SYP: "الليرة السورية",
     fin_accounts_one: "حساب واحد",
-    fin_accounts_many: "{n} حسابات"
+    fin_accounts_many: "{n} حسابات",
+    habit_fajr_tasbih_title: "تسبيحات الفجر",
+    habit_dhuhr_tasbih_title: "تسبيحات الظهر",
+    habit_asr_tasbih_title: "تسبيحات العصر",
+    habit_maghrib_tasbih_title: "تسبيحات المغرب",
+    habit_isha_tasbih_title: "تسبيحات العشاء",
+    chip_legend_tasbih: "التسبيحات بعد الصلاة"
   }
 };
 
@@ -1746,6 +1780,7 @@ const StorageManager = {
     // Safety check: ensure all 23 properties exist in loaded object
     const dayData = STATE.db[dateKey];
     ROUTINE_KEYS.forEach(key => {
+      if (TASBIH_KEYS.includes(key) && dateKey < TASBIH_SINCE) return;
       if (dayData[key] === undefined) {
         dayData[key] = false;
       }
@@ -1854,13 +1889,9 @@ const CalendarEngine = {
 // ================= STREAK & COMPLETION ENGINE =================
 const StreakEngine = {
   calculateDailyPercentage(dayData) {
-    let checkedCount = 0;
-    ROUTINE_KEYS.forEach(key => {
-      if (dayData[key] === true) {
-        checkedCount++;
-      }
-    });
-    return Math.round((checkedCount / ROUTINE_KEYS.length) * 100);
+    const keys = trackedKeys(dayData);
+    const checkedCount = keys.filter(key => dayData[key] === true).length;
+    return Math.round((checkedCount / keys.length) * 100);
   },
 
   isPerfectDay(dayData) {
@@ -2988,7 +3019,8 @@ const UIController = {
   updateProgressRing(dayData) {
     const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
     const percentage = StreakEngine.calculateDailyPercentage(dayData);
-    const done = ROUTINE_KEYS.filter(k => dayData[k] === true).length;
+    const keys = trackedKeys(dayData);
+    const done = keys.filter(k => dayData[k] === true).length;
 
     this.dom.progressPercent.textContent = `${percentage}%`;
     const circle = this.dom.progressCircle;
@@ -3002,7 +3034,7 @@ const UIController = {
     else if (percentage >= 70) message = dict.inspire_almost;
     else if (percentage >= 40) message = dict.inspire_solid;
     else if (percentage > 0) message = dict.inspire_small;
-    const countText = dict.day_count.replace('{done}', done).replace('{total}', ROUTINE_KEYS.length);
+    const countText = dict.day_count.replace('{done}', done).replace('{total}', keys.length);
     document.getElementById('daily-status-inspirational').textContent = message;
     document.getElementById('day-count-text').textContent = countText;
 
@@ -3064,17 +3096,22 @@ const UIController = {
     const days = CalendarEngine.getDaysInMonth(STATE.todayDate.getFullYear(), STATE.todayDate.getMonth())
       .filter(d => formatDateKey(d) <= todayKey);
     const counts = {};
-    ROUTINE_KEYS.forEach(k => { counts[k] = 0; });
+    const tracked = {};
+    ROUTINE_KEYS.forEach(k => { counts[k] = 0; tracked[k] = 0; });
     let total = 0, perfect = 0;
     days.forEach(d => {
       const data = STATE.db[formatDateKey(d)] || {};
       const pct = StreakEngine.calculateDailyPercentage(data);
       total += pct;
       if (pct === 100) perfect++;
-      ROUTINE_KEYS.forEach(k => { if (data[k] === true) counts[k]++; });
+      trackedKeys(data).forEach(k => {
+        tracked[k]++;
+        if (data[k] === true) counts[k]++;
+      });
     });
     const n = days.length || 1;
-    const ranked = ROUTINE_KEYS.map(k => ({ k, pct: Math.round((counts[k] / n) * 100) })).sort((a, b) => b.pct - a.pct);
+    const ranked = ROUTINE_KEYS.filter(k => tracked[k] > 0)
+      .map(k => ({ k, pct: Math.round((counts[k] / tracked[k]) * 100) })).sort((a, b) => b.pct - a.pct);
     const name = k => dict[`habit_${k}_title`] || HABIT_DISPLAY_NAMES[k];
     avgEl.textContent = `${Math.round(total / n)}%`;
     document.getElementById('ov-month-perfect').textContent = `${perfect} / ${days.length}`;
@@ -3116,7 +3153,8 @@ const UIController = {
   updateSectionCounts(dayData) {
     const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
     document.querySelectorAll('[data-count-keys]').forEach(el => {
-      const keys = el.getAttribute('data-count-keys').split(',');
+      const tracked = trackedKeys(dayData);
+      const keys = el.getAttribute('data-count-keys').split(',').filter(k => tracked.includes(k));
       const done = keys.filter(k => dayData[k] === true).length;
       if (el.classList.contains('prayer-status')) {
         const left = keys.length - done;
@@ -3575,7 +3613,8 @@ const UIController = {
     
     // Accumulate individual habit success rates
     const habitSuccessCounts = {};
-    ROUTINE_KEYS.forEach(key => habitSuccessCounts[key] = 0);
+    const habitTrackedDays = {};
+    ROUTINE_KEYS.forEach(key => { habitSuccessCounts[key] = 0; habitTrackedDays[key] = 0; });
 
     const scoresList = [];
 
@@ -3591,7 +3630,8 @@ const UIController = {
         perfectDaysCount++;
       }
 
-      ROUTINE_KEYS.forEach(key => {
+      trackedKeys(dayData).forEach(key => {
+        habitTrackedDays[key]++;
         if (dayData[key] === true) {
           habitSuccessCounts[key]++;
         }
@@ -3606,8 +3646,8 @@ const UIController = {
     let topHabitKey = null;
     let focusHabitKey = null;
 
-    ROUTINE_KEYS.forEach(key => {
-      const pct = Math.round((habitSuccessCounts[key] / N) * 100);
+    ROUTINE_KEYS.filter(key => habitTrackedDays[key] > 0).forEach(key => {
+      const pct = Math.round((habitSuccessCounts[key] / habitTrackedDays[key]) * 100);
       
       if (pct > maxPct) {
         maxPct = pct;
@@ -3643,7 +3683,7 @@ const UIController = {
     this.renderTrendChart(days, scoresList);
 
     // Render Habit ranks list (sorted by completion)
-    this.renderHabitsRanking(habitSuccessCounts, N);
+    this.renderHabitsRanking(habitSuccessCounts, habitTrackedDays);
   },
 
   renderTrendChart(days, scores) {
@@ -3750,16 +3790,16 @@ const UIController = {
     });
   },
 
-  renderHabitsRanking(habitSuccessCounts, totalDays) {
+  renderHabitsRanking(habitSuccessCounts, trackedDays) {
     const listContainer = this.dom.analyticsHabitList;
     if (!listContainer) return;
     listContainer.innerHTML = "";
     const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
 
     // Convert to sorted array of objects
-    const items = ROUTINE_KEYS.map(key => {
+    const items = ROUTINE_KEYS.filter(key => trackedDays[key] > 0).map(key => {
       const completed = habitSuccessCounts[key] || 0;
-      const pct = Math.round((completed / totalDays) * 100);
+      const pct = Math.round((completed / trackedDays[key]) * 100);
       const localizedName = dict[`habit_${key}_title`] || HABIT_DISPLAY_NAMES[key];
       return {
         key,

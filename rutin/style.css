@@ -445,6 +445,13 @@ input:focus-visible + .check, .chip input:focus-visible + span { outline: 2px so
 .chip--sunnah > span { border-style: dashed; }
 .chip input:checked + span { background: var(--accent); border-color: var(--accent); border-style: solid; color: var(--accent-ink); }
 .chip--sunnah input:checked + span { background: var(--accent-soft); color: var(--accent-text); }
+.chip--tasbih > span { border-radius: 999px; border-color: color-mix(in srgb, var(--gold) 45%, var(--border)); color: var(--gold); }
+.chip--tasbih > span { align-items: center; justify-content: center; width: 44px; min-width: 44px; padding: 0; line-height: 1; }
+.chip--tasbih .icon { width: 24px; height: 24px; fill: currentColor; stroke-width: 1.4; }
+.chip--tasbih input:checked + span { background: var(--gold); border-color: var(--gold); color: #fff; }
+:root[data-theme="night"] .chip--tasbih input:checked + span { color: #1d1503; }
+.chip-legend .legend-tasbih { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.chip-legend .legend-tasbih .icon { width: 14px; height: 14px; color: var(--gold); }
 .chip-legend {
   padding: 8px 14px; font-size: 0.72rem; color: var(--faint);
   background: var(--surface-2); border-top: 1px solid var(--border);

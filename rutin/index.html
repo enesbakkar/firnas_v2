@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6.2">
+  <link rel="stylesheet" href="style.css?v=6.4">
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=1">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
   <link rel="apple-touch-icon" href="icon-192.png?v=5">
@@ -38,6 +38,7 @@
     <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></symbol>
     <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="i-check-mark" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-tasbih" viewBox="0 0 24 24"><circle cx="12" cy="3.4" r="1.7"/><circle cx="7.1" cy="5.3" r="1.7"/><circle cx="5" cy="9.9" r="1.7"/><circle cx="7.1" cy="14.5" r="1.7"/><circle cx="16.9" cy="5.3" r="1.7"/><circle cx="19" cy="9.9" r="1.7"/><circle cx="16.9" cy="14.5" r="1.7"/><path d="M12 14.6v2.6" fill="none"/><path d="M12 17.2 10.3 22h3.4Z"/></symbol>
     <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m14 8 2.5 2.5"/></symbol>
     <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M18 7V5.5A1.5 1.5 0 0 0 16.5 4H5.5A2.5 2.5 0 0 0 3 6.5v11A2.5 2.5 0 0 0 5.5 20H20a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1H5.5A2.5 2.5 0 0 1 3 4.5"/><circle cx="16.5" cy="13.5" r="1.2"/></symbol>
     <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5H3ZM5.5 9.5V17M10 9.5V17M14 9.5V17M18.5 9.5V17M3 20h18"/></symbol>
@@ -332,14 +333,15 @@
             <section class="today-section today-section--prayers">
             <div class="section-head">
               <h2 data-i18n="section_prayers">Prayers</h2>
-              <span class="section-count" data-count-keys="fajr_sunnah,fajr_fard,duha_prayer,dhuhr_sunnah1,dhuhr_fard,dhuhr_sunnah2,asr_sunnah,asr_fard,maghrib_fard,maghrib_sunnah,isha_sunnah1,isha_fard,isha_sunnah2,witr_prayer"></span>
+              <span class="section-count" data-count-keys="fajr_sunnah,fajr_fard,duha_prayer,dhuhr_sunnah1,dhuhr_fard,dhuhr_sunnah2,asr_sunnah,asr_fard,maghrib_fard,maghrib_sunnah,isha_sunnah1,isha_fard,isha_sunnah2,witr_prayer,fajr_tasbih,dhuhr_tasbih,asr_tasbih,maghrib_tasbih,isha_tasbih"></span>
             </div>
             <div class="card list-card prayers">
               <div class="prayer-row">
-                <div class="prayer-name"><strong data-i18n="prayer_fajr">Fajr</strong><small class="prayer-status" data-count-keys="fajr_sunnah,fajr_fard"></small></div>
+                <div class="prayer-name"><strong data-i18n="prayer_fajr">Fajr</strong><small class="prayer-status" data-count-keys="fajr_sunnah,fajr_fard,fajr_tasbih"></small></div>
                 <div class="chips">
                   <label class="chip chip--sunnah"><input type="checkbox" id="fajr-sunnah" class="task-checkbox" data-key="fajr_sunnah" data-i18n-aria="habit_fajr_sunnah_title"><span><b>2</b><i data-i18n="abbr_sunnah">S</i></span></label>
                   <label class="chip chip--fard"><input type="checkbox" id="fajr-fard" class="task-checkbox" data-key="fajr_fard" data-i18n-aria="habit_fajr_fard_title"><span><b>2</b><i data-i18n="abbr_fard">F</i></span></label>
+                  <label class="chip chip--tasbih" data-i18n-title="habit_fajr_tasbih_title" title="fajr_tasbih"><input type="checkbox" id="fajr-tasbih" class="task-checkbox" data-key="fajr_tasbih" data-i18n-aria="habit_fajr_tasbih_title"><span><svg class="icon" aria-hidden="true"><use href="#i-tasbih"/></svg></span></label>
                 </div>
               </div>
               <div class="prayer-row">
@@ -349,33 +351,37 @@
                 </div>
               </div>
               <div class="prayer-row">
-                <div class="prayer-name"><strong data-i18n="prayer_dhuhr">Dhuhr</strong><small class="prayer-status" data-count-keys="dhuhr_sunnah1,dhuhr_fard,dhuhr_sunnah2"></small></div>
+                <div class="prayer-name"><strong data-i18n="prayer_dhuhr">Dhuhr</strong><small class="prayer-status" data-count-keys="dhuhr_sunnah1,dhuhr_fard,dhuhr_sunnah2,dhuhr_tasbih"></small></div>
                 <div class="chips">
                   <label class="chip chip--sunnah"><input type="checkbox" id="dhuhr-sunnah1" class="task-checkbox" data-key="dhuhr_sunnah1" data-i18n-aria="habit_dhuhr_sunnah1_title"><span><b>4</b><i data-i18n="abbr_sunnah">S</i></span></label>
                   <label class="chip chip--fard"><input type="checkbox" id="dhuhr-fard" class="task-checkbox" data-key="dhuhr_fard" data-i18n-aria="habit_dhuhr_fard_title"><span><b>4</b><i data-i18n="abbr_fard">F</i></span></label>
                   <label class="chip chip--sunnah"><input type="checkbox" id="dhuhr-sunnah2" class="task-checkbox" data-key="dhuhr_sunnah2" data-i18n-aria="habit_dhuhr_sunnah2_title"><span><b>2</b><i data-i18n="abbr_sunnah">S</i></span></label>
+                  <label class="chip chip--tasbih" data-i18n-title="habit_dhuhr_tasbih_title" title="dhuhr_tasbih"><input type="checkbox" id="dhuhr-tasbih" class="task-checkbox" data-key="dhuhr_tasbih" data-i18n-aria="habit_dhuhr_tasbih_title"><span><svg class="icon" aria-hidden="true"><use href="#i-tasbih"/></svg></span></label>
                 </div>
               </div>
               <div class="prayer-row">
-                <div class="prayer-name"><strong data-i18n="prayer_asr">Asr</strong><small class="prayer-status" data-count-keys="asr_sunnah,asr_fard"></small></div>
+                <div class="prayer-name"><strong data-i18n="prayer_asr">Asr</strong><small class="prayer-status" data-count-keys="asr_sunnah,asr_fard,asr_tasbih"></small></div>
                 <div class="chips">
                   <label class="chip chip--sunnah"><input type="checkbox" id="asr-sunnah" class="task-checkbox" data-key="asr_sunnah" data-i18n-aria="habit_asr_sunnah_title"><span><b>4</b><i data-i18n="abbr_sunnah">S</i></span></label>
                   <label class="chip chip--fard"><input type="checkbox" id="asr-fard" class="task-checkbox" data-key="asr_fard" data-i18n-aria="habit_asr_fard_title"><span><b>4</b><i data-i18n="abbr_fard">F</i></span></label>
+                  <label class="chip chip--tasbih" data-i18n-title="habit_asr_tasbih_title" title="asr_tasbih"><input type="checkbox" id="asr-tasbih" class="task-checkbox" data-key="asr_tasbih" data-i18n-aria="habit_asr_tasbih_title"><span><svg class="icon" aria-hidden="true"><use href="#i-tasbih"/></svg></span></label>
                 </div>
               </div>
               <div class="prayer-row">
-                <div class="prayer-name"><strong data-i18n="prayer_maghrib">Maghrib</strong><small class="prayer-status" data-count-keys="maghrib_fard,maghrib_sunnah"></small></div>
+                <div class="prayer-name"><strong data-i18n="prayer_maghrib">Maghrib</strong><small class="prayer-status" data-count-keys="maghrib_fard,maghrib_sunnah,maghrib_tasbih"></small></div>
                 <div class="chips">
                   <label class="chip chip--fard"><input type="checkbox" id="maghrib-fard" class="task-checkbox" data-key="maghrib_fard" data-i18n-aria="habit_maghrib_fard_title"><span><b>3</b><i data-i18n="abbr_fard">F</i></span></label>
                   <label class="chip chip--sunnah"><input type="checkbox" id="maghrib-sunnah" class="task-checkbox" data-key="maghrib_sunnah" data-i18n-aria="habit_maghrib_sunnah_title"><span><b>2</b><i data-i18n="abbr_sunnah">S</i></span></label>
+                  <label class="chip chip--tasbih" data-i18n-title="habit_maghrib_tasbih_title" title="maghrib_tasbih"><input type="checkbox" id="maghrib-tasbih" class="task-checkbox" data-key="maghrib_tasbih" data-i18n-aria="habit_maghrib_tasbih_title"><span><svg class="icon" aria-hidden="true"><use href="#i-tasbih"/></svg></span></label>
                 </div>
               </div>
               <div class="prayer-row">
-                <div class="prayer-name"><strong data-i18n="prayer_isha">Isha</strong><small class="prayer-status" data-count-keys="isha_sunnah1,isha_fard,isha_sunnah2"></small></div>
+                <div class="prayer-name"><strong data-i18n="prayer_isha">Isha</strong><small class="prayer-status" data-count-keys="isha_sunnah1,isha_fard,isha_sunnah2,isha_tasbih"></small></div>
                 <div class="chips">
                   <label class="chip chip--sunnah"><input type="checkbox" id="isha-sunnah1" class="task-checkbox" data-key="isha_sunnah1" data-i18n-aria="habit_isha_sunnah1_title"><span><b>4</b><i data-i18n="abbr_sunnah">S</i></span></label>
                   <label class="chip chip--fard"><input type="checkbox" id="isha-fard" class="task-checkbox" data-key="isha_fard" data-i18n-aria="habit_isha_fard_title"><span><b>4</b><i data-i18n="abbr_fard">F</i></span></label>
                   <label class="chip chip--sunnah"><input type="checkbox" id="isha-sunnah2" class="task-checkbox" data-key="isha_sunnah2" data-i18n-aria="habit_isha_sunnah2_title"><span><b>2</b><i data-i18n="abbr_sunnah">S</i></span></label>
+                  <label class="chip chip--tasbih" data-i18n-title="habit_isha_tasbih_title" title="isha_tasbih"><input type="checkbox" id="isha-tasbih" class="task-checkbox" data-key="isha_tasbih" data-i18n-aria="habit_isha_tasbih_title"><span><svg class="icon" aria-hidden="true"><use href="#i-tasbih"/></svg></span></label>
                 </div>
               </div>
               <div class="prayer-row">
@@ -384,7 +390,7 @@
                   <label class="chip chip--fard"><input type="checkbox" id="witr-prayer" class="task-checkbox" data-key="witr_prayer" data-i18n-aria="habit_witr_prayer_title"><span><b>3</b><i data-i18n="abbr_wajib">W</i></span></label>
                 </div>
               </div>
-              <p class="chip-legend" data-i18n="chip_legend">S: Sunnah · F: Fard · W: Wajib · N: Nafl</p>
+              <p class="chip-legend"><span data-i18n="chip_legend">S: Sunnah · F: Fard · W: Wajib · N: Nafl</span> <span class="legend-tasbih"><svg class="icon" aria-hidden="true"><use href="#i-tasbih"/></svg><span data-i18n="chip_legend_tasbih">Tasbihat after the fard</span></span></p>
             </div>
 
             </section>
@@ -934,6 +940,6 @@
   </div>
 
   <script src="daily.js?v=1" defer></script>
-  <script src="app.js?v=6.1" defer></script>
+  <script src="app.js?v=6.2" defer></script>
 </body>
 </html>
