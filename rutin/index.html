@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://www.googleapis.com https://accounts.google.com; img-src 'self' data: https:; frame-src https://accounts.google.com;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com https://api.binance.com https://open.er-api.com https://latest.currency-api.pages.dev; img-src 'self' data: https:; frame-src https://accounts.google.com;">
   <meta name="theme-color" content="#0f2e4a">
   <title>İstikâmet</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6.4">
+  <link rel="stylesheet" href="style.css?v=6.5">
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=1">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
   <link rel="apple-touch-icon" href="icon-192.png?v=5">
@@ -210,6 +210,39 @@
                   <span data-i18n="ov_go_routines">Mark routines</span>
                   <svg class="icon chevron"><use href="#i-chevron-end"/></svg>
                 </button>
+              </div>
+            </section>
+
+            <!-- Live market rates -->
+            <section class="today-section today-section--market">
+              <div class="section-head">
+                <h2 data-i18n="section_market">Markets</h2>
+                <span class="market-status" id="market-status"><span class="market-dot" aria-hidden="true"></span><span id="market-updated"></span></span>
+              </div>
+              <div class="card market-card">
+                <div class="market-grid">
+                  <div class="market-tile" id="market-usd-try">
+                    <span class="market-label"><span class="market-sym" aria-hidden="true">$</span><span data-i18n="market_usd_try">Dollar / TL</span></span>
+                    <b class="market-value" dir="ltr">–</b>
+                    <small class="market-change" dir="ltr"></small>
+                  </div>
+                  <div class="market-tile" id="market-usd-syp">
+                    <span class="market-label"><span class="market-sym" aria-hidden="true">$</span><span data-i18n="market_usd_syp">Dollar / Syrian pound</span></span>
+                    <b class="market-value" dir="ltr">–</b>
+                    <small class="market-change"></small>
+                  </div>
+                  <div class="market-tile market-tile--gold" id="market-gold-try">
+                    <span class="market-label"><span class="market-sym market-sym--gold" aria-hidden="true">Au</span><span data-i18n="market_gold_try">Gram gold (TL)</span></span>
+                    <b class="market-value" dir="ltr">–</b>
+                    <small class="market-change" dir="ltr"></small>
+                  </div>
+                  <div class="market-tile market-tile--gold" id="market-gold-usd">
+                    <span class="market-label"><span class="market-sym market-sym--gold" aria-hidden="true">Au</span><span data-i18n="market_gold_usd">Gram gold ($)</span></span>
+                    <b class="market-value" dir="ltr">–</b>
+                    <small class="market-change" dir="ltr"></small>
+                  </div>
+                </div>
+                <p class="market-note" data-i18n="market_note">Dollar and gold: live, 24-hour change. Syrian pound: official rate, updated daily.</p>
               </div>
             </section>
 
@@ -940,6 +973,6 @@
   </div>
 
   <script src="daily.js?v=1" defer></script>
-  <script src="app.js?v=6.2" defer></script>
+  <script src="app.js?v=6.3" defer></script>
 </body>
 </html>

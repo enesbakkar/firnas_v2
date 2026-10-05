@@ -554,7 +554,17 @@ const TRANSLATIONS = {
     habit_asr_tasbih_title: "Asr tasbihat",
     habit_maghrib_tasbih_title: "Maghrib tasbihat",
     habit_isha_tasbih_title: "Isha tasbihat",
-    chip_legend_tasbih: "Tasbihat after the prayer"
+    chip_legend_tasbih: "Tasbihat after the prayer",
+    section_market: "Markets",
+    market_usd_try: "Dollar / TL",
+    market_usd_syp: "Dollar / Syrian pound",
+    market_gold_try: "Gram gold (TL)",
+    market_gold_usd: "Gram gold ($)",
+    market_note: "Dollar and gold: live, change over 24 hours. Syrian pound: official rate, updated daily.",
+    market_official: "official · daily",
+    market_live: "Live",
+    market_last: "Last update {time}",
+    market_loading: "Loading…"
   },
   tr: {
     nav_journal: "Günlük",
@@ -855,7 +865,17 @@ const TRANSLATIONS = {
     habit_asr_tasbih_title: "İkindi tesbihatı",
     habit_maghrib_tasbih_title: "Akşam tesbihatı",
     habit_isha_tasbih_title: "Yatsı tesbihatı",
-    chip_legend_tasbih: "Namaz sonrası tesbihat"
+    chip_legend_tasbih: "Namaz sonrası tesbihat",
+    section_market: "Piyasalar",
+    market_usd_try: "Dolar / TL",
+    market_usd_syp: "Dolar / Suriye lirası",
+    market_gold_try: "Gram altın (TL)",
+    market_gold_usd: "Gram altın ($)",
+    market_note: "Dolar ve altın canlıdır, değişim son 24 saattir. Suriye lirası resmî kurdur, günlük güncellenir.",
+    market_official: "resmî · günlük",
+    market_live: "Canlı",
+    market_last: "Son güncelleme {time}",
+    market_loading: "Yükleniyor…"
   },
   ar: {
     nav_journal: "اليوميات",
@@ -1156,7 +1176,17 @@ const TRANSLATIONS = {
     habit_asr_tasbih_title: "تسبيحات العصر",
     habit_maghrib_tasbih_title: "تسبيحات المغرب",
     habit_isha_tasbih_title: "تسبيحات العشاء",
-    chip_legend_tasbih: "التسبيحات بعد الصلاة"
+    chip_legend_tasbih: "التسبيحات بعد الصلاة",
+    section_market: "الأسواق",
+    market_usd_try: "الدولار / الليرة التركية",
+    market_usd_syp: "الدولار / الليرة السورية",
+    market_gold_try: "غرام الذهب (ليرة تركية)",
+    market_gold_usd: "غرام الذهب ($)",
+    market_note: "الدولار والذهب: أسعار مباشرة، والتغير خلال 24 ساعة. الليرة السورية: السعر الرسمي، يُحدَّث يوميًا.",
+    market_official: "رسمي · يومي",
+    market_live: "مباشر",
+    market_last: "آخر تحديث {time}",
+    market_loading: "جارٍ التحميل…"
   }
 };
 
@@ -1588,6 +1618,135 @@ const AccountPicker = {
     } else if (e.key === 'Tab') {
       this.close(p);
     }
+  }
+};
+
+// Live market rates on the overview. Dollar/TL and gold come from Binance (USDT/TRY and PAXG, one
+// troy ounce of gold each) every 30 seconds while the overview is on screen; the daily open rates
+// give the 24-hour change. The Syrian pound has no live market feed: the official rate is read from
+// ExchangeRate-API a few times a day. The last values are kept on this device for offline use.
+const MarketRates = {
+  CACHE_KEY: 'hrt_market_cache',
+  LIVE_MS: 30000,
+  STALE_MS: 5 * 60 * 1000,
+  SYP_MS: 6 * 60 * 60 * 1000,
+  OUNCE_G: 31.1034768,
+  data: null,
+  _timer: null,
+  _busy: false,
+
+  start() {
+    if (!this.data) {
+      try { this.data = JSON.parse(localStorage.getItem(this.CACHE_KEY)) || null; } catch (e) { this.data = null; }
+    }
+    this.render();
+    if (!this.data || !this.data.at || Date.now() - this.data.at > this.LIVE_MS) this.refresh();
+    if (!this._timer) {
+      this._timer = setInterval(() => this.refreshIfDue(), this.LIVE_MS);
+      document.addEventListener('visibilitychange', () => this.refreshIfDue());
+    }
+  },
+
+  isVisible() {
+    const pane = document.getElementById('overview-tab');
+    return document.visibilityState === 'visible' && !!pane && pane.classList.contains('active-pane');
+  },
+
+  refreshIfDue() {
+    if (!this.isVisible()) return;
+    if (this.data && this.data.at && Date.now() - this.data.at < this.LIVE_MS - 2000) return;
+    this.refresh();
+  },
+
+  async fetchJSON(url) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 10000);
+    try {
+      const res = await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } finally {
+      clearTimeout(timer);
+    }
+  },
+
+  async refresh() {
+    if (this._busy) return;
+    this._busy = true;
+    const d = Object.assign({}, this.data);
+    let got = false;
+    try {
+      const list = await this.fetchJSON('https://api.binance.com/api/v3/ticker/24hr?symbols=%5B%22USDTTRY%22,%22PAXGUSDT%22%5D');
+      const by = Object.fromEntries(list.map(x => [x.symbol, x]));
+      const usd = Number(by.USDTTRY.lastPrice);
+      const oz = Number(by.PAXGUSDT.lastPrice);
+      if (!(usd > 0 && oz > 0)) throw new Error('bad price');
+      Object.assign(d, {
+        usdTry: usd, usdTry0: Number(by.USDTTRY.openPrice) || null,
+        goldUsd: oz / this.OUNCE_G, goldUsd0: (Number(by.PAXGUSDT.openPrice) || 0) / this.OUNCE_G || null,
+        live: true
+      });
+      got = true;
+    } catch (e) {
+      // Fallback: daily reference rates, without a change figure
+      try {
+        const j = await this.fetchJSON('https://latest.currency-api.pages.dev/v1/currencies/usd.min.json');
+        if (j.usd && j.usd.try > 0 && j.usd.xau > 0) {
+          Object.assign(d, { usdTry: j.usd.try, usdTry0: null, goldUsd: 1 / j.usd.xau / this.OUNCE_G, goldUsd0: null, live: false });
+          got = true;
+        }
+      } catch (e2) { /* keep the cached values */ }
+    }
+    if (!d.sypAt || Date.now() - d.sypAt > this.SYP_MS) {
+      try {
+        const j = await this.fetchJSON('https://open.er-api.com/v6/latest/USD');
+        if (j.rates && j.rates.SYP > 0) Object.assign(d, { usdSyp: j.rates.SYP, sypAt: Date.now() });
+      } catch (e) { /* keep the cached value */ }
+    }
+    if (got) d.at = Date.now();
+    this._busy = false;
+    if (got || d.sypAt) {
+      this.data = d;
+      try { localStorage.setItem(this.CACHE_KEY, JSON.stringify(d)); } catch (e) {}
+    }
+    this.render();
+  },
+
+  render() {
+    const status = document.getElementById('market-status');
+    if (!status) return;
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    const d = this.data || {};
+    const tile = (id, value, now, open, sub) => {
+      const el = document.getElementById(id);
+      el.querySelector('.market-value').textContent = value;
+      const change = el.querySelector('.market-change');
+      change.className = 'market-change';
+      if (sub) {
+        change.textContent = sub;
+      } else if (now && open) {
+        const pct = ((now - open) / open) * 100;
+        const flat = Math.abs(pct) < 0.005;
+        change.classList.add(flat ? 'is-flat' : pct > 0 ? 'is-up' : 'is-down');
+        const pctText = Math.abs(pct).toLocaleString(appLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        change.textContent = `${flat ? '•' : pct > 0 ? '▲' : '▼'} ${STATE.language === 'tr' ? `%${pctText}` : `${pctText}%`}`;
+      } else {
+        change.textContent = '';
+      }
+    };
+    const money = (n, cur, digits = 2) => (n > 0 ? formatMoney(n, digits, cur) : '–');
+    const goldTry = d.goldUsd && d.usdTry ? d.goldUsd * d.usdTry : 0;
+    const goldTry0 = d.goldUsd0 && d.usdTry0 ? d.goldUsd0 * d.usdTry0 : 0;
+    tile('market-usd-try', money(d.usdTry, 'TRY', 4), d.usdTry, d.usdTry0);
+    tile('market-usd-syp', money(d.usdSyp, 'SYP'), 0, 0, d.usdSyp ? dict.market_official : '');
+    tile('market-gold-try', money(goldTry, 'TRY'), goldTry, goldTry0);
+    tile('market-gold-usd', money(d.goldUsd, 'USD'), d.goldUsd, d.goldUsd0);
+
+    const fresh = d.at && d.live && Date.now() - d.at < this.STALE_MS;
+    status.classList.toggle('is-live', !!fresh);
+    const time = d.at ? new Date(d.at).toLocaleTimeString(appLocale(), { hour: '2-digit', minute: '2-digit' }) : '';
+    document.getElementById('market-updated').textContent = !d.at ? dict.market_loading
+      : fresh ? `${dict.market_live} · ${time}` : dict.market_last.replace('{time}', time);
   }
 };
 
@@ -2902,6 +3061,7 @@ const UIController = {
     this.renderAnalytics();
     this.renderHeatmap();
     SyncEngine.sync();
+    MarketRates.start();
   },
 
   // Re-read storage after a sync brought in changes from another device.
@@ -2946,6 +3106,7 @@ const UIController = {
     this.dom.tabPanes.forEach(pane => pane.classList.toggle('active-pane', pane.id === targetTab));
     window.scrollTo(0, 0);
 
+    if (targetTab === 'overview-tab') setTimeout(() => { MarketRates.render(); MarketRates.refreshIfDue(); });
     if (targetTab === 'overview-tab' || targetTab === 'today-tab') {
       this.renderToday();
     } else if (targetTab === 'progress-tab') {
