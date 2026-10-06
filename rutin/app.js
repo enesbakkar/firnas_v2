@@ -515,7 +515,7 @@ const TRANSLATIONS = {
     sync_state_syncing: "Syncing…",
     sync_state_ok: "Synced · {time}",
     sync_state_error: "Sync failed: {error}. It will retry on the next change.",
-    sync_state_renew: "Google session expired. Tap anywhere to renew.",
+    sync_state_renew: "Google session expired. Tap here to renew.",
     section_week: "This week",
     week_avg: "avg {n}%",
     today_agenda_title: "Agenda",
@@ -537,7 +537,6 @@ const TRANSLATIONS = {
     brand_name: "Istiqamah",
     brand_tagline: "So remain on a right course as you have been commanded.",
     brand_tagline_src: "Surah Hud, 11:112",
-    sync_state_renew_native: "Google session expired. Tap here to renew.",
     fin_nospend_ask: "No spending today?",
     fin_nospend_btn: "I didn't spend today",
     fin_nospend_done: "No spending today",
@@ -831,7 +830,7 @@ const TRANSLATIONS = {
     sync_state_syncing: "Eşitleniyor…",
     sync_state_ok: "Eşitlendi · {time}",
     sync_state_error: "Eşitleme başarısız: {error}. Bir sonraki değişiklikte tekrar denenecek.",
-    sync_state_renew: "Google oturumu sona erdi. Yenilemek için herhangi bir yere dokunun.",
+    sync_state_renew: "Google oturumu sona erdi. Yenilemek için buraya dokunun.",
     section_week: "Bu hafta",
     week_avg: "ort. %{n}",
     today_agenda_title: "Program",
@@ -853,7 +852,6 @@ const TRANSLATIONS = {
     brand_name: "İstikâmet",
     brand_tagline: "Emrolunduğun gibi dosdoğru ol.",
     brand_tagline_src: "Hûd Sûresi, 112. âyet",
-    sync_state_renew_native: "Google oturumu sona erdi. Yenilemek için buraya dokunun.",
     fin_nospend_ask: "Bugün hiç para harcamadın mı?",
     fin_nospend_btn: "Bugün harcama yapmadım",
     fin_nospend_done: "Bugün harcama yapılmadı",
@@ -1147,7 +1145,7 @@ const TRANSLATIONS = {
     sync_state_syncing: "جارٍ المزامنة…",
     sync_state_ok: "تمت المزامنة · {time}",
     sync_state_error: "فشلت المزامنة: {error}. ستتم إعادة المحاولة عند التغيير التالي.",
-    sync_state_renew: "انتهت جلسة جوجل. المس أي مكان للتجديد.",
+    sync_state_renew: "انتهت جلسة جوجل. المس هنا للتجديد.",
     section_week: "هذا الأسبوع",
     week_avg: "المعدل {n}%",
     today_agenda_title: "البرنامج",
@@ -1169,7 +1167,6 @@ const TRANSLATIONS = {
     brand_name: "استقامة",
     brand_tagline: "فاستقم كما أمرت",
     brand_tagline_src: "سورة هود، الآية 112",
-    sync_state_renew_native: "انتهت جلسة جوجل. المس هنا للتجديد.",
     fin_nospend_ask: "ألم تنفق شيئًا اليوم؟",
     fin_nospend_btn: "لم أنفق شيئًا اليوم",
     fin_nospend_done: "لا إنفاق اليوم",
@@ -2204,6 +2201,10 @@ const SyncEngine = {
   _syncing: false,
   _again: false,
   _waitingGesture: false,
+  _requesting: null,
+  HINT_KEY: 'google_account_hint',
+  AUTO_RENEW_KEY: 'hrt_sync_autorenew',
+  AUTO_RENEW_GAP_MS: 45 * 60 * 1000,
 
   isEnabled() {
     return localStorage.getItem(this.ENABLED_KEY) === '1';
@@ -2245,6 +2246,8 @@ const SyncEngine = {
       state
     });
     if (prompt) params.set('prompt', prompt);
+    const hint = localStorage.getItem(this.HINT_KEY);
+    if (hint) params.set('login_hint', hint);
     return new Promise((resolve) => {
       let done = false, urlHandle = null, closeHandle = null, closeTimer = null;
       const finish = (token) => {
@@ -2273,9 +2276,36 @@ const SyncEngine = {
     });
   },
 
-  // Must run inside a user gesture, otherwise the browser blocks Google's popup.
+  // One request at a time: on mobile web Google opens in another tab, and coming back to the app
+  // must not start a second sign-in while the first is still answering.
   requestToken(prompt) {
-    if (this.isNative()) return this.nativeRequestToken(prompt);
+    if (this._requesting) return this._requesting;
+    const request = this.isNative() ? this.nativeRequestToken(prompt) : this.webRequestToken(prompt);
+    this._requesting = request
+      .then(token => {
+        if (token) this.rememberAccount(token);
+        return token;
+      })
+      .finally(() => { this._requesting = null; });
+    return this._requesting;
+  },
+
+  // The signed-in address, so later renewals skip Google's account chooser and close by themselves.
+  async rememberAccount(token) {
+    if (localStorage.getItem(this.HINT_KEY) || this._hintTried) return;
+    this._hintTried = true;
+    try {
+      const res = await fetch('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)', {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      if (!res.ok) return;
+      const body = await res.json();
+      if (body.user && body.user.emailAddress) localStorage.setItem(this.HINT_KEY, body.user.emailAddress);
+    } catch (e) { /* no hint: Google may show the account chooser */ }
+  },
+
+  // Must run inside a user gesture, otherwise the browser blocks Google's popup.
+  webRequestToken(prompt) {
     return new Promise((resolve) => {
       if (!window.google || !google.accounts || !google.accounts.oauth2) return resolve(null);
       if (!this._tokenClient) {
@@ -2294,7 +2324,8 @@ const SyncEngine = {
       };
       this._tokenClient.error_callback = () => resolve(null);
       try {
-        this._tokenClient.requestAccessToken({ prompt });
+        const hint = localStorage.getItem(this.HINT_KEY);
+        this._tokenClient.requestAccessToken(hint ? { prompt, hint } : { prompt });
       } catch (e) {
         resolve(null);
       }
@@ -2313,26 +2344,29 @@ const SyncEngine = {
     return token;
   },
 
-  // A valid token without any popup, or null. An expired token is renewed silently on the user's
-  // next tap or click, because browsers only allow Google's popup inside a gesture.
+  // A valid token without any popup, or null. Google's tokens last an hour, and browsers allow its
+  // sign-in window only inside a tap. So after expiry the next tap renews once, quietly (the account
+  // hint lets Google close the window by itself), at most once per AUTO_RENEW_GAP_MS. Otherwise,
+  // or if that fails, renewal waits for a tap on the sync indicator; other taps are never hijacked.
   getToken() {
     const cached = this.cachedToken();
     if (cached) return cached;
     if (!this.isEnabled()) return null;
-    if (!this._waitingGesture) {
-      this._waitingGesture = true;
-      this.setState('renew');
-      const renew = async (e) => {
-        if (this.isNative() && !(e.target.closest && e.target.closest('#topbar-sync, #sidebar-sync, #sync-status, #sync-now-btn'))) return;
-        document.removeEventListener('click', renew, true);
-        document.removeEventListener('touchend', renew, true);
-        this._waitingGesture = false;
-        if (await this.requestToken('')) this.sync();
-        else this.setState('error', 'sync_error_auth');
-      };
-      document.addEventListener('click', renew, true);
-      document.addEventListener('touchend', renew, true);
-    }
+    if (this.state !== 'renew') this.setState('renew');
+    if (this._waitingGesture || this._requesting) return null;
+    this._waitingGesture = true;
+    const lastAuto = parseInt(localStorage.getItem(this.AUTO_RENEW_KEY) || '0', 10);
+    const autoAllowed = !this.isNative() && !!localStorage.getItem(this.HINT_KEY) && Date.now() - lastAuto > this.AUTO_RENEW_GAP_MS;
+    const renew = async (e) => {
+      const onSync = !!(e.target.closest && e.target.closest('#topbar-sync, #sidebar-sync, #sync-status, #sync-now-btn'));
+      if (!onSync && !autoAllowed) return;
+      document.removeEventListener('click', renew, true);
+      this._waitingGesture = false;
+      if (!onSync) localStorage.setItem(this.AUTO_RENEW_KEY, String(Date.now()));
+      if (await this.requestToken('')) this.sync();
+      else this.setState('renew');
+    };
+    document.addEventListener('click', renew, true);
     return null;
   },
 
@@ -2343,7 +2377,7 @@ const SyncEngine = {
     } else if (token) {
       fetch(`https://oauth2.googleapis.com/revoke?token=${encodeURIComponent(token)}`, { method: 'POST' }).catch(() => {});
     }
-    [this.ENABLED_KEY, this.FILE_ID_KEY, this.LAST_KEY, 'google_access_token', 'google_token_expiry', 'google_token_scopes']
+    [this.ENABLED_KEY, this.FILE_ID_KEY, this.LAST_KEY, this.HINT_KEY, this.AUTO_RENEW_KEY, 'google_access_token', 'google_token_expiry', 'google_token_scopes']
       .forEach(k => localStorage.removeItem(k));
     this.setState('off');
   },
@@ -2635,6 +2669,7 @@ const SyncEngine = {
     try {
       const token = this.getToken();
       if (!token) return;
+      this.rememberAccount(token);
       this.setState('syncing');
 
       let id = await this.findFile(token);
@@ -3498,7 +3533,7 @@ const UIController = {
 
     let state = enabled ? SyncEngine.state : 'off';
     if (enabled && state === 'off') state = last ? 'ok' : 'syncing';
-    let message = (state === 'renew' && SyncEngine.isNative() && dict.sync_state_renew_native) || dict[`sync_state_${state}`] || '';
+    let message = dict[`sync_state_${state}`] || '';
     if (state === 'ok') {
       const time = new Date(last).toLocaleString(appLocale(), { dateStyle: 'medium', timeStyle: 'short' });
       message = last ? message.replace('{time}', time) : dict.sync_state_waiting;
