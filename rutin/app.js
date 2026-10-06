@@ -208,6 +208,14 @@ const ROUTINE_KEYS = [
 const TASBIH_KEYS = ['fajr_tasbih', 'dhuhr_tasbih', 'asr_tasbih', 'maghrib_tasbih', 'isha_tasbih'];
 const TASBIH_SINCE = '2026-10-04';
 
+// Fard prayers have three states, one tap each: not marked → prayed with the congregation →
+// also caught the opening takbir (iftitah) with the imam → not marked. The fard key stays a plain
+// true/false (score, streaks and sync are unchanged); the takbir is kept in "<key>_tekbir".
+function jamaatLevel(dayData, fardKey) {
+  if (!dayData || dayData[fardKey] !== true) return 0;
+  return dayData[`${fardKey}_tekbir`] === true ? 2 : 1;
+}
+
 // The routines that count for a given day record.
 function trackedKeys(dayData) {
   return ROUTINE_KEYS.filter(k => !TASBIH_KEYS.includes(k) || (dayData && k in dayData));
@@ -564,7 +572,12 @@ const TRANSLATIONS = {
     market_official: "official · daily",
     market_live: "Live",
     market_last: "Last update {time}",
-    market_loading: "Loading…"
+    market_loading: "Loading…",
+    fard_state_none: "not marked",
+    fard_state_jamaat: "with the congregation",
+    fard_state_tekbir: "with the congregation, caught the opening takbir",
+    chip_legend_jamaat: "Fard, 1 tap: with the congregation",
+    chip_legend_tekbir: "2 taps: caught the opening takbir"
   },
   tr: {
     nav_journal: "Günlük",
@@ -875,7 +888,12 @@ const TRANSLATIONS = {
     market_official: "resmî · günlük",
     market_live: "Canlı",
     market_last: "Son güncelleme {time}",
-    market_loading: "Yükleniyor…"
+    market_loading: "Yükleniyor…",
+    fard_state_none: "işaretlenmedi",
+    fard_state_jamaat: "cemaatle",
+    fard_state_tekbir: "cemaatle, iftitah tekbirine yetişildi",
+    chip_legend_jamaat: "Farz, 1 dokunuş: cemaatle",
+    chip_legend_tekbir: "2 dokunuş: iftitah tekbirine yetiştim"
   },
   ar: {
     nav_journal: "اليوميات",
@@ -1186,7 +1204,12 @@ const TRANSLATIONS = {
     market_official: "رسمي · يومي",
     market_live: "مباشر",
     market_last: "آخر تحديث {time}",
-    market_loading: "جارٍ التحميل…"
+    market_loading: "جارٍ التحميل…",
+    fard_state_none: "غير محدد",
+    fard_state_jamaat: "مع الجماعة",
+    fard_state_tekbir: "مع الجماعة، مع إدراك تكبيرة الإحرام",
+    chip_legend_jamaat: "الفرض، نقرة واحدة: مع الجماعة",
+    chip_legend_tekbir: "نقرتان: إدراك تكبيرة الإحرام"
   }
 };
 
@@ -3168,7 +3191,9 @@ const UIController = {
 
     const dayData = StorageManager.getDayState(key);
     this.dom.taskCheckboxes.forEach(cb => {
-      cb.checked = !!dayData[cb.getAttribute('data-key')];
+      const dbKey = cb.getAttribute('data-key');
+      cb.checked = !!dayData[dbKey];
+      if (dbKey.endsWith('_fard')) this.paintFardChip(cb, jamaatLevel(dayData, dbKey));
     });
 
     this.updateProgressRing(dayData);
@@ -3337,7 +3362,18 @@ const UIController = {
         const dayData = StorageManager.getDayState(key);
         const dbKey = cb.getAttribute('data-key');
         
-        dayData[dbKey] = cb.checked;
+        let turnedOn = cb.checked;
+        if (dbKey.endsWith('_fard')) {
+          const next = (jamaatLevel(dayData, dbKey) + 1) % 3;
+          turnedOn = next === 1;
+          dayData[dbKey] = next > 0;
+          if (next === 2) dayData[`${dbKey}_tekbir`] = true;
+          else delete dayData[`${dbKey}_tekbir`];
+          cb.checked = next > 0;
+          this.paintFardChip(cb, next);
+        } else {
+          dayData[dbKey] = cb.checked;
+        }
         StorageManager.saveDayState(key, dayData);
         
         this.updateStreakDisplay();
@@ -3347,7 +3383,7 @@ const UIController = {
         AudioFeedback.playClick(cb.checked);
 
         // Check if day is fully completed to trigger success chime and pulse celebration
-        if (cb.checked) {
+        if (turnedOn) {
           const percentage = StreakEngine.calculateDailyPercentage(dayData);
           if (percentage === 100) {
             AudioFeedback.playSuccess();
@@ -3361,6 +3397,18 @@ const UIController = {
         this.renderHeatmap(); // Re-render yearly heatmap grid
       });
     });
+  },
+
+  // Fard chip look and accessible state: 0 empty, 1 with the congregation, 2 with the opening takbir.
+  paintFardChip(cb, level) {
+    const label = cb.closest('label');
+    if (!label) return;
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    label.dataset.level = String(level);
+    const state = level === 2 ? dict.fard_state_tekbir : level === 1 ? dict.fard_state_jamaat : dict.fard_state_none;
+    const name = dict[`habit_${cb.getAttribute('data-key')}_title`] || '';
+    label.title = `${name} · ${state}`;
+    cb.setAttribute('aria-description', state);
   },
 
   // --- Synced Month Selectors ---

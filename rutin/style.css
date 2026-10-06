@@ -445,6 +445,18 @@ input:focus-visible + .check, .chip input:focus-visible + span { outline: 2px so
 .chip--sunnah > span { border-style: dashed; }
 .chip input:checked + span { background: var(--accent); border-color: var(--accent); border-style: solid; color: var(--accent-ink); }
 .chip--sunnah input:checked + span { background: var(--accent-soft); color: var(--accent-text); }
+/* Fard, second tap: prayed with the congregation and caught the opening takbir */
+:root { --tekbir: #0b6e84; --tekbir-ink: #fff; }
+:root[data-theme="night"] { --tekbir: #67e8f9; --tekbir-ink: #04202b; }
+.chip--fard[data-level="2"] input:checked + span { background: var(--tekbir); border-color: var(--tekbir); color: var(--tekbir-ink); }
+.chip--fard[data-level="2"] > span::after {
+  content: ""; position: absolute; top: 5px; inset-inline-end: 5px; width: 7px; height: 7px; border-radius: 50%;
+  background: #f5b544; box-shadow: 0 0 0 1.5px var(--tekbir);
+}
+.chip-legend .legend-fard { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; margin-inline-end: 8px; }
+.legend-swatch { display: inline-block; width: 11px; height: 11px; border-radius: 3px; background: var(--accent); position: relative; }
+.legend-swatch--tekbir { background: var(--tekbir); }
+.legend-swatch--tekbir::after { content: ""; position: absolute; top: -2px; inset-inline-end: -2px; width: 5px; height: 5px; border-radius: 50%; background: #f5b544; }
 .chip--tasbih > span { border-radius: 999px; border-color: color-mix(in srgb, var(--gold) 45%, var(--border)); color: var(--gold); }
 .chip--tasbih > span { align-items: center; justify-content: center; width: 44px; min-width: 44px; padding: 0; line-height: 1; }
 .chip--tasbih .icon { width: 24px; height: 24px; fill: currentColor; stroke-width: 1.4; }
