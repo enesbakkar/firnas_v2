@@ -72,7 +72,7 @@ const PasscodeManager = {
 // ================= JSON BACKUP / RESTORE =================
 // Only user data keys are exported; passcode and Google credentials never leave the device.
 const BackupManager = {
-  KEYS: ['hrt_db', 'hrt_journal', 'hrt_finance', 'hrt_calendar', 'hrt_best_streak', 'hrt_lang', 'hrt_theme'],
+  KEYS: ['hrt_db', 'hrt_journal', 'hrt_finance', 'hrt_calendar', 'hrt_best_streak', 'hrt_lang', 'hrt_theme', 'hrt_rewards'],
   UNDO_KEY: 'hrt_restore_undo',
 
   build() {
@@ -189,8 +189,9 @@ const ROUTINE_KEYS = [
   'morning_dhikr',
   'quran_devotion',
   'intellectual_growth',
+  'tafsir_reading', 'daily_hifz', 'arabic_calligraphy', 'english_video',
   'physical_training',
-  'nutritional_fuel',
+  'nutritional_fuel', 'snack_morning', 'lunch', 'snack_afternoon', 'dinner',
   'horizon_sync',
   'duha_prayer',
   'dhuhr_sunnah1', 'dhuhr_fard', 'dhuhr_sunnah2', 'dhuhr_tasbih',
@@ -203,10 +204,14 @@ const ROUTINE_KEYS = [
   'fin_flow'
 ];
 
-// Tesbihat after each fard prayer, tracked from the day it was added. Days before that (and days
-// that never got these fields) keep their original 23-item score, so streaks and perfect days stay.
-const TASBIH_KEYS = ['fajr_tasbih', 'dhuhr_tasbih', 'asr_tasbih', 'maghrib_tasbih', 'isha_tasbih'];
-const TASBIH_SINCE = '2026-10-04';
+// Routines added later count from the day they were added. Days before that (and days that never
+// got these fields) keep the score they had, so streaks and perfect days stay as they were.
+const KEY_SINCE = {
+  fajr_tasbih: '2026-10-04', dhuhr_tasbih: '2026-10-04', asr_tasbih: '2026-10-04', maghrib_tasbih: '2026-10-04', isha_tasbih: '2026-10-04',
+  tafsir_reading: '2026-10-09', daily_hifz: '2026-10-09', arabic_calligraphy: '2026-10-09', english_video: '2026-10-09',
+  snack_morning: '2026-10-09', lunch: '2026-10-09', snack_afternoon: '2026-10-09', dinner: '2026-10-09'
+};
+const MEAL_KEYS = ['nutritional_fuel', 'snack_morning', 'lunch', 'snack_afternoon', 'dinner'];
 
 // Fard prayers have three states, one tap each: not marked → prayed with the congregation →
 // also caught the opening takbir (iftitah) with the imam → not marked. The fard key stays a plain
@@ -218,7 +223,7 @@ function jamaatLevel(dayData, fardKey) {
 
 // The routines that count for a given day record.
 function trackedKeys(dayData) {
-  return ROUTINE_KEYS.filter(k => !TASBIH_KEYS.includes(k) || (dayData && k in dayData));
+  return ROUTINE_KEYS.filter(k => !KEY_SINCE[k] || (dayData && k in dayData));
 }
 
 const HABIT_DISPLAY_NAMES = {
@@ -248,6 +253,14 @@ const HABIT_DISPLAY_NAMES = {
   asr_tasbih: "Asr Tasbihat",
   maghrib_tasbih: "Maghrib Tasbihat",
   isha_tasbih: "Isha Tasbihat",
+  tafsir_reading: "Tafsir Reading",
+  daily_hifz: "Daily Memorization",
+  arabic_calligraphy: "Arabic Calligraphy",
+  english_video: "English Video",
+  snack_morning: "Morning Snack",
+  lunch: "Lunch",
+  snack_afternoon: "Afternoon Snack",
+  dinner: "Dinner",
   mind_log: "Mind Log (Journal)",
   fin_flow: "FinFlow (Expense)"
 };
@@ -259,7 +272,9 @@ const HABIT_ICONS = {
   asr_sunnah: "🕌", asr_fard: "🕌", evening_dhikr: "📿", maghrib_fard: "🕌",
   maghrib_sunnah: "🕌", isha_sunnah1: "🕌", isha_fard: "🕌", isha_sunnah2: "🕌",
   witr_prayer: "🕌", mind_log: "📝", fin_flow: "💰",
-  fajr_tasbih: "📿", dhuhr_tasbih: "📿", asr_tasbih: "📿", maghrib_tasbih: "📿", isha_tasbih: "📿"
+  fajr_tasbih: "📿", dhuhr_tasbih: "📿", asr_tasbih: "📿", maghrib_tasbih: "📿", isha_tasbih: "📿",
+  tafsir_reading: "📜", daily_hifz: "🧠", arabic_calligraphy: "✒️", english_video: "🎧",
+  snack_morning: "🍎", lunch: "🍽️", snack_afternoon: "🍎", dinner: "🍽️"
 };
 
 const TRANSLATIONS = {
@@ -358,8 +373,7 @@ const TRANSLATIONS = {
     habit_intellectual_growth_desc: "Book Reading",
     habit_physical_training_title: "Physical Training",
     habit_physical_training_desc: "Workout / Sport",
-    habit_nutritional_fuel_title: "Nutritional Fuel",
-    habit_nutritional_fuel_desc: "Healthy Breakfast",
+    habit_nutritional_fuel_title: "Breakfast",
     habit_horizon_sync_title: "Horizon Sync",
     habit_horizon_sync_desc: "Daily planning",
     habit_duha_prayer_title: "Duha Prayer",
@@ -457,7 +471,6 @@ const TRANSLATIONS = {
     day_count: "{done} of {total} done",
     section_prayers: "Prayers",
     section_dhikr: "Dhikr & Quran",
-    section_growth: "Growth",
     section_close: "Day close",
     prayer_fajr: "Fajr",
     prayer_duha: "Duha",
@@ -576,7 +589,45 @@ const TRANSLATIONS = {
     fard_state_jamaat: "with the congregation",
     fard_state_tekbir: "with the congregation, caught the opening takbir",
     chip_legend_jamaat: "Fard, 1 tap: with the congregation",
-    chip_legend_tekbir: "2 taps: caught the opening takbir"
+    chip_legend_tekbir: "2 taps: caught the opening takbir",
+    section_meals: "Meals",
+    section_learning: "Learning",
+    section_body: "Sport & plan",
+    meal_breakfast: "Breakfast",
+    meal_snack: "Snack",
+    meal_lunch: "Lunch",
+    meal_dinner: "Dinner",
+    meal_hint: "Five meals a day for steady weight gain: tap each one when you eat it.",
+    habit_snack_morning_title: "Morning snack",
+    habit_lunch_title: "Lunch",
+    habit_snack_afternoon_title: "Afternoon snack",
+    habit_dinner_title: "Dinner",
+    habit_tafsir_reading_title: "Tafsir reading",
+    habit_tafsir_reading_desc: "A page of tafsir every day",
+    habit_daily_hifz_title: "Daily memorization",
+    habit_daily_hifz_desc: "A verse, hadith or dua",
+    habit_arabic_calligraphy_title: "Arabic calligraphy",
+    habit_arabic_calligraphy_desc: "Writing practice (meshq)",
+    habit_english_video_title: "English video",
+    habit_english_video_desc: "Listening practice",
+    section_rewards: "Rewards",
+    rewards_sub: "Halal rewards that help you grow. Tap the pencil to change any of them.",
+    reward_cond_perfect: "{n} perfect day(s) (100%)",
+    reward_cond_strong: "{n} days in a row at 80%+",
+    reward_cond_meals: "{n} days in a row with all 5 meals",
+    reward_claim: "I got it",
+    reward_claimed: "Taken {date}",
+    reward_edit: "Edit reward",
+    reward_earned_title: "You earned a reward",
+    reward_go: "See rewards",
+    reward_r1: "Your favourite dessert or a big fruit plate",
+    reward_r2: "A new calligraphy pen (qalam) or ink",
+    reward_r3: "A hearty meal at a restaurant you love",
+    reward_r4: "A new book: tafsir, sira or English",
+    reward_r5: "A day out: a historic mosque or museum",
+    reward_r6: "Sports gear: new shoes or training equipment",
+    reward_r7: "A quality calligraphy set or lessons with a teacher",
+    reward_r8: "A contribution to your Umrah fund and a dinner for friends"
   },
   tr: {
     nav_journal: "Günlük",
@@ -673,8 +724,7 @@ const TRANSLATIONS = {
     habit_intellectual_growth_desc: "Kitap Okuma",
     habit_physical_training_title: "Spor ve Egzersiz",
     habit_physical_training_desc: "Antrenman / Yürüyüş",
-    habit_nutritional_fuel_title: "Besleyici Kahvaltı",
-    habit_nutritional_fuel_desc: "Sağlıklı Öğün",
+    habit_nutritional_fuel_title: "Kahvaltı",
     habit_horizon_sync_title: "Ufuk Eşitlemesi",
     habit_horizon_sync_desc: "Günlük planlama",
     habit_duha_prayer_title: "Duha / Kuşluk Namazı",
@@ -772,7 +822,6 @@ const TRANSLATIONS = {
     day_count: "{done} / {total} tamamlandı",
     section_prayers: "Namaz",
     section_dhikr: "Zikir ve Kur'an",
-    section_growth: "Gelişim",
     section_close: "Gün sonu",
     prayer_fajr: "Sabah",
     prayer_duha: "Kuşluk",
@@ -891,7 +940,45 @@ const TRANSLATIONS = {
     fard_state_jamaat: "cemaatle",
     fard_state_tekbir: "cemaatle, iftitah tekbirine yetişildi",
     chip_legend_jamaat: "Farz, 1 dokunuş: cemaatle",
-    chip_legend_tekbir: "2 dokunuş: iftitah tekbirine yetiştim"
+    chip_legend_tekbir: "2 dokunuş: iftitah tekbirine yetiştim",
+    section_meals: "Beslenme",
+    section_learning: "Eğitim",
+    section_body: "Spor ve Plan",
+    meal_breakfast: "Kahvaltı",
+    meal_snack: "Ara öğün",
+    meal_lunch: "Öğle",
+    meal_dinner: "Akşam",
+    meal_hint: "Kilo almak için günde 5 öğün: yedikçe işaretle.",
+    habit_snack_morning_title: "Kuşluk ara öğünü",
+    habit_lunch_title: "Öğle yemeği",
+    habit_snack_afternoon_title: "İkindi ara öğünü",
+    habit_dinner_title: "Akşam yemeği",
+    habit_tafsir_reading_title: "Tefsir okuma",
+    habit_tafsir_reading_desc: "Her gün bir sayfa tefsir",
+    habit_daily_hifz_title: "Günlük ezber",
+    habit_daily_hifz_desc: "Âyet, hadis ya da dua",
+    habit_arabic_calligraphy_title: "Arapça hat",
+    habit_arabic_calligraphy_desc: "Meşk / yazı çalışması",
+    habit_english_video_title: "İngilizce video",
+    habit_english_video_desc: "Dinleme pratiği",
+    section_rewards: "Ödüller",
+    rewards_sub: "Hem helal hem gelişimine katkı sağlayan ödüller. Kalemle dilediğini değiştirebilirsin.",
+    reward_cond_perfect: "{n} tam gün (%100)",
+    reward_cond_strong: "{n} gün üst üste %80+",
+    reward_cond_meals: "{n} gün üst üste 5 öğün",
+    reward_claim: "Aldım",
+    reward_claimed: "Alındı · {date}",
+    reward_edit: "Ödülü düzenle",
+    reward_earned_title: "Bir ödül hak ettin",
+    reward_go: "Ödüllere git",
+    reward_r1: "Sevdiğin bir tatlı ya da büyük bir meyve tabağı",
+    reward_r2: "Yeni bir hat kalemi ya da mürekkep",
+    reward_r3: "Sevdiğin bir lokantada doyurucu bir yemek",
+    reward_r4: "Yeni bir kitap: tefsir, siyer ya da İngilizce",
+    reward_r5: "Bir günlük gezi: tarihî bir cami ya da müze",
+    reward_r6: "Spor ekipmanı: yeni ayakkabı ya da antrenman aleti",
+    reward_r7: "Kaliteli bir hat seti ya da bir hocadan meşk dersi",
+    reward_r8: "Umre kumbarana katkı ve dostlarına bir ziyafet"
   },
   ar: {
     nav_journal: "اليوميات",
@@ -983,8 +1070,7 @@ const TRANSLATIONS = {
     habit_intellectual_growth_desc: "قراءة كتاب / نمو معرفي",
     habit_physical_training_title: "الرياضة والنشاط البدني",
     habit_physical_training_desc: "تمارين رياضية / لياقة",
-    habit_nutritional_fuel_title: "وجبة فطور صحية",
-    habit_nutritional_fuel_desc: "تغذية متوازنة لبدء اليوم",
+    habit_nutritional_fuel_title: "الفطور",
     habit_horizon_sync_title: "تزامن الأهداف والتخطيط",
     habit_horizon_sync_desc: "التخطيط اليومي",
     habit_duha_prayer_title: "صلاة الضحى",
@@ -1082,7 +1168,6 @@ const TRANSLATIONS = {
     day_count: "أُنجز {done} من {total}",
     section_prayers: "الصلوات",
     section_dhikr: "الأذكار والقرآن",
-    section_growth: "التطوير",
     section_close: "ختام اليوم",
     prayer_fajr: "الفجر",
     prayer_duha: "الضحى",
@@ -1206,7 +1291,45 @@ const TRANSLATIONS = {
     fard_state_jamaat: "مع الجماعة",
     fard_state_tekbir: "مع الجماعة، مع إدراك تكبيرة الإحرام",
     chip_legend_jamaat: "الفرض، نقرة واحدة: مع الجماعة",
-    chip_legend_tekbir: "نقرتان: إدراك تكبيرة الإحرام"
+    chip_legend_tekbir: "نقرتان: إدراك تكبيرة الإحرام",
+    section_meals: "الوجبات",
+    section_learning: "التعلّم",
+    section_body: "الرياضة والتخطيط",
+    meal_breakfast: "الفطور",
+    meal_snack: "وجبة خفيفة",
+    meal_lunch: "الغداء",
+    meal_dinner: "العشاء",
+    meal_hint: "خمس وجبات يوميًا لزيادة الوزن بثبات: حدّد كل وجبة عند تناولها.",
+    habit_snack_morning_title: "وجبة الضحى الخفيفة",
+    habit_lunch_title: "الغداء",
+    habit_snack_afternoon_title: "وجبة العصر الخفيفة",
+    habit_dinner_title: "العشاء",
+    habit_tafsir_reading_title: "قراءة التفسير",
+    habit_tafsir_reading_desc: "صفحة من التفسير يوميًا",
+    habit_daily_hifz_title: "الحفظ اليومي",
+    habit_daily_hifz_desc: "آية أو حديث أو دعاء",
+    habit_arabic_calligraphy_title: "الخط العربي",
+    habit_arabic_calligraphy_desc: "تمرين الكتابة (المشق)",
+    habit_english_video_title: "فيديو بالإنجليزية",
+    habit_english_video_desc: "تمرين الاستماع",
+    section_rewards: "المكافآت",
+    rewards_sub: "مكافآت حلال تعينك على النمو. اضغط على القلم لتغيير أيٍّ منها.",
+    reward_cond_perfect: "{n} يوم كامل (100%)",
+    reward_cond_strong: "{n} أيام متتالية بنسبة 80%+",
+    reward_cond_meals: "{n} أيام متتالية بخمس وجبات",
+    reward_claim: "استلمتها",
+    reward_claimed: "استُلمت · {date}",
+    reward_edit: "تعديل المكافأة",
+    reward_earned_title: "استحققت مكافأة",
+    reward_go: "عرض المكافآت",
+    reward_r1: "حلوى تحبها أو طبق فاكهة كبير",
+    reward_r2: "قلم خط جديد أو حبر",
+    reward_r3: "وجبة دسمة في مطعم تحبه",
+    reward_r4: "كتاب جديد: تفسير أو سيرة أو بالإنجليزية",
+    reward_r5: "رحلة يوم: مسجد تاريخي أو متحف",
+    reward_r6: "معدات رياضية: حذاء جديد أو أدوات تمرين",
+    reward_r7: "طقم خط فاخر أو دروس مع أستاذ",
+    reward_r8: "مساهمة في صندوق العمرة ووليمة للأصدقاء"
   }
 };
 
@@ -1770,6 +1893,155 @@ const MarketRates = {
   }
 };
 
+// Self-rewards for milestones: halal, useful for growth, and something to look forward to. Each
+// reward is earned once its condition has been reached at any time; the user marks it as taken.
+// The texts are suggestions the user can rewrite; claims and edits stay on this device (and backups).
+const STRONG_DAY = 80;
+const REWARD_LADDER = [
+  { id: 'r1', kind: 'perfect', n: 1 },
+  { id: 'r2', kind: 'strong', n: 3 },
+  { id: 'r3', kind: 'meals', n: 7 },
+  { id: 'r4', kind: 'strong', n: 7 },
+  { id: 'r5', kind: 'perfect', n: 7 },
+  { id: 'r6', kind: 'strong', n: 14 },
+  { id: 'r7', kind: 'strong', n: 30 },
+  { id: 'r8', kind: 'strong', n: 40 }
+];
+
+const Rewards = {
+  KEY: 'hrt_rewards',
+
+  read() {
+    try {
+      const v = JSON.parse(localStorage.getItem(this.KEY));
+      if (v && typeof v === 'object') return { claimed: v.claimed || {}, custom: v.custom || {} };
+    } catch (e) { /* fall through */ }
+    return { claimed: {}, custom: {} };
+  },
+
+  write(v) {
+    localStorage.setItem(this.KEY, JSON.stringify(v));
+  },
+
+  // Totals and runs over every recorded day. Today never breaks a run: it is still in progress.
+  progress() {
+    const todayKey = formatDateKey(STATE.todayDate);
+    const start = getEarliestActiveDate() || STATE.todayDate;
+    const d = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+    const p = { perfect: 0, strong: 0, strongBest: 0, meals: 0, mealsBest: 0 };
+    while (formatDateKey(d) <= todayKey) {
+      const key = formatDateKey(d);
+      const data = STATE.db[key] || {};
+      const pct = StreakEngine.calculateDailyPercentage(data);
+      const open = key === todayKey;
+      if (pct === 100) p.perfect++;
+      if (pct >= STRONG_DAY) p.strongBest = Math.max(p.strongBest, ++p.strong);
+      else if (!open) p.strong = 0;
+      if (MEAL_KEYS.every(k => data[k] === true)) p.mealsBest = Math.max(p.mealsBest, ++p.meals);
+      else if (!open) p.meals = 0;
+      d.setDate(d.getDate() + 1);
+    }
+    return p;
+  },
+
+  status(p) {
+    return REWARD_LADDER.map(r => {
+      const best = r.kind === 'perfect' ? p.perfect : r.kind === 'strong' ? p.strongBest : p.mealsBest;
+      const now = r.kind === 'perfect' ? p.perfect : r.kind === 'strong' ? p.strong : p.meals;
+      return { ...r, earned: best >= r.n, now: Math.min(now, r.n) };
+    });
+  },
+
+  text(r, dict, store) {
+    return store.custom[r.id] || dict[`reward_${r.id}`] || '';
+  },
+
+  render() {
+    const list = document.getElementById('rewards-list');
+    const banner = document.getElementById('reward-banner');
+    if (!list && !banner) return;
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    const store = this.read();
+    const items = this.status(this.progress());
+
+    const ready = items.find(r => r.earned && !store.claimed[r.id]);
+    if (banner) {
+      banner.hidden = !ready;
+      if (ready) document.getElementById('reward-banner-text').textContent = this.text(ready, dict, store);
+    }
+    if (!list) return;
+
+    const cond = r => dict[`reward_cond_${r.kind}`].replace('{n}', r.n);
+    list.innerHTML = items.map(r => {
+      const claimedAt = store.claimed[r.id];
+      const state = claimedAt ? 'is-claimed' : r.earned ? 'is-earned' : 'is-locked';
+      let action = '';
+      let done = '';
+      if (claimedAt) {
+        const date = new Date(claimedAt).toLocaleDateString(appLocale(), { day: 'numeric', month: 'short' });
+        done = `<span class="reward-done">✓ ${escapeHTML(dict.reward_claimed.replace('{date}', date))}</span>`;
+      } else if (r.earned) {
+        action = `<button type="button" class="btn btn-gold btn-sm" data-claim="${r.id}">${escapeHTML(dict.reward_claim)}</button>`;
+      }
+      const pct = Math.round((r.now / r.n) * 100);
+      return `<li class="reward ${state}">
+        <span class="reward-icon" aria-hidden="true"><svg class="icon"><use href="#i-cat-gift"/></svg></span>
+        <div class="reward-body">
+          <span class="reward-cond">${escapeHTML(cond(r))}</span>
+          <strong class="reward-text" data-text="${r.id}">${escapeHTML(this.text(r, dict, store))}</strong>
+          ${done}
+          ${r.earned ? '' : `<div class="reward-progress"><span class="reward-bar"><i style="width:${pct}%"></i></span><small dir="ltr">${r.now} / ${r.n}</small></div>`}
+        </div>
+        <div class="reward-actions">
+          ${action}
+          <button type="button" class="icon-btn icon-btn--sm" data-edit="${r.id}" aria-label="${escapeHTML(dict.reward_edit)}"><svg class="icon"><use href="#i-edit"/></svg></button>
+        </div>
+      </li>`;
+    }).join('');
+
+    list.querySelectorAll('[data-claim]').forEach(btn => btn.addEventListener('click', () => {
+      const s = this.read();
+      s.claimed[btn.dataset.claim] = Date.now();
+      this.write(s);
+      AudioFeedback.playSuccess();
+      this.render();
+    }));
+    list.querySelectorAll('[data-edit]').forEach(btn => btn.addEventListener('click', () => this.edit(btn.dataset.edit)));
+  },
+
+  // Inline edit of a reward text; an empty text brings back the suggestion.
+  edit(id) {
+    const strong = document.querySelector(`#rewards-list [data-text="${id}"]`);
+    if (!strong) return;
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'reward-input';
+    input.value = strong.textContent;
+    input.maxLength = 120;
+    strong.replaceWith(input);
+    input.focus();
+    input.select();
+    let done = false;
+    const save = (keep) => {
+      if (done) return;
+      done = true;
+      const s = this.read();
+      const value = input.value.trim();
+      if (keep) {
+        if (value) s.custom[id] = value;
+        else delete s.custom[id];
+        this.write(s);
+      }
+      this.render();
+    };
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') save(true);
+      if (e.key === 'Escape') save(false);
+    });
+    input.addEventListener('blur', () => save(true));
+  }
+};
+
 function catIcon(cat) {
   return `<svg class="icon"><use href="#i-cat-${cat.icon || 'other'}"/></svg>`;
 }
@@ -1959,7 +2231,7 @@ const StorageManager = {
     // Safety check: ensure all 23 properties exist in loaded object
     const dayData = STATE.db[dateKey];
     ROUTINE_KEYS.forEach(key => {
-      if (TASBIH_KEYS.includes(key) && dateKey < TASBIH_SINCE) return;
+      if (KEY_SINCE[key] && dateKey < KEY_SINCE[key]) return;
       if (dayData[key] === undefined) {
         dayData[key] = false;
       }
@@ -3271,6 +3543,7 @@ const UIController = {
     }
 
     this.updateSectionCounts(dayData);
+    Rewards.render();
     this.renderWeek();
   },
 

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6.6">
+  <link rel="stylesheet" href="style.css?v=6.7">
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=1">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
   <link rel="apple-touch-icon" href="icon-192.png?v=5">
@@ -39,6 +39,7 @@
     <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="i-check-mark" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-tasbih" viewBox="0 0 24 24"><circle cx="12" cy="3.4" r="1.7"/><circle cx="7.1" cy="5.3" r="1.7"/><circle cx="5" cy="9.9" r="1.7"/><circle cx="7.1" cy="14.5" r="1.7"/><circle cx="16.9" cy="5.3" r="1.7"/><circle cx="19" cy="9.9" r="1.7"/><circle cx="16.9" cy="14.5" r="1.7"/><path d="M12 14.6v2.6" fill="none"/><path d="M12 17.2 10.3 22h3.4Z"/></symbol>
+    <symbol id="i-snack" viewBox="0 0 24 24"><path d="M12 7.6c-1.6-1.1-5.1-1.4-6.6 1.2-1.6 2.7-.4 7.3 1.9 10.2 1.3 1.6 2.7 2 4.7 1.1 2 .9 3.4.5 4.7-1.1 2.3-2.9 3.5-7.5 1.9-10.2-1.5-2.6-5-2.3-6.6-1.2Z"/><path d="M12 7.6c-.1-2 .7-3.6 2.4-4.6"/></symbol>
     <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m14 8 2.5 2.5"/></symbol>
     <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M18 7V5.5A1.5 1.5 0 0 0 16.5 4H5.5A2.5 2.5 0 0 0 3 6.5v11A2.5 2.5 0 0 0 5.5 20H20a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1H5.5A2.5 2.5 0 0 1 3 4.5"/><circle cx="16.5" cy="13.5" r="1.2"/></symbol>
     <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5H3ZM5.5 9.5V17M10 9.5V17M14 9.5V17M18.5 9.5V17M3 20h18"/></symbol>
@@ -210,6 +211,18 @@
                   <span data-i18n="ov_go_routines">Mark routines</span>
                   <svg class="icon chevron"><use href="#i-chevron-end"/></svg>
                 </button>
+              </div>
+            </section>
+
+            <!-- A reward that is ready to be taken -->
+            <section class="today-section today-section--reward" id="reward-banner" hidden>
+              <div class="card reward-banner">
+                <span class="reward-icon" aria-hidden="true"><svg class="icon"><use href="#i-cat-gift"/></svg></span>
+                <div class="reward-body">
+                  <span class="reward-cond" data-i18n="reward_earned_title">You earned a reward</span>
+                  <strong id="reward-banner-text"></strong>
+                </div>
+                <button type="button" class="btn btn-gold btn-sm tab-trigger-btn" data-target-tab="progress-tab" data-i18n="reward_go">See rewards</button>
               </div>
             </section>
 
@@ -443,15 +456,46 @@
             </section>
 
             <!-- Growth -->
-            <section class="today-section today-section--growth">
+            <section class="today-section today-section--meals">
             <div class="section-head">
-              <h2 data-i18n="section_growth">Growth</h2>
-              <span class="section-count" data-count-keys="intellectual_growth,physical_training,nutritional_fuel,horizon_sync"></span>
+              <h2 data-i18n="section_meals">Meals</h2>
+              <span class="section-count" data-count-keys="nutritional_fuel,snack_morning,lunch,snack_afternoon,dinner"></span>
+            </div>
+            <div class="card meal-card">
+              <div class="meal-track">
+                <label class="meal" data-i18n-title="habit_nutritional_fuel_title" title="Breakfast"><input type="checkbox" id="nutritional-fuel" class="task-checkbox" data-key="nutritional_fuel" data-i18n-aria="habit_nutritional_fuel_title"><span class="meal-dot"><svg class="icon" aria-hidden="true"><use href="#i-cat-cafe"/></svg></span><span class="meal-name" data-i18n="meal_breakfast">Breakfast</span></label>
+                <label class="meal meal--snack" data-i18n-title="habit_snack_morning_title" title="Morning snack"><input type="checkbox" id="snack-morning" class="task-checkbox" data-key="snack_morning" data-i18n-aria="habit_snack_morning_title"><span class="meal-dot"><svg class="icon" aria-hidden="true"><use href="#i-snack"/></svg></span><span class="meal-name" data-i18n="meal_snack">Snack</span></label>
+                <label class="meal" data-i18n-title="habit_lunch_title" title="Lunch"><input type="checkbox" id="meal-lunch" class="task-checkbox" data-key="lunch" data-i18n-aria="habit_lunch_title"><span class="meal-dot"><svg class="icon" aria-hidden="true"><use href="#i-cat-food"/></svg></span><span class="meal-name" data-i18n="meal_lunch">Lunch</span></label>
+                <label class="meal meal--snack" data-i18n-title="habit_snack_afternoon_title" title="Afternoon snack"><input type="checkbox" id="snack-afternoon" class="task-checkbox" data-key="snack_afternoon" data-i18n-aria="habit_snack_afternoon_title"><span class="meal-dot"><svg class="icon" aria-hidden="true"><use href="#i-snack"/></svg></span><span class="meal-name" data-i18n="meal_snack">Snack</span></label>
+                <label class="meal" data-i18n-title="habit_dinner_title" title="Dinner"><input type="checkbox" id="meal-dinner" class="task-checkbox" data-key="dinner" data-i18n-aria="habit_dinner_title"><span class="meal-dot"><svg class="icon" aria-hidden="true"><use href="#i-cat-food"/></svg></span><span class="meal-name" data-i18n="meal_dinner">Dinner</span></label>
+              </div>
+              <p class="meal-hint" data-i18n="meal_hint">Five meals a day for steady weight gain: tap each one when you eat it.</p>
+            </div>
+            </section>
+
+            <!-- Learning -->
+            <section class="today-section today-section--learning">
+            <div class="section-head">
+              <h2 data-i18n="section_learning">Learning</h2>
+              <span class="section-count" data-count-keys="intellectual_growth,tafsir_reading,daily_hifz,arabic_calligraphy,english_video"></span>
             </div>
             <div class="card list-card">
               <label class="habit-row"><input type="checkbox" id="intellectual-growth" class="task-checkbox" data-key="intellectual_growth"><span class="check"></span><span class="habit-icon" aria-hidden="true">📚</span><span class="habit-text"><strong data-i18n="habit_intellectual_growth_title">Intellectual Growth</strong><small data-i18n="habit_intellectual_growth_desc">Book Reading</small></span></label>
+              <label class="habit-row"><input type="checkbox" id="tafsir-reading" class="task-checkbox" data-key="tafsir_reading"><span class="check"></span><span class="habit-icon" aria-hidden="true">📜</span><span class="habit-text"><strong data-i18n="habit_tafsir_reading_title">Tafsir reading</strong><small data-i18n="habit_tafsir_reading_desc">A page of tafsir every day</small></span></label>
+              <label class="habit-row"><input type="checkbox" id="daily-hifz" class="task-checkbox" data-key="daily_hifz"><span class="check"></span><span class="habit-icon" aria-hidden="true">🧠</span><span class="habit-text"><strong data-i18n="habit_daily_hifz_title">Daily memorization</strong><small data-i18n="habit_daily_hifz_desc">A verse, hadith or dua</small></span></label>
+              <label class="habit-row"><input type="checkbox" id="arabic-calligraphy" class="task-checkbox" data-key="arabic_calligraphy"><span class="check"></span><span class="habit-icon" aria-hidden="true">✒️</span><span class="habit-text"><strong data-i18n="habit_arabic_calligraphy_title">Arabic calligraphy</strong><small data-i18n="habit_arabic_calligraphy_desc">Writing practice</small></span></label>
+              <label class="habit-row"><input type="checkbox" id="english-video" class="task-checkbox" data-key="english_video"><span class="check"></span><span class="habit-icon" aria-hidden="true">🎧</span><span class="habit-text"><strong data-i18n="habit_english_video_title">English video</strong><small data-i18n="habit_english_video_desc">Listening practice</small></span></label>
+            </div>
+            </section>
+
+            <!-- Sport & planning -->
+            <section class="today-section today-section--growth">
+            <div class="section-head">
+              <h2 data-i18n="section_body">Sport &amp; plan</h2>
+              <span class="section-count" data-count-keys="physical_training,horizon_sync"></span>
+            </div>
+            <div class="card list-card">
               <label class="habit-row"><input type="checkbox" id="physical-training" class="task-checkbox" data-key="physical_training"><span class="check"></span><span class="habit-icon" aria-hidden="true">🏋️</span><span class="habit-text"><strong data-i18n="habit_physical_training_title">Physical Training</strong><small data-i18n="habit_physical_training_desc">Workout / Sport</small></span></label>
-              <label class="habit-row"><input type="checkbox" id="nutritional-fuel" class="task-checkbox" data-key="nutritional_fuel"><span class="check"></span><span class="habit-icon" aria-hidden="true">🍳</span><span class="habit-text"><strong data-i18n="habit_nutritional_fuel_title">Nutritional Fuel</strong><small data-i18n="habit_nutritional_fuel_desc">Healthy Breakfast</small></span></label>
               <label class="habit-row"><input type="checkbox" id="horizon-sync" class="task-checkbox" data-key="horizon_sync"><span class="check"></span><span class="habit-icon" aria-hidden="true">🎯</span><span class="habit-text"><strong data-i18n="habit_horizon_sync_title">Horizon Sync</strong><small data-i18n="habit_horizon_sync_desc">Daily Planning</small></span></label>
             </div>
 
@@ -484,6 +528,14 @@
               <select id="month-selector" class="month-sync-select"></select>
             </label>
           </div>
+
+          <section class="card rewards-card" aria-labelledby="rewards-title">
+            <div class="card-head">
+              <h2 id="rewards-title" data-i18n="section_rewards">Rewards</h2>
+              <p class="rewards-sub" data-i18n="rewards_sub">Halal rewards that help you grow. Tap the pencil to change any of them.</p>
+            </div>
+            <ol class="rewards-list" id="rewards-list"></ol>
+          </section>
 
           <div class="kpi-grid">
             <div class="card kpi"><span data-i18n="analytics_kpi_avg">Avg Daily Score</span><b id="kpi-avg-score">0%</b></div>
@@ -973,6 +1025,6 @@
   </div>
 
   <script src="daily.js?v=1" defer></script>
-  <script src="app.js?v=6.5" defer></script>
+  <script src="app.js?v=6.6" defer></script>
 </body>
 </html>

@@ -758,6 +758,50 @@ input:focus-visible + .check, .chip input:focus-visible + span { outline: 2px so
 .bank-chip.active { border-color: var(--accent); background: var(--accent-soft); }
 .currency-picker { margin-bottom: 0; }
 
+/* Meals: five stops on one line */
+.meal-card { padding: 16px 12px 12px; }
+.meal-track { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; }
+.meal-track::before { content: ""; position: absolute; top: 24px; inset-inline: 10%; height: 2px; background: var(--border-strong); border-radius: 2px; }
+.meal { position: relative; display: grid; justify-items: center; gap: 6px; cursor: pointer; min-width: 0; }
+.meal input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.meal-dot {
+  position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  background: var(--surface); border: 2px solid var(--border-strong); color: var(--muted);
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
+}
+.meal--snack .meal-dot { width: 38px; height: 38px; margin-top: 5px; }
+.meal-dot .icon { width: 22px; height: 22px; }
+.meal--snack .meal-dot .icon { width: 18px; height: 18px; }
+.meal input:checked + .meal-dot { background: var(--success); border-color: var(--success); color: #fff; }
+.meal input:focus-visible + .meal-dot { outline: 2px solid var(--accent); outline-offset: 2px; }
+.meal:active .meal-dot { transform: scale(0.94); }
+.meal-name { font-size: 0.72rem; font-weight: 600; color: var(--muted); text-align: center; line-height: 1.2; overflow-wrap: anywhere; }
+.meal input:checked ~ .meal-name { color: var(--success); }
+.meal-hint { margin-top: 12px; font-size: 0.74rem; color: var(--faint); text-align: center; }
+
+/* Rewards */
+.rewards-card { margin-bottom: 16px; }
+.rewards-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+.rewards-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.reward, .reward-banner { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-2); }
+.reward-banner { padding: 14px 16px; background: var(--gold-soft); border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent); }
+.reward-icon { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--surface); color: var(--faint); border: 1.5px solid var(--border); }
+.reward.is-earned .reward-icon, .reward-banner .reward-icon { background: var(--gold); border-color: var(--gold); color: #fff; }
+.reward.is-claimed .reward-icon { background: var(--success); border-color: var(--success); color: #fff; }
+.reward-body { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.reward-cond { font-size: 0.7rem; font-weight: 700; color: var(--muted); letter-spacing: 0.01em; }
+.reward-body strong { font-size: 0.9rem; font-weight: 600; line-height: 1.35; }
+.reward.is-locked .reward-body strong { color: var(--muted); }
+.reward-progress { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.reward-bar { flex: 1; height: 6px; border-radius: 6px; background: var(--border); overflow: hidden; }
+.reward-bar i { display: block; height: 100%; border-radius: 6px; background: var(--accent); }
+.reward-progress small { font-size: 0.7rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.reward-actions { display: flex; align-items: center; gap: 4px; flex: none; }
+.reward-done { font-size: 0.74rem; font-weight: 600; color: var(--success); white-space: nowrap; }
+.reward-input { width: 100%; font: inherit; font-size: 0.9rem; padding: 6px 8px; border: 1.5px solid var(--accent); border-radius: 8px; background: var(--surface); color: var(--text); }
+.btn-gold { background: var(--gold); color: #fff; border-color: var(--gold); }
+.btn-sm { min-height: 34px; padding: 0 12px; font-size: 0.8rem; }
+
 /* Live market rates (overview) */
 .market-status { display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 600; color: var(--muted); }
 .market-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); flex: none; }
@@ -903,6 +947,7 @@ input:focus-visible + .check, .chip input:focus-visible + span { outline: 2px so
   /* Cards from both Today columns become one list, ordered by what is used most */
   .today-section--summary > .section-head, .today-section--overview > .section-head { display: none; }
   .today-section--overview { order: 1; }
+  .today-section--reward { order: 2; }
   .today-section--market { order: 2; }
   .today-section--verse { order: 3; }
   .today-section--hadith { order: 4; }
