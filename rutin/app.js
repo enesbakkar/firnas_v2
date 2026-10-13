@@ -213,6 +213,76 @@ const KEY_SINCE = {
 };
 const MEAL_KEYS = ['nutritional_fuel', 'snack_morning', 'lunch', 'snack_afternoon', 'dinner'];
 
+// One-time-sign-in sync: a small Google Apps Script in the user's own account stores the sync file
+// in their Drive and reads their calendar. It runs as the user, so after the single authorization
+// when it is deployed, no device ever needs a Google sign-in again (browser tokens last only an
+// hour). Requests carry a random key that only the user's devices know.
+const BRIDGE_SCRIPT = `// İstikâmet sync bridge: runs in your own Google account.
+// Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone.
+const SYNC_KEY = '__KEY__';
+const FILE_NAME = 'istikamet-sync.json';
+
+function doGet(e) { return handle_((e && e.parameter) || {}); }
+
+function doPost(e) {
+  let req = {};
+  try { req = JSON.parse(e.postData.contents); } catch (err) {}
+  return handle_(req);
+}
+
+function handle_(req) {
+  if (!req.key || req.key !== SYNC_KEY) return json_({ ok: false, error: 'key' });
+  if (req.action === 'ping') return json_({ ok: true, email: Session.getEffectiveUser().getEmail() });
+  if (req.action === 'get') return json_({ ok: true, data: read_() });
+  if (req.action === 'put') { write_(req.data); return json_({ ok: true }); }
+  if (req.action === 'events') return json_({ ok: true, events: events_(req.from, req.to) });
+  return json_({ ok: false, error: 'action' });
+}
+
+function file_() {
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('fileId');
+  if (id) {
+    try { const f = DriveApp.getFileById(id); if (!f.isTrashed()) return f; } catch (err) {}
+  }
+  const found = DriveApp.getFilesByName(FILE_NAME);
+  if (found.hasNext()) { const f = found.next(); props.setProperty('fileId', f.getId()); return f; }
+  return null;
+}
+
+function read_() {
+  const f = file_();
+  if (!f) return null;
+  try { return JSON.parse(f.getBlob().getDataAsString()); } catch (err) { return null; }
+}
+
+function write_(data) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const text = JSON.stringify(data);
+    const f = file_();
+    if (f) f.setContent(text);
+    else PropertiesService.getScriptProperties().setProperty('fileId', DriveApp.createFile(FILE_NAME, text, MimeType.PLAIN_TEXT).getId());
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function events_(from, to) {
+  return CalendarApp.getDefaultCalendar().getEvents(new Date(from), new Date(to)).map(function (ev) {
+    return {
+      id: ev.getId(), title: ev.getTitle(), desc: ev.getDescription() || '', allDay: ev.isAllDayEvent(),
+      start: ev.getStartTime().toISOString(), end: ev.getEndTime().toISOString()
+    };
+  });
+}
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+`;
+
 // Fard prayers have three states, one tap each: not marked → prayed with the congregation →
 // also caught the opening takbir (iftitah) with the imam → not marked. The fard key stays a plain
 // true/false (score, streaks and sync are unchanged); the takbir is kept in "<key>_tekbir".
@@ -512,7 +582,7 @@ const TRANSLATIONS = {
     theme_night: "Night",
     cancel: "Cancel",
     sync_title: "Sync across devices",
-    sync_desc: "Routines, Mind Log, finance and agenda sync automatically through one hidden file in your Google Drive. The app cannot see anything else in your Drive.",
+    sync_desc: "Routines, Mind Log, finance and agenda sync automatically between your devices through one file in your own Google account.",
     sync_connect: "Connect Google account",
     sync_now: "Sync now",
     sync_disconnect: "Disconnect",
@@ -627,7 +697,31 @@ const TRANSLATIONS = {
     reward_r5: "A day out: a historic mosque or museum",
     reward_r6: "Sports gear: new shoes or training equipment",
     reward_r7: "A quality calligraphy set or lessons with a teacher",
-    reward_r8: "A contribution to your Umrah fund and a dinner for friends"
+    reward_r8: "A contribution to your Umrah fund and a dinner for friends",
+    bridge_title: "One-time setup (recommended)",
+    bridge_desc: "A small script in your own Google account keeps your devices in sync. You authorize it once; after that the app never asks you to sign in to Google.",
+    bridge_step1: "Copy the setup code.",
+    bridge_copy_script: "Copy code",
+    bridge_step2: "Open a new project at script.google.com, replace everything in it with the code and save.",
+    bridge_open: "Open script.google.com",
+    bridge_step3: "Deploy → New deployment → type: Web app. Execute as: Me, Who has access: Anyone. Press Deploy and allow access (only this once).",
+    bridge_step4: "Paste the Web app address it gives you below. On your other devices, paste the connection code instead.",
+    bridge_input_ph: "Web app address or connection code",
+    bridge_input_label: "Web app address or connection code",
+    bridge_connect: "Connect",
+    bridge_or: "Or, without the setup (Google asks again every hour):",
+    bridge_done_title: "Connected once, for good",
+    bridge_done_desc: "To add another device (phone, computer, the Android app), copy this code and paste it there under Settings → Sync.",
+    bridge_copy_code: "Copy connection code",
+    bridge_copied: "Copied.",
+    bridge_copy_manual: "Copying is not allowed here: select the text below and copy it.",
+    bridge_checking: "Checking the connection…",
+    bridge_connected: "Connected: {email}. Syncing now.",
+    sync_error_bridge: "The sync script did not answer correctly. Check that it is deployed as a Web app.",
+    sync_error_bridge_key: "The key does not match. Copy the code again, deploy it as a new version, or paste a fresh connection code.",
+    sync_error_bridge_access: "The script is not open to the app. In the deployment, set Who has access: Anyone.",
+    sync_error_bridge_input: "Paste the Web app address (…/exec) or a connection code that starts with istikamet:",
+    sync_error_offline: "No connection. Changes are saved here and will sync later.",
   },
   tr: {
     nav_journal: "Günlük",
@@ -863,7 +957,7 @@ const TRANSLATIONS = {
     theme_night: "Gece",
     cancel: "Vazgeç",
     sync_title: "Cihazlar arası eşitleme",
-    sync_desc: "Rutinler, günlük, finans ve takvim, Google Drive'ınızdaki gizli bir dosya üzerinden otomatik eşitlenir. Uygulama Drive'ınızdaki başka hiçbir şeyi göremez.",
+    sync_desc: "Rutinler, günlük, finans ve takvim, kendi Google hesabındaki tek bir dosya üzerinden cihazların arasında otomatik eşitlenir.",
     sync_connect: "Google hesabını bağla",
     sync_now: "Şimdi eşitle",
     sync_disconnect: "Bağlantıyı kes",
@@ -978,7 +1072,31 @@ const TRANSLATIONS = {
     reward_r5: "Bir günlük gezi: tarihî bir cami ya da müze",
     reward_r6: "Spor ekipmanı: yeni ayakkabı ya da antrenman aleti",
     reward_r7: "Kaliteli bir hat seti ya da bir hocadan meşk dersi",
-    reward_r8: "Umre kumbarana katkı ve dostlarına bir ziyafet"
+    reward_r8: "Umre kumbarana katkı ve dostlarına bir ziyafet",
+    bridge_title: "Tek seferlik kurulum (önerilen)",
+    bridge_desc: "Kendi Google hesabındaki küçük bir betik cihazlarını eşitler. Bir kez izin verirsin; sonra uygulama bir daha Google girişi istemez.",
+    bridge_step1: "Kurulum kodunu kopyala.",
+    bridge_copy_script: "Kodu kopyala",
+    bridge_step2: "script.google.com'da yeni proje aç, içindekinin hepsini silip kodu yapıştır ve kaydet.",
+    bridge_open: "script.google.com'u aç",
+    bridge_step3: "Dağıt → Yeni dağıtım → tür: Web uygulaması. Şu kullanıcı olarak yürüt: Ben, Erişimi olanlar: Herkes. Dağıt'a bas ve izin ver (yalnızca bu bir kez).",
+    bridge_step4: "Verdiği Web uygulaması adresini aşağıya yapıştır. Diğer cihazlarında bunun yerine bağlantı kodunu yapıştır.",
+    bridge_input_ph: "Web uygulaması adresi ya da bağlantı kodu",
+    bridge_input_label: "Web uygulaması adresi ya da bağlantı kodu",
+    bridge_connect: "Bağlan",
+    bridge_or: "Ya da kurulumsuz (Google her saat yeniden sorar):",
+    bridge_done_title: "Bir kez bağlandı, kalıcı",
+    bridge_done_desc: "Başka bir cihaz eklemek için (telefon, bilgisayar, Android uygulaması) bu kodu kopyalayıp orada Ayarlar → Eşitleme'ye yapıştır.",
+    bridge_copy_code: "Bağlantı kodunu kopyala",
+    bridge_copied: "Kopyalandı.",
+    bridge_copy_manual: "Burada kopyalamaya izin yok: aşağıdaki metni seçip kopyala.",
+    bridge_checking: "Bağlantı kontrol ediliyor…",
+    bridge_connected: "Bağlandı: {email}. Şimdi eşitleniyor.",
+    sync_error_bridge: "Eşitleme betiği doğru yanıt vermedi. Web uygulaması olarak dağıtıldığını kontrol et.",
+    sync_error_bridge_key: "Anahtar uyuşmuyor. Kodu yeniden kopyalayıp yeni sürüm olarak dağıt ya da yeni bir bağlantı kodu yapıştır.",
+    sync_error_bridge_access: "Betik uygulamaya açık değil. Dağıtımda Erişimi olanlar: Herkes seç.",
+    sync_error_bridge_input: "Web uygulaması adresini (…/exec) ya da istikamet: ile başlayan bağlantı kodunu yapıştır.",
+    sync_error_offline: "Bağlantı yok. Değişiklikler burada kayıtlı, sonra eşitlenecek.",
   },
   ar: {
     nav_journal: "اليوميات",
@@ -1214,7 +1332,7 @@ const TRANSLATIONS = {
     theme_night: "ليلي",
     cancel: "إلغاء",
     sync_title: "المزامنة بين الأجهزة",
-    sync_desc: "تتم مزامنة العادات واليوميات والمالية والتقويم تلقائياً عبر ملف مخفي في Google Drive. لا يرى التطبيق أي شيء آخر في Drive.",
+    sync_desc: "تتم مزامنة العادات واليوميات والمالية والتقويم تلقائيًا بين أجهزتك عبر ملف واحد في حسابك على Google.",
     sync_connect: "ربط حساب جوجل",
     sync_now: "زامِن الآن",
     sync_disconnect: "قطع الاتصال",
@@ -1329,7 +1447,31 @@ const TRANSLATIONS = {
     reward_r5: "رحلة يوم: مسجد تاريخي أو متحف",
     reward_r6: "معدات رياضية: حذاء جديد أو أدوات تمرين",
     reward_r7: "طقم خط فاخر أو دروس مع أستاذ",
-    reward_r8: "مساهمة في صندوق العمرة ووليمة للأصدقاء"
+    reward_r8: "مساهمة في صندوق العمرة ووليمة للأصدقاء",
+    bridge_title: "إعداد لمرة واحدة (موصى به)",
+    bridge_desc: "برنامج صغير في حسابك على Google يزامن أجهزتك. تمنحه الإذن مرة واحدة، ثم لا يطلب التطبيق تسجيل الدخول إلى Google مرة أخرى.",
+    bridge_step1: "انسخ رمز الإعداد.",
+    bridge_copy_script: "نسخ الرمز",
+    bridge_step2: "افتح مشروعًا جديدًا في script.google.com، واستبدل كل محتواه بالرمز ثم احفظ.",
+    bridge_open: "فتح script.google.com",
+    bridge_step3: "نشر ← نشر جديد ← النوع: تطبيق ويب. التنفيذ باسم: أنا، من لديه حق الوصول: أي شخص. اضغط نشر وامنح الإذن (مرة واحدة فقط).",
+    bridge_step4: "الصق عنوان تطبيق الويب الذي يظهر لك أدناه. على أجهزتك الأخرى الصق رمز الاتصال بدلًا منه.",
+    bridge_input_ph: "عنوان تطبيق الويب أو رمز الاتصال",
+    bridge_input_label: "عنوان تطبيق الويب أو رمز الاتصال",
+    bridge_connect: "اتصال",
+    bridge_or: "أو بدون إعداد (يطلب Google الدخول كل ساعة):",
+    bridge_done_title: "متصل مرة واحدة وبشكل دائم",
+    bridge_done_desc: "لإضافة جهاز آخر (هاتف، حاسوب، تطبيق أندرويد) انسخ هذا الرمز والصقه هناك في الإعدادات ← المزامنة.",
+    bridge_copy_code: "نسخ رمز الاتصال",
+    bridge_copied: "تم النسخ.",
+    bridge_copy_manual: "النسخ غير مسموح هنا: حدّد النص أدناه وانسخه.",
+    bridge_checking: "جارٍ التحقق من الاتصال…",
+    bridge_connected: "تم الاتصال: {email}. جارٍ المزامنة الآن.",
+    sync_error_bridge: "لم يستجب برنامج المزامنة بشكل صحيح. تأكد من نشره كتطبيق ويب.",
+    sync_error_bridge_key: "المفتاح غير مطابق. انسخ الرمز مجددًا وانشره كنسخة جديدة، أو الصق رمز اتصال جديدًا.",
+    sync_error_bridge_access: "البرنامج غير متاح للتطبيق. في النشر اختر: من لديه حق الوصول: أي شخص.",
+    sync_error_bridge_input: "الصق عنوان تطبيق الويب (…/exec) أو رمز اتصال يبدأ بـ istikamet:",
+    sync_error_offline: "لا يوجد اتصال. التغييرات محفوظة هنا وستتم مزامنتها لاحقًا.",
   }
 };
 
@@ -2474,6 +2616,87 @@ const SyncEngine = {
   _again: false,
   _waitingGesture: false,
   _requesting: null,
+  BRIDGE_KEY: 'hrt_bridge',
+  BRIDGE_PENDING_KEY: 'hrt_bridge_pending',
+  CODE_PREFIX: 'istikamet:',
+
+  // ---------- Apps Script bridge (one-time sign-in) ----------
+  bridge() {
+    try {
+      const b = JSON.parse(localStorage.getItem(this.BRIDGE_KEY));
+      return b && b.url && b.key ? b : null;
+    } catch (e) {
+      return null;
+    }
+  },
+
+  // The key that goes into the script code; made once per setup and kept until it is connected.
+  pendingKey() {
+    let key = localStorage.getItem(this.BRIDGE_PENDING_KEY);
+    if (!key) {
+      key = Array.from(crypto.getRandomValues(new Uint8Array(24)), b => b.toString(16).padStart(2, '0')).join('');
+      localStorage.setItem(this.BRIDGE_PENDING_KEY, key);
+    }
+    return key;
+  },
+
+  bridgeScript() {
+    return BRIDGE_SCRIPT.replace('__KEY__', (this.bridge() || {}).key || this.pendingKey());
+  },
+
+  // What another device pastes to join: the script address and its key.
+  connectionCode() {
+    const b = this.bridge();
+    if (!b) return '';
+    return this.CODE_PREFIX + btoa(JSON.stringify({ u: b.url, k: b.key }));
+  },
+
+  // Accepts the web app address (on the device that made the script) or a connection code.
+  parseBridgeInput(text) {
+    const value = (text || '').trim();
+    if (value.startsWith(this.CODE_PREFIX)) {
+      try {
+        const o = JSON.parse(atob(value.slice(this.CODE_PREFIX.length)));
+        if (o.u && o.k) return { url: o.u, key: o.k };
+      } catch (e) { /* invalid code */ }
+      return null;
+    }
+    if (/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(value)) {
+      return { url: value, key: localStorage.getItem(this.BRIDGE_PENDING_KEY) || '' };
+    }
+    return null;
+  },
+
+  // Plain-text POST: a "simple" request, so no CORS preflight; Apps Script answers through a redirect.
+  async bridgeCall(action, extra = {}, cfg = this.bridge()) {
+    if (!cfg) throw new Error('sync_error_bridge');
+    let res;
+    try {
+      res = await fetch(cfg.url, { method: 'POST', body: JSON.stringify({ key: cfg.key, action, ...extra }), redirect: 'follow' });
+    } catch (e) {
+      throw new Error('sync_error_offline');
+    }
+    if (!res.ok) throw new Error('sync_error_bridge');
+    let body;
+    try {
+      body = await res.json();
+    } catch (e) {
+      throw new Error('sync_error_bridge_access');
+    }
+    if (!body || !body.ok) throw new Error(body && body.error === 'key' ? 'sync_error_bridge_key' : 'sync_error_bridge');
+    return body;
+  },
+
+  async connectBridge(text) {
+    const cfg = this.parseBridgeInput(text);
+    if (!cfg || !cfg.key) throw new Error('sync_error_bridge_input');
+    const pong = await this.bridgeCall('ping', {}, cfg);
+    localStorage.setItem(this.BRIDGE_KEY, JSON.stringify({ url: cfg.url, key: cfg.key, email: pong.email || '' }));
+    localStorage.removeItem(this.BRIDGE_PENDING_KEY);
+    localStorage.setItem(this.ENABLED_KEY, '1');
+    await this.sync();
+    return pong.email || '';
+  },
   HINT_KEY: 'google_account_hint',
   AUTO_RENEW_KEY: 'hrt_sync_autorenew',
   AUTO_RENEW_GAP_MS: 45 * 60 * 1000,
@@ -2649,7 +2872,7 @@ const SyncEngine = {
     } else if (token) {
       fetch(`https://oauth2.googleapis.com/revoke?token=${encodeURIComponent(token)}`, { method: 'POST' }).catch(() => {});
     }
-    [this.ENABLED_KEY, this.FILE_ID_KEY, this.LAST_KEY, this.HINT_KEY, this.AUTO_RENEW_KEY, 'google_access_token', 'google_token_expiry', 'google_token_scopes']
+    [this.ENABLED_KEY, this.FILE_ID_KEY, this.LAST_KEY, this.HINT_KEY, this.AUTO_RENEW_KEY, this.BRIDGE_KEY, 'google_access_token', 'google_token_expiry', 'google_token_scopes']
       .forEach(k => localStorage.removeItem(k));
     this.setState('off');
   },
@@ -2939,16 +3162,24 @@ const SyncEngine = {
     clearTimeout(this._timer);
     this._syncing = true;
     try {
-      const token = this.getToken();
-      if (!token) return;
-      this.rememberAccount(token);
-      this.setState('syncing');
-
-      let id = await this.findFile(token);
-      let remote = id ? await this.download(token, id) : null;
-      if (remote === undefined) {
+      const bridge = this.bridge();
+      let token = null;
+      let id = null;
+      let remote;
+      if (bridge) {
+        this.setState('syncing');
+        remote = (await this.bridgeCall('get')).data || null;
+      } else {
+        token = this.getToken();
+        if (!token) return;
+        this.rememberAccount(token);
+        this.setState('syncing');
         id = await this.findFile(token);
         remote = id ? await this.download(token, id) : null;
+        if (remote === undefined) {
+          id = await this.findFile(token);
+          remote = id ? await this.download(token, id) : null;
+        }
       }
       remote = this.upgradeRemote(remote);
 
@@ -2960,7 +3191,8 @@ const SyncEngine = {
         if (this.onApplied) this.onApplied();
       }
       if (!remote || mergedJson !== stableStringify(remote)) {
-        await this.upload(token, id, merged);
+        if (bridge) await this.bridgeCall('put', { data: merged });
+        else await this.upload(token, id, merged);
       }
       localStorage.setItem(this.LAST_KEY, String(Date.now()));
       this.setState('ok');
@@ -3783,9 +4015,12 @@ const UIController = {
       }
     });
     document.getElementById('sync-now-btn').addEventListener('click', () => SyncEngine.sync());
+    this.setupBridgeSettings();
     document.getElementById('sync-disconnect-btn').addEventListener('click', () => {
       if (!confirm(dict().sync_disconnect_confirm)) return;
       SyncEngine.disconnect();
+      this.renderBridge();
+      document.getElementById('bridge-note').hidden = true;
       // Cached Google Calendar events belong to the account; local data stays.
       STATE.calendar = STATE.calendar.filter(evt => evt.isLocal);
       StorageManager.saveCalendar();
@@ -3795,6 +4030,68 @@ const UIController = {
     });
 
     this.renderSyncStatus();
+  },
+
+  // One-time setup: copy the script, deploy it, paste its address (or another device's code).
+  setupBridgeSettings() {
+    const dict = () => TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    const note = document.getElementById('bridge-note');
+    const say = (msg, ok) => {
+      note.textContent = msg;
+      note.className = `bridge-note ${ok ? 'is-ok' : 'is-error'}`;
+      note.hidden = !msg;
+    };
+    const copy = async (text, fallbackId) => {
+      const box = document.getElementById(fallbackId);
+      try {
+        await navigator.clipboard.writeText(text);
+        box.hidden = true;
+        say(dict().bridge_copied, true);
+      } catch (e) {
+        // No clipboard access (some WebViews): show the text to copy by hand
+        box.hidden = false;
+        box.value = text;
+        box.focus();
+        box.select();
+        say(dict().bridge_copy_manual, true);
+      }
+    };
+    document.getElementById('bridge-copy-script').addEventListener('click', () => copy(SyncEngine.bridgeScript(), 'bridge-fallback'));
+    document.getElementById('bridge-copy-code').addEventListener('click', () => copy(SyncEngine.connectionCode(), 'bridge-code-fallback'));
+    document.getElementById('bridge-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('bridge-input');
+      const btn = document.getElementById('bridge-connect-btn');
+      btn.disabled = true;
+      say(dict().bridge_checking, true);
+      try {
+        const email = await SyncEngine.connectBridge(input.value);
+        input.value = '';
+        say(dict().bridge_connected.replace('{email}', email || '—'), true);
+        this.refreshGoogleButton();
+        this.renderBridge();
+        const token = this.getGoogleAccessTokenSync();
+        if (token) this.syncGoogleCalendar(token);
+      } catch (err) {
+        say(dict()[err.message] || err.message, false);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+    this.renderBridge();
+  },
+
+  renderBridge() {
+    const b = SyncEngine.bridge();
+    const setup = document.getElementById('bridge-setup');
+    const done = document.getElementById('bridge-done');
+    if (!setup || !done) return;
+    setup.hidden = !!b;
+    done.hidden = !b;
+    if (b) document.getElementById('bridge-email').textContent = b.email || '';
+    // The old Google button stays as a fallback for people who skip the setup
+    document.getElementById('sync-connect-btn').classList.toggle('btn-primary', false);
+    document.getElementById('sync-connect-btn').classList.toggle('btn-secondary', true);
   },
 
   renderSyncStatus() {
@@ -5564,6 +5861,7 @@ const UIController = {
   },
 
   getGoogleAccessTokenSync() {
+    if (SyncEngine.bridge()) return 'bridge';
     return SyncEngine.hasCalendarScope() ? SyncEngine.cachedToken() : null;
   },
 
@@ -5574,6 +5872,7 @@ const UIController = {
   },
 
   // Kept async for existing callers; never talks to the network.
+  // With the Apps Script bridge the calendar is read through it: no token needed.
   async getGoogleAccessToken() {
     return this.getGoogleAccessTokenSync();
   },
@@ -5657,6 +5956,17 @@ const UIController = {
       const timeMax = new Date(STATE.activeDate);
       timeMax.setHours(23,59,59,999);
 
+      let data;
+      if (accessToken === 'bridge') {
+        const body = await SyncEngine.bridgeCall('events', { from: timeMin.toISOString(), to: timeMax.toISOString() });
+        const when = (iso, allDay) => (allDay ? { date: iso.slice(0, 10) } : { dateTime: iso });
+        data = {
+          items: (body.events || []).map(ev => ({
+            id: ev.id, summary: ev.title, description: ev.desc,
+            start: when(ev.start, ev.allDay), end: when(ev.end, ev.allDay)
+          }))
+        };
+      } else {
       const url = `https://www.googleapis.com/calendar/v3/calendars/primary/events?timeMin=${timeMin.toISOString()}&timeMax=${timeMax.toISOString()}&singleEvents=true&orderBy=startTime&maxResults=50`;
       
       const response = await fetch(url, {
@@ -5692,7 +6002,8 @@ const UIController = {
         throw new Error("HTTP error " + response.status);
       }
 
-      const data = await response.json();
+      data = await response.json();
+      }
       
       // Keep local events, replace Google events for this date
       STATE.calendar = STATE.calendar.filter(evt => evt.isLocal || evt.date !== activeDateKey);

@@ -758,6 +758,20 @@ input:focus-visible + .check, .chip input:focus-visible + span { outline: 2px so
 .bank-chip.active { border-color: var(--accent); background: var(--accent-soft); }
 .currency-picker { margin-bottom: 0; }
 
+/* One-time sync setup (Apps Script bridge) */
+.bridge { display: grid; gap: 8px; padding: 12px 14px; margin: 4px 0 10px; border-radius: var(--radius-sm); background: var(--surface-2); }
+.bridge h3 { font-size: 0.95rem; }
+.bridge-steps { margin: 0; padding-inline-start: 20px; display: grid; gap: 8px; font-size: 0.86rem; line-height: 1.45; }
+.bridge-steps li > .btn, .bridge-steps li > .link-btn { margin-top: 4px; }
+.bridge-form { display: flex; gap: 8px; flex-wrap: wrap; }
+.bridge-form input { flex: 1 1 220px; min-width: 0; }
+.bridge-fallback { width: 100%; font-family: ui-monospace, Consolas, monospace; font-size: 0.72rem; padding: 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.bridge-or { font-size: 0.78rem; color: var(--muted); }
+.bridge--done { border: 1px solid color-mix(in srgb, var(--success) 35%, transparent); }
+.bridge-note { font-size: 0.82rem; font-weight: 600; margin-bottom: 8px; }
+.bridge-note.is-ok { color: var(--success); }
+.bridge-note.is-error { color: var(--danger); }
+
 /* Meals: five stops on one line */
 .meal-card { padding: 16px 12px 12px; }
 .meal-track { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; }

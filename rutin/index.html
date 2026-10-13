@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com https://api.binance.com https://open.er-api.com https://latest.currency-api.pages.dev; img-src 'self' data: https:; frame-src https://accounts.google.com;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com https://api.binance.com https://open.er-api.com https://latest.currency-api.pages.dev; img-src 'self' data: https:; frame-src https://accounts.google.com;">
   <meta name="theme-color" content="#0f2e4a">
   <title>İstikâmet</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6.7">
+  <link rel="stylesheet" href="style.css?v=6.8">
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=1">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
   <link rel="apple-touch-icon" href="icon-192.png?v=5">
@@ -852,7 +852,30 @@
               <h2 data-i18n="sync_title">Sync across devices</h2>
               <p class="muted" data-i18n="sync_desc">Routines, Mind Log, finance and agenda sync through a hidden file in your Google Drive.</p>
               <p id="sync-status" class="sync-state sync-state--off" role="status"><span class="sync-dot" aria-hidden="true"></span><span id="sync-status-text"></span></p>
-              <button type="button" id="sync-connect-btn" class="btn btn-primary" data-i18n="sync_connect">Connect Google account</button>
+              <div class="bridge" id="bridge-setup">
+                <h3 data-i18n="bridge_title">One-time setup (recommended)</h3>
+                <p class="muted" data-i18n="bridge_desc">A small script in your own Google account keeps your devices in sync. You authorize it once; after that the app never asks you to sign in to Google.</p>
+                <ol class="bridge-steps">
+                  <li><span data-i18n="bridge_step1">Copy the setup code.</span> <button type="button" id="bridge-copy-script" class="btn btn-secondary btn-sm" data-i18n="bridge_copy_script">Copy code</button></li>
+                  <li><span data-i18n="bridge_step2">Open a new project at script.google.com, replace everything in it with the code and save.</span> <a class="link-btn" href="https://script.google.com/home/projects/create" target="_blank" rel="noopener" data-i18n="bridge_open">Open script.google.com</a></li>
+                  <li data-i18n="bridge_step3">Deploy → New deployment → type: Web app. Execute as: Me, Who has access: Anyone. Press Deploy and allow access (only this once).</li>
+                  <li data-i18n="bridge_step4">Paste the Web app address it gives you below. On your other devices, paste the connection code instead.</li>
+                </ol>
+                <textarea id="bridge-fallback" class="bridge-fallback" rows="6" readonly hidden></textarea>
+                <form id="bridge-form" class="bridge-form">
+                  <input type="text" id="bridge-input" autocomplete="off" spellcheck="false" dir="ltr" data-i18n-placeholder="bridge_input_ph" placeholder="https://script.google.com/macros/s/…/exec" data-i18n-aria="bridge_input_label" aria-label="Web app address or connection code">
+                  <button type="submit" id="bridge-connect-btn" class="btn btn-primary" data-i18n="bridge_connect">Connect</button>
+                </form>
+                <p class="bridge-or" data-i18n="bridge_or">Or, without the setup (Google asks again every hour):</p>
+              </div>
+              <div class="bridge bridge--done" id="bridge-done" hidden>
+                <p><strong data-i18n="bridge_done_title">Connected once, for good</strong> <span class="muted" id="bridge-email" dir="ltr"></span></p>
+                <p class="muted" data-i18n="bridge_done_desc">To add another device (phone, computer, the Android app), copy this code and paste it there under Settings → Sync.</p>
+                <button type="button" id="bridge-copy-code" class="btn btn-secondary btn-sm" data-i18n="bridge_copy_code">Copy connection code</button>
+                <textarea id="bridge-code-fallback" class="bridge-fallback" rows="3" readonly hidden></textarea>
+              </div>
+              <p class="bridge-note" id="bridge-note" role="status" hidden></p>
+              <button type="button" id="sync-connect-btn" class="btn btn-secondary" data-i18n="sync_connect">Connect Google account</button>
               <div id="sync-controls" class="btn-row" hidden>
                 <button type="button" id="sync-now-btn" class="btn btn-secondary" data-i18n="sync_now">Sync now</button>
                 <button type="button" id="sync-disconnect-btn" class="btn btn-danger-ghost" data-i18n="sync_disconnect">Disconnect</button>
@@ -1025,6 +1048,6 @@
   </div>
 
   <script src="daily.js?v=1" defer></script>
-  <script src="app.js?v=6.6" defer></script>
+  <script src="app.js?v=6.7" defer></script>
 </body>
 </html>
