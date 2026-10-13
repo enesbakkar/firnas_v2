@@ -467,9 +467,9 @@ const TRANSLATIONS = {
     alert_same_accounts: "Source and target accounts cannot be the same!",
     cat_food: "Groceries",
     cat_transport: "Transport",
-    cat_tech: "Tech",
-    cat_bills: "Bills",
-    cat_invest: "Investment",
+    cat_tech: "Technology",
+    cat_bills: "Bills & subscriptions",
+    cat_invest: "Savings & investment",
     cat_edu: "Education",
     cat_income: "Income",
     cat_other: "Other",
@@ -566,7 +566,7 @@ const TRANSLATIONS = {
     grid_col_journal: "Journal",
     grid_col_expense: "Expense",
     journal_delete_confirm: "Delete this journal entry? This cannot be undone.",
-    cat_cafe: "Cafe",
+    cat_cafe: "Café",
     cat_shopping: "Shopping",
     cat_housing: "Housing",
     cat_health: "Health",
@@ -722,6 +722,27 @@ const TRANSLATIONS = {
     sync_error_bridge_access: "The script is not open to the app. In the deployment, set Who has access: Anyone.",
     sync_error_bridge_input: "Paste the Web app address (…/exec) or a connection code that starts with istikamet:",
     sync_error_offline: "No connection. Changes are saved here and will sync later.",
+    cat_meal: "Meals out",
+    cat_grocery: "Groceries",
+    cat_dorm: "Dorm",
+    cat_school: "University (İAÜ)",
+    cat_care: "Personal care",
+    cat_sport: "Sport",
+    cat_books: "Books & courses",
+    cat_clothes: "Clothes",
+    cat_gift_out: "Gifts & weddings",
+    cat_charity: "Charity (sadaqah)",
+    cat_allowance: "Allowance (family)",
+    cat_scholarship: "Scholarship",
+    cat_exchange: "Currency exchange",
+    fin_items_label: "Items (optional)",
+    fin_items_add: "Add item",
+    fin_item_name_ph: "e.g. Water",
+    fin_items_total_as_amount: "Total {total}: used as the amount",
+    fin_items_left: "{total} itemized · {left} left",
+    fin_items_over_short: "Items {total} exceed {amount}",
+    fin_items_over: "The items add up to more than the amount. Fix an item or the amount.",
+    fin_edit_tx: "Edit transaction",
   },
   tr: {
     nav_journal: "Günlük",
@@ -843,8 +864,8 @@ const TRANSLATIONS = {
     cat_food: "Market",
     cat_transport: "Ulaşım",
     cat_tech: "Teknoloji",
-    cat_bills: "Faturalar",
-    cat_invest: "Yatırım",
+    cat_bills: "Fatura & abonelik",
+    cat_invest: "Birikim & yatırım",
     cat_edu: "Eğitim",
     cat_income: "Gelir",
     cat_other: "Diğer",
@@ -1097,6 +1118,27 @@ const TRANSLATIONS = {
     sync_error_bridge_access: "Betik uygulamaya açık değil. Dağıtımda Erişimi olanlar: Herkes seç.",
     sync_error_bridge_input: "Web uygulaması adresini (…/exec) ya da istikamet: ile başlayan bağlantı kodunu yapıştır.",
     sync_error_offline: "Bağlantı yok. Değişiklikler burada kayıtlı, sonra eşitlenecek.",
+    cat_meal: "Yemek",
+    cat_grocery: "Market",
+    cat_dorm: "Yurt",
+    cat_school: "Okul (İAÜ)",
+    cat_care: "Kişisel bakım",
+    cat_sport: "Spor",
+    cat_books: "Kitap & kurs",
+    cat_clothes: "Giyim",
+    cat_gift_out: "Hediye & davet",
+    cat_charity: "Sadaka & bağış",
+    cat_allowance: "Harçlık (aile)",
+    cat_scholarship: "Burs",
+    cat_exchange: "Döviz bozdurma",
+    fin_items_label: "Kalemler (isteğe bağlı)",
+    fin_items_add: "Kalem ekle",
+    fin_item_name_ph: "örn. Su",
+    fin_items_total_as_amount: "Toplam {total}: tutar olarak kullanılacak",
+    fin_items_left: "{total} yazıldı · {left} kaldı",
+    fin_items_over_short: "Kalemler {total}, tutar {amount}",
+    fin_items_over: "Kalemlerin toplamı tutardan fazla. Bir kalemi ya da tutarı düzelt.",
+    fin_edit_tx: "İşlemi düzenle",
   },
   ar: {
     nav_journal: "اليوميات",
@@ -1211,10 +1253,10 @@ const TRANSLATIONS = {
     habit_fin_flow_desc: "تسجيل النفقات اليومية كاملة",
     alert_same_accounts: "لا يمكن أن يكون حساب المصدر وحساب الهدف متطابقين!",
     cat_food: "البقالة",
-    cat_transport: "المواصلات",
-    cat_tech: "التقنية",
-    cat_bills: "الفواتير",
-    cat_invest: "الاستثمار",
+    cat_transport: "مواصلات",
+    cat_tech: "تقنية",
+    cat_bills: "فواتير واشتراكات",
+    cat_invest: "ادخار واستثمار",
     cat_edu: "التعليم",
     cat_income: "الدخل",
     cat_other: "أخرى",
@@ -1319,9 +1361,9 @@ const TRANSLATIONS = {
     cat_cafe: "مقهى",
     cat_shopping: "التسوق",
     cat_housing: "السكن",
-    cat_health: "الصحة",
-    cat_entertainment: "الترفيه",
-    cat_salary: "الراتب",
+    cat_health: "صحة",
+    cat_entertainment: "ترفيه",
+    cat_salary: "راتب",
     cat_freelance: "دخل إضافي",
     cat_gift: "هدية",
     calendar_empty: "لا شيء مخطط لهذا اليوم.",
@@ -1472,6 +1514,27 @@ const TRANSLATIONS = {
     sync_error_bridge_access: "البرنامج غير متاح للتطبيق. في النشر اختر: من لديه حق الوصول: أي شخص.",
     sync_error_bridge_input: "الصق عنوان تطبيق الويب (…/exec) أو رمز اتصال يبدأ بـ istikamet:",
     sync_error_offline: "لا يوجد اتصال. التغييرات محفوظة هنا وستتم مزامنتها لاحقًا.",
+    cat_meal: "طعام خارج المنزل",
+    cat_grocery: "بقالة",
+    cat_dorm: "السكن الجامعي",
+    cat_school: "الجامعة (İAÜ)",
+    cat_care: "عناية شخصية",
+    cat_sport: "رياضة",
+    cat_books: "كتب ودورات",
+    cat_clothes: "ملابس",
+    cat_gift_out: "هدايا ومناسبات",
+    cat_charity: "صدقة وتبرع",
+    cat_allowance: "مصروف (العائلة)",
+    cat_scholarship: "منحة",
+    cat_exchange: "صرف عملات",
+    fin_items_label: "البنود (اختياري)",
+    fin_items_add: "إضافة بند",
+    fin_item_name_ph: "مثلًا: ماء",
+    fin_items_total_as_amount: "المجموع {total}: يُستخدم كمبلغ",
+    fin_items_left: "{total} مفصّل · المتبقي {left}",
+    fin_items_over_short: "البنود {total} أكثر من {amount}",
+    fin_items_over: "مجموع البنود أكبر من المبلغ. صحّح بندًا أو المبلغ.",
+    fin_edit_tx: "تعديل المعاملة",
   }
 };
 
@@ -1607,30 +1670,67 @@ function setupKeypad(inputEl, keypadEl, onOkCallback) {
   });
 }
 
+// Categories follow how the money is actually spent (student life: dorm, university, meals out vs.
+// groceries). `val` is what a transaction stores, so it never changes; labels come from `id`.
 const FINANCE_CATEGORIES = {
   expense: [
-    { id: "cat_food", val: "Gıda", icon: "food", color: "#f59e0b" },
+    { id: "cat_meal", val: "Yemek", icon: "food", color: "#f59e0b" },
+    { id: "cat_grocery", val: "Market", icon: "grocery", color: "#16a34a" },
     { id: "cat_cafe", val: "Kafe", icon: "cafe", color: "#b45309" },
+    { id: "cat_dorm", val: "Yurt", icon: "housing", color: "#0d9488" },
+    { id: "cat_school", val: "Okul", icon: "school", color: "#2563eb" },
+    { id: "cat_care", val: "Kişisel bakım", icon: "care", color: "#db2777" },
+    { id: "cat_sport", val: "Spor", icon: "sport", color: "#ea580c" },
+    { id: "cat_books", val: "Kitap & kurs", icon: "edu", color: "#7c3aed" },
+    { id: "cat_clothes", val: "Giyim", icon: "clothes", color: "#9333ea" },
     { id: "cat_transport", val: "Ulaşım", icon: "transport", color: "#3b82f6" },
-    { id: "cat_tech", val: "Teknoloji", icon: "tech", color: "#06b6d4" },
     { id: "cat_bills", val: "Faturalar", icon: "bills", color: "#ef4444" },
-    { id: "cat_invest", val: "Yatırım", icon: "invest", color: "#eab308" },
-    { id: "cat_edu", val: "Eğitim", icon: "edu", color: "#f97316" },
-    { id: "cat_shopping", val: "Alışveriş", icon: "shopping", color: "#ec4899" },
-    { id: "cat_housing", val: "Konut", icon: "housing", color: "#10b981" },
     { id: "cat_health", val: "Sağlık", icon: "health", color: "#06b6d4" },
+    { id: "cat_tech", val: "Teknoloji", icon: "tech", color: "#0891b2" },
+    { id: "cat_gift_out", val: "Hediye & davet", icon: "gift", color: "#e11d48" },
+    { id: "cat_charity", val: "Sadaka & bağış", icon: "charity", color: "#15803d" },
     { id: "cat_entertainment", val: "Eğlence", icon: "entertainment", color: "#8b5cf6" },
+    { id: "cat_invest", val: "Yatırım", icon: "invest", color: "#eab308" },
     { id: "cat_other", val: "Diğer", icon: "other", color: "#6b7280" }
   ],
   income: [
-    { id: "cat_income", val: "Gelir", icon: "income", color: "#10b981" },
-    { id: "cat_salary", val: "Maaş", icon: "salary", color: "#10b981" },
-    { id: "cat_invest", val: "Yatırım", icon: "invest", color: "#eab308" },
+    { id: "cat_allowance", val: "Harçlık", icon: "income", color: "#10b981" },
+    { id: "cat_scholarship", val: "Burs", icon: "school", color: "#2563eb" },
+    { id: "cat_salary", val: "Maaş", icon: "salary", color: "#059669" },
+    { id: "cat_exchange", val: "Döviz bozdurma", icon: "transfer", color: "#0e7490" },
     { id: "cat_freelance", val: "Ek Gelir", icon: "tech", color: "#06b6d4" },
     { id: "cat_gift", val: "Hediye", icon: "gift", color: "#ec4899" },
+    { id: "cat_invest", val: "Yatırım", icon: "invest", color: "#eab308" },
     { id: "cat_other", val: "Diğer", icon: "income", color: "#6b7280" }
   ]
 };
+
+// One-time move of transactions from the old categories, by what their notes say.
+const CATEGORY_RULES = [
+  ['Sadaka & bağış', /sadaka|zekat|zekât|bağış|infak|fitre/],
+  ['Hediye & davet', /takı|nikah|nikâh|düğün|hediye|doğum günü/],
+  ['Okul', /fotokopi|çıktı|harç|iaü|aydın|okul|kırtasiye|ders kitabı/],
+  ['Yurt', /çamaşır|kirli sepet|galoş|yurt|kira/],
+  ['Spor', /spor|gym|fitness|salon üyelik/],
+  ['Kişisel bakım', /şampuan|diş macun|diş fırç|tıraş|sabun|deodorant|berber|kuaför|krem|parfüm/],
+  ['Yemek', /tost|pide|yemek|döner|kebap|lokanta|restoran|burger|pizza|çorba|lahmacun|dürüm/],
+  ['Market', /(^|[\s,+])su($|[\s,+])|mandalina|şok|bim|a101|migros|market|groceries|çikolata|kuruyemiş|yoğurt|ekmek|meyve|beypazarı|içecek|süt|peynir/]
+];
+const LEGACY_CATEGORY = { 'Gıda': 'Market', 'Konut': 'Yurt', 'Eğitim': 'Kitap & kurs', 'Alışveriş': 'Diğer', 'Gelir': 'Diğer' };
+
+function recategorize(tx) {
+  if (tx.type === 'transfer') return tx.category;
+  const text = `${tx.description || ''} ${(tx.items || []).map(i => i.name).join(' ')}`.toLocaleLowerCase('tr');
+  if (tx.type === 'income') {
+    if (/usd|dolar|döviz|euro|bozdur/.test(text)) return 'Döviz bozdurma';
+    if (/burs/.test(text)) return 'Burs';
+    if (/harçlık|babam|annem|aile/.test(text)) return 'Harçlık';
+    return LEGACY_CATEGORY[tx.category] || tx.category;
+  }
+  const rule = CATEGORY_RULES.find(([, re]) => re.test(text));
+  if (rule) return rule[0];
+  return LEGACY_CATEGORY[tx.category] || tx.category;
+}
 
 const catInfo = (category, type) => {
   const list = FINANCE_CATEGORIES[type === 'income' ? 'income' : 'expense'] || [];
@@ -2252,6 +2352,22 @@ const StorageManager = {
     }
     this.migrateAccounts();
     this.fixAccountCurrencies();
+    this.migrateCategories();
+  },
+
+  // Categories v2: transactions move from the old general categories to the new ones.
+  migrateCategories() {
+    if (localStorage.getItem('hrt_fin_categories_v2') === '1') return;
+    let changed = false;
+    (STATE.finance.transactions || []).forEach(tx => {
+      const next = recategorize(tx);
+      if (next && next !== tx.category) {
+        tx.category = next;
+        changed = true;
+      }
+    });
+    localStorage.setItem('hrt_fin_categories_v2', '1');
+    if (changed) this.saveFinance();
   },
 
   saveFinance() {
@@ -4997,37 +5113,61 @@ const UIController = {
     const txModalEl = document.getElementById('fin-tx-modal');
     if (txModalEl) {
       new MutationObserver(() => {
-        if (txModalEl.classList.contains('active')) this.updateTxCurrencyUI();
-        else AccountPicker.closeAll();
+        if (txModalEl.classList.contains('active')) {
+          this.updateTxCurrencyUI();
+          this.updateTxItemsSum();
+          return;
+        }
+        // Closed: the next opening starts as a new transaction
+        AccountPicker.closeAll();
+        STATE.financeEditingId = null;
+        this.resetTxItems();
+        document.getElementById('fin-items-group').hidden = false;
+        const title = document.getElementById('fin-modal-title');
+        title.textContent = (TRANSLATIONS[STATE.language] || TRANSLATIONS.en).finance_new_tx;
       }).observe(txModalEl, { attributes: true, attributeFilter: ['class'] });
     }
+    document.getElementById('fin-items-add').addEventListener('click', () => {
+      this.addTxItemRow().querySelector('.tx-item-name').focus();
+    });
+    document.getElementById('fin-amount-input').addEventListener('input', () => this.updateTxItemsSum());
+    // Items belong to expenses and income, not transfers
+    document.querySelectorAll('.fin-modal-type-switcher .type-btn').forEach(b => b.addEventListener('click', () => {
+      document.getElementById('fin-items-group').hidden = b.getAttribute('data-type') === 'transfer';
+    }));
 
     // 5. Submit transaction form
     const form = document.getElementById('finance-transaction-form');
     if (form) {
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const amount = parseFloat(document.getElementById('fin-amount-input').value);
+        const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+        let amount = parseFloat(document.getElementById('fin-amount-input').value);
         const account = document.getElementById('fin-account-select').value;
         const targetAccount = document.getElementById('fin-target-account-select').value;
         const dateVal = document.getElementById('fin-date-input').value;
         const description = document.getElementById('fin-desc-input').value;
         const selectedType = STATE.financeSelectedTxType;
         let category = STATE.financeSelectedCategory;
-        
+
+        // Sub-items ("Su 100, Ekmek 50"): with no amount typed, their total is the amount
+        const items = selectedType === 'transfer' ? [] : this.readTxItems();
+        const itemsTotal = items.reduce((sum, it) => sum + (it.amount || 0), 0);
+        if ((isNaN(amount) || amount <= 0) && itemsTotal > 0) amount = itemsTotal;
         if (isNaN(amount) || amount <= 0) return;
+        if (itemsTotal > amount + 0.001) {
+          alert(dict.fin_items_over);
+          return;
+        }
         let targetAmount = amount;
-        
+
         if (selectedType !== 'transfer' && !category) {
-          const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
           alert(dict.fin_select_category || "Please select a category!");
           return;
         }
-        
         if (selectedType === 'transfer') {
           category = "Transfer";
           if (account === targetAccount) {
-            const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
             alert(dict.alert_same_accounts || "Source and target accounts cannot be the same!");
             return;
           }
@@ -5039,6 +5179,15 @@ const UIController = {
               return;
             }
           }
+        }
+
+        // Editing: take the old transaction's effect off the balances first, keep its id and place
+        const editing = STATE.financeEditingId
+          ? STATE.finance.transactions.find(t => t.id === STATE.financeEditingId)
+          : null;
+        if (editing) this.reverseTx(editing);
+
+        if (selectedType === 'transfer') {
           STATE.finance.accounts[account].balance -= amount;
           STATE.finance.accounts[targetAccount].balance += targetAmount;
           delete STATE.finance.accounts[targetAccount].seed;
@@ -5048,10 +5197,9 @@ const UIController = {
           STATE.finance.accounts[account].balance += amount;
         }
         delete STATE.finance.accounts[account].seed;
-        
-        // Add transaction
+
         const newTx = {
-          id: 'tx-' + Date.now(),
+          id: editing ? editing.id : 'tx-' + Date.now(),
           date: dateVal,
           type: selectedType,
           amount: amount,
@@ -5060,10 +5208,15 @@ const UIController = {
           targetAccount: selectedType === 'transfer' ? targetAccount : '',
           currency: accCurrency(account),
           ...(selectedType === 'transfer' && accCurrency(account) !== accCurrency(targetAccount) ? { targetAmount } : {}),
-          description: description || (TRANSLATIONS[STATE.language] || TRANSLATIONS.en)[catInfo(category, selectedType).id] || category
+          ...(items.length ? { items } : {}),
+          description: description || (items.length ? items.map(it => it.name).filter(Boolean).join(', ') : '') || dict[catInfo(category, selectedType).id] || category
         };
-        
-        STATE.finance.transactions.push(newTx);
+
+        if (editing) {
+          STATE.finance.transactions[STATE.finance.transactions.indexOf(editing)] = newTx;
+        } else {
+          STATE.finance.transactions.push(newTx);
+        }
         StorageManager.saveFinance();
         AudioFeedback.playSuccess();
         
@@ -5501,6 +5654,7 @@ const UIController = {
                 <span class="acc-tag">${escapeHTML(localizedAccName)}${tx.targetAccount ? ' → ' + escapeHTML(localizedTargetName) : ''}</span>
                 <span>${escapeHTML(localizedCatLabel)}</span>
               </div>
+              ${tx.items && tx.items.length ? `<ul class="fin-tx-items">${tx.items.map(it => `<li><span>${escapeHTML(it.name || '–')}</span>${it.amount ? `<b dir="ltr">${formatMoney(it.amount, 2, txCurrency(tx))}</b>` : ''}</li>`).join('')}</ul>` : ''}
             </div>
           </div>
           <div class="fin-daily-tx-right">
@@ -5508,6 +5662,19 @@ const UIController = {
             <button type="button" class="fin-daily-tx-delete-btn" aria-label="${dict.journal_delete}">&times;</button>
           </div>
         `;
+
+        // Tap a transaction to edit it (and add its items)
+        itemEl.tabIndex = 0;
+        itemEl.setAttribute('role', 'button');
+        itemEl.setAttribute('aria-label', `${dict.fin_edit_tx}: ${tx.description || localizedCatLabel}`);
+        const edit = (e) => {
+          if (e.target.closest('.fin-daily-tx-delete-btn')) return;
+          this.openTxEditor(tx);
+        };
+        itemEl.addEventListener('click', edit);
+        itemEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && e.target === itemEl) edit(e);
+        });
 
         itemEl.querySelector('.fin-daily-tx-delete-btn').addEventListener('click', () => {
           if (confirm(dict.fin_delete_tx_confirm || 'Are you sure you want to delete this transaction?')) {
@@ -5726,6 +5893,112 @@ const UIController = {
         if (fill) fill.style.width = `${cat.percent}%`;
       });
     });
+  },
+
+  // Undo a transaction's effect on the account balances (delete, or before saving an edit).
+  reverseTx(tx) {
+    const accounts = STATE.finance.accounts;
+    if (tx.type === 'expense') {
+      if (accounts[tx.account]) accounts[tx.account].balance += tx.amount;
+    } else if (tx.type === 'income') {
+      if (accounts[tx.account]) accounts[tx.account].balance -= tx.amount;
+    } else if (tx.type === 'transfer') {
+      if (accounts[tx.account]) accounts[tx.account].balance += tx.amount;
+      if (accounts[tx.targetAccount]) accounts[tx.targetAccount].balance -= (tx.targetAmount || tx.amount);
+    }
+  },
+
+  // ---------- Sub-items of a transaction ----------
+  addTxItemRow(name = '', amount = '') {
+    const list = document.getElementById('fin-items-list');
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    const row = document.createElement('div');
+    row.className = 'tx-item-row';
+    row.innerHTML = `<input type="text" class="tx-item-name" maxlength="60" placeholder="${escapeHTML(dict.fin_item_name_ph)}" aria-label="${escapeHTML(dict.fin_item_name_ph)}">
+      <input type="text" class="tx-item-amount" inputmode="decimal" placeholder="0" dir="ltr" aria-label="${escapeHTML(dict.fin_amount_label)}">
+      <button type="button" class="icon-btn icon-btn--sm tx-item-del" aria-label="${escapeHTML(dict.journal_delete)}"><svg class="icon"><use href="#i-close"/></svg></button>`;
+    row.querySelector('.tx-item-name').value = name;
+    row.querySelector('.tx-item-amount').value = amount === '' || amount === null ? '' : String(amount);
+    row.querySelector('.tx-item-del').addEventListener('click', () => {
+      row.remove();
+      this.updateTxItemsSum();
+    });
+    row.querySelectorAll('input').forEach(input => {
+      input.addEventListener('input', () => this.updateTxItemsSum());
+      // Enter moves on to a new line instead of saving the whole transaction
+      input.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        if (input.classList.contains('tx-item-name')) row.querySelector('.tx-item-amount').focus();
+        else this.addTxItemRow().querySelector('.tx-item-name').focus();
+      });
+    });
+    list.appendChild(row);
+    this.updateTxItemsSum();
+    return row;
+  },
+
+  readTxItems() {
+    return [...document.querySelectorAll('#fin-items-list .tx-item-row')].map(row => {
+      const name = row.querySelector('.tx-item-name').value.trim();
+      const raw = row.querySelector('.tx-item-amount').value.replace(/\s/g, '').replace(',', '.');
+      const amount = parseFloat(raw);
+      return { name, amount: amount > 0 ? Math.round(amount * 100) / 100 : null };
+    }).filter(it => it.name || it.amount);
+  },
+
+  updateTxItemsSum() {
+    const out = document.getElementById('fin-items-sum');
+    if (!out) return;
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    const items = this.readTxItems();
+    const total = items.reduce((sum, it) => sum + (it.amount || 0), 0);
+    const amount = parseFloat(document.getElementById('fin-amount-input').value);
+    const cur = accCurrency(document.getElementById('fin-account-select').value);
+    out.className = 'tx-items-sum';
+    if (!total) {
+      out.textContent = '';
+    } else if (!(amount > 0)) {
+      out.textContent = dict.fin_items_total_as_amount.replace('{total}', formatMoney(total, 2, cur));
+    } else if (total > amount + 0.001) {
+      out.classList.add('is-over');
+      out.textContent = dict.fin_items_over_short.replace('{total}', formatMoney(total, 2, cur)).replace('{amount}', formatMoney(amount, 2, cur));
+    } else {
+      out.textContent = dict.fin_items_left.replace('{total}', formatMoney(total, 2, cur)).replace('{left}', formatMoney(amount - total, 2, cur));
+    }
+  },
+
+  resetTxItems() {
+    const list = document.getElementById('fin-items-list');
+    if (list) list.innerHTML = '';
+    this.updateTxItemsSum();
+  },
+
+  // Open the transaction form filled with an existing transaction.
+  openTxEditor(tx) {
+    const modal = document.getElementById('fin-tx-modal');
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    STATE.financeEditingId = tx.id;
+    const typeBtn = modal.querySelector(`.fin-modal-type-switcher .type-btn[data-type="${tx.type}"]`);
+    if (typeBtn) typeBtn.click();
+    STATE.financeSelectedCategory = tx.category;
+    this.renderFinanceModalCategories();
+    document.getElementById('fin-amount-input').value = String(tx.amount);
+    const src = document.getElementById('fin-account-select');
+    src.value = tx.account;
+    src.dispatchEvent(new Event('change'));
+    if (tx.type === 'transfer') {
+      const dst = document.getElementById('fin-target-account-select');
+      dst.value = tx.targetAccount;
+      dst.dispatchEvent(new Event('change'));
+      document.getElementById('fin-target-amount-input').value = tx.targetAmount ? String(tx.targetAmount) : '';
+    }
+    document.getElementById('fin-date-input').value = tx.date;
+    document.getElementById('fin-desc-input').value = tx.description || '';
+    this.resetTxItems();
+    (tx.items || []).forEach(it => this.addTxItemRow(it.name, it.amount ?? ''));
+    document.getElementById('fin-modal-title').textContent = dict.fin_edit_tx;
+    modal.classList.add('active');
   },
 
   // Accounts grouped by bank; balances stay in each account's own currency.
