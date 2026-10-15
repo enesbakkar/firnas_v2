@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /rutin/
+Disallow: /form/
+Disallow: /forms/
 
 Sitemap: https://firnastechnologies.com/sitemap.xml

@@ -66,7 +66,7 @@ Bu kılavuz, form yanıtlarının tarayıcıda değil Google Sheets + Drive'da k
 
 1. Apps Script editöründe, üst araç çubuğundan `setupAdminCredentials` fonksiyonunu seç
 2. ▶ **Çalıştır** butonuna tıkla
-3. Bu fonksiyon şifreyi (`FORMS_fir_2023`) **güvenli Script Properties'e** kaydeder
+3. Bu fonksiyon Script Properties'e yazdığın şifreyi (`ADMIN_PASSWORD_RAW`) **güvenli hash olarak** kaydeder
 4. **Şifre kaynak kodda HİÇBİR ZAMAN görünmez** — Properties'te şifreli hash olarak saklanır ✅
 5. Şifreyi değiştirmek istersen: `Code.gs`'deki `ADMIN_PASSWORD` satırını düzenle → tekrar çalıştır
 

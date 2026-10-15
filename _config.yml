@@ -1,0 +1,44 @@
+# GitHub Pages builds this repo with Jekyll and publishes every file it
+# doesn't exclude. Anything below stays in the repo but never goes live.
+exclude:
+  # Jekyll's own defaults (setting `exclude` replaces them)
+  - node_modules
+  - vendor
+  - Gemfile
+  - Gemfile.lock
+
+  # Personal documents
+  - ens_info
+
+  # Form portal backend source and setup notes (deployed to Apps Script separately)
+  - form/gas
+
+  # Build, app-packaging and editor files
+  - android
+  - assets
+  - components
+  - dist
+  - package.json
+  - package-lock.json
+  - capacitor.config.json
+  - ip_demo_v1.code-workspace
+
+  # Local helper scripts
+  - add_lazy.py
+  - update_site.py
+  - update_site.js
+  - push_to_github.ps1
+  - push_to_github.bat
+  - cmd_info.txt
+
+  # İstikâmet app: tooling and packaging only, the web app itself stays live
+  - rutin/tools
+  - rutin/package.json
+  - rutin/package-lock.json
+  - rutin/capacitor.config.json
+  - rutin/file.pdf
+
+  # Design source files and duplicate logos that no page uses
+  - "asset/T3 Gir*"
+  - "asset/*.pdf"
+  - "asset/* logo.png"

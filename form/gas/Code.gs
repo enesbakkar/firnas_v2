@@ -75,7 +75,7 @@ function initializeSheets() {
 
 // ONEMLI: Bu fonksiyon artik sifre almaz; sifre dogrudan Properties'e yazilir.
 // Script Editor > Proje Ayarlari > Script Ozellikleri:
-//   ADMIN_PASSWORD_RAW = FORMS_fir_2023   (ya da istediginiz yeni sifre)
+//   ADMIN_PASSWORD_RAW = <yeni-sifreniz>   (sifreyi buraya YAZMAYIN)
 // Sonra bu fonksiyonu calistirin.
 function setupAdminCredentials() {
   var props = getProps();

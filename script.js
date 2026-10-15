@@ -89,14 +89,24 @@ const translations = {
         "hero_typewriter_3": "Macerası",
         "hero_btn_explore": "Ekosistemi Keşfet",
         "fico_preorder": "Ön Sipariş Ver",
-        "fico_hs_1_title": "Sensör Fizyonu",
+        "fico_hs_1_title": "Sensör Füzyonu",
         "fico_hs_1_desc": "Yerleşik ultrasonik, kızılötesi ve optik akış sensörleri ile kapalı alanlarda ve GPS olmayan laboratuvarlarda milimetrik uçuş sabitleme sağlar.",
         "fico_hs_2_title": "Karbon-Fiber Gövde",
         "fico_hs_2_desc": "Çarpmalara karşı %100 dayanıklı, ultra hafif ve modüler karbon-fiber kafes gövdesi ile sınıf ortamında tamamen güvenli eğitim uçuşları sunar.",
         "fico_hs_3_title": "Yapay Zeka İşlemci",
-        "fico_hs_3_desc": "Üzerindeki yardımcı işlemci kartı sayesinde Python tabanlı görüntü işleme, gerçeğe yakın nesne tespiti ve makine öğrenimi modellerini havada çalıştırır.",
+        "fico_hs_3_desc": "Üzerindeki yardımcı işlemci kartı sayesinde Python tabanlı görüntü işleme, gerçek zamanlı nesne tespiti ve makine öğrenimi modellerini havada çalıştırır.",
         "fico_hs_4_title": "Gelişmiş Otonom Kart",
-        "fico_hs_4_desc": "Özgün mühendislikle geliştirilen stabilite algoritmaları ve çift işlemcili uçuş kontrolörü sayesinde üstün havada asili kalma (hover) kararlılığı sunar.",
+        "fico_hs_4_desc": "Özgün mühendislikle geliştirilen stabilite algoritmaları ve çift işlemcili uçuş kontrolörü sayesinde üstün havada asılı kalma (hover) kararlılığı sunar.",
+        "ach_2_badge": "İNOVASYON",
+        "ach_3_badge": "MENTÖRLÜK",
+        "metric_optical_flow": "Hassasiyet (Optik Akış):",
+        "metric_obstacle": "Engel Algılama:",
+        "metric_impact": "Darbe Dayanımı:",
+        "metric_weight": "Ağırlık Verimliliği:",
+        "metric_ai_capacity": "AI İşlem Kapasitesi:",
+        "metric_tracking": "Gerçek Zamanlı Takip:",
+        "metric_stability": "Uçuş Kararlılığı:",
+        "metric_dual_cpu": "Çift İşlemci Gücü:",
         "contact_title": "İletişim",
         "contact_socials": "Sosyal Medya",
         "contact_locations_title": "Lokasyonlarımız",
@@ -158,7 +168,7 @@ const translations = {
         "eb_name": "Enes Bakkar",
         "eb_profile": "Profil",
         "eb_bio_p1": "Suriye asıllı ve Mekke doğumlu olan Enes Bakkar, Firnas Technologies bünyesinde Mekanik Tasarım, Donanım Mimarisi ve Araştırma-Geliştirme (AR-GE) faaliyetlerinden sorumlu lider mühendistir. Havacılık, insansız hava araçları (İHA/Drone) ve otonom sistemlerin mekanik yapısal entegrasyonu üzerine uzmanlaşmıştır.",
-        "eb_bio_p2": "Flagship projemiz olan programlanabilir eğitim dronu <strong>FiCo</strong>'nun karbon-fiber hafif kafes gövdesinin ve aerodinamik yapısının tamamen özgün olarak tasarlanmasında, mukavemet testlerinin yapılmasında ve donanım bileşenlerinin entegrasyonunda kritik rol oynamıştır. Küresel insani teknoloji ve ümmet kalkınması hedefleri doğrultusunda, yarının teknolojisini üreten genç nesilleri yetiştirmek için özgün ve kaliteli donanımlar tasarlamaya devam etmektedir.",
+        "eb_bio_p2": "Amiral gemimiz olan programlanabilir eğitim dronu <strong>FiCo</strong>'nun karbon-fiber hafif kafes gövdesinin ve aerodinamik yapısının tamamen özgün olarak tasarlanmasında, mukavemet testlerinin yapılmasında ve donanım bileşenlerinin entegrasyonunda kritik rol oynamıştır. Küresel insani teknoloji ve ümmet kalkınması hedefleri doğrultusunda, yarının teknolojisini üreten genç nesilleri yetiştirmek için özgün ve kaliteli donanımlar tasarlamaya devam etmektedir.",
         "eb_skills": "Uzmanlıklar",
         "eb_skill_1": "CAD/CAM Tasarım",
         "eb_skill_2": "Aerodinamik & Mukavemet",
@@ -179,7 +189,7 @@ const translations = {
         // Mahmud Bayerli Profile Missing Translations
         "mb_name": "Mahmud Bayerli",
         "mb_profile": "Profil",
-        "mb_bio_p1": "Mahmud Bayerli, Firnas Technologies bünyesinde Elektronik Sistemler, Gömülü Yazılım ve Donanım Geliştirme süreçlerinden sorumlu kıdemli elektronik mühendisidir. Çift işlemcili uçuş kontrol kartlarının şematik tasarımı, PCB çizimi ve sensör fizyon entegrasyonu üzerine uzmanlaşmıştır.",
+        "mb_bio_p1": "Mahmud Bayerli, Firnas Technologies bünyesinde Elektronik Sistemler, Gömülü Yazılım ve Donanım Geliştirme süreçlerinden sorumlu kıdemli elektronik mühendisidir. Çift işlemcili uçuş kontrol kartlarının şematik tasarımı, PCB çizimi ve sensör füzyonu entegrasyonu üzerine uzmanlaşmıştır.",
         "mb_bio_p2": "Amiral gemimiz olan programlanabilir eğitim dronu <strong>FiCo</strong>'nun stabilite algoritmalarının, ultrasonik, kızılötesi ve optik akış sensörlerinin entegrasyonunun ve gömülü uçuş yazılımlarının geliştirilmesinde kritik rol oynamıştır. Küresel insani teknoloji ve ümmet kalkınması hedefleri doğrultusunda, otonom sistemlerde bağımsız elektronik altyapılar inşa etmeye devam etmektedir.",
         "mb_skills": "Uzmanlıklar",
         "mb_skill_1": "Gömülü Sistemler (C/C++)",
@@ -249,6 +259,8 @@ const translations = {
         "store_label_quantity": "Ön Sipariş Adedi",
         "store_label_notes": "Özel Talepleriniz / Notlar",
         
+        "team_4_role": "Mekanik Tasarım Sorumlusu",
+
         // Emin Türkmen Profile Translations
         "team_5_name": "Emin Türkmen",
         "team_5_role": "Sosyal Medya Uzmanı",
@@ -368,6 +380,16 @@ const translations = {
         "fico_hs_3_desc": "Features an on-board coprocessor card that runs Python-based image processing, real-time object detection, and machine learning models in mid-air.",
         "fico_hs_4_title": "Advanced Autonomous Board",
         "fico_hs_4_desc": "Delivers superior hover stability thanks to dual processors and proprietary stability control flight algorithms built on high engineering standards.",
+        "ach_2_badge": "INNOVATION",
+        "ach_3_badge": "MENTORSHIP",
+        "metric_optical_flow": "Precision (Optical Flow):",
+        "metric_obstacle": "Obstacle Detection:",
+        "metric_impact": "Impact Resistance:",
+        "metric_weight": "Weight Efficiency:",
+        "metric_ai_capacity": "AI Processing Capacity:",
+        "metric_tracking": "Real-Time Tracking:",
+        "metric_stability": "Flight Stability:",
+        "metric_dual_cpu": "Dual-Processor Power:",
         "contact_title": "Contact",
         "contact_socials": "Social Media",
         "contact_locations_title": "Our Locations",
@@ -520,6 +542,8 @@ const translations = {
         "store_label_quantity": "Pre-Order Quantity",
         "store_label_notes": "Custom Requests / Notes",
         
+        "team_4_role": "Mechanical Design Lead",
+
         // Emin Türkmen Profile Translations (EN)
         "team_5_name": "Emin Türkmen",
         "team_5_role": "Social Media Specialist",
@@ -639,6 +663,16 @@ const translations = {
         "fico_hs_3_desc": "يمكّن معالجة الصور المستندة إلى لغة Python واكتشاف الكائنات في الوقت الفعلي ونماذج التعلم الآلي من العمل مباشرة في الهواء.",
         "fico_hs_4_title": "وحدة التحكم المتقدمة في الطيران",
         "fico_hs_4_desc": "توفر وحدة التحكم ثنائية النواة وخوارزميات الاستقرار المطورة محليًا ثباتًا فائقًا في التحليق.",
+        "ach_2_badge": "ابتكار",
+        "ach_3_badge": "إرشاد",
+        "metric_optical_flow": "الدقة (التدفق البصري):",
+        "metric_obstacle": "كشف العوائق:",
+        "metric_impact": "مقاومة الصدمات:",
+        "metric_weight": "كفاءة الوزن:",
+        "metric_ai_capacity": "قدرة معالجة الذكاء الاصطناعي:",
+        "metric_tracking": "التتبع في الوقت الفعلي:",
+        "metric_stability": "استقرار الطيران:",
+        "metric_dual_cpu": "قوة المعالج المزدوج:",
         "contact_title": "اتصل بنا",
         "contact_socials": "وسائل التواصل الاجتماعي",
         "contact_locations_title": "مواقعنا",
@@ -728,11 +762,11 @@ const translations = {
         "mb_skill_2": "تصميم PCB والتخطيط",
         "mb_skill_3": "دمج المستشعرات",
         "mb_skill_4": "المتحكمات الدقيقة (ARM)",
-        "mb_skill_5": "الاخترار الإلكتروني والبحث والتطوير",
+        "mb_skill_5": "الاختبار الإلكتروني والبحث والتطوير",
         "mb_skill_6": "إدارة الطاقة",
         "mb_skill_7": "بروتوكولات الاتصال",
         "mb_achievements": "الإنجازات",
-        "mb_ach_desc": "جائزة التصميم الأكثر أصالة للمركبات الجوية غير المأهولة في تكنوفست، والمركز الأول في مسابقة الطائرات بدون طيار الدولية، وجائزة ابتكار التصميم الإلكتروني، ومدرب الإلكترونيات في Deneyاب.",
+        "mb_ach_desc": "جائزة التصميم الأكثر أصالة للمركبات الجوية غير المأهولة في تكنوفست، والمركز الأول في مسابقة الطائرات بدون طيار الدولية، وجائزة ابتكار التصميم الإلكتروني، ومدرب الإلكترونيات في Deneyap.",
 
         "mb_close": "العودة / الإغلاق",
         
@@ -791,6 +825,8 @@ const translations = {
         "store_label_quantity": "كمية الطلب المسبق",
         "store_label_notes": "طلبات خاصة / ملاحظات",
         
+        "team_4_role": "مسؤول التصميم الميكانيكي",
+
         // Emin Türkmen Profile Translations (AR)
         "team_5_name": "أمين تركمان",
         "team_5_role": "أخصائي إعلام اجتماعي",
@@ -1030,15 +1066,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const pageMetas = {
         "home": {
             "tr": {
-                "title": "Firnas Technologies",
+                "title": "Firnas Technologies | Havacılık, Uzay ve Otonom Sistemler",
                 "desc": "Firnas Technologies: Havacılık, uzay ve yazılımın kesiştiği noktada otonom sistemler ve eğitim teknolojileri (FiCo) geliştiren mühendislik merkezi."
             },
             "en": {
-                "title": "Firnas Technologies",
+                "title": "Firnas Technologies | Aviation, Space and Autonomous Systems",
                 "desc": "Firnas Technologies: An engineering center developing autonomous systems and educational technologies (FiCo) at the intersection of aviation, space, and software."
             },
             "ar": {
-                "title": "Firnas Technologies",
+                "title": "Firnas Technologies | الطيران والفضاء والأنظمة المستقلة",
                 "desc": "Firnas Technologies: مركز هندسي يقوم بتطوير الأنظمة المستقلة وتقنيات التعليم (FiCo) في ملتقى الطيران والفضاء والبرمجيات."
             }
         },
@@ -1126,6 +1162,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 "desc": "محمود بايرلي - مدير وحدة الإلكترونيات، مصمم الأنظمة المدمجة ولوحات الدوائر المطبوعة (PCB) في Firnas Technologies. مطور لوحات التحكم في الطيران ودمج المستشعرات."
             }
         },
+        "haydar-irmak": {
+            "tr": {
+                "title": "Haydar Irmak | Firnas Technologies Mekanik Tasarım Lideri",
+                "desc": "Haydar Irmak - Firnas Technologies Mekanik Tasarım Sorumlusu. Yapısal mukavemet, akış analizleri (CFD), 3D üretim ve FiCo otonom drone aerodinamik tasarımcısı."
+            },
+            "en": {
+                "title": "Haydar Irmak | Mechanical Design Lead | Firnas Technologies",
+                "desc": "Haydar Irmak - Mechanical Design Lead at Firnas Technologies. Structural strength, flow analysis (CFD), 3D production and aerodynamic design of the FiCo autonomous drone."
+            },
+            "ar": {
+                "title": "حيدر إرماك | قائد التصميم الميكانيكي | Firnas Technologies",
+                "desc": "حيدر إرماك - مسؤول التصميم الميكانيكي في Firnas Technologies. القوة الهيكلية، تحليل التدفق (CFD)، الإنتاج ثلاثي الأبعاد والتصميم الديناميكي الهوائي لطائرة FiCo المستقلة."
+            }
+        },
         "emin-turkmen": {
             "tr": {
                 "title": "Emin Türkmen | Firnas Technologies Sosyal Medya Uzmanı & Dijital Stratejist",
@@ -1142,23 +1192,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // Determine active page
-    let activePage = 'home';
+    // Determine active page from the first path segment. Pages without an entry
+    // in pageMetas keep the title and description written in their own HTML.
     const path = window.location.pathname;
-    if (path.includes('/about/')) {
-        activePage = 'about';
-    } else if (path.includes('/products/')) {
-        activePage = 'products';
-    } else if (path.includes('/store/')) {
-        activePage = 'store';
-    } else if (path.includes('/contact/')) {
-        activePage = 'contact';
-    } else if (path.includes('/enes-bakkar/')) {
+    const firstSegment = path.split('/').filter(Boolean)[0] || '';
+    let activePage = (firstSegment === '' || firstSegment === 'index.html') ? 'home' : firstSegment;
+    if (activePage === 'ansbkkr') {
         activePage = 'enes-bakkar';
-    } else if (path.includes('/mahmud-bayerli/')) {
-        activePage = 'mahmud-bayerli';
-    } else if (path.includes('/emin-turkmen/')) {
-        activePage = 'emin-turkmen';
     }
 
     if (pageTitle && pageMetas[activePage] && pageMetas[activePage][currentLang]) {
@@ -1230,26 +1270,41 @@ function activateHotspot(specId) {
 
 // FiCo Terminal Simulator
 let terminalIndex = 0;
-const terminalLines = [
-    "import fico_drone",
-    "drone = fico_drone.connect()",
-    "drone.takeoff(altitude=1.2)",
-    "// [INFO] Uçuş stabilizasyonu aktif.",
-    "drone.detect_object('ball', color='red')",
-    "// [AI] Kırmızı nesne algılandı! Rota güncelleniyor...",
-    "drone.follow_target()",
-    "// [SYSTEM] Otonom STEM görevi tamamlandı."
-];
+// Console comments follow the page language; Arabic pages use the English
+// lines so the left-to-right code console doesn't mix text directions.
+const terminalLinesByLang = {
+    "tr": [
+        "import fico_drone",
+        "drone = fico_drone.connect()",
+        "drone.takeoff(altitude=1.2)",
+        "# [INFO] Uçuş stabilizasyonu aktif.",
+        "drone.detect_object('ball', color='red')",
+        "# [AI] Kırmızı nesne algılandı! Rota güncelleniyor...",
+        "drone.follow_target()",
+        "# [SYSTEM] Otonom STEM görevi tamamlandı."
+    ],
+    "en": [
+        "import fico_drone",
+        "drone = fico_drone.connect()",
+        "drone.takeoff(altitude=1.2)",
+        "# [INFO] Flight stabilization active.",
+        "drone.detect_object('ball', color='red')",
+        "# [AI] Red object detected! Updating route...",
+        "drone.follow_target()",
+        "# [SYSTEM] Autonomous STEM mission complete."
+    ]
+};
 
 function typeTerminal() {
     const term = document.getElementById("fico-terminal");
     if (!term) return;
-    
+    const terminalLines = terminalLinesByLang[document.documentElement.lang] || terminalLinesByLang.en;
+
     if (terminalIndex < terminalLines.length) {
         let line = terminalLines[terminalIndex];
         let p = document.createElement("p");
         p.style.margin = "0 0 8px 0";
-        if (line.startsWith("//")) {
+        if (line.startsWith("#")) {
             p.style.color = "var(--accent)";
         } else {
             p.style.color = "#a6e22e";
