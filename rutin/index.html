@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7.2">
+  <link rel="stylesheet" href="style.css?v=7.4">
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=1">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
   <link rel="apple-touch-icon" href="icon-192.png?v=5">
@@ -303,7 +303,8 @@
                 <figcaption id="ayah-source"></figcaption>
                 <div class="tafsir" lang="ar" dir="rtl">
                   <span class="tafsir-label">تفسير ابن كثير</span>
-                  <p id="ayah-tafsir"></p>
+                  <p id="ayah-tafsir" class="is-clamped"></p>
+                  <button type="button" class="link-btn tafsir-more" id="tafsir-more" data-i18n="read_more" hidden>Read more</button>
                 </div>
               </figure>
             </section>
@@ -541,6 +542,7 @@
               <p class="rewards-sub" data-i18n="rewards_sub">Halal rewards that help you grow. Tap the pencil to change any of them.</p>
             </div>
             <ol class="rewards-list" id="rewards-list"></ol>
+            <button type="button" class="link-btn rewards-toggle" id="rewards-toggle" hidden>Show all</button>
           </section>
 
           <div class="kpi-grid">
@@ -861,6 +863,13 @@
               <div class="bridge" id="bridge-setup">
                 <h3 data-i18n="bridge_title">One-time setup (recommended)</h3>
                 <p class="muted" data-i18n="bridge_desc">A small script in your own Google account keeps your devices in sync. You authorize it once; after that the app never asks you to sign in to Google.</p>
+                <label class="bridge-paste-label" for="bridge-input" data-i18n="bridge_paste_label">Paste the connection code (or the Web app address):</label>
+                <form id="bridge-form" class="bridge-form">
+                  <input type="text" id="bridge-input" autocomplete="off" spellcheck="false" dir="ltr" data-i18n-placeholder="bridge_input_ph" placeholder="istikamet:… or https://script.google.com/…/exec">
+                  <button type="submit" id="bridge-connect-btn" class="btn btn-primary" data-i18n="bridge_connect">Connect</button>
+                </form>
+                <details class="bridge-help" id="bridge-help">
+                  <summary data-i18n="bridge_help">First time? How to set it up (on a computer)</summary>
                 <ol class="bridge-steps">
                   <li><span data-i18n="bridge_step1">Copy the setup code.</span> <button type="button" id="bridge-copy-script" class="btn btn-secondary btn-sm" data-i18n="bridge_copy_script">Copy code</button></li>
                   <li><span data-i18n="bridge_step2">Open a new project at script.google.com, replace everything in it with the code and save.</span> <a class="link-btn" href="https://script.google.com/home/projects/create" target="_blank" rel="noopener" data-i18n="bridge_open">Open script.google.com</a></li>
@@ -868,10 +877,7 @@
                   <li data-i18n="bridge_step4">Paste the Web app address it gives you below. On your other devices, paste the connection code instead.</li>
                 </ol>
                 <textarea id="bridge-fallback" class="bridge-fallback" rows="6" readonly hidden></textarea>
-                <form id="bridge-form" class="bridge-form">
-                  <input type="text" id="bridge-input" autocomplete="off" spellcheck="false" dir="ltr" data-i18n-placeholder="bridge_input_ph" placeholder="https://script.google.com/macros/s/…/exec" data-i18n-aria="bridge_input_label" aria-label="Web app address or connection code">
-                  <button type="submit" id="bridge-connect-btn" class="btn btn-primary" data-i18n="bridge_connect">Connect</button>
-                </form>
+                </details>
                 <p class="bridge-or" data-i18n="bridge_or">Or, without the setup (Google asks again every hour):</p>
               </div>
               <div class="bridge bridge--done" id="bridge-done" hidden>
@@ -1062,6 +1068,6 @@
   </div>
 
   <script src="daily.js?v=1" defer></script>
-  <script src="app.js?v=6.8" defer></script>
+  <script src="app.js?v=6.9" defer></script>
 </body>
 </html>

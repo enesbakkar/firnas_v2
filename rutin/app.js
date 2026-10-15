@@ -706,7 +706,7 @@ const TRANSLATIONS = {
     bridge_open: "Open script.google.com",
     bridge_step3: "Deploy → New deployment → type: Web app. Execute as: Me, Who has access: Anyone. Press Deploy and allow access (only this once).",
     bridge_step4: "Paste the Web app address it gives you below. On your other devices, paste the connection code instead.",
-    bridge_input_ph: "Web app address or connection code",
+    bridge_input_ph: "istikamet:… or …/exec address",
     bridge_input_label: "Web app address or connection code",
     bridge_connect: "Connect",
     bridge_or: "Or, without the setup (Google asks again every hour):",
@@ -743,6 +743,12 @@ const TRANSLATIONS = {
     fin_items_over_short: "Items {total} exceed {amount}",
     fin_items_over: "The items add up to more than the amount. Fix an item or the amount.",
     fin_edit_tx: "Edit transaction",
+    bridge_paste_label: "Paste the connection code (or the Web app address):",
+    bridge_help: "First time? How to set it up (on a computer)",
+    read_more: "Read more",
+    read_less: "Show less",
+    rewards_show_all: "Show all {n} rewards",
+    rewards_show_less: "Show less",
   },
   tr: {
     nav_journal: "Günlük",
@@ -1102,7 +1108,7 @@ const TRANSLATIONS = {
     bridge_open: "script.google.com'u aç",
     bridge_step3: "Dağıt → Yeni dağıtım → tür: Web uygulaması. Şu kullanıcı olarak yürüt: Ben, Erişimi olanlar: Herkes. Dağıt'a bas ve izin ver (yalnızca bu bir kez).",
     bridge_step4: "Verdiği Web uygulaması adresini aşağıya yapıştır. Diğer cihazlarında bunun yerine bağlantı kodunu yapıştır.",
-    bridge_input_ph: "Web uygulaması adresi ya da bağlantı kodu",
+    bridge_input_ph: "istikamet:… ya da …/exec adresi",
     bridge_input_label: "Web uygulaması adresi ya da bağlantı kodu",
     bridge_connect: "Bağlan",
     bridge_or: "Ya da kurulumsuz (Google her saat yeniden sorar):",
@@ -1139,6 +1145,12 @@ const TRANSLATIONS = {
     fin_items_over_short: "Kalemler {total}, tutar {amount}",
     fin_items_over: "Kalemlerin toplamı tutardan fazla. Bir kalemi ya da tutarı düzelt.",
     fin_edit_tx: "İşlemi düzenle",
+    bridge_paste_label: "Bağlantı kodunu (ya da Web uygulaması adresini) yapıştır:",
+    bridge_help: "İlk kez mi? Kurulum nasıl yapılır (bilgisayarda)",
+    read_more: "Devamını oku",
+    read_less: "Daha az göster",
+    rewards_show_all: "Tüm {n} ödülü göster",
+    rewards_show_less: "Daha az göster",
   },
   ar: {
     nav_journal: "اليوميات",
@@ -1498,7 +1510,7 @@ const TRANSLATIONS = {
     bridge_open: "فتح script.google.com",
     bridge_step3: "نشر ← نشر جديد ← النوع: تطبيق ويب. التنفيذ باسم: أنا، من لديه حق الوصول: أي شخص. اضغط نشر وامنح الإذن (مرة واحدة فقط).",
     bridge_step4: "الصق عنوان تطبيق الويب الذي يظهر لك أدناه. على أجهزتك الأخرى الصق رمز الاتصال بدلًا منه.",
-    bridge_input_ph: "عنوان تطبيق الويب أو رمز الاتصال",
+    bridge_input_ph: "istikamet:… أو عنوان …/exec",
     bridge_input_label: "عنوان تطبيق الويب أو رمز الاتصال",
     bridge_connect: "اتصال",
     bridge_or: "أو بدون إعداد (يطلب Google الدخول كل ساعة):",
@@ -1535,6 +1547,12 @@ const TRANSLATIONS = {
     fin_items_over_short: "البنود {total} أكثر من {amount}",
     fin_items_over: "مجموع البنود أكبر من المبلغ. صحّح بندًا أو المبلغ.",
     fin_edit_tx: "تعديل المعاملة",
+    bridge_paste_label: "الصق رمز الاتصال (أو عنوان تطبيق الويب):",
+    bridge_help: "أول مرة؟ طريقة الإعداد (على الحاسوب)",
+    read_more: "اقرأ المزيد",
+    read_less: "عرض أقل",
+    rewards_show_all: "عرض كل المكافآت ({n})",
+    rewards_show_less: "عرض أقل",
   }
 };
 
@@ -2207,6 +2225,10 @@ const Rewards = {
     const items = this.status(this.progress());
 
     const ready = items.find(r => r.earned && !store.claimed[r.id]);
+    // Compact by default: rewards to take now and the next two goals; the rest behind a toggle
+    const open = items.filter(r => r.earned && !store.claimed[r.id]);
+    const next = items.filter(r => !r.earned).slice(0, 2);
+    const shown = this.expanded ? items : [...open, ...next];
     if (banner) {
       banner.hidden = !ready;
       if (ready) document.getElementById('reward-banner-text').textContent = this.text(ready, dict, store);
@@ -2214,7 +2236,7 @@ const Rewards = {
     if (!list) return;
 
     const cond = r => dict[`reward_cond_${r.kind}`].replace('{n}', r.n);
-    list.innerHTML = items.map(r => {
+    list.innerHTML = shown.map(r => {
       const claimedAt = store.claimed[r.id];
       const state = claimedAt ? 'is-claimed' : r.earned ? 'is-earned' : 'is-locked';
       let action = '';
@@ -2240,6 +2262,16 @@ const Rewards = {
         </div>
       </li>`;
     }).join('');
+
+    const toggle = document.getElementById('rewards-toggle');
+    if (toggle) {
+      toggle.hidden = shown.length === items.length && !this.expanded;
+      toggle.textContent = this.expanded ? dict.rewards_show_less : dict.rewards_show_all.replace('{n}', items.length);
+      toggle.onclick = () => {
+        this.expanded = !this.expanded;
+        this.render();
+      };
+    }
 
     list.querySelectorAll('[data-claim]').forEach(btn => btn.addEventListener('click', () => {
       const s = this.read();
@@ -4195,6 +4227,18 @@ const UIController = {
       }
     });
     this.renderBridge();
+    // The setup steps are for the first (computer) device; phones only paste a code
+    const help = document.getElementById('bridge-help');
+    if (help) help.open = window.matchMedia('(min-width: 1024px)').matches;
+    const more = document.getElementById('tafsir-more');
+    if (more) {
+      more.addEventListener('click', () => {
+        const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+        const tafsir = document.getElementById('ayah-tafsir');
+        const open = tafsir.classList.toggle('is-clamped') === false;
+        more.textContent = open ? dict.read_less : dict.read_more;
+      });
+    }
   },
 
   renderBridge() {
@@ -4363,6 +4407,11 @@ const UIController = {
       });
       container.appendChild(cell);
     }
+    // Open on the most recent weeks (the end of the strip), in both reading directions
+    const scroller = container.parentElement;
+    requestAnimationFrame(() => {
+      scroller.scrollLeft = document.documentElement.dir === 'rtl' ? -scroller.scrollWidth : scroller.scrollWidth;
+    });
   },
 
   highlightActiveHeatmapCell(activeKey) {
@@ -4790,7 +4839,13 @@ const UIController = {
       translation.textContent = lang === 'tr' ? verse.tr : verse.en;
       translation.hidden = lang === 'ar'; // Arabic readers get the tafsir below instead
       document.getElementById('ayah-source').textContent = verse[`source_${lang}`] || verse.source_en;
-      document.getElementById('ayah-tafsir').textContent = verse.tafsir;
+      const tafsir = document.getElementById('ayah-tafsir');
+      tafsir.textContent = verse.tafsir;
+      // Long tafsir: a few lines first, the rest on request
+      tafsir.classList.add('is-clamped');
+      const more = document.getElementById('tafsir-more');
+      more.textContent = dict.read_more;
+      requestAnimationFrame(() => { more.hidden = tafsir.scrollHeight <= tafsir.clientHeight + 4; });
     }
     const hadith = dailyItem(typeof DAILY_HADITHS !== 'undefined' ? DAILY_HADITHS : null, STATE.activeDate);
     if (hadith) {
