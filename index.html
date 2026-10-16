@@ -32,7 +32,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=1.4">
+    <link rel="stylesheet" href="styles.css?v=2.1">
     <style>
         /* Typewriter Effect Container - Fixed Height to Prevent Shift */
         .typewriter-container {
@@ -95,7 +95,7 @@
                 <img src="asset/firnas_logo.webp" alt="Firnas Logo" style="height: 58px; margin-right: 12px;">
                 Firnas Technologies
             </a>
-            <ul class="nav-links">
+            <ul class="nav-links" id="site-nav">
                 <li><a href="/" class="active" data-i18n="nav_home">Ana Sayfa</a></li>
                 <li><a href="/about/" data-i18n="nav_about">Hakkımızda</a></li>
                 <li><a href="/products/" data-i18n="nav_projects">Ürünlerimiz</a></li>
@@ -103,29 +103,29 @@
                 <li><a href="/contact/" data-i18n="nav_contact">İletişim</a></li>
                 <li>
                     <div class="lang-dropdown">
-                        <button class="lang-dropdown-btn" id="lang-btn">
-                            <img src="https://flagcdn.com/w20/tr.png" alt="TR" class="lang-flag" id="current-lang-flag">
+                        <button class="lang-dropdown-btn" id="lang-btn" aria-expanded="false" aria-controls="lang-menu">
+                            <img src="https://flagcdn.com/w20/tr.png" alt="" class="lang-flag" id="current-lang-flag">
                             <span id="current-lang-text">TR</span>
                             <svg class="icon lang-arrow" viewBox="0 0 512 512" width="1em" height="1em" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
                         </button>
                         <ul class="lang-dropdown-menu" id="lang-menu">
-                            <li onclick="changeLanguage('tr')">
-                                <img src="https://flagcdn.com/w20/tr.png" alt="TR" class="lang-flag">
+                            <li><a href="?lang=tr" hreflang="tr" lang="tr">
+                                <img src="https://flagcdn.com/w20/tr.png" alt="" class="lang-flag">
                                 <span>TR</span>
-                            </li>
-                            <li onclick="changeLanguage('en')">
-                                <img src="https://flagcdn.com/w20/gb.png" alt="EN" class="lang-flag">
+                            </a></li>
+                            <li><a href="?lang=en" hreflang="en" lang="en">
+                                <img src="https://flagcdn.com/w20/gb.png" alt="" class="lang-flag">
                                 <span>EN</span>
-                            </li>
-                            <li onclick="changeLanguage('ar')">
-                                <img src="https://flagcdn.com/w20/sy.png" alt="AR" class="lang-flag">
+                            </a></li>
+                            <li><a href="?lang=ar" hreflang="ar" lang="ar">
+                                <img src="https://flagcdn.com/w20/sy.png" alt="" class="lang-flag">
                                 <span>AR</span>
-                            </li>
+                            </a></li>
                         </ul>
                     </div>
                 </li>
             </ul>
-            <button class="nav-toggle" aria-label="Toggle navigation">
+            <button class="nav-toggle" aria-label="Menü" aria-expanded="false" aria-controls="site-nav">
                 <span class="hamburger"></span>
             </button>
         </div>
@@ -241,7 +241,7 @@
 
                 <!-- DUPLICATE FOR INFINITE LOOP -->
                 <!-- Card 1 Duplicate -->
-                <a href="/about/#basarilarimiz" class="marquee-card">
+                <a href="/about/#basarilarimiz" class="marquee-card" aria-hidden="true" tabindex="-1">
                     <img src="asset/tgb_sahne-640.webp" width="640" height="640" alt="Türkiye Girişimci Buluşması 1.lik Ödülü" class="marquee-card-img" loading="lazy">
                     <div class="marquee-card-badge">
                         <svg class="icon" viewBox="0 0 576 512" width="1.125em" height="1em" aria-hidden="true"><use href="#i-trophy"></use></svg> <span data-i18n="ach_tgb_badge">ULUSLARARASI BİRİNCİLİK</span>
@@ -252,7 +252,7 @@
                 </a>
 
                 <!-- Card 2 Duplicate -->
-                <a href="/about/#basarilarimiz" class="marquee-card">
+                <a href="/about/#basarilarimiz" class="marquee-card" aria-hidden="true" tabindex="-1">
                     <div class="marquee-card-icon-wrapper">
                         <svg class="icon" viewBox="0 0 384 512" width="0.75em" height="1em" aria-hidden="true" style="font-size: 3rem; color: var(--accent);"><use href="#i-award"></use></svg>
                     </div>
@@ -265,7 +265,7 @@
                 </a>
 
                 <!-- Card 3 Duplicate -->
-                <a href="/about/#basarilarimiz" class="marquee-card">
+                <a href="/about/#basarilarimiz" class="marquee-card" aria-hidden="true" tabindex="-1">
                     <div class="marquee-card-icon-wrapper">
                         <svg class="icon" viewBox="0 0 512 512" width="1em" height="1em" aria-hidden="true" style="font-size: 3rem; color: var(--accent);"><use href="#i-rocket"></use></svg>
                     </div>
@@ -278,7 +278,7 @@
                 </a>
 
                 <!-- Card 4 Duplicate -->
-                <a href="/about/#basarilarimiz" class="marquee-card">
+                <a href="/about/#basarilarimiz" class="marquee-card" aria-hidden="true" tabindex="-1">
                     <div class="marquee-card-icon-wrapper">
                         <svg class="icon" viewBox="0 0 640 512" width="1.25em" height="1em" aria-hidden="true" style="font-size: 3rem; color: var(--accent);"><use href="#i-handshake-angle"></use></svg>
                     </div>
@@ -308,22 +308,22 @@
                         <img src="asset/fic_v4.webp" width="1200" height="800" alt="FiCo Drone Platform" class="fico-hub-image">
                         
                         <!-- Hotspots -->
-                        <div class="hotspot active" id="hs-sensor" style="top: 65%; left: 35%;" onclick="activateHotspot('sensor')">
-                            <span class="hotspot-pulse"></span>
+                        <button type="button" class="hotspot active" id="hs-sensor" style="top: 65%; left: 35%;" onclick="activateHotspot('sensor')" aria-controls="spec-sensor" aria-pressed="true" aria-labelledby="spec-sensor-title">
+                            <span class="hotspot-pulse" aria-hidden="true"></span>
                             <span class="hotspot-number">1</span>
-                        </div>
-                        <div class="hotspot" id="hs-frame" style="top: 40%; left: 80%;" onclick="activateHotspot('frame')">
-                            <span class="hotspot-pulse"></span>
+                        </button>
+                        <button type="button" class="hotspot" id="hs-frame" style="top: 40%; left: 80%;" onclick="activateHotspot('frame')" aria-controls="spec-frame" aria-pressed="false" aria-labelledby="spec-frame-title">
+                            <span class="hotspot-pulse" aria-hidden="true"></span>
                             <span class="hotspot-number">2</span>
-                        </div>
-                        <div class="hotspot" id="hs-ai" style="top: 30%; left: 50%;" onclick="activateHotspot('ai')">
-                            <span class="hotspot-pulse"></span>
+                        </button>
+                        <button type="button" class="hotspot" id="hs-ai" style="top: 30%; left: 50%;" onclick="activateHotspot('ai')" aria-controls="spec-ai" aria-pressed="false" aria-labelledby="spec-ai-title">
+                            <span class="hotspot-pulse" aria-hidden="true"></span>
                             <span class="hotspot-number">3</span>
-                        </div>
-                        <div class="hotspot" id="hs-fc" style="top: 55%; left: 62%;" onclick="activateHotspot('fc')">
-                            <span class="hotspot-pulse"></span>
+                        </button>
+                        <button type="button" class="hotspot" id="hs-fc" style="top: 55%; left: 62%;" onclick="activateHotspot('fc')" aria-controls="spec-fc" aria-pressed="false" aria-labelledby="spec-fc-title">
+                            <span class="hotspot-pulse" aria-hidden="true"></span>
                             <span class="hotspot-number">4</span>
-                        </div>
+                        </button>
                     </div>
                     
                     <!-- Premium Rainbow Glow Pre-Order Button -->
@@ -340,7 +340,7 @@
                         <!-- Sensör Füzyonu Detay -->
                         <div class="fico-spec-content active" id="spec-sensor">
                             <svg class="icon spec-icon" viewBox="0 0 576 512" width="1.125em" height="1em" aria-hidden="true"><use href="#i-eye"></use></svg>
-                            <h3 data-i18n="fico_hs_1_title">Sensör Füzyonu</h3>
+                            <h3 id="spec-sensor-title" data-i18n="fico_hs_1_title">Sensör Füzyonu</h3>
                             <p data-i18n="fico_hs_1_desc" class="lead text-muted">Yerleşik ultrasonik, kızılötesi ve optik akış sensörleri ile kapalı alanlarda ve GPS olmayan laboratuvarlarda milimetrik uçuş sabitleme sağlar.</p>
                             <div class="spec-metrics">
                                 <div class="metric-row">
@@ -357,7 +357,7 @@
                         <!-- Karbon Fiber Gövde Detay -->
                         <div class="fico-spec-content" id="spec-frame">
                             <svg class="icon spec-icon" viewBox="0 0 512 512" width="1em" height="1em" aria-hidden="true"><use href="#i-shield-halved"></use></svg>
-                            <h3 data-i18n="fico_hs_2_title">Karbon-Fiber Gövde</h3>
+                            <h3 id="spec-frame-title" data-i18n="fico_hs_2_title">Karbon-Fiber Gövde</h3>
                             <p data-i18n="fico_hs_2_desc" class="lead text-muted">Çarpmalara karşı %100 dayanıklı, ultra hafif ve modüler karbon-fiber kafes gövdesi ile sınıf ortamında tamamen güvenli eğitim uçuşları sunar.</p>
                             <div class="spec-metrics">
                                 <div class="metric-row">
@@ -374,7 +374,7 @@
                         <!-- Yapay Zeka İşlemci Detay -->
                         <div class="fico-spec-content" id="spec-ai">
                             <svg class="icon spec-icon" viewBox="0 0 512 512" width="1em" height="1em" aria-hidden="true"><use href="#i-brain"></use></svg>
-                            <h3 data-i18n="fico_hs_3_title">Yapay Zeka İşlemci</h3>
+                            <h3 id="spec-ai-title" data-i18n="fico_hs_3_title">Yapay Zeka İşlemci</h3>
                             <p data-i18n="fico_hs_3_desc" class="lead text-muted">Üzerindeki yardımcı işlemci kartı sayesinde Python tabanlı görüntü işleme, gerçek zamanlı nesne tespiti ve makine öğrenimi modellerini havada çalıştırır.</p>
                             <div class="spec-metrics">
                                 <div class="metric-row">
@@ -391,7 +391,7 @@
                         <!-- Gelişmiş Otonom Kart Detay -->
                         <div class="fico-spec-content" id="spec-fc">
                             <svg class="icon spec-icon" viewBox="0 0 512 512" width="1em" height="1em" aria-hidden="true"><use href="#i-microchip"></use></svg>
-                            <h3 data-i18n="fico_hs_4_title">Gelişmiş Otonom Kart</h3>
+                            <h3 id="spec-fc-title" data-i18n="fico_hs_4_title">Gelişmiş Otonom Kart</h3>
                             <p data-i18n="fico_hs_4_desc" class="lead text-muted">Özgün mühendislikle geliştirilen stabilite algoritmaları ve çift işlemcili uçuş kontrolörü sayesinde üstün havada asılı kalma (hover) kararlılığı sunar.</p>
                             <div class="spec-metrics">
                                 <div class="metric-row">
@@ -595,7 +595,7 @@
         })();
     </script>
 
-    <script src="script.js?v=1.4"></script>
+    <script src="script.js?v=2.1"></script>
 </body>
 </html>
 <!-- cache-buster-01 -->

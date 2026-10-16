@@ -48,7 +48,7 @@
     <link rel="icon" type="image/png" href="/asset/firnas_favicon.png?v=4">
     <link rel="shortcut icon" href="/favicon.ico?v=4">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles.css?v=1.4">
+    <link rel="stylesheet" href="/styles.css?v=2.1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         body {
@@ -398,12 +398,13 @@
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
             min-width: 110px;
         }
-        .profile-lang-selector .lang-dropdown-menu li {
+        .profile-lang-selector .lang-dropdown-menu a {
             color: #ffffff;
             padding: 8px 12px;
             font-size: 0.85rem;
         }
-        .profile-lang-selector .lang-dropdown-menu li:hover {
+        .profile-lang-selector .lang-dropdown-menu a:hover,
+        .profile-lang-selector .lang-dropdown-menu a:focus-visible {
             background: rgba(0, 184, 212, 0.1);
             color: var(--accent);
         }
@@ -424,24 +425,24 @@
     <!-- Sleek Floating Language Selector at Viewport Level -->
     <div class="profile-lang-selector">
         <div class="lang-dropdown">
-            <button class="lang-dropdown-btn" id="lang-btn">
-                <img src="https://flagcdn.com/w20/tr.png" alt="TR" class="lang-flag" id="current-lang-flag">
+            <button class="lang-dropdown-btn" id="lang-btn" aria-expanded="false" aria-controls="lang-menu">
+                <img src="https://flagcdn.com/w20/tr.png" alt="" class="lang-flag" id="current-lang-flag">
                 <span id="current-lang-text">TR</span>
                 <i class="fas fa-chevron-down lang-arrow"></i>
             </button>
             <ul class="lang-dropdown-menu" id="lang-menu">
-                <li onclick="changeLanguage('tr')">
-                    <img src="https://flagcdn.com/w20/tr.png" alt="TR" class="lang-flag">
+                <li><a href="?lang=tr" hreflang="tr" lang="tr">
+                    <img src="https://flagcdn.com/w20/tr.png" alt="" class="lang-flag">
                     <span>TR</span>
-                </li>
-                <li onclick="changeLanguage('en')">
-                    <img src="https://flagcdn.com/w20/gb.png" alt="EN" class="lang-flag">
+                </a></li>
+                <li><a href="?lang=en" hreflang="en" lang="en">
+                    <img src="https://flagcdn.com/w20/gb.png" alt="" class="lang-flag">
                     <span>EN</span>
-                </li>
-                <li onclick="changeLanguage('ar')">
-                    <img src="https://flagcdn.com/w20/sy.png" alt="AR" class="lang-flag">
+                </a></li>
+                <li><a href="?lang=ar" hreflang="ar" lang="ar">
+                    <img src="https://flagcdn.com/w20/sy.png" alt="" class="lang-flag">
                     <span>AR</span>
-                </li>
+                </a></li>
             </ul>
         </div>
     </div>
@@ -509,6 +510,6 @@
             </div>
         </div>
     </div>
-    <script src="/script.js?v=1.4"></script>
+    <script src="/script.js?v=2.1"></script>
 </body>
 </html>

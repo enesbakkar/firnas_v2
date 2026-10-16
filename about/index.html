@@ -33,12 +33,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles.css?v=1.4">
+    <link rel="stylesheet" href="/styles.css?v=2.1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         /* Fix the social media icons clipping/cropping bug on hover */
-        .clickable-member:hover .member-socials, 
-        .team-member:hover .member-socials {
+        .clickable-member:hover .member-socials,
+        .clickable-member:focus-within .member-socials,
+        .team-member:hover .member-socials,
+        .team-member:focus-within .member-socials {
             max-height: 70px !important;
             overflow: visible !important;
         }
@@ -52,7 +54,7 @@
                 <img src="/asset/firnas_logo.webp" alt="Firnas Logo" style="height: 58px; margin-right: 12px;">
                 Firnas Technologies
             </a>
-            <ul class="nav-links">
+            <ul class="nav-links" id="site-nav">
                 <li><a href="/" data-i18n="nav_home">Ana Sayfa</a></li>
                 <li><a href="/about/" class="active" data-i18n="nav_about">Hakkımızda</a></li>
                 <li><a href="/products/" data-i18n="nav_projects">Ürünlerimiz</a></li>
@@ -60,29 +62,29 @@
                 <li><a href="/contact/" data-i18n="nav_contact">İletişim</a></li>
                 <li>
                     <div class="lang-dropdown">
-                        <button class="lang-dropdown-btn" id="lang-btn">
-                            <img src="https://flagcdn.com/w20/tr.png" alt="TR" class="lang-flag" id="current-lang-flag">
+                        <button class="lang-dropdown-btn" id="lang-btn" aria-expanded="false" aria-controls="lang-menu">
+                            <img src="https://flagcdn.com/w20/tr.png" alt="" class="lang-flag" id="current-lang-flag">
                             <span id="current-lang-text">TR</span>
                             <i class="fas fa-chevron-down lang-arrow"></i>
                         </button>
                         <ul class="lang-dropdown-menu" id="lang-menu">
-                            <li onclick="changeLanguage('tr')">
-                                <img src="https://flagcdn.com/w20/tr.png" alt="TR" class="lang-flag">
+                            <li><a href="?lang=tr" hreflang="tr" lang="tr">
+                                <img src="https://flagcdn.com/w20/tr.png" alt="" class="lang-flag">
                                 <span>TR</span>
-                            </li>
-                            <li onclick="changeLanguage('en')">
-                                <img src="https://flagcdn.com/w20/gb.png" alt="EN" class="lang-flag">
+                            </a></li>
+                            <li><a href="?lang=en" hreflang="en" lang="en">
+                                <img src="https://flagcdn.com/w20/gb.png" alt="" class="lang-flag">
                                 <span>EN</span>
-                            </li>
-                            <li onclick="changeLanguage('ar')">
-                                <img src="https://flagcdn.com/w20/sy.png" alt="AR" class="lang-flag">
+                            </a></li>
+                            <li><a href="?lang=ar" hreflang="ar" lang="ar">
+                                <img src="https://flagcdn.com/w20/sy.png" alt="" class="lang-flag">
                                 <span>AR</span>
-                            </li>
+                            </a></li>
                         </ul>
                     </div>
                 </li>
             </ul>
-            <button class="nav-toggle" aria-label="Toggle navigation">
+            <button class="nav-toggle" aria-label="Menü" aria-expanded="false" aria-controls="site-nav">
                 <span class="hamburger"></span>
             </button>
         </div>
@@ -137,34 +139,34 @@
             </div>
             <div class="team-grid">
                 <!-- Team 1 -->
-                <div class="team-member clickable-member" onclick="if(!event.target.closest('.social-icon-link')) { window.open('/enes-bakkar/', '_blank'); }" style="cursor: pointer;">
+                <div class="team-member clickable-member" style="cursor: pointer;">
                     <div class="member-avatar">
                         <img src="/asset/enes_bakkar.webp" width="400" height="400" alt="Enes Bakkar" loading="lazy">
                         <div class="member-overlay">
                             <span class="overlay-text" data-i18n="team_overlay_details"><i class="fas fa-id-card"></i> Detaylar</span>
                         </div>
                     </div>
-                    <h3 data-i18n="team_1_name">Enes Bakkar</h3>
+                    <h3><a class="member-link" href="/enes-bakkar/" data-i18n="team_1_name">Enes Bakkar</a></h3>
                     <p class="text-muted" data-i18n="team_1_role" style="font-weight: 500;">Kurucu</p>
                     <div class="member-socials">
-                        <a href="https://www.linkedin.com/in/ens-bkkr/" target="_blank" class="social-icon-link" aria-label="LinkedIn" onclick="event.stopPropagation();"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://www.instagram.com/ens_bkkr/" target="_blank" class="social-icon-link" aria-label="Instagram" onclick="event.stopPropagation();"><i class="fab fa-instagram"></i></a>
-                        <a href="https://x.com/ens_bkkr" target="_blank" class="social-icon-link" aria-label="X" onclick="event.stopPropagation();"><i class="fab fa-x-twitter"></i></a>
+                        <a href="https://www.linkedin.com/in/ens-bkkr/" target="_blank" class="social-icon-link" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://www.instagram.com/ens_bkkr/" target="_blank" class="social-icon-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://x.com/ens_bkkr" target="_blank" class="social-icon-link" aria-label="X"><i class="fab fa-x-twitter"></i></a>
                     </div>
                     <span class="click-detail-hint" data-i18n="team_click_hint">Detaylar için tıklayınız</span>
                 </div>
                 <!-- Team 2 -->
-                <div class="team-member clickable-member" onclick="if(!event.target.closest('.social-icon-link')) { window.open('/mahmud-bayerli/', '_blank'); }" style="cursor: pointer;">
+                <div class="team-member clickable-member" style="cursor: pointer;">
                     <div class="member-avatar">
                         <img src="/asset/bayerli_foto.webp" width="400" height="400" alt="Mahmud Bayerli" loading="lazy">
                         <div class="member-overlay">
                             <span class="overlay-text" data-i18n="team_overlay_details"><i class="fas fa-id-card"></i> Detaylar</span>
                         </div>
                     </div>
-                    <h3 data-i18n="team_2_name">Mahmud Bayerli</h3>
+                    <h3><a class="member-link" href="/mahmud-bayerli/" data-i18n="team_2_name">Mahmud Bayerli</a></h3>
                     <p class="text-muted" data-i18n="team_2_role" style="font-weight: 500;">Elektronik Birim Sorumlusu</p>
                     <div class="member-socials">
-                        <a href="https://www.linkedin.com/in/mahmut-bayerli/" target="_blank" class="social-icon-link" aria-label="LinkedIn" onclick="event.stopPropagation();"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://www.linkedin.com/in/mahmut-bayerli/" target="_blank" class="social-icon-link" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
                     </div>
                     <span class="click-detail-hint" data-i18n="team_click_hint">Detaylar için tıklayınız</span>
                 </div>
@@ -343,7 +345,7 @@
             </div>
         </div>
     </footer>
-    <script src="/script.js?v=1.4"></script>
+    <script src="/script.js?v=2.1"></script>
 </body>
 
 </html>

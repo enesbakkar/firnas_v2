@@ -907,16 +907,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (currentLangText) {
         currentLangText.textContent = currentLang.toUpperCase();
     }
+    // The flag is decorative; the button's text and label name the language
     if (currentLangFlag) {
         if (currentLang === 'tr') {
             currentLangFlag.src = 'https://flagcdn.com/w20/tr.png';
-            currentLangFlag.alt = 'TR';
         } else if (currentLang === 'en') {
             currentLangFlag.src = 'https://flagcdn.com/w20/gb.png';
-            currentLangFlag.alt = 'EN';
         } else if (currentLang === 'ar') {
             currentLangFlag.src = 'https://flagcdn.com/w20/sy.png';
-            currentLangFlag.alt = 'AR';
         }
     }
 
@@ -924,14 +922,28 @@ document.addEventListener('DOMContentLoaded', () => {
     const langBtn = document.getElementById('lang-btn');
     const langDropdown = document.querySelector('.lang-dropdown');
     if (langBtn && langDropdown) {
+        const langLabels = { "tr": "Dil seçimi", "en": "Choose language", "ar": "اختيار اللغة" };
+        langBtn.setAttribute('aria-label', `${langLabels[currentLang] || langLabels.tr}: ${currentLang.toUpperCase()}`);
+
+        const setLangMenu = (open) => {
+            langDropdown.classList.toggle('active', open);
+            langBtn.setAttribute('aria-expanded', String(open));
+        };
         langBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            langDropdown.classList.toggle('active');
+            setLangMenu(!langDropdown.classList.contains('active'));
         });
-        
-        // Close language dropdown when clicking outside
-        document.addEventListener('click', () => {
-            langDropdown.classList.remove('active');
+
+        // Close when clicking outside, tabbing out of the menu or pressing Escape
+        document.addEventListener('click', () => setLangMenu(false));
+        langDropdown.addEventListener('focusout', (e) => {
+            if (!langDropdown.contains(e.relatedTarget)) setLangMenu(false);
+        });
+        langDropdown.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && langDropdown.classList.contains('active')) {
+                setLangMenu(false);
+                langBtn.focus();
+            }
         });
     }
 
@@ -988,27 +1000,62 @@ document.addEventListener('DOMContentLoaded', () => {
     const navToggle = document.querySelector('.nav-toggle');
     const navLinks = document.querySelector('.nav-links');
     if (navToggle && navLinks) {
+        const menuLabels = { "tr": "Menü", "en": "Menu", "ar": "القائمة" };
+        navToggle.setAttribute('aria-label', menuLabels[currentLang] || menuLabels.tr);
+
+        const setMenu = (open) => {
+            navToggle.classList.toggle('active', open);
+            navLinks.classList.toggle('active', open);
+            navToggle.setAttribute('aria-expanded', String(open));
+        };
         navToggle.addEventListener('click', () => {
-            navToggle.classList.toggle('active');
-            navLinks.classList.toggle('active');
+            const open = !navLinks.classList.contains('active');
+            setMenu(open);
+            // The button comes after the links in the page, so move focus into
+            // the menu; otherwise Tab would skip past it
+            if (open) navLinks.querySelector('a').focus();
         });
-        
+
+        // Close the menu once keyboard focus leaves both the menu and its button
+        const closeIfFocusLeft = (e) => {
+            if (navLinks.classList.contains('active') && e.relatedTarget &&
+                !navLinks.contains(e.relatedTarget) && e.relatedTarget !== navToggle) {
+                setMenu(false);
+            }
+        };
+        navLinks.addEventListener('focusout', closeIfFocusLeft);
+        navToggle.addEventListener('focusout', closeIfFocusLeft);
+
         // Close menu when clicking outside
         document.addEventListener('click', (e) => {
             if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) {
-                navToggle.classList.remove('active');
-                navLinks.classList.remove('active');
+                setMenu(false);
             }
         });
-        
+
         // Close menu when clicking a link
         navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navToggle.classList.remove('active');
-                navLinks.classList.remove('active');
-            });
+            link.addEventListener('click', () => setMenu(false));
+        });
+
+        // Escape closes the open menu and returns focus to the button
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+                setMenu(false);
+                navToggle.focus();
+            }
         });
     }
+
+    // Map cards on the contact page are role="button": Enter and Space work too
+    document.querySelectorAll('.location-map-card').forEach(card => {
+        card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleMapCard(card, card.dataset.url);
+            }
+        });
+    });
 
     // Typewriter effect for Hero section
     const typewriterEl = document.getElementById('hero-typewriter');
@@ -1242,6 +1289,7 @@ function toggleMapCard(card, url) {
     document.querySelectorAll('.location-map-card').forEach(c => {
         if (c !== card) {
             c.classList.remove('expanded');
+            c.setAttribute('aria-expanded', 'false');
             const hint = c.querySelector('.map-click-hint');
             if (hint) {
                 const currentLang = localStorage.getItem('site_lang') || 'tr';
@@ -1258,6 +1306,7 @@ function toggleMapCard(card, url) {
     
     // Expand selected card
     card.classList.add('expanded');
+    card.setAttribute('aria-expanded', 'true');
     const hint = card.querySelector('.map-click-hint');
     if (hint) {
         const currentLang = localStorage.getItem('site_lang') || 'tr';
@@ -1275,13 +1324,17 @@ function toggleMapCard(card, url) {
 function activateHotspot(specId) {
     document.querySelectorAll('.hotspot').forEach(hs => {
         hs.classList.remove('active');
+        hs.setAttribute('aria-pressed', 'false');
     });
     document.querySelectorAll('.fico-spec-content').forEach(content => {
         content.classList.remove('active');
     });
-    
+
     const activeHs = document.getElementById('hs-' + specId);
-    if (activeHs) activeHs.classList.add('active');
+    if (activeHs) {
+        activeHs.classList.add('active');
+        activeHs.setAttribute('aria-pressed', 'true');
+    }
     
     const activeSpec = document.getElementById('spec-' + specId);
     if (activeSpec) activeSpec.classList.add('active');

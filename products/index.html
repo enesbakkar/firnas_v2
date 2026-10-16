@@ -30,7 +30,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles.css?v=1.4">
+    <link rel="stylesheet" href="/styles.css?v=2.1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
@@ -40,7 +40,7 @@
                 <img src="/asset/firnas_logo.webp" alt="Firnas Logo" style="height: 58px; margin-right: 12px;">
                 Firnas Technologies
             </a>
-            <ul class="nav-links">
+            <ul class="nav-links" id="site-nav">
                 <li><a href="/" data-i18n="nav_home">Ana Sayfa</a></li>
                 <li><a href="/about/" data-i18n="nav_about">Hakkımızda</a></li>
                 <li><a href="/products/" class="active" data-i18n="nav_projects">Ürünlerimiz</a></li>
@@ -48,29 +48,29 @@
                 <li><a href="/contact/" data-i18n="nav_contact">İletişim</a></li>
                 <li>
                     <div class="lang-dropdown">
-                        <button class="lang-dropdown-btn" id="lang-btn">
-                            <img src="https://flagcdn.com/w20/tr.png" alt="TR" class="lang-flag" id="current-lang-flag">
+                        <button class="lang-dropdown-btn" id="lang-btn" aria-expanded="false" aria-controls="lang-menu">
+                            <img src="https://flagcdn.com/w20/tr.png" alt="" class="lang-flag" id="current-lang-flag">
                             <span id="current-lang-text">TR</span>
                             <i class="fas fa-chevron-down lang-arrow"></i>
                         </button>
                         <ul class="lang-dropdown-menu" id="lang-menu">
-                            <li onclick="changeLanguage('tr')">
-                                <img src="https://flagcdn.com/w20/tr.png" alt="TR" class="lang-flag">
+                            <li><a href="?lang=tr" hreflang="tr" lang="tr">
+                                <img src="https://flagcdn.com/w20/tr.png" alt="" class="lang-flag">
                                 <span>TR</span>
-                            </li>
-                            <li onclick="changeLanguage('en')">
-                                <img src="https://flagcdn.com/w20/gb.png" alt="EN" class="lang-flag">
+                            </a></li>
+                            <li><a href="?lang=en" hreflang="en" lang="en">
+                                <img src="https://flagcdn.com/w20/gb.png" alt="" class="lang-flag">
                                 <span>EN</span>
-                            </li>
-                            <li onclick="changeLanguage('ar')">
-                                <img src="https://flagcdn.com/w20/sy.png" alt="AR" class="lang-flag">
+                            </a></li>
+                            <li><a href="?lang=ar" hreflang="ar" lang="ar">
+                                <img src="https://flagcdn.com/w20/sy.png" alt="" class="lang-flag">
                                 <span>AR</span>
-                            </li>
+                            </a></li>
                         </ul>
                     </div>
                 </li>
             </ul>
-            <button class="nav-toggle" aria-label="Toggle navigation">
+            <button class="nav-toggle" aria-label="Menü" aria-expanded="false" aria-controls="site-nav">
                 <span class="hamburger"></span>
             </button>
         </div>
@@ -168,6 +168,6 @@
             </div>
         </div>
     </footer>
-    <script src="/script.js?v=1.4"></script>
+    <script src="/script.js?v=2.1"></script>
 </body>
 </html>

@@ -3,6 +3,8 @@
   --primary-dark: #051421;
   --accent: #00b8d4;
   --accent-glow: rgba(0, 184, 212, 0.4);
+  --accent-text: #007a85; /* accent for text on light backgrounds (5:1 on white) */
+  --focus-ring: #00838f;  /* at least 4:1 on both white and the navy sections */
   --bg-white: #ffffff;
   --bg-light: #f0f7fb;
   --text-main: #1a202c;
@@ -121,7 +123,7 @@ h1, h2, h3, h4, h5, h6 {
   transition: var(--transition);
 }
 .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
-.nav-links a:hover, .nav-links a.active { color: var(--accent); }
+.nav-links a:hover, .nav-links a.active { color: var(--accent-text); } /* dark navbars use --accent below */
 
 .lang-selector select {
   padding: 0.5rem 1rem;
@@ -205,7 +207,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 .btn-primary {
   background-color: var(--accent);
-  color: #fff;
+  color: var(--primary-dark); /* white on the accent is only 2.4:1 */
   box-shadow: var(--shadow-neon);
 }
 .btn-primary:hover {
@@ -935,7 +937,8 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: var(--shadow-glass);
   transition: var(--transition);
 }
-.team-member:hover {
+.team-member:hover,
+.team-member:focus-within {
   transform: translateY(-15px);
   border-color: var(--accent);
   box-shadow: var(--shadow-neon);
@@ -1060,7 +1063,7 @@ footer h4 {
 .footer-links a:hover { color: var(--accent); }
 .footer-bottom {
   text-align: center;
-  color: #64748b;
+  color: #94a3b8;
   padding-top: 2rem;
   border-top: 1px solid rgba(255,255,255,0.1);
 }
@@ -1112,7 +1115,6 @@ footer h4 {
   cursor: pointer;
   padding: 10px;
   z-index: 1001;
-  outline: none;
 }
 .nav-toggle .hamburger {
   display: block;
@@ -1158,6 +1160,22 @@ footer h4 {
 
 /* Responsive Design */
 img { max-width: 100%; height: auto; display: block; }
+
+/* Keyboard focus ring. :focus-visible leaves mouse clicks on buttons and
+   links alone; form fields keep their own focus border and glow. */
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+/* Set the ring colour and offset up front, so elements with
+   `transition: all` don't fade the ring in from their text colour */
+:where(*) {
+  outline-color: var(--focus-ring);
+  outline-offset: 3px;
+}
+.form-control:focus-visible {
+  outline: none;
+}
 
 /* Inline SVG icons. The home page uses these instead of the Font Awesome
    font; width/height attributes keep each icon's proportions at 1em tall. */
@@ -1210,6 +1228,9 @@ html, body {
 @media (max-width: 768px) {
   .nav-toggle {
     display: block; /* Show hamburger button on mobile */
+    min-width: 44px; /* comfortable touch target */
+    min-height: 44px;
+    padding: 20px 10px;
   }
   .nav-links {
     position: fixed;
@@ -1228,7 +1249,7 @@ html, body {
     opacity: 0;
     visibility: hidden;
     transform: translateY(-20px);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.3s;
     box-shadow: 0 15px 30px rgba(0,0,0,0.1);
   }
   .navbar-dark .nav-links {
@@ -1238,6 +1259,7 @@ html, body {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
+    transition-delay: 0s;
   }
   .nav-container {
     flex-direction: row !important; /* Keep logo and hamburger button side-by-side! */
@@ -1517,7 +1539,6 @@ html, body {
   align-items: center;
   gap: 8px;
   transition: var(--transition);
-  outline: none;
 }
 .navbar:not(.navbar-dark) .lang-dropdown-btn {
   background: rgba(15, 46, 74, 0.05);
@@ -1560,7 +1581,9 @@ html, body {
   opacity: 0;
   visibility: hidden;
   transform: translateY(-10px);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  /* visibility flips at once when opening (so the links can take focus right
+     away) and only after the fade when closing */
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.3s;
   z-index: 1001;
 }
 .navbar-dark .lang-dropdown-menu {
@@ -1572,10 +1595,12 @@ html, body {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+  transition-delay: 0s;
 }
-.lang-dropdown-menu li {
+.lang-dropdown-menu a {
   padding: 10px 16px;
   display: flex;
+  text-decoration: none;
   align-items: center;
   gap: 10px;
   color: var(--primary);
@@ -1585,14 +1610,16 @@ html, body {
   cursor: pointer;
   transition: var(--transition);
 }
-.navbar-dark .lang-dropdown-menu li {
+.navbar-dark .lang-dropdown-menu a {
   color: rgba(255, 255, 255, 0.85);
 }
-.lang-dropdown-menu li:hover {
+.lang-dropdown-menu a:hover,
+.lang-dropdown-menu a:focus-visible {
   background: rgba(15, 46, 74, 0.05);
-  color: var(--accent);
+  color: var(--accent-text);
 }
-.navbar-dark .lang-dropdown-menu li:hover {
+.navbar-dark .lang-dropdown-menu a:hover,
+.navbar-dark .lang-dropdown-menu a:focus-visible {
   background: rgba(255, 255, 255, 0.05);
   color: var(--accent);
 }
@@ -1793,11 +1820,14 @@ html, body {
   height: 34px;
   border-radius: 50%;
   background: var(--accent);
-  color: #fff;
+  color: var(--primary-dark);
   display: flex;
   justify-content: center;
   align-items: center;
   cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  line-height: 1;
   font-size: 0.875rem;
   font-weight: 800;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1834,7 +1864,7 @@ html, body {
 }
 .hotspot.active {
   background: #ffffff;
-  color: var(--accent);
+  color: var(--accent-text);
   transform: scale(1.2);
   box-shadow: 0 0 25px rgba(255, 255, 255, 0.8);
 }
@@ -2521,7 +2551,8 @@ html, body {
   transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.clickable-member:hover {
+.clickable-member:hover,
+.clickable-member:focus-within {
   transform: translateY(-15px) scale(1.02) !important;
   background: linear-gradient(135deg, rgba(5, 20, 33, 0.85) 0%, rgba(15, 46, 74, 0.6) 100%) !important;
   backdrop-filter: blur(24px) saturate(180%) !important;
@@ -2531,18 +2562,21 @@ html, body {
   color: #ffffff !important;
 }
 
-.clickable-member:hover h3 {
+.clickable-member:hover h3,
+.clickable-member:focus-within h3 {
   color: #ffffff !important;
   background: linear-gradient(90deg, #ffffff 0%, var(--accent) 100%) !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
 }
 
-.clickable-member:hover p.text-muted {
+.clickable-member:hover p.text-muted,
+.clickable-member:focus-within p.text-muted {
   color: #cbd5e1 !important;
 }
 
-.clickable-member:hover .member-avatar {
+.clickable-member:hover .member-avatar,
+.clickable-member:focus-within .member-avatar {
   border-color: var(--accent);
   box-shadow: 0 0 25px var(--accent-glow);
 }
@@ -2576,12 +2610,42 @@ html, body {
   text-shadow: 0 0 12px rgba(0, 229, 255, 0.6);
 }
 
-.clickable-member:hover .member-overlay {
+.clickable-member:hover .member-overlay,
+.clickable-member:focus-within .member-overlay {
   opacity: 1;
 }
 
-.clickable-member:hover .overlay-text {
+.clickable-member:hover .overlay-text,
+.clickable-member:focus-within .overlay-text {
   transform: translateY(0);
+}
+
+/* Team card link: the name link stretches over the whole card so the card
+   is a real, keyboard-reachable link; the social links sit above it. */
+.member-link {
+  color: inherit;
+  text-decoration: none;
+}
+.member-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 3;
+}
+@supports selector(:has(*)) {
+  /* Ring the whole card instead of just the name */
+  .member-link:focus-visible {
+    outline: none;
+  }
+  .clickable-member:has(.member-link:focus-visible) {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 4px;
+  }
+}
+.clickable-member .member-socials {
+  position: relative;
+  z-index: 4;
 }
 
 /* Social Icon Badges for Team Card (Expands on Hover) */
@@ -2598,7 +2662,9 @@ html, body {
 }
 
 .clickable-member:hover .member-socials,
-.team-member:hover .member-socials {
+.clickable-member:focus-within .member-socials,
+.team-member:hover .member-socials,
+.team-member:focus-within .member-socials {
   margin-top: 1.25rem;
   max-height: 50px;
   opacity: 1;
@@ -2644,7 +2710,8 @@ html, body {
   text-transform: uppercase;
 }
 
-.clickable-member:hover .click-detail-hint {
+.clickable-member:hover .click-detail-hint,
+.clickable-member:focus-within .click-detail-hint {
   margin-top: 1.25rem;
   max-height: 30px;
   opacity: 0.9;
@@ -2977,13 +3044,13 @@ html, body {
   gap: 6px;
   font-size: 0.88rem;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-top: auto;
   transition: color 0.3s ease;
 }
 
 .marquee-card:hover .marquee-card-link {
-  color: #00838f;
+  color: #006b75;
 }
 
 .marquee-card-link i,
@@ -2998,4 +3065,13 @@ html, body {
 [dir="rtl"] .marquee-card:hover .marquee-card-link i,
 [dir="rtl"] .marquee-card:hover .marquee-card-link .icon {
   transform: translateX(-5px);
+}
+
+/* Links inside the drop-down menus must be focusable the moment the menu
+   opens. With `transition: all` they would animate the visibility they
+   inherit from the menu and stay hidden for a frame. */
+.nav-links a,
+.lang-dropdown-btn,
+.lang-dropdown-menu a {
+  transition-property: color, background-color, border-color, box-shadow, transform, opacity;
 }
