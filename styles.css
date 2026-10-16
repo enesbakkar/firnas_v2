@@ -419,7 +419,8 @@ h1, h2, h3, h4, h5, h6 {
   transition: var(--transition);
   pointer-events: none;
 }
-.service-card i {
+.service-card i,
+.service-card .icon {
   transition: var(--transition);
 }
 .service-card:hover {
@@ -432,7 +433,8 @@ h1, h2, h3, h4, h5, h6 {
 .service-card:hover::before {
   opacity: 1;
 }
-.service-card:hover i {
+.service-card:hover i,
+.service-card:hover .icon {
   transform: scale(1.15) rotate(5deg);
   filter: drop-shadow(0 0 8px var(--accent-glow));
 }
@@ -1085,7 +1087,7 @@ footer h4 {
 [dir="rtl"] .services-grid, [dir="rtl"] .focus-grid, [dir="rtl"] .contact-grid { direction: rtl; }
 [dir="rtl"] .footer-grid { direction: rtl; }
 [dir="rtl"] .project-showcase { direction: rtl; }
-[dir="rtl"] .feature-icon, [dir="rtl"] .service-card i { transform: scaleX(-1); }
+[dir="rtl"] .feature-icon, [dir="rtl"] .service-card i, [dir="rtl"] .service-card .icon { transform: scaleX(-1); }
 
 /* Logical margin updates for nested graphics and icons under RTL */
 [dir="rtl"] .logo-text img,
@@ -1094,6 +1096,8 @@ footer h4 {
   margin-left: 12px !important;
 }
 [dir="rtl"] i[style*="margin-right"],
+[dir="rtl"] .icon[style*="margin-right"],
+[dir="rtl"] .btn .icon,
 [dir="rtl"] .btn i,
 [dir="rtl"] .btn-close i {
   margin-right: 0 !important;
@@ -1154,6 +1158,21 @@ footer h4 {
 
 /* Responsive Design */
 img { max-width: 100%; height: auto; display: block; }
+
+/* Inline SVG icons. The home page uses these instead of the Font Awesome
+   font; width/height attributes keep each icon's proportions at 1em tall. */
+.icon {
+  display: inline-block;
+  fill: currentColor;
+  vertical-align: -0.125em;
+  overflow: visible;
+}
+.icon-spin {
+  animation: icon-spin 1s linear infinite;
+}
+@keyframes icon-spin {
+  to { transform: rotate(360deg); }
+}
 
 /* Global viewport overflow safety for flawless mobile scrolling */
 html, body {
@@ -2924,13 +2943,15 @@ html, body {
   margin-bottom: 1.1rem;
 }
 
-.marquee-card-icon-wrapper i {
+.marquee-card-icon-wrapper i,
+.marquee-card-icon-wrapper .icon {
   color: var(--accent) !important;
   font-size: 3rem;
   transition: transform 0.4s ease;
 }
 
-.marquee-card:hover .marquee-card-icon-wrapper i {
+.marquee-card:hover .marquee-card-icon-wrapper i,
+.marquee-card:hover .marquee-card-icon-wrapper .icon {
   transform: scale(1.15);
 }
 
@@ -2965,13 +2986,16 @@ html, body {
   color: #00838f;
 }
 
-.marquee-card-link i {
+.marquee-card-link i,
+.marquee-card-link .icon {
   transition: transform 0.3s ease;
 }
 
-.marquee-card:hover .marquee-card-link i {
+.marquee-card:hover .marquee-card-link i,
+.marquee-card:hover .marquee-card-link .icon {
   transform: translateX(5px);
 }
-[dir="rtl"] .marquee-card:hover .marquee-card-link i {
+[dir="rtl"] .marquee-card:hover .marquee-card-link i,
+[dir="rtl"] .marquee-card:hover .marquee-card-link .icon {
   transform: translateX(-5px);
 }

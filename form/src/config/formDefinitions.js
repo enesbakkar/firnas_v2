@@ -13,7 +13,7 @@ export const BUILTIN_FORM_DEFINITIONS = {
         id: 'feam-2026',
         title: 'FEAM Networking 2026',
         category: 'Etkinlik & Buluşma',
-        banner: '/asset/feam_banner.png',
+        banner: '/asset/feam_banner.webp',
         meta: [
             { icon: 'fa-calendar-day', text: '1 Ağustos 2026, 15:00' },
             { icon: 'fa-location-dot', text: 'Atölye Üsküdar' },
