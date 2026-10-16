@@ -1002,6 +1002,31 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 0 15px var(--accent-glow);
 }
 
+/* KVKK consent checkbox under the site forms */
+.form-consent label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.form-consent input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin: 0.15rem 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.form-consent a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* Footer */
 footer {
   background: var(--primary-dark);
@@ -1036,6 +1061,18 @@ footer h4 {
   color: #64748b;
   padding-top: 2rem;
   border-top: 1px solid rgba(255,255,255,0.1);
+}
+.footer-legal {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+.footer-legal a {
+  color: #94a3b8;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.footer-legal a:hover {
+  color: var(--accent);
 }
 
 /* RTL Strict Layout */

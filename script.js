@@ -1,7 +1,3 @@
-// Form submission backend configuration
-// Set your Google Apps Script Web App URL here, or leave as-is to use Web3Forms fallback
-window.GOOGLE_SCRIPT_URL = 'YOUR_GOOGLE_SCRIPT_URL';
-
 const translations = {
     "tr": {
         "nav_home": "Ana Sayfa",
@@ -233,7 +229,10 @@ const translations = {
         "partner_deneyap_title": "Deneyap Atölyeleri",
         "partner_tgb_title": "TGB (Girişimci Buluşması)",
         "profile_links": "Bağlantılar",
-        "contact_label_org": "Kurum Adı",
+        "contact_label_org": "Kurum Adı (isteğe bağlı)",
+        "form_kvkk_consent": "<a href=\"/gizlilik/\" target=\"_blank\" rel=\"noopener\">KVKK Aydınlatma Metni</a>'ni okudum; kişisel verilerimin talebimin yanıtlanması amacıyla işlenmesine ve yurt dışındaki hizmet sağlayıcılara (Google) aktarılmasına onay veriyorum.",
+        "footer_privacy": "Gizlilik ve KVKK",
+        "privacy_title": "Gizlilik ve KVKK Aydınlatma Metni",
         "projects_title": "Ürün Portföyü",
         "proj_2_title": "ÜSKA",
         "proj_3_title": "MUHAFIZ",
@@ -516,7 +515,10 @@ const translations = {
         "partner_deneyap_title": "Deneyap Technology Workshops",
         "partner_tgb_title": "TGB (Entrepreneurship Summit)",
         "profile_links": "Links",
-        "contact_label_org": "Organization Name",
+        "contact_label_org": "Organization Name (optional)",
+        "form_kvkk_consent": "I have read the <a href=\"/gizlilik/\" target=\"_blank\" rel=\"noopener\">Privacy Notice</a> and agree to my personal data being processed to answer my request and transferred to service providers abroad (Google).",
+        "footer_privacy": "Privacy & Data Protection",
+        "privacy_title": "Privacy Notice",
         "projects_title": "Product Portfolio",
         "proj_2_title": "ÜSKA",
         "proj_3_title": "MUHAFIZ",
@@ -799,7 +801,10 @@ const translations = {
         "partner_deneyap_title": "ورش عمل Deneyap للتكنولوجيا",
         "partner_tgb_title": "ملتقى ريادة الأعمال (TGB)",
         "profile_links": "الروابط",
-        "contact_label_org": "اسم المؤسسة",
+        "contact_label_org": "اسم المؤسسة (اختياري)",
+        "form_kvkk_consent": "لقد قرأت <a href=\"/gizlilik/\" target=\"_blank\" rel=\"noopener\">إشعار الخصوصية</a> وأوافق على معالجة بياناتي الشخصية للرد على طلبي ونقلها إلى مزودي خدمات خارج تركيا (Google).",
+        "footer_privacy": "الخصوصية وحماية البيانات",
+        "privacy_title": "إشعار الخصوصية",
         "projects_title": "محفظة المنتجات",
         "proj_2_title": "أوسكا (ÜSKA)",
         "proj_3_title": "محافظ (MUHAFIZ)",
@@ -1162,6 +1167,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 "desc": "محمود بايرلي - مدير وحدة الإلكترونيات، مصمم الأنظمة المدمجة ولوحات الدوائر المطبوعة (PCB) في Firnas Technologies. مطور لوحات التحكم في الطيران ودمج المستشعرات."
             }
         },
+        "gizlilik": {
+            "tr": {
+                "title": "Gizlilik ve KVKK Aydınlatma Metni | Firnas Technologies",
+                "desc": "Firnas Technologies web sitesindeki formlarla toplanan kişisel verilerin nasıl işlendiğine dair KVKK aydınlatma metni ve gizlilik politikası."
+            },
+            "en": {
+                "title": "Privacy Notice | Firnas Technologies",
+                "desc": "How Firnas Technologies processes the personal data collected through its website forms, under Turkey's data protection law (KVKK)."
+            },
+            "ar": {
+                "title": "إشعار الخصوصية | Firnas Technologies",
+                "desc": "كيف تعالج Firnas Technologies البيانات الشخصية التي يتم جمعها عبر نماذج الموقع وفقًا لقانون حماية البيانات التركي (KVKK)."
+            }
+        },
         "haydar-irmak": {
             "tr": {
                 "title": "Haydar Irmak | Firnas Technologies Mekanik Tasarım Lideri",
@@ -1332,6 +1351,91 @@ function typeTerminal() {
     }
 }
 
-// Global Form Configuration (Google Apps Script URL)
-window.GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwHnP2nz_kRMkqjlJprcWaAWFh7NwxFoJVYeChPULtQ4pxDia5z4NVl8dRN7iEXoGRZ/exec";
+// Site Forms (contact and store pre-order)
+// Both forms post to this Google Apps Script web app.
+const FORM_BACKEND_URL = "https://script.google.com/macros/s/AKfycbwHnP2nz_kRMkqjlJprcWaAWFh7NwxFoJVYeChPULtQ4pxDia5z4NVl8dRN7iEXoGRZ/exec";
+
+const formMessages = {
+    "tr": {
+        "required": "Lütfen bu alanı doldurun.",
+        "consent": "Devam etmek için lütfen bu kutuyu işaretleyin.",
+        "email": "Lütfen geçerli bir e-posta adresi giriniz.",
+        "sending": "Gönderiliyor...",
+        "offline": "İnternet bağlantısı yok. Lütfen ağınızı kontrol edip tekrar deneyin.",
+        "failed": "Mesajınız gönderilemedi. Lütfen biraz sonra tekrar deneyin ya da firnastechno@gmail.com adresine yazın."
+    },
+    "en": {
+        "required": "Please fill in this field.",
+        "consent": "Please tick this box to continue.",
+        "email": "Please enter a valid email address.",
+        "sending": "Sending...",
+        "offline": "No internet connection. Please check your network and try again.",
+        "failed": "Your message could not be sent. Please try again shortly or write to firnastechno@gmail.com."
+    },
+    "ar": {
+        "required": "يرجى ملء هذا الحقل.",
+        "consent": "يرجى تحديد هذا المربع للمتابعة.",
+        "email": "يرجى إدخال عنوان بريد إلكتروني صالح.",
+        "sending": "جاري الإرسال...",
+        "offline": "لا يوجد اتصال بالإنترنت. يرجى التحقق من الشبكة والمحاولة مرة أخرى.",
+        "failed": "تعذر إرسال رسالتك. يرجى المحاولة مرة أخرى بعد قليل أو مراسلتنا على firnastechno@gmail.com."
+    }
+};
+
+function getFormMessages() {
+    return formMessages[document.documentElement.lang] || formMessages.tr;
+}
+
+// Checks required fields (a blank or spaces-only answer counts as empty),
+// the email format and required checkboxes, with messages in the page
+// language. Shows the message on the first invalid field and returns false
+// if anything is wrong.
+function validateSiteForm(form) {
+    const messages = getFormMessages();
+    const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+    form.querySelectorAll('input, textarea, select').forEach(field => {
+        field.setCustomValidity('');
+        if (field.type === 'checkbox') {
+            if (field.required && !field.checked) field.setCustomValidity(messages.consent);
+            return;
+        }
+        if (field.type === 'hidden') return;
+        const value = field.value.trim();
+        if (field.required && value === '') {
+            field.setCustomValidity(messages.required);
+        } else if (field.type === 'email' && value !== '' && !emailPattern.test(value)) {
+            field.setCustomValidity(messages.email);
+        }
+    });
+
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return false;
+    }
+    return true;
+}
+
+// Posts the data to the Apps Script and resolves once it confirms the entry.
+// Our scripts reply either {success: true} or {result: "success"}; an error
+// reply, a non-JSON page (Apps Script errors come back as HTML) or a network
+// failure rejects, so the page can show its error message.
+async function sendSiteForm(formData) {
+    const response = await fetch(FORM_BACKEND_URL, { method: 'POST', body: formData });
+    if (!response.ok) {
+        throw new Error('Form backend returned HTTP ' + response.status);
+    }
+
+    let data;
+    try {
+        data = await response.json();
+    } catch (err) {
+        throw new Error('Form backend did not return JSON');
+    }
+
+    if (data.success === false || data.success === 'false' || data.result === 'error') {
+        throw new Error(data.error || 'Form backend reported an error');
+    }
+    return data;
+}
 

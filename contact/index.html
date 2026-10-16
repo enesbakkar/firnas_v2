@@ -32,7 +32,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles.css?v=1.2">
+    <link rel="stylesheet" href="/styles.css?v=1.3">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         /* Success/Error Modal Overlay - Z-index Fixed */
@@ -313,8 +313,8 @@
                         <input type="text" id="contact-name" name="name" class="form-control" required>
                     </div>
                     <div class="form-group">
-                        <label for="contact-org" data-i18n="contact_label_org">Kurum Adı</label>
-                        <input type="text" id="contact-org" name="organization" class="form-control" required>
+                        <label for="contact-org" data-i18n="contact_label_org">Kurum Adı (isteğe bağlı)</label>
+                        <input type="text" id="contact-org" name="organization" class="form-control">
                     </div>
                     <div class="form-group">
                         <label for="contact-email" data-i18n="contact_label_email">E-Posta</label>
@@ -332,6 +332,12 @@
                     <div class="form-group">
                         <label for="contact-message" data-i18n="contact_label_msg">Mesaj</label>
                         <textarea id="contact-message" name="message" class="form-control" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group form-consent">
+                        <label for="contact-kvkk">
+                            <input type="checkbox" id="contact-kvkk" name="kvkk_consent" required>
+                            <span data-i18n="form_kvkk_consent"><a href="/gizlilik/" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>'ni okudum; kişisel verilerimin talebimin yanıtlanması amacıyla işlenmesine ve yurt dışındaki hizmet sağlayıcılara (Google) aktarılmasına onay veriyorum.</span>
+                        </label>
                     </div>
                     <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;" data-i18n="contact_btn_send">Gönder</button>
                 </form>
@@ -393,10 +399,11 @@
             </div>
             <div class="footer-bottom">
                 <p data-i18n="footer_rights">&copy; 2026 Firnas Technologies. Tüm hakları saklıdır.</p>
+                <p class="footer-legal"><a href="/gizlilik/" data-i18n="footer_privacy">Gizlilik ve KVKK</a></p>
             </div>
         </div>
     </footer>
-    <script src="/script.js?v=1.2"></script>
+    <script src="/script.js?v=1.3"></script>
     <script>
         function closeModal(modalId) {
             const modal = document.getElementById(modalId);
@@ -414,155 +421,39 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             const contactForm = document.getElementById('contact-form');
-            if (contactForm) {
-                contactForm.addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    
-                    const submitBtn = contactForm.querySelector('button[type="submit"]');
-                    const originalBtnText = submitBtn.innerHTML;
-                    
-                    // Get current language for dynamic loading text
-                    const currentLang = localStorage.getItem('site_lang') || 'tr';
-                    
-                    // Custom Email Validation
-                    const emailInput = contactForm.querySelector('input[name="email"]');
-                    const emailValue = emailInput.value.trim();
-                    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-                    
-                    if (!emailRegex.test(emailValue)) {
-                        let emailError = 'Lütfen geçerli bir e-posta adresi giriniz.';
-                        if (currentLang === 'en') emailError = 'Please enter a valid email address.';
-                        if (currentLang === 'ar') emailError = 'يرجى إدخال عنوان بريد إلكتروني صالح.';
-                        
-                        emailInput.setCustomValidity(emailError);
-                        emailInput.reportValidity();
-                        
-                        // Reset custom validity on input change to allow resubmission
-                        emailInput.addEventListener('input', function resetValidity() {
-                            emailInput.setCustomValidity("");
-                            emailInput.removeEventListener('input', resetValidity);
-                        });
-                        return;
-                    } else {
-                        emailInput.setCustomValidity("");
-                    }
+            if (!contactForm) return;
 
-                    let loadingText = 'Gönderiliyor...';
-                    let errorMessages = {
-                        'tr': 'Mesajınız gönderilirken bir sorun oluştu. Lütfen daha sonra tekrar deneyin.',
-                        'en': 'An error occurred while sending your message. Please try again later.',
-                        'ar': 'حدث خطأ أثناء إرسال رسالتك. يرجى المحاولة مرة أخرى في وقت لاحق.'
-                    };
-                    
-                    if (currentLang === 'en') {
-                        loadingText = 'Sending...';
-                    } else if (currentLang === 'ar') {
-                        loadingText = 'جاري الإرسال...';
-                    }
-                    
-                    submitBtn.disabled = true;
-                    submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin" style="margin-right: 8px;" aria-hidden="true"></i> ${loadingText}`;
+            contactForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                if (!validateSiteForm(contactForm)) return;
 
-                    const formData = new FormData();
-                    formData.append('name', contactForm.querySelector('input[name="name"]').value);
-                    formData.append('organization', contactForm.querySelector('input[name="organization"]').value);
-                    formData.append('email', contactForm.querySelector('input[name="email"]').value);
-                    formData.append('subject', document.getElementById('contact-subject').value);
-                    formData.append('message', contactForm.querySelector('textarea[name="message"]').value);
+                const messages = getFormMessages();
+                const submitBtn = contactForm.querySelector('button[type="submit"]');
+                const originalBtnText = submitBtn.innerHTML;
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin" style="margin-right: 8px;" aria-hidden="true"></i> ${messages.sending}`;
 
-                    // Use configured Google Apps Script Web App URL if set, otherwise fallback to Web3Forms
-                    const submissionUrl = (window.GOOGLE_SCRIPT_URL && window.GOOGLE_SCRIPT_URL !== 'YOUR_GOOGLE_SCRIPT_URL')
-                        ? window.GOOGLE_SCRIPT_URL
-                        : "https://api.web3forms.com/submit";
+                const formData = new FormData();
+                formData.append('name', contactForm.querySelector('input[name="name"]').value.trim());
+                formData.append('organization', contactForm.querySelector('input[name="organization"]').value.trim());
+                formData.append('email', contactForm.querySelector('input[name="email"]').value.trim());
+                formData.append('subject', document.getElementById('contact-subject').value);
+                formData.append('message', contactForm.querySelector('textarea[name="message"]').value.trim());
+                formData.append('kvkk_consent', 'evet');
 
-                    // If we are using Web3Forms, append the access key
-                    if (submissionUrl.includes('web3forms.com')) {
-                        formData.append('access_key', '4321ee7e-b01e-4660-a90f-0064186a4cd2');
-                    }
-
-                    fetch(submissionUrl, {
-                        method: "POST",
-                        body: formData
-                    })
-                    .then(response => {
-                        if (!response.ok) {
-                            throw response;
-                        }
-                        return response.json();
-                    })
-                    .then(data => {
-                        submitBtn.disabled = false;
-                        submitBtn.innerHTML = originalBtnText;
-                        
-                        if (data.success === "true" || data.success === true) {
-                            showModal('success-modal');
-                            contactForm.reset();
-                        } else {
-                            throw new Error('Response success field is false');
-                        }
-                    })
-                    .catch(error => {
-                        console.error('Form submission error:', error);
-                        
-                        // Fallback: Submit using standard HTML form post
-                        try {
-                            const fallbackUrl = (window.GOOGLE_SCRIPT_URL && window.GOOGLE_SCRIPT_URL !== 'YOUR_GOOGLE_SCRIPT_URL')
-                                ? window.GOOGLE_SCRIPT_URL
-                                : "https://api.web3forms.com/submit";
-
-                            if (fallbackUrl.includes('web3forms.com')) {
-                                if (!contactForm.querySelector('input[name="access_key"]')) {
-                                    const keyInput = document.createElement('input');
-                                    keyInput.type = 'hidden';
-                                    keyInput.name = 'access_key';
-                                    keyInput.value = "4321ee7e-b01e-4660-a90f-0064186a4cd2";
-                                    contactForm.appendChild(keyInput);
-                                }
-                            }
-                            
-                            // Add redirect input to redirect back to this page after submission
-                            if (!contactForm.querySelector('input[name="redirect"]')) {
-                                const redirectInput = document.createElement('input');
-                                redirectInput.type = 'hidden';
-                                redirectInput.name = 'redirect';
-                                redirectInput.value = window.location.href;
-                                contactForm.appendChild(redirectInput);
-                            }
-                            
-                            contactForm.action = fallbackUrl;
-                            contactForm.method = "POST";
-                            // Remove dynamic submit handler and submit the form directly
-                            contactForm.removeAttribute('onsubmit');
-                            contactForm.submit();
-                        } catch (submitErr) {
-                            console.error('Fallback submission error:', submitErr);
-                            submitBtn.disabled = false;
-                            submitBtn.innerHTML = originalBtnText;
-                            
-                            let errorMsg = '';
-                            if (!navigator.onLine) {
-                                errorMsg = {
-                                    tr: "İnternet bağlantısı yok. Lütfen ağınızı kontrol edip tekrar deneyin.",
-                                    en: "No internet connection. Please check your network and try again.",
-                                    ar: "لا يوجد اتصال بالإنترنت. يرجى التحقق من الشبكة والمحاولة مرة أخرى."
-                                }[currentLang] || "İnternet bağlantısı yok. Lütfen ağınızı kontrol edip tekrar deneyin.";
-                            } else {
-                                errorMsg = {
-                                    tr: "Bağlantı hatası veya CORS engellemesi. Lütfen daha sonra tekrar deneyin.",
-                                    en: "Connection error or CORS issue. Please try again later.",
-                                    ar: "خطأ في الاتصال أو مشكلة CORS. يرجى المحاولة مرة أخرى لاحقاً."
-                                }[currentLang] || "Mesajınız gönderilirken bir sorun oluştu. Lütfen daha sonra tekrar deneyin.";
-                            }
-                            
-                            const errorDesc = document.getElementById('error-message');
-                            if (errorDesc) {
-                                errorDesc.textContent = errorMsg;
-                            }
-                            showModal('error-modal');
-                        }
-                    });
-                });
-            }
+                try {
+                    await sendSiteForm(formData);
+                    contactForm.reset();
+                    showModal('success-modal');
+                } catch (error) {
+                    console.error('Form submission error:', error);
+                    document.getElementById('error-message').textContent = navigator.onLine ? messages.failed : messages.offline;
+                    showModal('error-modal');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalBtnText;
+                }
+            });
         });
     </script>
 </body>
