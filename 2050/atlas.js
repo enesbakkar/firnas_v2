@@ -2,28 +2,28 @@
 (function () {
     'use strict';
 
-    // Hanedan / bölge grupları: renk, gösterim adı, tarih aralığı ve "zirve" dönemi
+    // Hanedan / bölge grupları: çini ve tezhip renkleri, tarih aralığı ve "zirve" dönemi
     const GROUPS = {
-        rasul:      { name: 'Asr-ı Saadet',          span: '610–632',   color: '#f5d36b', peak: 632 },
-        rashidun:   { name: 'Hulefâ-i Râşidîn',      span: '632–661',   color: '#e9a23b', peak: 655 },
-        umayyad:    { name: 'Emevîler',              span: '661–750',   color: '#8bc34a', peak: 720 },
-        abbasid:    { name: 'Abbâsîler',             span: '750–1258',  color: '#b39ddb', peak: 800 },
-        andalus:    { name: 'Endülüs',               span: '756–1492',  color: '#4dd0c8', peak: 1000 },
-        fatimid:    { name: 'Fâtımîler',             span: '909–1171',  color: '#3ddc84', peak: 1000 },
-        seljuk:     { name: 'Selçuklular ve Beylikler', span: '1037–1308', color: '#29b6f6', peak: 1100 },
-        mamluk:     { name: 'Eyyûbî ve Memlükler',   span: '1171–1517', color: '#ffca28', peak: 1400 },
-        mongol:     { name: 'Müslüman Moğol hanlıkları', span: '1295–1500', color: '#9575cd', peak: 1300 },
-        timurid:    { name: 'Timurlular',            span: '1370–1507', color: '#ce93d8', peak: 1400 },
-        ottoman:    { name: 'Osmanlı Devleti',       span: '1299–1922', color: '#ef5350', peak: 1650 },
-        iran:       { name: 'İran ve Horasan devletleri', span: '819–1914', color: '#26a69a', peak: 1600 },
-        mughal:     { name: 'Bâbürlüler',            span: '1526–1857', color: '#ec407a', peak: 1700 },
-        india:      { name: 'Hint sultanlıkları',    span: '711–1857',  color: '#f48fb1', peak: 1492 },
-        khanate:    { name: 'Türk-Tatar hanlıkları', span: '922–1920',  color: '#80deea', peak: 1530 },
-        maghreb:    { name: 'Mağrib devletleri',     span: '788–1914',  color: '#ff8a80', peak: 1200 },
-        arabia:     { name: 'Arabistan emirlikleri', span: '750–1914',  color: '#d7ccc8', peak: 1880 },
-        westafrica: { name: 'Batı ve Orta Afrika',   span: '1085–1914', color: '#c5a572', peak: 1500 },
-        eastafrica: { name: 'Doğu Afrika',           span: '900–1914',  color: '#ffab91', peak: 1500 },
-        seasia:     { name: 'Güneydoğu Asya',        span: '1267–1914', color: '#aed581', peak: 1600 }
+        rasul:      { name: 'Asr-ı Saadet',              span: '610–632',   color: '#b8860b', peak: 632 },
+        rashidun:   { name: 'Hulefâ-i Râşidîn',          span: '632–661',   color: '#c9741a', peak: 655 },
+        umayyad:    { name: 'Emevîler',                  span: '661–750',   color: '#4f7d2f', peak: 720 },
+        abbasid:    { name: 'Abbâsîler',                 span: '750–1258',  color: '#3b2f4a', peak: 800 },
+        andalus:    { name: 'Endülüs',                   span: '756–1492',  color: '#2e7f98', peak: 1000 },
+        fatimid:    { name: 'Fâtımîler',                 span: '909–1171',  color: '#1e8f4e', peak: 1000 },
+        seljuk:     { name: 'Selçuklular ve Beylikler',  span: '1037–1308', color: '#1d5fa8', peak: 1100 },
+        mamluk:     { name: 'Eyyûbî ve Memlükler',       span: '1171–1517', color: '#d49a12', peak: 1400 },
+        mongol:     { name: 'Müslüman Moğol hanlıkları', span: '1295–1500', color: '#6a4c93', peak: 1300 },
+        timurid:    { name: 'Timurlular',                span: '1370–1507', color: '#0b5d7a', peak: 1400 },
+        ottoman:    { name: 'Osmanlı Devleti',           span: '1299–1922', color: '#b3202a', peak: 1650 },
+        iran:       { name: 'İran ve Horasan devletleri', span: '819–1914', color: '#17a2a2', peak: 1600 },
+        mughal:     { name: 'Bâbürlüler',                span: '1526–1857', color: '#a3195b', peak: 1700 },
+        india:      { name: 'Hint sultanlıkları',        span: '711–1857',  color: '#d9668c', peak: 1492 },
+        khanate:    { name: 'Türk-Tatar hanlıkları',     span: '922–1920',  color: '#4f9fc2', peak: 1530 },
+        maghreb:    { name: 'Mağrib devletleri',         span: '788–1914',  color: '#c4561d', peak: 1200 },
+        arabia:     { name: 'Arabistan emirlikleri',     span: '750–1914',  color: '#9c7a45', peak: 1880 },
+        westafrica: { name: 'Batı ve Orta Afrika',       span: '1085–1914', color: '#7a4b22', peak: 1500 },
+        eastafrica: { name: 'Doğu Afrika',               span: '900–1914',  color: '#d9785a', peak: 1500 },
+        seasia:     { name: 'Güneydoğu Asya',            span: '1267–1914', color: '#6b8e23', peak: 1600 }
     };
 
     const ERAS = {
@@ -53,6 +53,9 @@
         1914: { t: 'Birinci Dünya Savaşı arifesi', r: '1914', d: 'Osmanlı, son büyük İslam devleti olarak savaşa girdi. Hilafet 1924\'te kaldırıldı.' }
     };
 
+    const ICON_PLAY = '<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9.5-5.5z"/></svg>';
+    const ICON_PAUSE = '<svg viewBox="0 0 16 16"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>';
+
     const els = {
         loading: document.getElementById('atlas-loading'),
         range: document.getElementById('atlas-range'),
@@ -72,43 +75,47 @@
         clear: document.getElementById('atlas-clear'),
         timeline: document.getElementById('atlas-timeline')
     };
+    els.play.innerHTML = ICON_PLAY;
 
     const map = L.map('atlas-map', {
         preferCanvas: true,
-        center: [30, 40],
+        center: window.innerWidth < 600 ? [28, 30] : [30, 40],
         zoom: window.innerWidth < 600 ? 2.25 : 3,
         minZoom: 2,
         maxZoom: 8,
         worldCopyJump: true,
         zoomSnap: 0.25
     });
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
         attribution: 'Altlık: Esri, HERE, Garmin, &copy; OpenStreetMap · Sınırlar: <a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a>',
         maxZoom: 16
     }).addTo(map);
 
     let years = [];
-    let byYear = {};
+    const byYear = {};
     let idx = 0;
     let mode = 'era';
     let focusGroup = null;
     let layer = null;
     let timer = null;
 
-    const groupOf = f => GROUPS[f.g] || { name: f.g, color: '#cccccc' };
+    const groupOf = f => GROUPS[f.g] || { name: f.g, color: '#777777' };
+    const groupKeys = Object.keys(GROUPS);
+    const order = g => groupKeys.indexOf(g);
+    const fitOpts = maxZoom => ({ paddingTopLeft: [40, 70], paddingBottomRight: [40, 40], maxZoom: maxZoom, duration: 0.8 });
 
     function styleFor(f) {
         const c = groupOf(f).color;
         if (mode === 'all') {
-            return { color: c, weight: 0, fillColor: c, fillOpacity: focusGroup ? 0.22 : 0.12 };
+            return { stroke: false, fillColor: c, fillOpacity: focusGroup ? 0.28 : 0.16 };
         }
         const dim = focusGroup && f.g !== focusGroup;
         return {
-            color: dim ? '#5b6b7b' : c,
-            weight: dim ? 0.5 : 1.2,
-            opacity: dim ? 0.4 : 0.95,
-            fillColor: dim ? '#5b6b7b' : c,
-            fillOpacity: dim ? 0.08 : 0.42
+            color: dim ? '#8a7a5e' : c,
+            weight: dim ? 0.6 : 1.4,
+            opacity: dim ? 0.5 : 1,
+            fillColor: dim ? '#8a7a5e' : c,
+            fillOpacity: dim ? 0.1 : 0.5
         };
     }
 
@@ -125,48 +132,52 @@
             style: feat => styleFor(feat.properties),
             onEachFeature: (feat, lyr) => {
                 const f = feat.properties;
+                const head = mode === 'era' ? f.n : groupOf(f).name;
+                const sub = mode === 'era' ? groupOf(f).name + ' · ' + f.y : f.n + ' · ' + f.y;
+                lyr.bindTooltip('<strong>' + escapeHtml(head) + '</strong><small>' + escapeHtml(sub) + '</small>', { sticky: true, className: 'atlas-tip', direction: 'top', offset: [0, -8] });
                 if (mode === 'era') {
-                    lyr.bindTooltip('<strong>' + escapeHtml(f.n) + '</strong><small>' + escapeHtml(groupOf(f).name) + ' · ' + f.y + '</small>', { sticky: true, className: 'atlas-tip', direction: 'top', offset: [0, -8] });
-                    lyr.on('mouseover', () => lyr.setStyle({ weight: 2.5, fillOpacity: 0.62 }));
+                    lyr.on('mouseover', () => lyr.setStyle({ weight: 2.6, fillOpacity: 0.7 }));
                     lyr.on('mouseout', () => layer.resetStyle(lyr));
                     lyr.on('click', () => setFocus(f.g === focusGroup ? null : f.g, false));
-                } else {
-                    lyr.bindTooltip('<strong>' + escapeHtml(groupOf(f).name) + '</strong><small>' + escapeHtml(f.n) + ' · ' + f.y + '</small>', { sticky: true, className: 'atlas-tip', direction: 'top', offset: [0, -8] });
                 }
             }
         }).addTo(map);
         renderPanel(items);
     }
 
+    function stateButton(color, html, onClick) {
+        const li = document.createElement('li');
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'state';
+        b.innerHTML = '<span class="swatch" style="background:' + color + '"></span>' + html;
+        b.addEventListener('click', onClick);
+        li.appendChild(b);
+        return li;
+    }
+
     function renderPanel(items) {
+        els.states.innerHTML = '';
         if (mode === 'all') {
             const g = focusGroup && GROUPS[focusGroup];
             els.eraRange.textContent = g ? g.span : '632–1914';
-            els.eraTitle.textContent = g ? g.name + ': tüm toprakları' : 'İslam idaresinde bulunmuş tüm topraklar';
+            els.eraTitle.textContent = g ? g.name : 'İslam idaresindeki tüm topraklar';
             els.eraDesc.textContent = g
-                ? 'Bu hanedan veya bölgenin farklı dönemlerde hâkim olduğu toprakların toplamı. Koyu alanlar daha uzun süre İslam idaresinde kalmıştır.'
-                : 'Haritadaki 24 dönemin hepsi üst üste çizildi. Renk ne kadar koyuysa bölge o kadar uzun süre Müslüman devletlerin idaresinde kalmıştır.';
+                ? 'Bu hanedan veya bölgenin farklı dönemlerde hâkim olduğu toprakların toplamı. Koyu alanlar daha uzun süre bu idarede kalmıştır.'
+                : 'Haritadaki 24 dönem üst üste çizildi. Renk ne kadar koyuysa bölge o kadar uzun süre Müslüman devletlerin idaresinde kalmıştır.';
             els.statesHeading.textContent = 'Dönemler';
-            els.states.innerHTML = '';
             years.forEach((y, i) => {
-                if (focusGroup && !byYear[y].some(f => f.g === focusGroup)) return;
-                const li = document.createElement('li');
-                const b = document.createElement('button');
-                b.type = 'button';
-                b.className = 'atlas-state';
-                b.innerHTML = '<span class="atlas-swatch" style="background:#00b8d4"></span>' + y + ' · ' + escapeHtml(ERAS[y].t);
-                b.addEventListener('click', () => { setMode('era'); goTo(i); });
-                li.appendChild(b);
-                els.states.appendChild(li);
+                const own = focusGroup ? byYear[y].find(f => f.g === focusGroup) : null;
+                if (focusGroup && !own) return;
+                const color = own ? groupOf(own).color : '#a8842f';
+                els.states.appendChild(stateButton(color, y + ' · ' + escapeHtml(ERAS[y].t), () => { setMode('era'); goTo(i); }));
             });
         } else {
-            const y = years[idx];
-            const e = ERAS[y];
+            const e = ERAS[years[idx]];
             els.eraRange.textContent = e.r;
             els.eraTitle.textContent = e.t;
             els.eraDesc.textContent = e.d;
             els.statesHeading.textContent = 'Bu dönemdeki devletler';
-            els.states.innerHTML = '';
             const seen = new Map();
             items.forEach(f => {
                 if (!seen.has(f.n)) seen.set(f.n, []);
@@ -175,36 +186,29 @@
             [...seen.entries()]
                 .sort((a, b) => order(a[1][0].g) - order(b[1][0].g) || a[0].localeCompare(b[0], 'tr'))
                 .forEach(([name, feats]) => {
-                    const li = document.createElement('li');
-                    const b = document.createElement('button');
-                    b.type = 'button';
-                    b.className = 'atlas-state';
-                    b.innerHTML = '<span class="atlas-swatch" style="background:' + groupOf(feats[0]).color + '"></span>' + escapeHtml(name);
-                    b.addEventListener('click', () => {
-                        const bounds = L.geoJSON(feats.map(f => ({ type: 'Feature', geometry: f.geo }))).getBounds();
-                        map.flyToBounds(bounds, { paddingTopLeft: [40, 70], paddingBottomRight: [40, 120], maxZoom: 6, duration: 0.8 });
-                    });
-                    li.appendChild(b);
-                    els.states.appendChild(li);
+                    els.states.appendChild(stateButton(groupOf(feats[0]).color, escapeHtml(name), () => {
+                        map.flyToBounds(boundsOf(feats), fitOpts(6));
+                    }));
                 });
         }
-        els.chips.querySelectorAll('.atlas-chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.g === focusGroup)));
+        els.chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.g === focusGroup)));
         els.clear.hidden = !focusGroup;
     }
 
-    const groupKeys = Object.keys(GROUPS);
-    const order = g => groupKeys.indexOf(g);
+    function boundsOf(feats) {
+        return L.geoJSON(feats.map(f => ({ type: 'Feature', geometry: f.geo }))).getBounds();
+    }
 
     function buildChips() {
         groupKeys.forEach(k => {
             const g = GROUPS[k];
             const b = document.createElement('button');
             b.type = 'button';
-            b.className = 'atlas-chip';
+            b.className = 'chip';
             b.dataset.g = k;
             b.setAttribute('aria-pressed', 'false');
             b.title = g.span;
-            b.innerHTML = '<span class="atlas-swatch" style="background:' + g.color + '"></span>' + escapeHtml(g.name);
+            b.innerHTML = '<span class="swatch" style="background:' + g.color + '"></span>' + escapeHtml(g.name);
             b.addEventListener('click', () => setFocus(focusGroup === k ? null : k, true));
             els.chips.appendChild(b);
         });
@@ -216,7 +220,8 @@
         years.forEach((y, i) => {
             if (![632, 720, 1000, 1200, 1400, 1530, 1700, 1815, 1914].includes(y)) return;
             const s = document.createElement('span');
-            s.style.left = (i / span * 100) + '%';
+            // match the 24px thumb's travel across the track
+            s.style.left = 'calc(12px + (100% - 24px) * ' + (i / span) + ')';
             s.textContent = y;
             els.ticks.appendChild(s);
         });
@@ -226,8 +231,7 @@
         stop();
         focusGroup = g;
         if (g && jump && mode === 'era') {
-            const peak = GROUPS[g].peak;
-            const i = years.indexOf(peak);
+            const i = years.indexOf(GROUPS[g].peak);
             if (i >= 0) idx = i;
             syncTimeline();
         }
@@ -239,9 +243,7 @@
         const feats = mode === 'all'
             ? years.flatMap(y => byYear[y].filter(f => f.g === g))
             : byYear[years[idx]].filter(f => f.g === g);
-        if (!feats.length) return;
-        const bounds = L.geoJSON(feats.map(f => ({ type: 'Feature', geometry: f.geo }))).getBounds();
-        map.flyToBounds(bounds, { paddingTopLeft: [40, 70], paddingBottomRight: [40, mode === 'era' ? 120 : 40], maxZoom: 5, duration: 0.8 });
+        if (feats.length) map.flyToBounds(boundsOf(feats), fitOpts(5));
     }
 
     function syncTimeline() {
@@ -260,7 +262,8 @@
         mode = m;
         els.modeEra.setAttribute('aria-pressed', String(m === 'era'));
         els.modeAll.setAttribute('aria-pressed', String(m === 'all'));
-        els.timeline.style.display = m === 'all' ? 'none' : '';
+        els.timeline.hidden = m === 'all';
+        map.invalidateSize();
         draw();
         if (focusGroup) fitGroup(focusGroup);
     }
@@ -269,7 +272,7 @@
         if (timer) return stop();
         if (mode !== 'era') setMode('era');
         if (idx >= years.length - 1) goTo(0);
-        els.play.innerHTML = '<i class="fas fa-pause"></i>';
+        els.play.innerHTML = ICON_PAUSE;
         els.play.setAttribute('aria-label', 'Duraklat');
         timer = setInterval(() => {
             if (idx >= years.length - 1) return stop();
@@ -281,7 +284,7 @@
         if (!timer) return;
         clearInterval(timer);
         timer = null;
-        els.play.innerHTML = '<i class="fas fa-play"></i>';
+        els.play.innerHTML = ICON_PLAY;
         els.play.setAttribute('aria-label', 'Oynat');
     }
 

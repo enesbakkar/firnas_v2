@@ -4,561 +4,659 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Asr-ı Saadet'ten Osmanlı'nın son dönemine kadar İslam devletlerinin hâkim olduğu tüm coğrafyalar: Râşidîn, Emevî, Abbâsî, Endülüs, Selçuklu, Memlük, Osmanlı, Safevî, Bâbür ve dahası tek bir etkileşimli haritada.">
-    <title>İslam Coğrafyası Atlası | Firnas Technologies</title>
+    <meta name="description" content="Asr-ı Saadet'ten Osmanlı'nın son yıllarına kadar İslam devletlerinin hâkim olduğu tüm coğrafyalar: Râşidîn, Emevî, Abbâsî, Endülüs, Selçuklu, Memlük, Osmanlı, Safevî, Bâbür ve dahası tek bir etkileşimli haritada.">
+    <meta name="theme-color" content="#0c1f33">
+    <title>İslam Coğrafyası Atlası</title>
 
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://firnastechnologies.com/2050/">
-    <meta property="og:title" content="İslam Coğrafyası Atlası (632–1914) | Firnas Technologies">
-    <meta property="og:description" content="İslam devletlerinin 1300 yıllık coğrafyası, dönem dönem etkileşimli haritada.">
-    <meta property="og:image" content="https://firnastechnologies.com/asset/firnas_og.png?v=4">
-    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:title" content="İslam Coğrafyası Atlası (632–1914)">
+    <meta property="og:description" content="İslam devletlerinin on üç asırlık coğrafyası, dönem dönem etkileşimli haritada.">
 
-    <link rel="icon" type="image/png" sizes="32x32" href="/asset/favicon-32x32.png?v=4">
-    <link rel="icon" type="image/png" sizes="16x16" href="/asset/favicon-16x16.png?v=4">
-    <link rel="shortcut icon" href="/favicon.ico?v=4">
-    <link rel="apple-touch-icon" sizes="180x180" href="/asset/apple-touch-icon.png?v=4">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1f33'/%3E%3Cg fill='none' stroke='%23d4af5a' stroke-width='3.5'%3E%3Crect x='17' y='17' width='30' height='30'/%3E%3Crect x='17' y='17' width='30' height='30' transform='rotate(45 32 32)'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='5' fill='%23d4af5a'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles.css?v=2.1">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
     <style>
-        body.atlas-page {
-            background: #051421;
-            background-image: radial-gradient(rgba(0, 184, 212, 0.05) 1.5px, transparent 1.5px);
-            background-size: 24px 24px;
-            color: #e6edf3;
-        }
-        .atlas {
-            padding: 120px 0 4rem;
-        }
-        .atlas-head {
-            margin-bottom: 1.75rem;
-        }
-        .atlas-eyebrow {
-            display: inline-block;
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 0.6rem;
-        }
-        .atlas-head h1 {
-            font-family: var(--font-display);
-            font-size: clamp(2rem, 4.5vw, 3.2rem);
-            line-height: 1.1;
-            color: #fff;
-            margin: 0 0 0.75rem;
-        }
-        .atlas-head p {
-            max-width: 760px;
-            color: #9fb1c2;
-            font-size: 1.05rem;
-            margin: 0;
+        :root {
+            --lapis: #0c1f33;
+            --lapis-2: #12304d;
+            --lapis-3: #1a4166;
+            --gold: #d4af5a;
+            --gold-soft: rgba(212, 175, 90, 0.35);
+            --gold-faint: rgba(212, 175, 90, 0.14);
+            --ivory: #f6eedb;
+            --ivory-2: #ede1c4;
+            --ink: #2a1e12;
+            --ink-soft: #5c4a35;
+            --serif: 'Cormorant Garamond', Georgia, serif;
+            --arabic: 'Amiri', serif;
+            --sans: 'Inter', system-ui, sans-serif;
+            --star: polygon(50% 0%, 61% 25%, 85% 15%, 75% 39%, 100% 50%, 75% 61%, 85% 85%, 61% 75%, 50% 100%, 39% 75%, 15% 85%, 25% 61%, 0% 50%, 25% 39%, 15% 15%, 39% 25%);
         }
 
-        .atlas-shell {
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            min-height: 100%;
+        }
+
+        body {
+            font-family: var(--sans);
+            color: var(--ivory);
+            background-color: var(--lapis);
+            /* Rub el Hizb lattice */
+            background-image:
+                radial-gradient(ellipse at 50% -10%, rgba(25, 163, 163, 0.18), transparent 55%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23d4af5a' stroke-opacity='0.13' stroke-width='1'%3E%3Crect x='28' y='28' width='40' height='40'/%3E%3Crect x='28' y='28' width='40' height='40' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='9'/%3E%3Cpath d='M0 48h20M76 48h20M48 0v20M48 76v20'/%3E%3Cpath d='M0 0l20 20M96 0L76 20M0 96l20-20M96 96L76 76'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: auto, 96px 96px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
+        }
+
+        .page {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 28px 24px 40px;
+        }
+
+        /* ───── Header ───── */
+        .masthead {
+            text-align: center;
+            margin-bottom: 26px;
+        }
+        .masthead .ar {
+            display: block;
+            font-family: var(--arabic);
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            color: var(--gold);
+            line-height: 1.3;
+            direction: rtl;
+        }
+        .masthead h1 {
+            font-family: var(--serif);
+            font-weight: 600;
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            letter-spacing: 0.01em;
+            line-height: 1.05;
+            margin: 6px 0 10px;
+            color: var(--ivory);
+        }
+        .masthead p {
+            max-width: 680px;
+            margin: 0 auto;
+            color: rgba(246, 238, 219, 0.72);
+            font-size: 1rem;
+        }
+
+        .ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin: 14px auto 0;
+            max-width: 420px;
+            color: var(--gold);
+        }
+        .ornament::before,
+        .ornament::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, currentColor);
+        }
+        .ornament::after {
+            background: linear-gradient(90deg, currentColor, transparent);
+        }
+        .ornament svg {
+            width: 22px;
+            height: 22px;
+            flex: none;
+        }
+
+        /* ───── Layout ───── */
+        .atlas {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) 360px;
-            gap: 1rem;
-            height: min(78vh, 820px);
+            grid-template-columns: minmax(0, 1fr) 380px;
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .frame {
+            position: relative;
+            border: 1px solid var(--gold-soft);
+            border-radius: 20px;
+            padding: 6px;
+            background: rgba(12, 31, 51, 0.65);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+        }
+        .frame::before {
+            content: "";
+            position: absolute;
+            inset: 3px;
+            border: 1px solid var(--gold-faint);
+            border-radius: 17px;
+            pointer-events: none;
+        }
+
+        .map-card {
+            display: flex;
+            flex-direction: column;
+            height: min(80vh, 860px);
             min-height: 560px;
         }
-        .atlas-map-wrap {
+        .map-box {
             position: relative;
-            border-radius: 18px;
+            flex: 1;
+            border-radius: 15px 15px 0 0;
             overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            background: #0a1724;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+            background: #e9dfc6;
         }
         #atlas-map {
             position: absolute;
             inset: 0;
-            background: #0a1724;
+            background: #d9cdb0;
         }
+        /* Parchment tint on the light basemap */
+        #atlas-map .leaflet-tile-pane {
+            filter: sepia(0.55) saturate(1.25) brightness(0.97) contrast(0.95);
+        }
+        .map-box::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 450;
+            box-shadow: inset 0 0 80px rgba(80, 52, 20, 0.35);
+        }
+
         .leaflet-container {
-            font-family: var(--font-sans);
+            font-family: var(--sans);
+        }
+        .leaflet-bar {
+            border: 1px solid var(--gold-soft) !important;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25) !important;
+        }
+        .leaflet-bar a {
+            background: var(--lapis);
+            color: var(--gold);
+            border-bottom-color: var(--gold-faint);
+        }
+        .leaflet-bar a:hover,
+        .leaflet-bar a:focus {
+            background: var(--lapis-3);
+            color: var(--ivory);
         }
         .leaflet-control-attribution {
-            background: rgba(5, 20, 33, 0.75) !important;
-            color: #7f93a6 !important;
+            background: rgba(246, 238, 219, 0.82) !important;
+            color: var(--ink-soft) !important;
             font-size: 10px;
         }
         .leaflet-control-attribution a {
-            color: #9fb1c2 !important;
-        }
-        .leaflet-bar a {
-            background: rgba(5, 20, 33, 0.85);
-            color: #e6edf3;
-            border-color: rgba(255, 255, 255, 0.1);
-        }
-        .leaflet-bar a:hover {
-            background: #0f2e4a;
-            color: #fff;
+            color: var(--ink) !important;
         }
         .leaflet-tooltip.atlas-tip {
-            background: rgba(5, 20, 33, 0.92);
-            color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 8px;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+            background: var(--ivory);
+            color: var(--ink);
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            box-shadow: 0 10px 24px rgba(42, 30, 18, 0.3);
+            padding: 7px 12px;
             font-size: 0.82rem;
-            padding: 6px 10px;
         }
         .leaflet-tooltip.atlas-tip::before {
             display: none;
         }
+        .atlas-tip strong {
+            font-family: var(--serif);
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
         .atlas-tip small {
             display: block;
-            color: #9fb1c2;
+            color: var(--ink-soft);
             font-size: 0.72rem;
         }
 
-        /* Floating controls on the map */
-        .atlas-mode {
+        .mode {
             position: absolute;
             top: 14px;
             left: 50%;
             transform: translateX(-50%);
             z-index: 500;
             display: flex;
-            padding: 4px;
             gap: 4px;
-            background: rgba(5, 20, 33, 0.85);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 4px;
             border-radius: 999px;
-            backdrop-filter: blur(10px);
+            background: var(--lapis);
+            border: 1px solid var(--gold-soft);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
         }
-        .atlas-mode button {
+        .mode button {
             border: 0;
             background: transparent;
-            color: #9fb1c2;
-            font: 600 0.85rem var(--font-sans);
-            padding: 8px 16px;
+            color: rgba(246, 238, 219, 0.75);
+            font-weight: 600;
+            font-size: 0.84rem;
+            padding: 8px 18px;
             border-radius: 999px;
             cursor: pointer;
             white-space: nowrap;
             transition: background 0.2s, color 0.2s;
         }
-        .atlas-mode button[aria-pressed="true"] {
-            background: var(--accent);
-            color: #051421;
-        }
-        .atlas-mode button:focus-visible,
-        .atlas-timeline button:focus-visible,
-        .atlas-chip:focus-visible,
-        .atlas-state:focus-visible,
-        .atlas-timeline input:focus-visible {
-            outline: 2px solid var(--accent);
-            outline-offset: 2px;
+        .mode button[aria-pressed="true"] {
+            background: var(--gold);
+            color: var(--lapis);
         }
 
-        .atlas-timeline {
-            position: absolute;
-            left: 14px;
-            right: 14px;
-            bottom: 24px;
-            z-index: 500;
-            background: rgba(5, 20, 33, 0.88);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 14px;
-            padding: 12px 16px 10px;
-            backdrop-filter: blur(10px);
-        }
-        .atlas-timeline-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .atlas-timeline button {
-            flex: none;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            background: rgba(255, 255, 255, 0.04);
-            color: #fff;
-            cursor: pointer;
-            display: grid;
-            place-items: center;
-            transition: background 0.2s;
-        }
-        .atlas-timeline button:hover {
-            background: rgba(0, 184, 212, 0.2);
-        }
-        .atlas-timeline button.atlas-play {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: #051421;
-        }
-        .atlas-year {
-            flex: none;
-            min-width: 74px;
-            text-align: center;
-            font: 800 1.6rem/1 var(--font-display);
-            color: #fff;
-            font-variant-numeric: tabular-nums;
-        }
-        .atlas-range {
-            flex: 1;
-            min-width: 0;
-            -webkit-appearance: none;
-            appearance: none;
-            height: 6px;
-            border-radius: 6px;
-            background: rgba(255, 255, 255, 0.12);
-            cursor: pointer;
-        }
-        .atlas-range::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background: var(--accent);
-            border: 3px solid #051421;
-            box-shadow: 0 0 0 2px var(--accent);
-        }
-        .atlas-range::-moz-range-thumb {
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: var(--accent);
-            border: 3px solid #051421;
-        }
-        .atlas-ticks {
-            position: relative;
-            height: 16px;
-            margin: 4px 0 0;
-            font-size: 0.68rem;
-            color: #7f93a6;
-        }
-        .atlas-ticks span {
-            position: absolute;
-            transform: translateX(-50%);
-            white-space: nowrap;
-        }
-
-        /* Side panel */
-        .atlas-panel {
-            border-radius: 18px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            background: rgba(10, 23, 36, 0.9);
-            padding: 1.4rem 1.3rem;
-            overflow-y: auto;
-            scrollbar-width: thin;
-            scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
-        }
-        .atlas-era-range {
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            color: var(--accent);
-            text-transform: uppercase;
-        }
-        .atlas-panel h2 {
-            font-family: var(--font-display);
-            font-size: 1.5rem;
-            color: #fff;
-            margin: 0.3rem 0 0.6rem;
-            line-height: 1.2;
-        }
-        .atlas-panel > p {
-            color: #b7c5d3;
-            font-size: 0.92rem;
-            margin: 0 0 1.2rem;
-        }
-        .atlas-panel h3 {
-            font-size: 0.75rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: #7f93a6;
-            margin: 1.2rem 0 0.6rem;
-        }
-        .atlas-states {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            display: grid;
-            gap: 2px;
-        }
-        .atlas-state {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-align: left;
-            border: 0;
-            background: transparent;
-            color: #dbe4ec;
-            font: 500 0.88rem var(--font-sans);
-            padding: 6px 8px;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-        .atlas-state:hover {
-            background: rgba(255, 255, 255, 0.06);
-        }
-        .atlas-swatch {
-            flex: none;
-            width: 12px;
-            height: 12px;
-            border-radius: 3px;
-        }
-        .atlas-chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-        .atlas-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            background: rgba(255, 255, 255, 0.03);
-            color: #dbe4ec;
-            font: 500 0.8rem var(--font-sans);
-            padding: 5px 10px;
-            border-radius: 999px;
-            cursor: pointer;
-            transition: border-color 0.2s, background 0.2s;
-        }
-        .atlas-chip:hover {
-            border-color: rgba(255, 255, 255, 0.35);
-        }
-        .atlas-chip[aria-pressed="true"] {
-            background: rgba(0, 184, 212, 0.15);
-            border-color: var(--accent);
-            color: #fff;
-        }
-        .atlas-chip .atlas-swatch {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-        }
-        .atlas-clear {
-            margin-top: 0.7rem;
-            border: 0;
-            background: none;
-            color: var(--accent);
-            font: 600 0.82rem var(--font-sans);
-            cursor: pointer;
-            padding: 0;
-        }
-        .atlas-clear[hidden] {
-            display: none;
-        }
-        .atlas-loading {
+        .loading {
             position: absolute;
             inset: 0;
             z-index: 600;
             display: grid;
             place-items: center;
-            color: #9fb1c2;
-            background: #0a1724;
-            font-size: 0.95rem;
-        }
-        .atlas-note {
-            margin-top: 1.25rem;
-            font-size: 0.8rem;
-            color: #7f93a6;
-            max-width: 980px;
-        }
-        .atlas-note a {
-            color: #9fb1c2;
+            background: #e9dfc6;
+            color: var(--ink-soft);
+            font-family: var(--serif);
+            font-size: 1.2rem;
         }
 
-        @media (max-width: 960px) {
+        /* ───── Timeline ───── */
+        .timeline {
+            padding: 14px 18px 10px;
+            border-top: 1px solid var(--gold-soft);
+            border-radius: 0 0 15px 15px;
+            background: linear-gradient(180deg, var(--lapis-2), var(--lapis));
+        }
+        .timeline[hidden] {
+            display: none;
+        }
+        .tl-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .tl-btn {
+            flex: none;
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            border: 1px solid var(--gold-soft);
+            background: transparent;
+            color: var(--gold);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .tl-btn:hover {
+            background: var(--gold-faint);
+        }
+        .tl-btn svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+        }
+        .tl-btn.play {
+            width: 44px;
+            height: 44px;
+            background: var(--gold);
+            color: var(--lapis);
+            border-color: var(--gold);
+        }
+        .tl-year {
+            flex: none;
+            min-width: 82px;
+            text-align: center;
+            font-family: var(--serif);
+            font-weight: 700;
+            font-size: 1.9rem;
+            line-height: 1;
+            color: var(--ivory);
+            font-variant-numeric: lining-nums tabular-nums;
+        }
+        .tl-track {
+            flex: 1;
+            min-width: 0;
+        }
+        .range {
+            width: 100%;
+            margin: 0;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 26px;
+            background: transparent;
+            cursor: pointer;
+        }
+        .range::-webkit-slider-runnable-track {
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold-soft), var(--gold), var(--gold-soft));
+        }
+        .range::-moz-range-track {
+            height: 2px;
+            background: var(--gold-soft);
+        }
+        .range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            margin-top: -11px;
+            background: var(--gold);
+            clip-path: var(--star);
+        }
+        .range::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border: 0;
+            border-radius: 0;
+            background: var(--gold);
+            clip-path: var(--star);
+        }
+        .ticks {
+            position: relative;
+            height: 18px;
+            font-family: var(--serif);
+            font-size: 0.9rem;
+            font-weight: 600;
+            font-variant-numeric: lining-nums;
+            color: rgba(246, 238, 219, 0.6);
+        }
+        .ticks span {
+            position: absolute;
+            transform: translateX(-50%);
+            white-space: nowrap;
+        }
+
+        /* ───── Manuscript panel ───── */
+        .panel {
+            height: min(80vh, 860px);
+            min-height: 560px;
+        }
+        .folio {
+            height: 100%;
+            overflow-y: auto;
+            border-radius: 15px;
+            padding: 26px 24px 22px;
+            color: var(--ink);
+            background:
+                radial-gradient(ellipse at top, rgba(255, 255, 255, 0.6), transparent 60%),
+                linear-gradient(180deg, var(--ivory), var(--ivory-2));
+            scrollbar-width: thin;
+            scrollbar-color: rgba(92, 74, 53, 0.35) transparent;
+        }
+        .folio-range {
+            text-align: center;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #8a6a2a;
+        }
+        .folio h2 {
+            text-align: center;
+            font-family: var(--serif);
+            font-weight: 700;
+            font-size: 1.85rem;
+            line-height: 1.15;
+            margin: 6px 0 8px;
+            color: var(--ink);
+        }
+        .folio .ornament {
+            margin: 4px auto 14px;
+            max-width: 220px;
+            color: #a8842f;
+        }
+        .folio-desc {
+            margin: 0 0 6px;
+            font-size: 0.93rem;
+            color: var(--ink-soft);
+            text-align: center;
+        }
+        .folio h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0 10px;
+            font-family: var(--serif);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+        .folio h3::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: rgba(168, 132, 47, 0.45);
+        }
+
+        .states {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 1px;
+        }
+        .state {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 8px;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--ink);
+            font-size: 0.89rem;
+            text-align: left;
+            cursor: pointer;
+        }
+        .state:hover {
+            background: rgba(168, 132, 47, 0.14);
+        }
+        .swatch {
+            flex: none;
+            width: 14px;
+            height: 14px;
+            clip-path: var(--star);
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 11px 5px 9px;
+            border: 1px solid rgba(92, 74, 53, 0.25);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.35);
+            color: var(--ink);
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s, color 0.2s;
+        }
+        .chip:hover {
+            border-color: #a8842f;
+        }
+        .chip[aria-pressed="true"] {
+            background: var(--lapis);
+            border-color: var(--lapis);
+            color: var(--ivory);
+        }
+        .clear {
+            margin-top: 12px;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: #8a6a2a;
+            font-weight: 600;
+            font-size: 0.84rem;
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        .clear[hidden] {
+            display: none;
+        }
+
+        .colophon {
+            max-width: 900px;
+            margin: 26px auto 0;
+            text-align: center;
+            font-size: 0.8rem;
+            color: rgba(246, 238, 219, 0.55);
+        }
+        .colophon a {
+            color: var(--gold);
+        }
+
+        @media (max-width: 1020px) {
             .atlas {
-                padding-top: 105px;
-            }
-            .atlas-shell {
                 grid-template-columns: 1fr;
+            }
+            .map-card {
+                height: 74vh;
+                min-height: 480px;
+            }
+            .panel {
                 height: auto;
                 min-height: 0;
             }
-            .atlas-map-wrap {
-                height: 72vh;
-                min-height: 460px;
-            }
-            .atlas-panel {
-                max-height: none;
-            }
         }
         @media (max-width: 600px) {
-            .atlas .container {
-                padding: 0 16px;
+            .page {
+                padding: 20px 16px 32px;
             }
-            .atlas-timeline {
-                left: 8px;
-                right: 8px;
-                bottom: 36px;
-                padding: 10px 10px 8px;
+            .masthead p {
+                font-size: 0.92rem;
             }
-            .atlas-timeline-row {
-                gap: 6px;
+            .map-card {
+                height: 70vh;
+                min-height: 440px;
             }
-            .atlas-timeline button {
+            .mode button {
+                padding: 7px 13px;
+                font-size: 0.78rem;
+            }
+            .timeline {
+                padding: 12px 10px 8px;
+            }
+            .tl-row {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 6px 10px;
+            }
+            .tl-track {
+                order: 5;
+                flex-basis: 100%;
+            }
+            .tl-btn {
                 width: 34px;
                 height: 34px;
             }
-            .atlas-year {
-                min-width: 54px;
-                font-size: 1.25rem;
+            .tl-btn.play {
+                width: 38px;
+                height: 38px;
             }
-            .atlas-ticks span:nth-child(even) {
+            .tl-year {
+                min-width: 58px;
+                font-size: 1.45rem;
+            }
+            .ticks span:nth-child(even) {
                 display: none;
             }
-            .atlas-mode button {
-                padding: 7px 12px;
-                font-size: 0.78rem;
+            .folio {
+                padding: 22px 18px;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
             }
         }
     </style>
 </head>
 
-<body class="atlas-page">
-    <nav class="navbar navbar-dark">
-        <div class="container nav-container">
-            <a href="/" class="logo-text">
-                <img src="/asset/firnas_logo.webp" alt="Firnas Logo" style="height: 58px; margin-right: 12px;">
-                Firnas Technologies
-            </a>
-            <ul class="nav-links" id="site-nav">
-                <li><a href="/" data-i18n="nav_home">Ana Sayfa</a></li>
-                <li><a href="/about/" data-i18n="nav_about">Hakkımızda</a></li>
-                <li><a href="/products/" data-i18n="nav_projects">Ürünlerimiz</a></li>
-                <li><a href="/store/" data-i18n="nav_store">Mağaza</a></li>
-                <li><a href="/contact/" data-i18n="nav_contact">İletişim</a></li>
-                <li>
-                    <div class="lang-dropdown">
-                        <button class="lang-dropdown-btn" id="lang-btn" aria-expanded="false" aria-controls="lang-menu">
-                            <img src="https://flagcdn.com/w20/tr.png" alt="" class="lang-flag" id="current-lang-flag">
-                            <span id="current-lang-text">TR</span>
-                            <i class="fas fa-chevron-down lang-arrow"></i>
-                        </button>
-                        <ul class="lang-dropdown-menu" id="lang-menu">
-                            <li><a href="?lang=tr" hreflang="tr" lang="tr">
-                                <img src="https://flagcdn.com/w20/tr.png" alt="" class="lang-flag">
-                                <span>TR</span>
-                            </a></li>
-                            <li><a href="?lang=en" hreflang="en" lang="en">
-                                <img src="https://flagcdn.com/w20/gb.png" alt="" class="lang-flag">
-                                <span>EN</span>
-                            </a></li>
-                            <li><a href="?lang=ar" hreflang="ar" lang="ar">
-                                <img src="https://flagcdn.com/w20/sy.png" alt="" class="lang-flag">
-                                <span>AR</span>
-                            </a></li>
-                        </ul>
-                    </div>
-                </li>
-            </ul>
-            <button class="nav-toggle" aria-label="Menü" aria-expanded="false" aria-controls="site-nav">
-                <span class="hamburger"></span>
-            </button>
-        </div>
-    </nav>
+<body>
+    <div class="page">
+        <header class="masthead">
+            <span class="ar" lang="ar">أطلس العالم الإسلامي</span>
+            <h1>İslam Coğrafyası Atlası</h1>
+            <p>Asr-ı Saadet'ten Osmanlı'nın son yıllarına, on üç asır boyunca Müslüman devletlerin hâkim olduğu topraklar.</p>
+            <div class="ornament" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="6" width="12" height="12"/><rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)"/></g><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+            </div>
+        </header>
 
-    <main class="atlas">
-        <div class="container">
-            <header class="atlas-head">
-                <span class="atlas-eyebrow">2050 · Medeniyet Atlası</span>
-                <h1>İslam Coğrafyası Atlası, 632–1914</h1>
-                <p>Asr-ı Saadet'ten Osmanlı'nın son yıllarına kadar Müslüman devletlerin hâkim olduğu topraklar. Zaman çizelgesinde ilerleyin, bir hanedanı seçin ya da “Tüm coğrafya” ile 13 asrın toplamını tek bakışta görün.</p>
-            </header>
-
-            <div class="atlas-shell">
-                <div class="atlas-map-wrap">
+        <main class="atlas">
+            <section class="frame map-card" aria-label="Harita">
+                <div class="map-box">
                     <div id="atlas-map" role="region" aria-label="İslam devletleri tarihî haritası"></div>
-                    <div class="atlas-loading" id="atlas-loading">Harita yükleniyor…</div>
-
-                    <div class="atlas-mode" role="group" aria-label="Görünüm">
-                        <button type="button" id="mode-era" aria-pressed="true">Dönem</button>
+                    <div class="loading" id="atlas-loading">Harita hazırlanıyor…</div>
+                    <div class="mode" role="group" aria-label="Görünüm">
+                        <button type="button" id="mode-era" aria-pressed="true">Dönem dönem</button>
                         <button type="button" id="mode-all" aria-pressed="false">Tüm coğrafya</button>
                     </div>
-
-                    <div class="atlas-timeline" id="atlas-timeline">
-                        <div class="atlas-timeline-row">
-                            <button type="button" class="atlas-play" id="btn-play" aria-label="Oynat"><i class="fas fa-play"></i></button>
-                            <button type="button" id="btn-prev" aria-label="Önceki dönem"><i class="fas fa-chevron-left"></i></button>
-                            <div class="atlas-year" id="atlas-year" aria-live="polite">632</div>
-                            <button type="button" id="btn-next" aria-label="Sonraki dönem"><i class="fas fa-chevron-right"></i></button>
-                            <input type="range" class="atlas-range" id="atlas-range" min="0" max="0" step="1" value="0" aria-label="Dönem seçimi">
+                </div>
+                <div class="timeline" id="atlas-timeline">
+                    <div class="tl-row">
+                        <button type="button" class="tl-btn play" id="btn-play" aria-label="Oynat"></button>
+                        <button type="button" class="tl-btn" id="btn-prev" aria-label="Önceki dönem"><svg viewBox="0 0 16 16"><path d="M11 2 4 8l7 6z"/></svg></button>
+                        <div class="tl-year" id="atlas-year" aria-live="polite">632</div>
+                        <button type="button" class="tl-btn" id="btn-next" aria-label="Sonraki dönem"><svg viewBox="0 0 16 16"><path d="m5 2 7 6-7 6z"/></svg></button>
+                        <div class="tl-track">
+                            <input type="range" class="range" id="atlas-range" min="0" max="0" step="1" value="0" aria-label="Dönem seçimi">
+                            <div class="ticks" id="atlas-ticks" aria-hidden="true"></div>
                         </div>
-                        <div class="atlas-ticks" id="atlas-ticks" aria-hidden="true"></div>
                     </div>
                 </div>
+            </section>
 
-                <aside class="atlas-panel" aria-live="polite">
-                    <div class="atlas-era-range" id="era-range"></div>
+            <aside class="frame panel">
+                <div class="folio" aria-live="polite">
+                    <div class="folio-range" id="era-range"></div>
                     <h2 id="era-title"></h2>
-                    <p id="era-desc"></p>
+                    <div class="ornament" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="6" width="12" height="12"/><rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)"/></g><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+                    </div>
+                    <p class="folio-desc" id="era-desc"></p>
 
                     <h3 id="states-heading">Bu dönemdeki devletler</h3>
-                    <ul class="atlas-states" id="atlas-states"></ul>
+                    <ul class="states" id="atlas-states"></ul>
 
-                    <h3>Hanedana göre</h3>
-                    <div class="atlas-chips" id="atlas-chips"></div>
-                    <button type="button" class="atlas-clear" id="atlas-clear" hidden>Seçimi temizle</button>
-                </aside>
-            </div>
-
-            <p class="atlas-note">
-                Sınırlar her dönem için bir “anlık görüntü”dür; tarihî sınırlar akışkan olduğundan yaklaşık değerlendirilmelidir.
-                Kaynak veri: <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener noreferrer">aourednik/historical-basemaps</a> (GPL-3.0).
-                632, 655 ve 1100–1200 Anadolu sınırları ile 720 Emevî genişlemesi kaynak veriden türetilmiş yaklaşık çizimlerdir.
-                Altlık harita: Esri, HERE, Garmin, © OpenStreetMap katkıcıları.
-            </p>
-        </div>
-    </main>
-
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div>
-                    <a href="/" class="footer-logo">
-                        <img src="/asset/firnas_logo.webp" alt="Firnas Logo"
-                            style="height: 58px; filter: brightness(0) invert(1); margin-right: 12px;">
-                        Firnas Technologies
-                    </a>
+                    <h3>Hanedanlar ve bölgeler</h3>
+                    <div class="chips" id="atlas-chips"></div>
+                    <button type="button" class="clear" id="atlas-clear" hidden>Seçimi temizle</button>
                 </div>
-                <div>
-                    <h4 style="margin-bottom: 1.5rem; font-family: var(--font-sans);" data-i18n="footer_corp">Kurumsal</h4>
-                    <ul class="footer-links">
-                        <li><a href="/" data-i18n="nav_home">Ana Sayfa</a></li>
-                        <li><a href="/about/" data-i18n="nav_about">Hakkımızda</a></li>
-                        <li><a href="/products/" data-i18n="nav_projects">Ürünlerimiz</a></li>
-                        <li><a href="/store/" data-i18n="nav_store">Mağaza</a></li>
-                        <li><a href="/contact/" data-i18n="nav_contact">İletişim</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 style="margin-bottom: 1.5rem; font-family: var(--font-sans);" data-i18n="nav_contact">İletişim</h4>
-                    <ul class="footer-links">
-                        <li><a href="mailto:firnastechno@gmail.com"><i class="fas fa-envelope" style="margin-right: 8px;"></i> firnastechno@gmail.com</a></li>
-                    </ul>
-                    <div class="footer-socials" style="margin-top: 1.5rem; display: flex; gap: 1.25rem;">
-                        <a href="https://www.instagram.com/firnas_technologies/" target="_blank" class="social-icon-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="https://www.linkedin.com/company/firnas-technologies/" target="_blank" class="social-icon-link" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://x.com/FirnasTech" target="_blank" class="social-icon-link" aria-label="X"><i class="fab fa-x-twitter"></i></a>
-                        <a href="https://www.youtube.com/@FirnasTechnologies" target="_blank" class="social-icon-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p data-i18n="footer_rights">&copy; 2026 Firnas Technologies. Tüm hakları saklıdır.</p>
-                <p class="footer-legal"><a href="/gizlilik/" data-i18n="footer_privacy">Gizlilik ve KVKK</a></p>
-            </div>
-        </div>
-    </footer>
+            </aside>
+        </main>
 
-    <script src="/script.js?v=2.1"></script>
+        <p class="colophon">
+            Sınırlar her dönem için bir anlık görüntüdür ve yaklaşık değerlendirilmelidir.
+            Kaynak veri: <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener noreferrer">aourednik/historical-basemaps</a> (GPL-3.0).
+            632, 655, 720 Emevî genişlemesi ve 1100–1200 Anadolu sınırları bu veriden türetilmiş yaklaşık çizimlerdir.
+            Altlık harita: Esri, HERE, Garmin, © OpenStreetMap katkıcıları.
+        </p>
+    </div>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-    <script src="/2050/atlas.js?v=1"></script>
+    <script src="/2050/atlas.js?v=2"></script>
 </body>
 
 </html>
