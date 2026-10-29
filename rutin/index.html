@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7.4">
+  <link rel="stylesheet" href="style.css?v=7.5">
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=1">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
   <link rel="apple-touch-icon" href="icon-192.png?v=5">
@@ -763,6 +763,11 @@
               <h1 data-i18n="calendar_title">Agenda</h1>
               <p id="calendar-active-day"></p>
             </div>
+            <div class="cal-day-nav">
+              <button type="button" id="cal-prev-day" class="icon-btn" data-i18n-aria="day_prev" aria-label="Previous day"><svg class="icon"><use href="#i-chevron-start"/></svg></button>
+              <input type="date" id="cal-date-input" data-i18n-aria="calendar_pick_day" aria-label="Pick a day">
+              <button type="button" id="cal-next-day" class="icon-btn" data-i18n-aria="day_next" aria-label="Next day"><svg class="icon"><use href="#i-chevron-end"/></svg></button>
+            </div>
             <button type="button" id="google-auth-btn" class="btn btn-secondary">Connect Google Calendar</button>
           </div>
           <p id="calendar-sync-status" class="status" role="status" hidden></p>
@@ -1068,6 +1073,6 @@
   </div>
 
   <script src="daily.js?v=1" defer></script>
-  <script src="app.js?v=6.9" defer></script>
+  <script src="app.js?v=7.0" defer></script>
 </body>
 </html>

@@ -559,9 +559,9 @@ const TRANSLATIONS = {
     status_left: "{n} left",
     grid_col_dhikr: "Dhikr",
     grid_col_quran: "Quran",
-    grid_col_read: "Read",
+    grid_col_read: "Learning",
     grid_col_sport: "Sport",
-    grid_col_fuel: "Food",
+    grid_col_fuel: "Meals",
     grid_col_plan: "Plan",
     grid_col_journal: "Journal",
     grid_col_expense: "Expense",
@@ -749,6 +749,7 @@ const TRANSLATIONS = {
     read_less: "Show less",
     rewards_show_all: "Show all {n} rewards",
     rewards_show_less: "Show less",
+    calendar_pick_day: "Pick a day"
   },
   tr: {
     nav_journal: "Günlük",
@@ -961,9 +962,9 @@ const TRANSLATIONS = {
     status_left: "{n} eksik",
     grid_col_dhikr: "Zikir",
     grid_col_quran: "Kur'an",
-    grid_col_read: "Kitap",
+    grid_col_read: "Eğitim",
     grid_col_sport: "Spor",
-    grid_col_fuel: "Beslenme",
+    grid_col_fuel: "Öğün",
     grid_col_plan: "Plan",
     grid_col_journal: "Günlük",
     grid_col_expense: "Harcama",
@@ -1151,6 +1152,7 @@ const TRANSLATIONS = {
     read_less: "Daha az göster",
     rewards_show_all: "Tüm {n} ödülü göster",
     rewards_show_less: "Daha az göster",
+    calendar_pick_day: "Gün seç"
   },
   ar: {
     nav_journal: "اليوميات",
@@ -1358,9 +1360,9 @@ const TRANSLATIONS = {
     status_left: "بقي {n}",
     grid_col_dhikr: "الأذكار",
     grid_col_quran: "القرآن",
-    grid_col_read: "القراءة",
+    grid_col_read: "التعلّم",
     grid_col_sport: "الرياضة",
-    grid_col_fuel: "التغذية",
+    grid_col_fuel: "الوجبات",
     grid_col_plan: "الخطة",
     grid_col_journal: "اليوميات",
     grid_col_expense: "المصروف",
@@ -1553,6 +1555,7 @@ const TRANSLATIONS = {
     read_less: "عرض أقل",
     rewards_show_all: "عرض كل المكافآت ({n})",
     rewards_show_less: "عرض أقل",
+    calendar_pick_day: "اختر يومًا"
   }
 };
 
@@ -4434,26 +4437,15 @@ const UIController = {
       const dayData = (STATE.db[key] || {});
       const score = StreakEngine.calculateDailyPercentage(dayData);
       
-      // Calculate consolidated grid columns based on flat checklist states
-      const fajrDone = dayData.fajr_sunnah && dayData.fajr_fard;
-      const fajrPartial = dayData.fajr_sunnah || dayData.fajr_fard;
-      
-      const dhuhrDone = dayData.dhuhr_sunnah1 && dayData.dhuhr_fard && dayData.dhuhr_sunnah2;
-      const dhuhrPartial = dayData.dhuhr_sunnah1 || dayData.dhuhr_fard || dayData.dhuhr_sunnah2;
-      
-      const asrDone = dayData.asr_sunnah && dayData.asr_fard;
-      const asrPartial = dayData.asr_sunnah || dayData.asr_fard;
-      
-      const maghribDone = dayData.maghrib_fard && dayData.maghrib_sunnah;
-      const maghribPartial = dayData.maghrib_fard || dayData.maghrib_sunnah;
-      
-      const ishaDone = dayData.isha_sunnah1 && dayData.isha_fard && dayData.isha_sunnah2;
-      const ishaPartial = dayData.isha_sunnah1 || dayData.isha_fard || dayData.isha_sunnah2;
-      
-      const dhikrDone = dayData.morning_dhikr && dayData.evening_dhikr;
-      const dhikrPartial = dayData.morning_dhikr || dayData.evening_dhikr;
-      
-      const getDotClass = (done, partial) => done ? 'completed' : (partial ? 'partial' : '');
+      // One dot per group: full when every routine of the group that day tracks is done, half when some are.
+      // Routines added later (tesbihat, meals, learning) only count on days that track them.
+      const tracked = trackedKeys(dayData);
+      const group = (keys) => {
+        const ks = keys.filter(k => tracked.includes(k));
+        const done = ks.filter(k => dayData[k] === true).length;
+        return ks.length && done === ks.length ? 'completed' : (done ? 'partial' : '');
+      };
+      const dot = (keys) => `<td class="col-habit text-center"><span class="cell-dot ${group(keys)}"></span></td>`;
       
       const hijriStr = CalendarEngine.getHijriStringShort(day);
       
@@ -4469,23 +4461,21 @@ const UIController = {
           ${day.toLocaleDateString(appLocale(), { day: '2-digit', month: 'short', weekday: 'short' })}
           <span class="hijri-grid-date">${hijriStr}</span>
         </td>
-        <td class="col-habit text-center"><span class="cell-dot ${getDotClass(fajrDone, fajrPartial)}"></span></td>
-        <td class="col-habit text-center"><span class="cell-dot ${getDotClass(dhuhrDone, dhuhrPartial)}"></span></td>
-        <td class="col-habit text-center"><span class="cell-dot ${getDotClass(asrDone, asrPartial)}"></span></td>
-        <td class="col-habit text-center"><span class="cell-dot ${getDotClass(maghribDone, maghribPartial)}"></span></td>
-        <td class="col-habit text-center"><span class="cell-dot ${getDotClass(ishaDone, ishaPartial)}"></span></td>
-        <td class="col-habit text-center"><span class="cell-dot ${dayData.witr_prayer ? 'completed' : ''}"></span></td>
-        
-        <td class="col-habit text-center"><span class="cell-dot ${getDotClass(dhikrDone, dhikrPartial)}"></span></td>
-        <td class="col-habit text-center"><span class="cell-dot ${dayData.quran_devotion ? 'completed' : ''}"></span></td>
-        <td class="col-habit text-center"><span class="cell-dot ${dayData.duha_prayer ? 'completed' : ''}"></span></td>
-        
-        <td class="col-habit text-center"><span class="cell-dot ${dayData.intellectual_growth ? 'completed' : ''}"></span></td>
-        <td class="col-habit text-center"><span class="cell-dot ${dayData.physical_training ? 'completed' : ''}"></span></td>
-        <td class="col-habit text-center"><span class="cell-dot ${dayData.nutritional_fuel ? 'completed' : ''}"></span></td>
-        <td class="col-habit text-center"><span class="cell-dot ${dayData.horizon_sync ? 'completed' : ''}"></span></td>
-        <td class="col-habit text-center"><span class="cell-dot ${dayData.mind_log ? 'completed' : ''}"></span></td>
-        <td class="col-habit text-center"><span class="cell-dot ${dayData.fin_flow ? 'completed' : ''}"></span></td>
+        ${dot(['fajr_sunnah', 'fajr_fard', 'fajr_tasbih'])}
+        ${dot(['dhuhr_sunnah1', 'dhuhr_fard', 'dhuhr_sunnah2', 'dhuhr_tasbih'])}
+        ${dot(['asr_sunnah', 'asr_fard', 'asr_tasbih'])}
+        ${dot(['maghrib_fard', 'maghrib_sunnah', 'maghrib_tasbih'])}
+        ${dot(['isha_sunnah1', 'isha_fard', 'isha_sunnah2', 'isha_tasbih'])}
+        ${dot(['witr_prayer'])}
+        ${dot(['morning_dhikr', 'evening_dhikr'])}
+        ${dot(['quran_devotion'])}
+        ${dot(['duha_prayer'])}
+        ${dot(['intellectual_growth', 'tafsir_reading', 'daily_hifz', 'arabic_calligraphy', 'english_video'])}
+        ${dot(['physical_training'])}
+        ${dot(MEAL_KEYS)}
+        ${dot(['horizon_sync'])}
+        ${dot(['mind_log'])}
+        ${dot(['fin_flow'])}
         
         <td class="col-percent text-center">
           <span class="score-badge ${score === 100 ? 'perfect' : (score > 0 ? 'partial' : '')}">${score}%</span>
@@ -6218,6 +6208,28 @@ const UIController = {
 
 
   setupCalendarTab() {
+    // Day navigation on the agenda: previous / next day and a date picker
+    const goTo = (date) => {
+      STATE.activeDate = date;
+      this.loadDateData();
+      this.renderCalendar();
+      const token = this.getGoogleAccessTokenSync();
+      if (token && !this._isSyncingCalendar) {
+        this._isSyncingCalendar = true;
+        this.syncGoogleCalendar(token).finally(() => { this._isSyncingCalendar = false; });
+      }
+    };
+    const shift = (days) => {
+      const d = new Date(STATE.activeDate);
+      d.setDate(d.getDate() + days);
+      goTo(d);
+    };
+    const prev = document.getElementById('cal-prev-day');
+    const next = document.getElementById('cal-next-day');
+    const picker = document.getElementById('cal-date-input');
+    if (prev) prev.addEventListener('click', () => shift(-1));
+    if (next) next.addEventListener('click', () => shift(1));
+    if (picker) picker.addEventListener('change', () => { if (picker.value) goTo(parseDateKey(picker.value)); });
     if (this.dom.calendarEventForm) {
       this.dom.calendarEventForm.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -6394,6 +6406,8 @@ const UIController = {
 
     const dayLabel = document.getElementById('calendar-active-day');
     if (dayLabel) dayLabel.textContent = CalendarEngine.getGregorianString(STATE.activeDate);
+    const dateInput = document.getElementById('cal-date-input');
+    if (dateInput) dateInput.value = activeDateKey;
 
     const container = this.dom.calendarTimelineEvents;
     if (!container) return;

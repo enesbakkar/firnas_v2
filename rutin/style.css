@@ -775,6 +775,9 @@ input:focus-visible + .check, .chip input:focus-visible + span { outline: 2px so
 .fin-daily-tx-item[role="button"]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .fin-daily-tx-details { flex: 1; }
 
+.cal-day-nav { display: flex; align-items: center; gap: 6px; }
+.cal-day-nav input { min-height: 44px; min-width: 0; max-width: 170px; }
+
 /* Mobile polish */
 .tafsir p.is-clamped { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
 .tafsir-more { justify-self: start; font-family: inherit; }
