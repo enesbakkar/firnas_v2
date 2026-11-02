@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7.5">
+  <link rel="stylesheet" href="style.css?v=7.7">
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=1">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
   <link rel="apple-touch-icon" href="icon-192.png?v=5">
@@ -228,7 +228,7 @@
                   <span class="reward-cond" data-i18n="reward_earned_title">You earned a reward</span>
                   <strong id="reward-banner-text"></strong>
                 </div>
-                <button type="button" class="btn btn-gold btn-sm tab-trigger-btn" data-target-tab="progress-tab" data-i18n="reward_go">See rewards</button>
+                <button type="button" id="reward-go-btn" class="btn btn-gold btn-sm tab-trigger-btn" data-target-tab="progress-tab" data-i18n="reward_go">See rewards</button>
               </div>
             </section>
 
@@ -536,6 +536,33 @@
             </label>
           </div>
 
+          <div class="segmented progress-tabs" id="progress-tabs">
+            <button type="button" class="active" data-pane="summary" data-i18n="progress_tab_summary">Summary</button>
+            <button type="button" data-pane="rewards" data-i18n="section_rewards">Rewards</button>
+            <button type="button" data-pane="details" data-i18n="progress_tab_details">Details</button>
+          </div>
+
+          <!-- Weekly / monthly summary -->
+          <div class="progress-pane" id="progress-pane-summary">
+            <div class="card sum-head">
+              <div class="segmented segmented--sm" id="sum-kind">
+                <button type="button" class="active" data-kind="week" data-i18n="sum_week">Weekly</button>
+                <button type="button" data-kind="month" data-i18n="sum_month">Monthly</button>
+              </div>
+              <div class="sum-period">
+                <button type="button" id="sum-prev" class="icon-btn" data-i18n-aria="sum_prev" aria-label="Previous period"><svg class="icon"><use href="#i-chevron-start"/></svg></button>
+                <strong id="sum-label"></strong>
+                <button type="button" id="sum-next" class="icon-btn" data-i18n-aria="sum_next" aria-label="Next period"><svg class="icon"><use href="#i-chevron-end"/></svg></button>
+              </div>
+            </div>
+            <div class="card sum-hero" id="sum-hero"></div>
+            <div class="sum-section-head"><h2 data-i18n="sum_routines">Routines</h2><small data-i18n="sum_tap_hint">Tap a row for details</small></div>
+            <div class="card sum-groups" id="sum-groups"></div>
+            <div class="sum-section-head"><h2 data-i18n="nav_finance_short">Finance</h2><small data-i18n="sum_tap_hint">Tap a row for details</small></div>
+            <div class="card sum-finance" id="sum-finance"></div>
+          </div>
+
+          <div class="progress-pane" id="progress-pane-rewards" hidden>
           <section class="card rewards-card" aria-labelledby="rewards-title">
             <div class="card-head">
               <h2 id="rewards-title" data-i18n="section_rewards">Rewards</h2>
@@ -544,6 +571,9 @@
             <ol class="rewards-list" id="rewards-list"></ol>
             <button type="button" class="link-btn rewards-toggle" id="rewards-toggle" hidden>Show all</button>
           </section>
+          </div>
+
+          <div class="progress-pane" id="progress-pane-details" hidden>
 
           <div class="kpi-grid">
             <div class="card kpi"><span data-i18n="analytics_kpi_avg">Avg Daily Score</span><b id="kpi-avg-score">0%</b></div>
@@ -629,6 +659,7 @@
               <i class="legend-dot score-0"></i><i class="legend-dot score-low"></i><i class="legend-dot score-med"></i><i class="legend-dot score-100"></i>
               <span data-i18n="analytics_heatmap_more">More</span>
             </div>
+          </div>
           </div>
         </section>
 
@@ -1073,6 +1104,6 @@
   </div>
 
   <script src="daily.js?v=1" defer></script>
-  <script src="app.js?v=7.0" defer></script>
+  <script src="app.js?v=7.1" defer></script>
 </body>
 </html>
