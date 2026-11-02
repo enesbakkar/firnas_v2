@@ -28,7 +28,8 @@ const STUB = `(function () {
       window.__bridgeCalls.push(u.pathname);
       return realFetch('/__mockbridge' + u.pathname, init);
     }
-    if (['https://api.binance.com', 'https://open.er-api.com', 'https://latest.currency-api.pages.dev'].includes(u.origin) && !params.has('nomarket')) return realFetch(input, init);
+    if (u.origin === 'https://www.googleapis.com') return realFetch('/__mockdrive' + u.pathname + u.search, init);
+    if (['https://api.binance.com','https://open.er-api.com', 'https://latest.currency-api.pages.dev'].includes(u.origin) && !params.has('nomarket')) return realFetch(input, init);
     if (u.origin !== location.origin) {
       window.__blocked.push(url.split('?')[0]);
       return Promise.reject(new TypeError('devserver: blocked outbound request'));
@@ -36,6 +37,37 @@ const STUB = `(function () {
     return realFetch(input, init);
   };
 })();`;
+
+// Mock Drive app data folder: list by name, download, multipart create, patch.
+const driveFiles = {};
+function drive(req, res, body) {
+  const send = (code, obj) => { res.writeHead(code, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(obj)); };
+  const url = new URL(req.url, 'http://x');
+  const p = url.pathname.replace('/__mockdrive', '');
+  if (p === '/_reset') { Object.keys(driveFiles).forEach(k => delete driveFiles[k]); return send(200, {}); }
+  if (p === '/_dump') return send(200, driveFiles);
+  if (p === '/drive/v3/files' && req.method === 'GET') {
+    const name = ((url.searchParams.get('q') || '').match(/name='([^']+)'/) || [])[1];
+    return send(200, { files: Object.keys(driveFiles).filter(id => driveFiles[id].name === name).map(id => ({ id })) });
+  }
+  const one = p.match(/^\/(?:upload\/)?drive\/v3\/files\/([\w-]+)$/);
+  if (one && req.method === 'GET') {
+    if (!driveFiles[one[1]]) return send(404, {});
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    return res.end(driveFiles[one[1]].body);
+  }
+  if (one && req.method === 'PATCH') { driveFiles[one[1]].body = body; return send(200, {}); }
+  if (p === '/upload/drive/v3/files' && req.method === 'POST') {
+    const boundary = (req.headers['content-type'] || '').split('boundary=')[1];
+    const parts = body.split('--' + boundary).filter(s => s.includes('Content-Type'));
+    const content = s => s.slice(s.indexOf('\r\n\r\n') + 4).trim();
+    const meta = JSON.parse(content(parts[0]));
+    const id = 'f' + (Object.keys(driveFiles).length + 1);
+    driveFiles[id] = { name: meta.name, body: content(parts[1]) };
+    return send(200, { id });
+  }
+  return send(404, {});
+}
 
 // Mock Apps Script bridge, same protocol as BRIDGE_SCRIPT in app.js
 let bridgeData = null;
@@ -64,6 +96,12 @@ http.createServer((req, res) => {
   if (req.url.startsWith('/__devstub.js')) {
     res.writeHead(200, { 'Content-Type': TYPES['.js'], 'Cache-Control': 'no-store' });
     return res.end(STUB);
+  }
+  if (req.url.startsWith('/__mockdrive')) {
+    let body = '';
+    req.on('data', c => { body += c; });
+    req.on('end', () => drive(req, res, body));
+    return;
   }
   if (req.url.startsWith('/__mockbridge')) {
     let body = '';

@@ -866,7 +866,9 @@ input:focus-visible + .check, .chip input:focus-visible + span { outline: 2px so
 .bridge-form { display: flex; gap: 8px; flex-wrap: wrap; }
 .bridge-form input { flex: 1 1 220px; min-width: 0; }
 .bridge-fallback { width: 100%; font-family: ui-monospace, Consolas, monospace; font-size: 0.72rem; padding: 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
-.bridge-or { font-size: 0.78rem; color: var(--muted); }
+.bridge-advanced { display: block; margin-top: 10px; background: transparent; padding: 0; }
+.bridge-advanced > summary { cursor: pointer; font-size: 0.82rem; font-weight: 600; color: var(--muted); padding: 6px 0; }
+.bridge-advanced[open] { display: grid; background: var(--surface-2); padding: 12px 14px; }
 .bridge--done { border: 1px solid color-mix(in srgb, var(--success) 35%, transparent); }
 .bridge-note { font-size: 0.82rem; font-weight: 600; margin-bottom: 8px; }
 .bridge-note.is-ok { color: var(--success); }

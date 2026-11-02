@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7.7">
+  <link rel="stylesheet" href="style.css?v=7.8">
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=1">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
   <link rel="apple-touch-icon" href="icon-192.png?v=5">
@@ -896,8 +896,9 @@
               <h2 data-i18n="sync_title">Sync across devices</h2>
               <p class="muted" data-i18n="sync_desc">Routines, Mind Log, finance and agenda sync through a hidden file in your Google Drive.</p>
               <p id="sync-status" class="sync-state sync-state--off" role="status"><span class="sync-dot" aria-hidden="true"></span><span id="sync-status-text"></span></p>
-              <div class="bridge" id="bridge-setup">
-                <h3 data-i18n="bridge_title">One-time setup (recommended)</h3>
+              <button type="button" id="sync-connect-btn" class="btn btn-primary" data-i18n="sync_connect">Connect Google account</button>
+              <details class="bridge bridge-advanced" id="bridge-setup">
+                <summary data-i18n="bridge_advanced">Advanced: connect with a code</summary>
                 <p class="muted" data-i18n="bridge_desc">A small script in your own Google account keeps your devices in sync. You authorize it once; after that the app never asks you to sign in to Google.</p>
                 <label class="bridge-paste-label" for="bridge-input" data-i18n="bridge_paste_label">Paste the connection code (or the Web app address):</label>
                 <form id="bridge-form" class="bridge-form">
@@ -914,8 +915,7 @@
                 </ol>
                 <textarea id="bridge-fallback" class="bridge-fallback" rows="6" readonly hidden></textarea>
                 </details>
-                <p class="bridge-or" data-i18n="bridge_or">Or, without the setup (Google asks again every hour):</p>
-              </div>
+              </details>
               <div class="bridge bridge--done" id="bridge-done" hidden>
                 <p><strong data-i18n="bridge_done_title">Connected once, for good</strong> <span class="muted" id="bridge-email" dir="ltr"></span></p>
                 <p class="muted" data-i18n="bridge_done_desc">To add another device (phone, computer, the Android app), copy this code and paste it there under Settings → Sync.</p>
@@ -923,7 +923,7 @@
                 <textarea id="bridge-code-fallback" class="bridge-fallback" rows="3" readonly hidden></textarea>
               </div>
               <p class="bridge-note" id="bridge-note" role="status" hidden></p>
-              <button type="button" id="sync-connect-btn" class="btn btn-secondary" data-i18n="sync_connect">Connect Google account</button>
+
               <div id="sync-controls" class="btn-row" hidden>
                 <button type="button" id="sync-now-btn" class="btn btn-secondary" data-i18n="sync_now">Sync now</button>
                 <button type="button" id="sync-disconnect-btn" class="btn btn-danger-ghost" data-i18n="sync_disconnect">Disconnect</button>
@@ -1104,6 +1104,6 @@
   </div>
 
   <script src="daily.js?v=1" defer></script>
-  <script src="app.js?v=7.1" defer></script>
+  <script src="app.js?v=7.2" defer></script>
 </body>
 </html>
