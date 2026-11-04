@@ -846,6 +846,14 @@ input:focus-visible + .check, .chip input:focus-visible + span { outline: 2px so
 .fin-cat-entry.is-open .fin-cat-chev { transform: rotate(180deg); }
 #fin-donut-chart-svg circle:not(.donut-track) { cursor: pointer; }
 
+/* First launch: sign in with Google */
+.auth-welcome { display: grid; gap: 12px; text-align: center; }
+.auth-welcome-text { color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+.btn-google { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; background: #fff; color: #1f1f1f; border: 1px solid #dadce0; font-weight: 600; box-shadow: 0 1px 3px rgba(15, 46, 74, 0.12); }
+.btn-google:hover { background: #f7f9fb; }
+.google-g { width: 20px; height: 20px; flex: none; }
+.auth-welcome-skip { justify-self: center; font-size: 0.86rem; }
+
 /* Mobile polish */
 .tafsir p.is-clamped { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
 .tafsir-more { justify-self: start; font-family: inherit; }

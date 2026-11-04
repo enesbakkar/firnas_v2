@@ -790,7 +790,14 @@ const TRANSLATIONS = {
     sum_group_learning: "Learning",
     sum_group_body: "Sport & plan",
     sum_group_close: "Day close",
-    bridge_advanced: "Advanced: connect with a code"
+    bridge_advanced: "Advanced: connect with a code",
+    welcome_text: "Your routines, journal and finances sync across your devices with your Google account.",
+    welcome_google: "Sign in with Google",
+    welcome_skip: "Start without Google",
+    settings_security_title_optional: "Passcode (optional)",
+    passcode_set_btn: "Set passcode",
+    passcode_set_done: "Passcode set. The app will ask for it when opened.",
+    passcode_optional_hint: "Optional: with a passcode the app asks for it when opened."
   },
   tr: {
     nav_journal: "Günlük",
@@ -1216,7 +1223,14 @@ const TRANSLATIONS = {
     sum_group_learning: "Eğitim",
     sum_group_body: "Spor ve Plan",
     sum_group_close: "Gün sonu",
-    bridge_advanced: "Gelişmiş: kodla bağlan"
+    bridge_advanced: "Gelişmiş: kodla bağlan",
+    welcome_text: "Rutinlerin, günlüğün ve finansın Google hesabınla tüm cihazlarında eşitlenir.",
+    welcome_google: "Google ile giriş yap",
+    welcome_skip: "Google olmadan başla",
+    settings_security_title_optional: "Giriş şifresi (isteğe bağlı)",
+    passcode_set_btn: "Şifre koy",
+    passcode_set_done: "Şifre kondu. Uygulama açılışta soracak.",
+    passcode_optional_hint: "İsteğe bağlı: şifre koyarsan uygulama açılışta sorar."
   },
   ar: {
     nav_journal: "اليوميات",
@@ -1642,7 +1656,14 @@ const TRANSLATIONS = {
     sum_group_learning: "التعلّم",
     sum_group_body: "الرياضة والتخطيط",
     sum_group_close: "ختام اليوم",
-    bridge_advanced: "متقدم: الاتصال برمز"
+    bridge_advanced: "متقدم: الاتصال برمز",
+    welcome_text: "تتم مزامنة عاداتك ويومياتك وأموالك بين أجهزتك عبر حسابك على Google.",
+    welcome_google: "تسجيل الدخول عبر Google",
+    welcome_skip: "البدء بدون Google",
+    settings_security_title_optional: "رمز الدخول (اختياري)",
+    passcode_set_btn: "تعيين رمز",
+    passcode_set_done: "تم تعيين الرمز. سيطلبه التطبيق عند الفتح.",
+    passcode_optional_hint: "اختياري: مع الرمز يطلبه التطبيق عند الفتح."
   }
 };
 
@@ -3723,7 +3744,12 @@ const UIController = {
   },
 
   setupLanguage() {
-    const cachedLang = localStorage.getItem('hrt_lang') || 'en';
+    // First launch follows the phone's language
+    const deviceLang = () => {
+      const found = (navigator.languages || [navigator.language || 'en']).map(l => String(l).slice(0, 2).toLowerCase()).find(l => ['tr', 'ar', 'en'].includes(l));
+      return found || 'en';
+    };
+    const cachedLang = localStorage.getItem('hrt_lang') || deviceLang();
     STATE.language = cachedLang;
     const langSelect = document.getElementById('language-select');
     if (langSelect) {
@@ -3871,12 +3897,38 @@ const UIController = {
       this.loadDashboard();
     };
 
+    // The passcode is optional. Without one the app opens directly; on a device's very first launch
+    // it greets with "Sign in with Google" so the data comes down at once.
+    const welcome = document.getElementById('auth-welcome');
+    const firstLaunch = !PasscodeManager.hasPasscode() && !localStorage.getItem('hrt_welcomed') && !SyncEngine.isEnabled();
+    const enter = () => {
+      localStorage.setItem('hrt_welcomed', '1');
+      sessionStorage.setItem('hrt_session', 'unlocked');
+      welcome.hidden = true;
+      this.dom.authForm.hidden = false;
+      unlock();
+      this.refreshLockUI();
+    };
+    document.getElementById('welcome-google').addEventListener('click', async () => {
+      enter();
+      try {
+        await this.connectGoogleCalendar();
+      } catch (err) {
+        SyncEngine.setState('error', err.message);
+        this.showTab('settings-tab');
+      }
+    });
+    document.getElementById('welcome-skip').addEventListener('click', enter);
+
     renderMode();
-    if (sessionStorage.getItem('hrt_session') === 'unlocked') {
+    this.refreshLockUI();
+    if (sessionStorage.getItem('hrt_session') === 'unlocked' || (!PasscodeManager.hasPasscode() && !firstLaunch)) {
       unlock();
     } else {
       this.dom.authPortal.classList.remove('hidden');
       this.dom.appContainer.classList.add('hidden');
+      welcome.hidden = !firstLaunch;
+      this.dom.authForm.hidden = firstLaunch;
     }
 
     this.dom.togglePassword.addEventListener('click', () => {
@@ -4453,6 +4505,26 @@ const UIController = {
     document.getElementById('sync-controls').hidden = !enabled;
   },
 
+  // Lock buttons only make sense with a passcode; the settings form sets one or changes it.
+  refreshLockUI() {
+    const has = PasscodeManager.hasPasscode();
+    document.querySelectorAll('.logout-btn').forEach(btn => { btn.hidden = !has; });
+    const form = document.getElementById('passcode-change-form');
+    if (!form) return;
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    const current = document.getElementById('passcode-current');
+    current.closest('.field').hidden = !has;
+    current.required = has;
+    const title = form.querySelector('h2');
+    title.setAttribute('data-i18n', has ? 'settings_security_title' : 'settings_security_title_optional');
+    title.textContent = dict[title.getAttribute('data-i18n')];
+    const submit = form.querySelector('button[type="submit"]');
+    submit.setAttribute('data-i18n', has ? 'passcode_change_btn' : 'passcode_set_btn');
+    submit.textContent = dict[submit.getAttribute('data-i18n')];
+    const hint = document.getElementById('passcode-optional-hint');
+    if (hint) hint.hidden = has;
+  },
+
   setupPasscodeSettings() {
     const form = document.getElementById('passcode-change-form');
     if (!form) return;
@@ -4460,6 +4532,7 @@ const UIController = {
     const next = document.getElementById('passcode-new');
     const confirmInput = document.getElementById('passcode-confirm');
     const status = document.getElementById('passcode-change-status');
+    this.refreshLockUI();
 
     const show = (key, ok) => {
       const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
@@ -4471,10 +4544,12 @@ const UIController = {
       e.preventDefault();
       if (next.value.length < 4) return show('passcode_too_short', false);
       if (next.value !== confirmInput.value) return show('passcode_mismatch', false);
-      if (!(await PasscodeManager.verify(current.value))) return show('passcode_wrong_current', false);
+      const had = PasscodeManager.hasPasscode();
+      if (had && !(await PasscodeManager.verify(current.value))) return show('passcode_wrong_current', false);
       await PasscodeManager.set(next.value);
       form.reset();
-      show('passcode_changed', true);
+      show(had ? 'passcode_changed' : 'passcode_set_done', true);
+      this.refreshLockUI();
     });
   },
 
