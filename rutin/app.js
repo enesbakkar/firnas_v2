@@ -219,6 +219,14 @@ const KEY_SINCE = {
 };
 const MEAL_KEYS = ['nutritional_fuel', 'snack_morning', 'lunch', 'snack_afternoon', 'dinner'];
 
+// Features switched off in the interface. Their code stays: set one to true to bring it back.
+const FEATURES = { journal: false, calendar: false };
+document.documentElement.classList.toggle('no-journal', !FEATURES.journal);
+document.documentElement.classList.toggle('no-calendar', !FEATURES.calendar);
+// Routines no longer tracked from a date on: the Mind Log goes with the journal. Earlier days keep
+// their score (the routine still counts where the day has it).
+const RETIRED_KEYS = FEATURES.journal ? {} : { mind_log: '2026-11-04' };
+
 // Rows of the weekly / monthly summary. Labels come from sum_group_<id>.
 const SUMMARY_GROUPS = [
   { id: 'fard', keys: ['fajr_fard', 'dhuhr_fard', 'asr_fard', 'maghrib_fard', 'isha_fard'] },
@@ -311,7 +319,7 @@ function jamaatLevel(dayData, fardKey) {
 
 // The routines that count for a given day record.
 function trackedKeys(dayData) {
-  return ROUTINE_KEYS.filter(k => !KEY_SINCE[k] || (dayData && k in dayData));
+  return ROUTINE_KEYS.filter(k => (!KEY_SINCE[k] && !RETIRED_KEYS[k]) || (dayData && k in dayData));
 }
 
 const HABIT_DISPLAY_NAMES = {
@@ -627,7 +635,7 @@ const TRANSLATIONS = {
     section_hadith: "Hadith of the day",
     hadith_show_arabic: "Arabic text",
     hadith_source: "Al-Nawawi's Forty Hadith, no. {no} · {source}",
-    nav_overview: "Overview",
+    nav_overview: "Home",
     nav_routines: "Routines",
     section_day: "Day",
     ov_go_routines: "Mark today's routines",
@@ -766,8 +774,6 @@ const TRANSLATIONS = {
     rewards_show_all: "Show all {n} rewards",
     rewards_show_less: "Show less",
     calendar_pick_day: "Pick a day",
-    progress_tab_summary: "Summary",
-    progress_tab_details: "Details",
     sum_week: "Weekly",
     sum_month: "Monthly",
     sum_prev: "Previous period",
@@ -797,7 +803,14 @@ const TRANSLATIONS = {
     settings_security_title_optional: "Passcode (optional)",
     passcode_set_btn: "Set passcode",
     passcode_set_done: "Passcode set. The app will ask for it when opened.",
-    passcode_optional_hint: "Optional: with a passcode the app asks for it when opened."
+    passcode_optional_hint: "Optional: with a passcode the app asks for it when opened.",
+    nav_summary: "Summary",
+    summary_subtitle: "Your weeks and months at a glance.",
+    sum_avg_short: "average",
+    sum_daily_title: "Daily score",
+    sum_prev_week: "last week",
+    sum_prev_month: "last month",
+    sum_tap_ring: "Tap a ring for details"
   },
   tr: {
     nav_journal: "Günlük",
@@ -1060,7 +1073,7 @@ const TRANSLATIONS = {
     section_hadith: "Günün hadisi",
     hadith_show_arabic: "Arapça metin",
     hadith_source: "Nevevî, Kırk Hadis, No. {no} · {source}",
-    nav_overview: "Özet",
+    nav_overview: "Ana sayfa",
     nav_routines: "Rutinler",
     section_day: "Gün",
     ov_go_routines: "Rutinleri işaretle",
@@ -1199,8 +1212,6 @@ const TRANSLATIONS = {
     rewards_show_all: "Tüm {n} ödülü göster",
     rewards_show_less: "Daha az göster",
     calendar_pick_day: "Gün seç",
-    progress_tab_summary: "Özet",
-    progress_tab_details: "Detay",
     sum_week: "Haftalık",
     sum_month: "Aylık",
     sum_prev: "Önceki dönem",
@@ -1230,7 +1241,14 @@ const TRANSLATIONS = {
     settings_security_title_optional: "Giriş şifresi (isteğe bağlı)",
     passcode_set_btn: "Şifre koy",
     passcode_set_done: "Şifre kondu. Uygulama açılışta soracak.",
-    passcode_optional_hint: "İsteğe bağlı: şifre koyarsan uygulama açılışta sorar."
+    passcode_optional_hint: "İsteğe bağlı: şifre koyarsan uygulama açılışta sorar.",
+    nav_summary: "Özet",
+    summary_subtitle: "Haftan ve ayın bir bakışta.",
+    sum_avg_short: "ortalama",
+    sum_daily_title: "Günlük skor",
+    sum_prev_week: "geçen hafta",
+    sum_prev_month: "geçen ay",
+    sum_tap_ring: "Ayrıntı için halkaya dokun"
   },
   ar: {
     nav_journal: "اليوميات",
@@ -1493,7 +1511,7 @@ const TRANSLATIONS = {
     section_hadith: "حديث اليوم",
     hadith_show_arabic: "النص العربي",
     hadith_source: "الأربعون النووية، الحديث {no} · {source}",
-    nav_overview: "الملخص",
+    nav_overview: "الرئيسية",
     nav_routines: "العادات",
     section_day: "اليوم",
     ov_go_routines: "سجّل عادات اليوم",
@@ -1632,8 +1650,6 @@ const TRANSLATIONS = {
     rewards_show_all: "عرض كل المكافآت ({n})",
     rewards_show_less: "عرض أقل",
     calendar_pick_day: "اختر يومًا",
-    progress_tab_summary: "الملخص",
-    progress_tab_details: "التفاصيل",
     sum_week: "أسبوعي",
     sum_month: "شهري",
     sum_prev: "الفترة السابقة",
@@ -1663,7 +1679,14 @@ const TRANSLATIONS = {
     settings_security_title_optional: "رمز الدخول (اختياري)",
     passcode_set_btn: "تعيين رمز",
     passcode_set_done: "تم تعيين الرمز. سيطلبه التطبيق عند الفتح.",
-    passcode_optional_hint: "اختياري: مع الرمز يطلبه التطبيق عند الفتح."
+    passcode_optional_hint: "اختياري: مع الرمز يطلبه التطبيق عند الفتح.",
+    nav_summary: "الملخص",
+    summary_subtitle: "أسابيعك وشهورك في لمحة.",
+    sum_avg_short: "المتوسط",
+    sum_daily_title: "النتيجة اليومية",
+    sum_prev_week: "الأسبوع الماضي",
+    sum_prev_month: "الشهر الماضي",
+    sum_tap_ring: "المس حلقة لعرض التفاصيل"
   }
 };
 
@@ -2633,6 +2656,10 @@ const StorageManager = {
     const dayData = STATE.db[dateKey];
     ROUTINE_KEYS.forEach(key => {
       if (KEY_SINCE[key] && dateKey < KEY_SINCE[key]) return;
+      if (RETIRED_KEYS[key] && dateKey >= RETIRED_KEYS[key]) {
+        if (dayData[key] === false) delete dayData[key];
+        return;
+      }
       if (dayData[key] === undefined) {
         dayData[key] = false;
       }
@@ -4040,6 +4067,9 @@ const UIController = {
     if (targetTab === 'overview-tab') setTimeout(() => { MarketRates.render(); MarketRates.refreshIfDue(); });
     if (targetTab === 'overview-tab' || targetTab === 'today-tab') {
       this.renderToday();
+    } else if (targetTab === 'summary-tab') {
+      this.renderPeriodSummary();
+      Rewards.render();
     } else if (targetTab === 'progress-tab') {
       this.renderNotionGrid();
       this.renderAnalytics();
@@ -4205,7 +4235,7 @@ const UIController = {
       });
     });
     const n = days.length || 1;
-    const ranked = ROUTINE_KEYS.filter(k => tracked[k] > 0)
+    const ranked = ROUTINE_KEYS.filter(k => tracked[k] > 0 && !RETIRED_KEYS[k])
       .map(k => ({ k, pct: Math.round((counts[k] / tracked[k]) * 100) })).sort((a, b) => b.pct - a.pct);
     const name = k => dict[`habit_${k}_title`] || HABIT_DISPLAY_NAMES[k];
     avgEl.textContent = `${Math.round(total / n)}%`;
@@ -4711,7 +4741,7 @@ const UIController = {
         ${dot(['physical_training'])}
         ${dot(MEAL_KEYS)}
         ${dot(['horizon_sync'])}
-        ${dot(['mind_log'])}
+        ${FEATURES.journal ? dot(['mind_log']) : ''}
         ${dot(['fin_flow'])}
         
         <td class="col-percent text-center">
@@ -4810,15 +4840,10 @@ const UIController = {
   summaryKind: 'week',
   summaryOffset: 0,
   summaryOpen: new Set(),
-  progressPane: 'summary',
+  summaryGroup: null,
 
   setupProgressTabs() {
-    const tabs = document.getElementById('progress-tabs');
-    if (!tabs) return;
-    tabs.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-pane]');
-      if (btn) this.showProgressPane(btn.dataset.pane);
-    });
+    if (!document.getElementById('sum-kind')) return;
     document.getElementById('sum-kind').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-kind]');
       if (!btn) return;
@@ -4841,28 +4866,7 @@ const UIController = {
         else this.summaryOpen.delete(key);
       }, true);
     });
-    document.getElementById('reward-go-btn').addEventListener('click', () => this.showProgressPane('rewards'));
-    const monthSelect = document.querySelector('#progress-tab .select-wrap');
-    if (monthSelect) monthSelect.hidden = true;
-  },
 
-  showProgressPane(name) {
-    this.progressPane = name;
-    document.querySelectorAll('#progress-tabs [data-pane]').forEach(b => b.classList.toggle('active', b.dataset.pane === name));
-    ['summary', 'rewards', 'details'].forEach(p => {
-      document.getElementById(`progress-pane-${p}`).hidden = p !== name;
-    });
-    // The month selector belongs to the details
-    const select = document.querySelector('#progress-tab .select-wrap');
-    if (select) select.hidden = name !== 'details';
-    if (name === 'summary') this.renderPeriodSummary();
-    if (name === 'rewards') Rewards.render();
-    if (name === 'details') {
-      // Charts measure their container, so they are drawn once it is visible
-      this.renderNotionGrid();
-      this.renderAnalytics();
-      this.renderHeatmap();
-    }
   },
 
   // Monday to Sunday, or the calendar month; offset 0 is the current one.
@@ -4888,6 +4892,7 @@ const UIController = {
       days.push({ key, date: new Date(d), pct: StreakEngine.calculateDailyPercentage(data), recorded: !!STATE.db[key] });
       ROUTINE_KEYS.forEach(k => {
         if (KEY_SINCE[k] && !(k in data) && key < KEY_SINCE[k]) return;
+        if (RETIRED_KEYS[k] && !(k in data)) return;
         items[k].total++;
         if (data[k] === true) items[k].done++;
         if (data[`${k}_tekbir`] === true) items[k].tekbir++;
@@ -4926,80 +4931,122 @@ const UIController = {
     }));
   },
 
+  // Weekly / monthly summary tab: score ring, daily bars against the previous period, one ring per
+  // routine group (tap for its items), spending donut with tappable categories, and the rewards.
   renderPeriodSummary() {
     const hero = document.getElementById('sum-hero');
     if (!hero) return;
     const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
     const range = this.summaryRange();
     const p = this.computePeriod(range);
-    const prev = this.computePeriod(this.summaryRange(this.summaryOffset - 1));
+    const prevRange = this.summaryRange(this.summaryOffset - 1);
+    const prev = this.computePeriod(prevRange);
     const isWeek = this.summaryKind === 'week';
     const short = { day: 'numeric', month: 'short' };
+    const ring = (pct, size, stroke, color) => {
+      const r = (size - stroke) / 2;
+      const c = 2 * Math.PI * r;
+      return `<svg class="ring-svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true">
+        <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--surface-2)" stroke-width="${stroke}"/>
+        <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round"
+          stroke-dasharray="${(pct / 100) * c} ${c}" transform="rotate(-90 ${size / 2} ${size / 2})"/>
+      </svg>`;
+    };
 
     document.getElementById('sum-label').textContent = isWeek
       ? `${range.start.toLocaleDateString(appLocale(), short)} – ${range.end.toLocaleDateString(appLocale(), short)}`
       : range.start.toLocaleDateString(appLocale(), { month: 'long', year: 'numeric' });
     document.getElementById('sum-next').disabled = this.summaryOffset >= 0;
 
+    // Score ring and counts
     let delta = '';
     if (prev.recorded) {
       const diff = p.avg - prev.avg;
       const text = dict[isWeek ? 'sum_vs_week' : 'sum_vs_month'].replace('{n}', Math.abs(diff));
       delta = `<small class="sum-delta ${diff > 0 ? 'is-up' : diff < 0 ? 'is-down' : ''}">${diff > 0 ? '▲' : diff < 0 ? '▼' : '•'} ${escapeHTML(text)}</small>`;
     }
-    const bars = p.days.map(d => {
-      const label = d.date.toLocaleDateString(appLocale(), isWeek ? { weekday: 'narrow' } : { day: 'numeric' });
+    hero.innerHTML = `
+      <div class="sum-hero-top">
+        <div class="sum-ring">${ring(p.avg, 132, 12, p.avg === 100 ? 'var(--success)' : 'var(--accent)')}
+          <div class="sum-ring-center"><b dir="ltr">${p.avg}%</b><span>${escapeHTML(dict.sum_avg_short)}</span></div>
+        </div>
+        <div class="sum-stats">
+          <div class="sum-stat"><b dir="ltr">${p.perfect}</b><span>${escapeHTML(dict.sum_perfect)}</span></div>
+          <div class="sum-stat"><b dir="ltr">${p.strong}</b><span>${escapeHTML(dict.sum_strong)}</span></div>
+          <div class="sum-stat"><b dir="ltr">${p.fullMeals}</b><span>${escapeHTML(dict.sum_full_meals)}</span></div>
+        </div>
+      </div>
+      ${delta}`;
+
+    // Daily bars, with the previous period as a dashed line
+    const chart = document.getElementById('sum-chart');
+    const slots = isWeek ? 7 : new Date(range.end).getDate();
+    const prevScores = prev.days.map(d => d.pct);
+    const bars = Array.from({ length: slots }, (_, i) => {
+      const d = p.days[i];
+      const date = new Date(range.start.getFullYear(), range.start.getMonth(), range.start.getDate() + i);
+      const label = date.toLocaleDateString(appLocale(), isWeek ? { weekday: 'narrow' } : { day: 'numeric' });
+      const showLabel = isWeek || i === 0 || (i + 1) % 5 === 0;
+      if (!d) return `<span class="sum-day is-future"><span class="sum-day-track"></span>${showLabel ? `<small>${escapeHTML(label)}</small>` : '<small>&nbsp;</small>'}</span>`;
       const full = d.date.toLocaleDateString(appLocale(), { weekday: 'long', day: 'numeric', month: 'long' });
-      return `<button type="button" class="sum-day${d.pct === 100 ? ' is-full' : ''}" data-day="${d.key}" aria-label="${escapeHTML(full)}: ${d.pct}%" title="${escapeHTML(full)}: ${d.pct}%"><span class="sum-day-track"><i style="height:${Math.max(d.pct, d.pct ? 6 : 0)}%"></i></span>${isWeek ? `<small>${escapeHTML(label)}</small>` : ''}</button>`;
+      return `<button type="button" class="sum-day${d.pct === 100 ? ' is-full' : ''}" data-day="${d.key}" aria-label="${escapeHTML(full)}: ${d.pct}%" title="${escapeHTML(full)}: ${d.pct}%"><span class="sum-day-track"><i style="height:${Math.max(d.pct, d.pct ? 4 : 0)}%"></i></span><small>${showLabel ? escapeHTML(label) : '&nbsp;'}</small></button>`;
     }).join('');
+    const pts = prevScores.slice(0, slots).map((v, i) => `${((i + 0.5) / slots) * 100},${100 - v}`).join(' ');
     const ranked = [...p.days].filter(d => d.recorded).sort((a, b) => b.pct - a.pct);
     const dayName = d => d.date.toLocaleDateString(appLocale(), short);
-    const bestLine = ranked.length > 1 && ranked[0].pct !== ranked[ranked.length - 1].pct
+    const best = ranked.length > 1 && ranked[0].pct !== ranked[ranked.length - 1].pct
       ? `<p class="sum-best">${escapeHTML(dict.sum_best.replace('{day}', dayName(ranked[0])).replace('{n}', ranked[0].pct))} · ${escapeHTML(dict.sum_worst.replace('{day}', dayName(ranked[ranked.length - 1])).replace('{n}', ranked[ranked.length - 1].pct))}</p>`
       : '';
-    hero.innerHTML = `
-      <div class="sum-score"><b dir="ltr">${p.avg}%</b><span>${escapeHTML(dict.analytics_kpi_avg)}</span>${delta}</div>
-      <div class="mini-stats">
-        <div class="mini-stat"><b dir="ltr">${p.perfect}</b><span>${escapeHTML(dict.sum_perfect)}</span></div>
-        <div class="mini-stat"><b dir="ltr">${p.strong}</b><span>${escapeHTML(dict.sum_strong)}</span></div>
-        <div class="mini-stat"><b dir="ltr">${p.fullMeals}</b><span>${escapeHTML(dict.sum_full_meals)}</span></div>
+    chart.innerHTML = `
+      <div class="card-head card-head--row"><h2>${escapeHTML(dict.sum_daily_title)}</h2>${prev.recorded ? `<span class="sum-legend"><i></i>${escapeHTML(dict[isWeek ? 'sum_prev_week' : 'sum_prev_month'])}</span>` : ''}</div>
+      <div class="sum-plot">
+        <div class="sum-days${isWeek ? '' : ' sum-days--month'}">${bars}</div>
+        ${prev.recorded && pts ? `<svg class="sum-prev-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}"/></svg>` : ''}
       </div>
-      <div class="sum-days${isWeek ? '' : ' sum-days--month'}">${bars}</div>
-      ${bestLine}`;
-    hero.querySelectorAll('[data-day]').forEach(btn => btn.addEventListener('click', () => {
+      ${best}`;
+    chart.querySelectorAll('[data-day]').forEach(btn => btn.addEventListener('click', () => {
       STATE.activeDate = parseDateKey(btn.dataset.day);
       this.loadDateData();
       this.showTab('today-tab');
     }));
 
-    // Routine groups
-    const groups = document.getElementById('sum-groups');
-    groups.innerHTML = SUMMARY_GROUPS.map(g => {
-      const rows = g.keys.map(k => ({ k, ...p.items[k] })).filter(r => r.total > 0);
-      if (!rows.length) return '';
+    // One ring per routine group; the selected one lists its items below
+    const COLORS = { fard: '#0e7490', sunnah: '#06b6d4', tasbih: '#ca8a04', dhikr: '#16a34a', meals: '#f59e0b', learning: '#7c3aed', body: '#ea580c', close: '#64748b' };
+    const groupData = SUMMARY_GROUPS.map(g => {
+      const rows = g.keys.filter(k => !RETIRED_KEYS[k]).map(k => ({ k, ...p.items[k] })).filter(r => r.total > 0);
       const done = rows.reduce((s, r) => s + r.done, 0);
       const total = rows.reduce((s, r) => s + r.total, 0);
-      const pct = Math.round((done / total) * 100);
-      const tekbir = rows.reduce((s, r) => s + r.tekbir, 0);
-      const list = rows.map(r => {
-        const name = dict[`habit_${r.k}_title`] || HABIT_DISPLAY_NAMES[r.k];
-        const rowPct = Math.round((r.done / r.total) * 100);
-        return `<div class="sum-item"><span class="sum-item-name">${escapeHTML(name)}${r.tekbir ? ` <em>${escapeHTML(dict.sum_tekbir.replace('{n}', r.tekbir))}</em>` : ''}</span><span class="sum-item-count" dir="ltr">${r.done} / ${r.total}</span><span class="sum-bar"><i style="width:${rowPct}%"></i></span></div>`;
-      }).join('');
-      const key = `g:${g.id}`;
-      return `<details class="sum-group" data-open="${key}"${this.summaryOpen.has(key) ? ' open' : ''}>
-        <summary><span class="sum-group-name">${escapeHTML(dict[`sum_group_${g.id}`])}${tekbir ? ` <em>${escapeHTML(dict.sum_tekbir.replace('{n}', tekbir))}</em>` : ''}</span><b dir="ltr">${pct}%</b><svg class="icon sum-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg><span class="sum-bar"><i style="width:${pct}%"></i></span></summary>
-        <div class="sum-items">${list}</div>
-      </details>`;
-    }).join('');
+      return { ...g, rows, pct: total ? Math.round((done / total) * 100) : 0, tekbir: rows.reduce((s, r) => s + r.tekbir, 0) };
+    }).filter(g => g.rows.length);
+    if (!groupData.find(g => g.id === this.summaryGroup)) this.summaryGroup = groupData.length ? groupData[0].id : null;
+    const sel = groupData.find(g => g.id === this.summaryGroup);
+    const groups = document.getElementById('sum-groups');
+    groups.innerHTML = `
+      <div class="sum-rings">${groupData.map(g => `
+        <button type="button" class="sum-ring-tile${g.id === this.summaryGroup ? ' is-active' : ''}" data-group="${g.id}" aria-pressed="${g.id === this.summaryGroup}">
+          <span class="sum-ring-mini">${ring(g.pct, 58, 7, COLORS[g.id])}<b dir="ltr">${g.pct}%</b></span>
+          <span class="sum-ring-name">${escapeHTML(dict[`sum_group_${g.id}`])}</span>
+        </button>`).join('')}
+      </div>
+      ${sel ? `<div class="sum-group-detail" style="--group:${COLORS[sel.id]}">
+        <h3>${escapeHTML(dict[`sum_group_${sel.id}`])}${sel.tekbir ? ` <em>${escapeHTML(dict.sum_tekbir.replace('{n}', sel.tekbir))}</em>` : ''}</h3>
+        ${sel.rows.map(r => {
+          const name = dict[`habit_${r.k}_title`] || HABIT_DISPLAY_NAMES[r.k];
+          const rowPct = Math.round((r.done / r.total) * 100);
+          return `<div class="sum-item"><span class="sum-item-name">${escapeHTML(name)}${r.tekbir ? ` <em>${escapeHTML(dict.sum_tekbir.replace('{n}', r.tekbir))}</em>` : ''}</span><span class="sum-item-count" dir="ltr">${r.done} / ${r.total}</span><span class="sum-bar"><i style="width:${rowPct}%"></i></span></div>`;
+        }).join('')}
+      </div>` : ''}`;
+    groups.querySelectorAll('[data-group]').forEach(btn => btn.addEventListener('click', () => {
+      this.summaryGroup = btn.dataset.group;
+      this.renderPeriodSummary();
+    }));
 
-    // Money in the period
+    // Money: donut of the main currency's spending, every category tappable
     const startKey = formatDateKey(range.start);
     const endKey = formatDateKey(range.end);
     const txs = STATE.finance.transactions.filter(tx => tx.date >= startKey && tx.date <= endKey);
     const expenses = txs.filter(tx => tx.type === 'expense');
     const noSpend = p.days.filter(d => this.isNoSpendDay(d.key) && !this.hasExpense(d.key)).length;
-    const finance = document.getElementById('sum-finance');
     const totals = sumByCurrency(expenses);
     const byCat = {};
     expenses.forEach(tx => {
@@ -5008,20 +5055,37 @@ const UIController = {
     });
     const cats = Object.keys(byCat).map(k => {
       const [val, cur] = k.split('|');
-      return { k, val, cur, txs: byCat[k], total: byCat[k].reduce((s, t) => s + t.amount, 0) };
+      return { k, val, cur, info: catInfo(val, 'expense'), txs: byCat[k], total: byCat[k].reduce((s, t) => s + t.amount, 0) };
     }).sort((a, b) => CURRENCY_ORDER.indexOf(a.cur) - CURRENCY_ORDER.indexOf(b.cur) || b.total - a.total);
+    const mainCur = CURRENCY_ORDER.find(c => totals[c]) || 'TRY';
+    const mainCats = cats.filter(c => c.cur === mainCur);
+    const circ = 2 * Math.PI * 40;
+    let acc = 0;
+    const segs = mainCats.map(c => {
+      const frac = c.total / totals[mainCur];
+      const seg = `<circle cx="50" cy="50" r="40" fill="none" stroke="${c.info.color}" stroke-width="14" stroke-dasharray="${frac * circ} ${circ}" stroke-dashoffset="${-acc * circ}" transform="rotate(-90 50 50)"/>`;
+      acc += frac;
+      return seg;
+    }).join('');
+    const finance = document.getElementById('sum-finance');
     finance.innerHTML = `
-      <div class="mini-stats">
-        <div class="mini-stat"><b>${moneyLinesHTML(totals, 0)}</b><span>${escapeHTML(dict.finance_tx_expense)}</span></div>
-        <div class="mini-stat"><b>${moneyLinesHTML(sumByCurrency(txs.filter(tx => tx.type === 'income')), 0)}</b><span>${escapeHTML(dict.finance_tx_income)}</span></div>
-        <div class="mini-stat"><b dir="ltr">${noSpend}</b><span>${escapeHTML(dict.fin_nospend_month)}</span></div>
+      <div class="sum-fin-top">
+        <div class="sum-donut">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--surface-2)" stroke-width="14"/>${segs}</svg>
+          <div class="sum-ring-center"><b dir="ltr">${formatMoney(totals[mainCur] || 0, 0, mainCur)}</b><span>${escapeHTML(dict.finance_tx_expense)}</span></div>
+        </div>
+        <div class="sum-stats">
+          <div class="sum-stat"><b>${moneyLinesHTML(sumByCurrency(txs.filter(tx => tx.type === 'income')), 0)}</b><span>${escapeHTML(dict.finance_tx_income)}</span></div>
+          <div class="sum-stat"><b dir="ltr">${noSpend}</b><span>${escapeHTML(dict.fin_nospend_month)}</span></div>
+          ${Object.keys(totals).length > 1 ? `<div class="sum-stat"><b>${moneyLinesHTML(totals, 0)}</b><span>${escapeHTML(dict.finance_tx_expense)}</span></div>` : ''}
+        </div>
       </div>
+      ${cats.length ? '' : `<p class="empty-state">${escapeHTML(dict.finance_empty)}</p>`}
       ${cats.map(c => {
-        const info = catInfo(c.val, 'expense');
         const pct = Math.round((c.total / totals[c.cur]) * 100);
         const key = `c:${c.k}`;
         return `<details class="sum-group" data-open="${escapeHTML(key)}"${this.summaryOpen.has(key) ? ' open' : ''}>
-          <summary><span class="sum-group-name">${escapeHTML(dict[info.id] || c.val)} <em>${pct}%</em></span><b dir="ltr">${formatMoney(c.total, 0, c.cur)}</b><svg class="icon sum-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg><span class="sum-bar"><i style="width:${pct}%; background:${info.color}"></i></span></summary>
+          <summary><span class="sum-group-name"><i class="sum-swatch" style="background:${c.info.color}"></i>${escapeHTML(dict[c.info.id] || c.val)} <em>${pct}%</em></span><b dir="ltr">${formatMoney(c.total, 0, c.cur)}</b><svg class="icon sum-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
           <div class="cat-tx-list">${this.catTxRowsHTML(c.txs)}</div>
         </details>`;
       }).join('')}`;
@@ -5075,7 +5139,7 @@ const UIController = {
     let topHabitKey = null;
     let focusHabitKey = null;
 
-    ROUTINE_KEYS.filter(key => habitTrackedDays[key] > 0).forEach(key => {
+    ROUTINE_KEYS.filter(key => habitTrackedDays[key] > 0 && !RETIRED_KEYS[key]).forEach(key => {
       const pct = Math.round((habitSuccessCounts[key] / habitTrackedDays[key]) * 100);
       
       if (pct > maxPct) {
@@ -5226,7 +5290,7 @@ const UIController = {
     const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
 
     // Convert to sorted array of objects
-    const items = ROUTINE_KEYS.filter(key => trackedDays[key] > 0).map(key => {
+    const items = ROUTINE_KEYS.filter(key => trackedDays[key] > 0 && !RETIRED_KEYS[key]).map(key => {
       const completed = habitSuccessCounts[key] || 0;
       const pct = Math.round((completed / trackedDays[key]) * 100);
       const localizedName = dict[`habit_${key}_title`] || HABIT_DISPLAY_NAMES[key];
@@ -6761,7 +6825,7 @@ const UIController = {
     }
 
     // Automatically trigger calendar sync in the background on load
-    this.getGoogleAccessToken().then(token => {
+    if (FEATURES.calendar) this.getGoogleAccessToken().then(token => {
       if (token) {
         this.syncGoogleCalendar(token);
       }
@@ -6962,7 +7026,8 @@ document.addEventListener('DOMContentLoaded', () => {
   UIController.init();
 
   // Offline shell for the web version; the Capacitor app already ships its files locally.
-  if ('serviceWorker' in navigator && !window.Capacitor && location.protocol === 'https:') {
+  // Also inside the Android app, which loads the live site: it then opens offline too.
+  if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname !== 'localhost') {
     navigator.serviceWorker.register('sw.js').catch(e => console.warn('Service worker registration failed:', e));
   }
 });

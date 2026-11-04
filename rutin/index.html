@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7.9">
+  <link rel="stylesheet" href="style.css?v=8.0">
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=1">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
   <link rel="apple-touch-icon" href="icon-192.png?v=5">
@@ -46,6 +46,7 @@
     <symbol id="i-cat-sport" viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></symbol>
     <symbol id="i-cat-clothes" viewBox="0 0 24 24"><path d="M8.5 3.5 3.5 6.5l2 4 2-1V20.5h9V9.5l2 1 2-4-5-3c-.6 1.6-2 2.6-3.5 2.6S9.1 5.1 8.5 3.5Z"/></symbol>
     <symbol id="i-cat-charity" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.8-7.5-10.4A4.1 4.1 0 0 1 12 7.2a4.1 4.1 0 0 1 7.5 2.4C19.5 15.2 12 20 12 20Z"/></symbol>
+    <symbol id="i-summary" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9V3Z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15V3.5Z"/></symbol>
     <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m14 8 2.5 2.5"/></symbol>
     <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M18 7V5.5A1.5 1.5 0 0 0 16.5 4H5.5A2.5 2.5 0 0 0 3 6.5v11A2.5 2.5 0 0 0 5.5 20H20a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1H5.5A2.5 2.5 0 0 1 3 4.5"/><circle cx="16.5" cy="13.5" r="1.2"/></symbol>
     <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5H3ZM5.5 9.5V17M10 9.5V17M14 9.5V17M18.5 9.5V17M3 20h18"/></symbol>
@@ -147,10 +148,11 @@
       <nav class="sidebar-nav">
         <button class="tab-btn active" data-tab="overview-tab"><svg class="icon"><use href="#i-today"/></svg><span data-i18n="nav_overview">Overview</span></button>
         <button class="tab-btn" data-tab="today-tab"><svg class="icon"><use href="#i-check"/></svg><span data-i18n="nav_routines">Routines</span></button>
+        <button class="tab-btn" data-tab="summary-tab"><svg class="icon"><use href="#i-summary"/></svg><span data-i18n="nav_summary">Summary</span></button>
         <button class="tab-btn" data-tab="progress-tab"><svg class="icon"><use href="#i-progress"/></svg><span data-i18n="nav_progress">Progress</span></button>
-        <button class="tab-btn" data-tab="journal-tab"><svg class="icon"><use href="#i-journal"/></svg><span data-i18n="nav_journal">Mind Log</span></button>
+        <button data-feature="journal" class="tab-btn" data-tab="journal-tab"><svg class="icon"><use href="#i-journal"/></svg><span data-i18n="nav_journal">Mind Log</span></button>
         <button class="tab-btn" data-tab="finance-tab"><svg class="icon"><use href="#i-finance"/></svg><span data-i18n="nav_finance">FinFlow+</span></button>
-        <button class="tab-btn" data-tab="calendar-tab"><svg class="icon"><use href="#i-calendar"/></svg><span data-i18n="nav_calendar">Scheduler</span></button>
+        <button data-feature="calendar" class="tab-btn" data-tab="calendar-tab"><svg class="icon"><use href="#i-calendar"/></svg><span data-i18n="nav_calendar">Scheduler</span></button>
         <button class="tab-btn" data-tab="settings-tab"><svg class="icon"><use href="#i-settings"/></svg><span data-i18n="nav_settings">Settings</span></button>
       </nav>
 
@@ -172,7 +174,7 @@
         </div>
         <div class="topbar-actions">
           <button type="button" class="sync-pill tab-trigger-btn" data-target-tab="settings-tab" id="topbar-sync" hidden><span class="sync-dot"></span></button>
-          <button type="button" class="topbar-btn tab-btn" data-tab="calendar-tab" data-i18n-aria="nav_calendar" aria-label="Agenda"><svg class="icon"><use href="#i-calendar"/></svg></button>
+          <button data-feature="calendar" type="button" class="topbar-btn tab-btn" data-tab="calendar-tab" data-i18n-aria="nav_calendar" aria-label="Agenda"><svg class="icon"><use href="#i-calendar"/></svg></button>
           <button type="button" class="topbar-btn tab-btn" data-tab="settings-tab" data-i18n-aria="nav_settings" aria-label="Settings"><svg class="icon"><use href="#i-settings"/></svg></button>
         </div>
       </header>
@@ -218,7 +220,7 @@
                   <button type="button" class="mini-stat tab-trigger-btn" data-target-tab="finance-tab">
                     <b id="brief-yesterday-spending">–</b><span data-i18n="brief_yesterday_spend">Yesterday's Spending</span>
                   </button>
-                  <button type="button" class="mini-stat tab-trigger-btn" data-target-tab="calendar-tab">
+                  <button data-feature="calendar" type="button" class="mini-stat tab-trigger-btn" data-target-tab="calendar-tab">
                     <b id="brief-today-events">0</b><span data-i18n="brief_today_events">Today's Events</span>
                   </button>
                 </div>
@@ -237,7 +239,7 @@
                   <span class="reward-cond" data-i18n="reward_earned_title">You earned a reward</span>
                   <strong id="reward-banner-text"></strong>
                 </div>
-                <button type="button" id="reward-go-btn" class="btn btn-gold btn-sm tab-trigger-btn" data-target-tab="progress-tab" data-i18n="reward_go">See rewards</button>
+                <button type="button" id="reward-go-btn" class="btn btn-gold btn-sm tab-trigger-btn" data-target-tab="summary-tab" data-i18n="reward_go">See rewards</button>
               </div>
             </section>
 
@@ -334,7 +336,7 @@
             </section>
 
             <!-- Latest Mind Log entry -->
-            <section class="today-section today-section--journal">
+            <section data-feature="journal" class="today-section today-section--journal">
               <div class="section-head">
                 <h2 data-i18n="section_last_journal">Latest journal</h2>
                 <button type="button" class="link-btn tab-trigger-btn" data-target-tab="journal-tab" data-i18n="ov_open_journal">Write</button>
@@ -343,7 +345,7 @@
             </section>
 
             <!-- Agenda for the selected day -->
-            <section class="today-section today-section--agenda">
+            <section data-feature="calendar" class="today-section today-section--agenda">
               <div class="section-head">
                 <h2 data-i18n="today_agenda_title">Agenda</h2>
                 <button type="button" class="link-btn tab-trigger-btn" data-target-tab="calendar-tab" data-i18n="today_agenda_open">Open</button>
@@ -524,7 +526,7 @@
               <span class="section-count" data-count-keys="mind_log,fin_flow"></span>
             </div>
             <div class="card list-card">
-              <label class="habit-row"><input type="checkbox" id="mind-log" class="task-checkbox" data-key="mind_log"><span class="check"></span><span class="habit-icon" aria-hidden="true">📝</span><span class="habit-text"><strong data-i18n="habit_mind_log_title">Mind Log</strong><small data-i18n="habit_mind_log_desc">Daily Journaling Complete</small></span><span class="tag" data-i18n="tag_auto">auto</span></label>
+              <label data-feature="journal" class="habit-row"><input type="checkbox" id="mind-log" class="task-checkbox" data-key="mind_log"><span class="check"></span><span class="habit-icon" aria-hidden="true">📝</span><span class="habit-text"><strong data-i18n="habit_mind_log_title">Mind Log</strong><small data-i18n="habit_mind_log_desc">Daily Journaling Complete</small></span><span class="tag" data-i18n="tag_auto">auto</span></label>
               <label class="habit-row"><input type="checkbox" id="fin-flow" class="task-checkbox" data-key="fin_flow"><span class="check"></span><span class="habit-icon" aria-hidden="true">💰</span><span class="habit-text"><strong data-i18n="habit_fin_flow_title">FinFlow</strong><small data-i18n="habit_fin_flow_desc">Daily Expenses Logged</small></span><span class="tag" data-i18n="tag_auto">auto</span></label>
             </div>
             </section>
@@ -533,26 +535,15 @@
         </section>
 
         <!-- ================= PROGRESS ================= -->
-        <section id="progress-tab" class="tab-pane">
+        <!-- ================= SUMMARY (weekly / monthly) ================= -->
+        <section id="summary-tab" class="tab-pane">
           <div class="page-head">
             <div>
-              <h1 data-i18n="analytics_title">Performance Analytics</h1>
-              <p data-i18n="analytics_subtitle">Monthly scores, trends and habit consistency.</p>
+              <h1 data-i18n="nav_summary">Summary</h1>
+              <p data-i18n="summary_subtitle">Your weeks and months at a glance.</p>
             </div>
-            <label class="select-wrap">
-              <span class="sr-only" data-i18n="month_select_label">Select month</span>
-              <select id="month-selector" class="month-sync-select"></select>
-            </label>
           </div>
-
-          <div class="segmented progress-tabs" id="progress-tabs">
-            <button type="button" class="active" data-pane="summary" data-i18n="progress_tab_summary">Summary</button>
-            <button type="button" data-pane="rewards" data-i18n="section_rewards">Rewards</button>
-            <button type="button" data-pane="details" data-i18n="progress_tab_details">Details</button>
-          </div>
-
-          <!-- Weekly / monthly summary -->
-          <div class="progress-pane" id="progress-pane-summary">
+          <div class="summary-layout">
             <div class="card sum-head">
               <div class="segmented segmented--sm" id="sum-kind">
                 <button type="button" class="active" data-kind="week" data-i18n="sum_week">Weekly</button>
@@ -565,13 +556,11 @@
               </div>
             </div>
             <div class="card sum-hero" id="sum-hero"></div>
-            <div class="sum-section-head"><h2 data-i18n="sum_routines">Routines</h2><small data-i18n="sum_tap_hint">Tap a row for details</small></div>
+            <div class="card sum-chart" id="sum-chart"></div>
+            <div class="sum-section-head"><h2 data-i18n="sum_routines">Routines</h2><small data-i18n="sum_tap_ring">Tap a ring for details</small></div>
             <div class="card sum-groups" id="sum-groups"></div>
             <div class="sum-section-head"><h2 data-i18n="nav_finance_short">Finance</h2><small data-i18n="sum_tap_hint">Tap a row for details</small></div>
             <div class="card sum-finance" id="sum-finance"></div>
-          </div>
-
-          <div class="progress-pane" id="progress-pane-rewards" hidden>
           <section class="card rewards-card" aria-labelledby="rewards-title">
             <div class="card-head">
               <h2 id="rewards-title" data-i18n="section_rewards">Rewards</h2>
@@ -581,8 +570,20 @@
             <button type="button" class="link-btn rewards-toggle" id="rewards-toggle" hidden>Show all</button>
           </section>
           </div>
+        </section>
 
-          <div class="progress-pane" id="progress-pane-details" hidden>
+        <section id="progress-tab" class="tab-pane">
+          <div class="page-head">
+            <div>
+              <h1 data-i18n="analytics_title">Performance Analytics</h1>
+              <p data-i18n="analytics_subtitle">Monthly scores, trends and habit consistency.</p>
+            </div>
+            <label class="select-wrap">
+              <span class="sr-only" data-i18n="month_select_label">Select month</span>
+              <select id="month-selector" class="month-sync-select"></select>
+            </label>
+          </div>
+
 
           <div class="kpi-grid">
             <div class="card kpi"><span data-i18n="analytics_kpi_avg">Avg Daily Score</span><b id="kpi-avg-score">0%</b></div>
@@ -615,7 +616,7 @@
                     <th data-i18n="grid_col_sport">Sport</th>
                     <th data-i18n="grid_col_fuel">Fuel</th>
                     <th data-i18n="grid_col_plan">Plan</th>
-                    <th data-i18n="grid_col_journal">Journal</th>
+                    <th data-feature="journal" data-i18n="grid_col_journal">Journal</th>
                     <th data-i18n="grid_col_expense">Expense</th>
                     <th data-i18n="grid_col_score">Score</th>
                   </tr>
@@ -668,7 +669,6 @@
               <i class="legend-dot score-0"></i><i class="legend-dot score-low"></i><i class="legend-dot score-med"></i><i class="legend-dot score-100"></i>
               <span data-i18n="analytics_heatmap_more">More</span>
             </div>
-          </div>
           </div>
         </section>
 
@@ -860,7 +860,7 @@
 
           <div class="settings-grid">
             <div class="card more-links">
-              <button type="button" class="link-row tab-trigger-btn" data-target-tab="calendar-tab"><svg class="icon"><use href="#i-calendar"/></svg><span data-i18n="nav_calendar">Scheduler</span><svg class="icon chevron"><use href="#i-chevron-end"/></svg></button>
+              <button data-feature="calendar" type="button" class="link-row tab-trigger-btn" data-target-tab="calendar-tab"><svg class="icon"><use href="#i-calendar"/></svg><span data-i18n="nav_calendar">Scheduler</span><svg class="icon chevron"><use href="#i-chevron-end"/></svg></button>
               <button type="button" class="link-row logout-btn"><svg class="icon"><use href="#i-lock"/></svg><span data-i18n="nav_lock">Lock Dashboard</span><svg class="icon chevron"><use href="#i-chevron-end"/></svg></button>
             </div>
 
@@ -971,8 +971,9 @@
     <nav class="tabbar">
       <button class="tab-btn active" data-tab="overview-tab"><svg class="icon"><use href="#i-today"/></svg><span data-i18n="nav_overview">Overview</span></button>
       <button class="tab-btn" data-tab="today-tab"><svg class="icon"><use href="#i-check"/></svg><span data-i18n="nav_routines">Routines</span></button>
+      <button class="tab-btn" data-tab="summary-tab"><svg class="icon"><use href="#i-summary"/></svg><span data-i18n="nav_summary">Summary</span></button>
       <button class="tab-btn" data-tab="progress-tab"><svg class="icon"><use href="#i-progress"/></svg><span data-i18n="nav_progress">Progress</span></button>
-      <button class="tab-btn" data-tab="journal-tab"><svg class="icon"><use href="#i-journal"/></svg><span data-i18n="nav_journal_short">Journal</span></button>
+      <button data-feature="journal" class="tab-btn" data-tab="journal-tab"><svg class="icon"><use href="#i-journal"/></svg><span data-i18n="nav_journal_short">Journal</span></button>
       <button class="tab-btn" data-tab="finance-tab"><svg class="icon"><use href="#i-finance"/></svg><span data-i18n="nav_finance_short">Finance</span></button>
     </nav>
   </div>
@@ -1114,6 +1115,6 @@
   </div>
 
   <script src="daily.js?v=1" defer></script>
-  <script src="app.js?v=7.3" defer></script>
+  <script src="app.js?v=7.4" defer></script>
 </body>
 </html>

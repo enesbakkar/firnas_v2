@@ -1,5 +1,10 @@
 {
   "appId": "com.horizon.rutin",
   "appName": "İstikâmet",
-  "webDir": "www"
+  "webDir": "www",
+  "server": {
+    "url": "https://firnastechnologies.com/rutin/",
+    "androidScheme": "https",
+    "cleartext": false
+  }
 }
