@@ -856,6 +856,9 @@ input:focus-visible + .check, .chip input:focus-visible + span { outline: 2px so
 
 /* Summary tab */
 .summary-layout { display: grid; gap: 14px; min-width: 0; }
+.sum-block { display: grid; gap: 8px; min-width: 0; }
+.sum-block .sum-section-head { margin-bottom: 0; }
+.summary-layout > .rewards-card { margin-bottom: 0; }
 .ring-svg circle { transition: stroke-dasharray 0.4s ease; }
 .sum-hero-top { display: flex; align-items: center; gap: 18px; }
 .sum-ring, .sum-donut { position: relative; flex: none; display: grid; place-items: center; }
@@ -893,8 +896,12 @@ input:focus-visible + .check, .chip input:focus-visible + span { outline: 2px so
 .sum-finance .sum-group summary { grid-template-columns: minmax(0, 1fr) auto 18px; }
 .sum-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-end: 8px; vertical-align: 1px; }
 @media (min-width: 1024px) {
-  .summary-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-  .summary-layout > .sum-head, .summary-layout > .rewards-card { grid-column: 1 / -1; }
+  /* Row 1: score and daily chart (same height); row 2: routine rings; row 3: money and rewards */
+  .summary-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .summary-layout > .sum-head, .summary-layout > .sum-block--routines { grid-column: 1 / -1; }
+  .summary-layout > .sum-block--finance { grid-template-rows: auto 1fr; }
+  .sum-hero { align-content: center; }
+  .sum-chart { display: grid; align-content: space-between; }
   .sum-rings { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 }
 @media (max-width: 380px) {
