@@ -4,8 +4,8 @@
   "description": "İstikâmet: namaz, zikir, Kur'an ve günlük rutin takibi",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f0f7fb",
-  "theme_color": "#0f2e4a",
+  "background_color": "#f5f8fa",
+  "theme_color": "#0b2236",
   "orientation": "portrait",
   "icons": [
     {

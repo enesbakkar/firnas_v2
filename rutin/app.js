@@ -1908,7 +1908,7 @@ const BANKS = {
   albaraka: { name: 'Albaraka Türk', mark: 'AT', color: '#008d5b', logo: 'banks/albaraka.svg', zoom: 1.05 },
   kuveyt:   { name: 'Kuveyt Türk', mark: 'KT', color: '#0b4d3a', ink: '#f2c94c', logo: 'banks/kuveyt.png', zoom: 1.28 },
   papara:   { name: 'Papara', mark: 'P', color: '#16161d', logo: 'banks/papara.png', zoom: 1.35 },
-  cash:     { icon: 'wallet', color: '#0f2e4a' },
+  cash:     { icon: 'wallet', color: '#0b2236' },
   other:    { icon: 'bank', color: '#5b7489' }
 };
 const BANK_ORDER = ['ziraat', 'albaraka', 'kuveyt', 'papara', 'cash', 'other'];
@@ -3881,7 +3881,7 @@ const UIController = {
     const apply = (theme) => {
       document.documentElement.dataset.theme = theme;
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.content = theme === 'night' ? '#051421' : '#0f2e4a';
+      if (meta) meta.content = theme === 'night' ? '#06111c' : '#0b2236';
     };
     const saved = localStorage.getItem('hrt_theme') === 'night' ? 'night' : 'light';
     apply(saved);
