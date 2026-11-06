@@ -76,7 +76,7 @@ const PasscodeManager = {
 // ================= JSON BACKUP / RESTORE =================
 // Only user data keys are exported; passcode and Google credentials never leave the device.
 const BackupManager = {
-  KEYS: ['hrt_db', 'hrt_journal', 'hrt_finance', 'hrt_calendar', 'hrt_best_streak', 'hrt_lang', 'hrt_theme', 'hrt_rewards'],
+  KEYS: ['hrt_db', 'hrt_journal', 'hrt_finance', 'hrt_calendar', 'hrt_best_streak', 'hrt_lang', 'hrt_theme', 'hrt_rewards', 'hrt_sport'],
   UNDO_KEY: 'hrt_restore_undo',
 
   build() {
@@ -810,7 +810,156 @@ const TRANSLATIONS = {
     sum_daily_title: "Daily score",
     sum_prev_week: "last week",
     sum_prev_month: "last month",
-    sum_tap_ring: "Tap a ring for details"
+    sum_tap_ring: "Tap a ring for details",
+    section_country: "Country of the day",
+    country_read_more: "Read on Wikipedia",
+    country_flag_alt: "Flag of {name}",
+    country_capital: "Capital",
+    country_population: "Population",
+    country_area: "Area",
+    country_density: "Density",
+    country_continent: "Continent",
+    country_languages: "Official languages",
+    country_currency: "Currency",
+    country_coast: "Coastline",
+    country_coast_yes: "Yes",
+    country_coast_no: "No (landlocked)",
+    country_bigger: "{n} times the size of Türkiye",
+    country_smaller: "{n} times smaller than Türkiye",
+    country_same: "About the size of Türkiye",
+    country_fraction: "{n} times the size of Türkiye",
+    nav_modules: "Modules",
+    modules_subtitle: "Pick a module to open.",
+    mod_summary_desc: "Your weekly and monthly report",
+    mod_rewards: "Rewards",
+    mod_rewards_desc: "Halal rewards you earn with steady days",
+    mod_rewards_earned: "{n} of {t} earned",
+    mod_rewards_ready: "{n} waiting for you",
+    mod_sport: "Sport",
+    mod_sport_desc: "Your training plan, weights and body weight",
+    sport_peek_today: "Today: {t} · {n}/{m} done",
+    sport_peek_rest: "Rest day · next: {d}, {t}",
+    sport_rest_day: "Rest day today",
+    sport_rest_of: "{d} is a rest day",
+    sport_next: "Next workout: {d} · {t}",
+    sport_add_day: "Add a workout on this day",
+    sport_week: "Training week",
+    sport_edit: "Edit plan",
+    sport_done_edit: "Done",
+    sport_today: "today",
+    sport_moves: "exercises",
+    sport_min: "min",
+    sport_done_word: "done",
+    sport_all_done: "Today's workout is done. Well done!",
+    sport_view_only: "Sets and weights are logged on the day itself.",
+    sport_warmup: "Warm-up",
+    sport_set_n: "Set {n}",
+    sport_rest_s: "{n} s rest",
+    sport_weight_aria: "Weight for {name}, kg",
+    sport_last: "Last time: {kg} kg",
+    sport_find_images: "Find pictures",
+    sport_add_photo: "Add photo",
+    sport_change_photo: "Change photo",
+    sport_photo_full: "The photo couldn't be saved; storage is full.",
+    sport_suggested: "suggestion",
+    sport_checklist: "Discipline flow",
+    sport_check_hint_today: "Training day: tick the morning steps as you go.",
+    sport_check_hint_eve: "Training tomorrow: get the evening steps done tonight.",
+    sport_check_hint: "The evening before and the morning of each workout.",
+    sport_evening: "Evening before",
+    sport_morning: "Training morning",
+    sport_add_item: "Add a step",
+    sport_delete: "Delete",
+    sport_up: "Move up",
+    sport_down: "Move down",
+    sport_body: "Body weight",
+    sport_body_none: "Weigh yourself once a week at the same time and note it here.",
+    sport_body_start: "Start",
+    sport_body_now: "Now",
+    sport_body_change: "Change",
+    sport_body_ph: "Today's weight (kg)",
+    sport_body_save: "Save",
+    sport_tips: "My suggestions",
+    sport_tips_note: "General guidance for a healthy adult, not medical advice. Stop any exercise that hurts a joint.",
+    sport_tip_1: "To gain weight at 63 kg, eat about 300–500 kcal more than you burn each day and aim for 0.25–0.5 kg a week. Weigh in once a week at the same time.",
+    sport_tip_2: "Protein: about 1.6–2 g per kg of body weight, around 100–125 g a day for you (eggs, milk/yoghurt, cheese, chicken, lentils), spread over 3–4 meals.",
+    sport_tip_3: "Progressive load: once you finish 3 × 12 with clean form, go up one step (2.5–5 kg) next time. If reps drop to 8–10, build back up to 12.",
+    sport_tip_4: "Rest 90 s on big machines (leg press, chest press, pulldown, row, shoulder press) and 60 s on small ones; 60 s on the big ones lowers the weight you can move.",
+    sport_tip_5: "Arms only worked indirectly, so I added 2 sets each of biceps curl and triceps pushdown on Tuesday, and calf raises on Thursday. They're marked as suggestions; delete them if you like.",
+    sport_tip_6: "Do one light warm-up set on the first machine before the working sets.",
+    sport_tip_7: "Sleep 7–9 hours: muscle is built while you recover, not during the session.",
+    sport_tip_8: "Every 6–8 weeks, review the weights and swap a machine or two so progress keeps coming.",
+    sport_day_title: "Workout name",
+    sport_day_note: "Note",
+    sport_move_day: "Day",
+    sport_warm_detail: "Warm-up details",
+    sport_f_name: "Machine / exercise",
+    sport_f_tr: "Description",
+    sport_f_target: "Target muscles",
+    sport_f_sets: "Sets",
+    sport_f_reps: "Reps",
+    sport_f_rest: "Rest (s)",
+    sport_add_ex: "Add exercise",
+    sport_del_day: "Delete this workout day",
+    sport_del_day_confirm: "Delete this workout day?",
+    sport_new_ex: "New exercise",
+    sport_new_day: "New workout",
+    sport_reset: "Reset to the default plan",
+    sport_reset_confirm: "Reset the plan to the default? Your logs and weights stay.",
+    sport_timer: "Rest",
+    sport_timer_done: "Rest over: next set!",
+    mod_countries_desc: "A country a day: map, leaders, religion, economy",
+    mod_summary: "Summary",
+    mod_countries: "Countries",
+    country_today: "Today's country",
+    country_daily_hint: "A new country every day",
+    country_prev: "Previous day",
+    country_next: "Next day",
+    country_map_title: "Map of {name}",
+    country_open_gmaps: "Open in Google Maps",
+    country_basics: "At a glance",
+    country_people: "People",
+    country_median_age: "Median age",
+    country_life_exp: "Life expectancy",
+    country_marriage_m: "Age at first marriage, men",
+    country_marriage_f: "Age at first marriage, women",
+    country_years: "{n} years",
+    country_economy: "Money",
+    country_gdp_pc: "GDP per person",
+    country_fx_note: "Daily reference rates",
+    country_fx_none: "No exchange rate available",
+    country_gov: "Leadership",
+    country_hos: "Head of state",
+    country_hog: "Head of government",
+    country_hos_hog: "Head of state and government",
+    country_since: "Since {y}",
+    country_prev_hos: "Previous heads of state",
+    country_prev_hog: "Previous heads of government",
+    country_loading: "Loading…",
+    country_offline: "Couldn't load. Check your connection.",
+    country_about: "About",
+    country_sources: "Sources: Wikidata, World Bank, UN and Pew Research (via Our World in Data), Wikipedia, Natural Earth, OpenStreetMap. Years in brackets are the year of the figure.",
+    country_founded: "Founded",
+    country_decade: "{y}s",
+    country_bc: "{y} BC",
+    country_spoken: "Also spoken",
+    country_work: "Work",
+    country_work_note: "Where people work, by sector (job-level data isn't collected for every country)",
+    country_jobs_srv: "Services (trade, health, education, offices…)",
+    country_jobs_ind: "Industry (factories, building, mining)",
+    country_jobs_agr: "Farming, forestry and fishing",
+    country_unemployment: "Unemployment",
+    country_year_of: "World Bank figures for {y}",
+    country_religion: "Religion",
+    country_religion_note: "Share of the population by self-described religion, {y} (Pew Research Center)",
+    rel_mus: "Muslim",
+    rel_chr: "Christian",
+    rel_una: "No religion",
+    rel_hin: "Hindu",
+    rel_bud: "Buddhist",
+    rel_jew: "Jewish",
+    rel_oth: "Other religions",
+    country_wars: "Major wars it took part in"
   },
   tr: {
     nav_journal: "Günlük",
@@ -1248,7 +1397,156 @@ const TRANSLATIONS = {
     sum_daily_title: "Günlük skor",
     sum_prev_week: "geçen hafta",
     sum_prev_month: "geçen ay",
-    sum_tap_ring: "Ayrıntı için halkaya dokun"
+    sum_tap_ring: "Ayrıntı için halkaya dokun",
+    section_country: "Günün ülkesi",
+    country_read_more: "Wikipedia'da oku",
+    country_flag_alt: "{name} bayrağı",
+    country_capital: "Başkent",
+    country_population: "Nüfus",
+    country_area: "Yüzölçümü",
+    country_density: "Nüfus yoğunluğu",
+    country_continent: "Kıta",
+    country_languages: "Resmî dil",
+    country_currency: "Para birimi",
+    country_coast: "Denize kıyısı",
+    country_coast_yes: "Var",
+    country_coast_no: "Yok (kara ülkesi)",
+    country_bigger: "Türkiye'den {n} kat büyük",
+    country_smaller: "Türkiye'den {n} kat küçük",
+    country_same: "Türkiye ile hemen hemen aynı büyüklükte",
+    country_fraction: "Türkiye'nin {n} katı büyüklüğünde",
+    nav_modules: "Modüller",
+    modules_subtitle: "Açmak istediğin modülü seç.",
+    mod_summary_desc: "Haftalık ve aylık raporun",
+    mod_rewards: "Ödüller",
+    mod_rewards_desc: "İstikrarlı günlerle kazandığın helal ödüller",
+    mod_rewards_earned: "{t} ödülden {n} tanesi kazanıldı",
+    mod_rewards_ready: "{n} ödül seni bekliyor",
+    mod_sport: "Spor",
+    mod_sport_desc: "Antrenman programın, ağırlıkların ve kilo takibin",
+    sport_peek_today: "Bugün: {t} · {n}/{m} tamam",
+    sport_peek_rest: "Dinlenme günü · sıradaki: {d}, {t}",
+    sport_rest_day: "Bugün dinlenme günü",
+    sport_rest_of: "{d} dinlenme günü",
+    sport_next: "Sıradaki antrenman: {d} · {t}",
+    sport_add_day: "Bu güne antrenman ekle",
+    sport_week: "Antrenman haftası",
+    sport_edit: "Programı düzenle",
+    sport_done_edit: "Bitti",
+    sport_today: "bugün",
+    sport_moves: "hareket",
+    sport_min: "dk",
+    sport_done_word: "tamam",
+    sport_all_done: "Bugünkü antrenman tamam, eline sağlık!",
+    sport_view_only: "Set ve ağırlıklar antrenman gününün kendisinde işaretlenir.",
+    sport_warmup: "Isınma",
+    sport_set_n: "{n}. set",
+    sport_rest_s: "{n} sn dinlenme",
+    sport_weight_aria: "{name} ağırlığı, kg",
+    sport_last: "Geçen sefer: {kg} kg",
+    sport_find_images: "Görselleri ara",
+    sport_add_photo: "Fotoğraf ekle",
+    sport_change_photo: "Fotoğrafı değiştir",
+    sport_photo_full: "Fotoğraf kaydedilemedi, depolama dolu.",
+    sport_suggested: "öneri",
+    sport_checklist: "Disiplin akışı",
+    sport_check_hint_today: "Antrenman günü: sabah adımlarını yaptıkça işaretle.",
+    sport_check_hint_eve: "Yarın antrenman var: akşam hazırlığını bu akşam bitir.",
+    sport_check_hint: "Her antrenmandan önceki akşam ve antrenman sabahı.",
+    sport_evening: "Akşam hazırlığı",
+    sport_morning: "Antrenman sabahı",
+    sport_add_item: "Adım ekle",
+    sport_delete: "Sil",
+    sport_up: "Yukarı taşı",
+    sport_down: "Aşağı taşı",
+    sport_body: "Kilo takibi",
+    sport_body_none: "Haftada bir, aynı saatte tartılıp buraya yaz.",
+    sport_body_start: "Başlangıç",
+    sport_body_now: "Şimdi",
+    sport_body_change: "Değişim",
+    sport_body_ph: "Bugünkü kilon (kg)",
+    sport_body_save: "Kaydet",
+    sport_tips: "Önerilerim",
+    sport_tips_note: "Sağlıklı bir yetişkin için genel öneriler, tıbbi tavsiye değildir. Eklemini ağrıtan hareketi bırak.",
+    sport_tip_1: "63 kiloda kilo almak için her gün yaktığından yaklaşık 300–500 kcal fazla ye; haftada 0,25–0,5 kg artış hedefle. Haftada bir, aynı saatte tartıl.",
+    sport_tip_2: "Protein: kilo başına 1,6–2 g, senin için günde yaklaşık 100–125 g (yumurta, süt/yoğurt, peynir, tavuk, mercimek). 3–4 öğüne böl.",
+    sport_tip_3: "Kademeli yüklenme: 3 × 12'yi temiz formla bitirdiğin makinede bir sonraki antrenmanda ağırlığı bir kademe (2,5–5 kg) artır. Tekrar 8–10'a düşerse yeniden 12'ye kadar çık.",
+    sport_tip_4: "Büyük makinelerde (leg press, chest press, çekişler, omuz itme) 90 sn, küçüklerde 60 sn dinlen. Büyük hareketlerde 60 sn kaldırabileceğin ağırlığı düşürür.",
+    sport_tip_5: "Kolların sadece dolaylı çalışıyordu: Salı'ya pazı ve arka kol için 2'şer set, Perşembe'ye baldır ekledim. \"Öneri\" diye işaretli, istemezsen sil.",
+    sport_tip_6: "Asıl setlerden önce ilk makinede hafif bir ısınma seti yap.",
+    sport_tip_7: "7–9 saat uyu: kas antrenmanda değil, dinlenirken büyür.",
+    sport_tip_8: "6–8 haftada bir ağırlıkları gözden geçir, bir iki makineyi değiştir ki ilerleme sürsün.",
+    sport_day_title: "Antrenman adı",
+    sport_day_note: "Not",
+    sport_move_day: "Gün",
+    sport_warm_detail: "Isınma açıklaması",
+    sport_f_name: "Makine / hareket",
+    sport_f_tr: "Açıklama",
+    sport_f_target: "Hedef kaslar",
+    sport_f_sets: "Set",
+    sport_f_reps: "Tekrar",
+    sport_f_rest: "Dinlenme (sn)",
+    sport_add_ex: "Hareket ekle",
+    sport_del_day: "Bu antrenman gününü sil",
+    sport_del_day_confirm: "Bu antrenman günü silinsin mi?",
+    sport_new_ex: "Yeni hareket",
+    sport_new_day: "Yeni antrenman",
+    sport_reset: "Varsayılan programa dön",
+    sport_reset_confirm: "Program varsayılana dönsün mü? Kayıtların ve ağırlıkların silinmez.",
+    sport_timer: "Dinlenme",
+    sport_timer_done: "Dinlenme bitti, sıradaki set!",
+    mod_countries_desc: "Her gün bir ülke: harita, liderler, din, ekonomi",
+    mod_summary: "Özet",
+    mod_countries: "Ülkeler",
+    country_today: "Bugünün ülkesi",
+    country_daily_hint: "Her gün yeni bir ülke",
+    country_prev: "Önceki gün",
+    country_next: "Sonraki gün",
+    country_map_title: "{name} haritası",
+    country_open_gmaps: "Google Haritalar'da aç",
+    country_basics: "Temel bilgiler",
+    country_people: "Halk",
+    country_median_age: "Yaş ortalaması (medyan)",
+    country_life_exp: "Ortalama yaşam süresi",
+    country_marriage_m: "Ortalama ilk evlilik yaşı, erkek",
+    country_marriage_f: "Ortalama ilk evlilik yaşı, kadın",
+    country_years: "{n} yaş",
+    country_economy: "Para ve ekonomi",
+    country_gdp_pc: "Kişi başı gelir (GSYH)",
+    country_fx_note: "Günlük referans kurlar",
+    country_fx_none: "Kur bilgisi yok",
+    country_gov: "Yönetim",
+    country_hos: "Devlet başkanı",
+    country_hog: "Hükümet başkanı",
+    country_hos_hog: "Devlet ve hükümet başkanı",
+    country_since: "Göreve başlama: {y}",
+    country_prev_hos: "Önceki devlet başkanları",
+    country_prev_hog: "Önceki hükümet başkanları",
+    country_loading: "Yükleniyor…",
+    country_offline: "Yüklenemedi. Bağlantını kontrol et.",
+    country_about: "Hakkında",
+    country_sources: "Kaynaklar: Wikidata, Dünya Bankası, BM ve Pew Research (Our World in Data), Wikipedia, Natural Earth, OpenStreetMap. Parantezdeki yıl, verinin yılıdır.",
+    country_founded: "Kuruluş",
+    country_decade: "{y}'ler",
+    country_bc: "MÖ {y}",
+    country_spoken: "Konuşulan diğer diller",
+    country_work: "Çalışma hayatı",
+    country_work_note: "Çalışanların sektörlere dağılımı (meslek bazında veri her ülke için tutulmuyor)",
+    country_jobs_srv: "Hizmet (ticaret, sağlık, eğitim, büro…)",
+    country_jobs_ind: "Sanayi (fabrika, inşaat, madencilik)",
+    country_jobs_agr: "Tarım, ormancılık ve balıkçılık",
+    country_unemployment: "İşsizlik oranı",
+    country_year_of: "Dünya Bankası, {y} verisi",
+    country_religion: "Din",
+    country_religion_note: "Nüfusun kendi beyanına göre dinlere dağılımı, {y} (Pew Research Center)",
+    rel_mus: "Müslüman",
+    rel_chr: "Hristiyan",
+    rel_una: "Herhangi bir dine bağlı değil",
+    rel_hin: "Hindu",
+    rel_bud: "Budist",
+    rel_jew: "Yahudi",
+    rel_oth: "Diğer dinler",
+    country_wars: "Katıldığı önemli savaşlar"
   },
   ar: {
     nav_journal: "اليوميات",
@@ -1686,7 +1984,156 @@ const TRANSLATIONS = {
     sum_daily_title: "النتيجة اليومية",
     sum_prev_week: "الأسبوع الماضي",
     sum_prev_month: "الشهر الماضي",
-    sum_tap_ring: "المس حلقة لعرض التفاصيل"
+    sum_tap_ring: "المس حلقة لعرض التفاصيل",
+    section_country: "دولة اليوم",
+    country_read_more: "اقرأ في ويكيبيديا",
+    country_flag_alt: "علم {name}",
+    country_capital: "العاصمة",
+    country_population: "السكان",
+    country_area: "المساحة",
+    country_density: "الكثافة السكانية",
+    country_continent: "القارة",
+    country_languages: "اللغة الرسمية",
+    country_currency: "العملة",
+    country_coast: "ساحل بحري",
+    country_coast_yes: "نعم",
+    country_coast_no: "لا (دولة حبيسة)",
+    country_bigger: "أكبر من تركيا بـ {n} مرة",
+    country_smaller: "أصغر من تركيا بـ {n} مرة",
+    country_same: "بحجم تركيا تقريبًا",
+    country_fraction: "نحو {n} من مساحة تركيا",
+    nav_modules: "الوحدات",
+    modules_subtitle: "اختر وحدة لفتحها.",
+    mod_summary_desc: "تقريرك الأسبوعي والشهري",
+    mod_rewards: "المكافآت",
+    mod_rewards_desc: "مكافآت حلال تنالها بالأيام الثابتة",
+    mod_rewards_earned: "{n} من {t} مكتسبة",
+    mod_rewards_ready: "{n} بانتظارك",
+    mod_sport: "الرياضة",
+    mod_sport_desc: "برنامج تمارينك والأوزان ومتابعة وزنك",
+    sport_peek_today: "اليوم: {t} · أنجزت {n}/{m}",
+    sport_peek_rest: "يوم راحة · التالي: {d}، {t}",
+    sport_rest_day: "اليوم يوم راحة",
+    sport_rest_of: "{d} يوم راحة",
+    sport_next: "التمرين التالي: {d} · {t}",
+    sport_add_day: "أضف تمرينًا في هذا اليوم",
+    sport_week: "أسبوع التمارين",
+    sport_edit: "تعديل البرنامج",
+    sport_done_edit: "تم",
+    sport_today: "اليوم",
+    sport_moves: "تمارين",
+    sport_min: "د",
+    sport_done_word: "منجزة",
+    sport_all_done: "أنهيت تمرين اليوم، بارك الله فيك!",
+    sport_view_only: "تُسجَّل المجموعات والأوزان في يوم التمرين نفسه.",
+    sport_warmup: "الإحماء",
+    sport_set_n: "المجموعة {n}",
+    sport_rest_s: "راحة {n} ث",
+    sport_weight_aria: "وزن {name} بالكيلوغرام",
+    sport_last: "المرة الماضية: {kg} كغ",
+    sport_find_images: "ابحث عن صور",
+    sport_add_photo: "أضف صورة",
+    sport_change_photo: "غيّر الصورة",
+    sport_photo_full: "تعذّر حفظ الصورة، المساحة ممتلئة.",
+    sport_suggested: "اقتراح",
+    sport_checklist: "خطة الانضباط",
+    sport_check_hint_today: "يوم تمرين: علّم خطوات الصباح كلما أنجزتها.",
+    sport_check_hint_eve: "غدًا تمرين: أنهِ تحضيرات المساء الليلة.",
+    sport_check_hint: "مساء اليوم السابق وصباح كل تمرين.",
+    sport_evening: "تحضير المساء",
+    sport_morning: "صباح التمرين",
+    sport_add_item: "أضف خطوة",
+    sport_delete: "حذف",
+    sport_up: "إلى الأعلى",
+    sport_down: "إلى الأسفل",
+    sport_body: "متابعة الوزن",
+    sport_body_none: "زن نفسك مرة في الأسبوع في الوقت نفسه وسجّله هنا.",
+    sport_body_start: "البداية",
+    sport_body_now: "الآن",
+    sport_body_change: "التغيّر",
+    sport_body_ph: "وزنك اليوم (كغ)",
+    sport_body_save: "حفظ",
+    sport_tips: "اقتراحاتي",
+    sport_tips_note: "إرشادات عامة لشخص بالغ سليم وليست نصيحة طبية. توقّف عن أي تمرين يؤلم المفاصل.",
+    sport_tip_1: "لزيادة الوزن وأنت 63 كغ، كُل يوميًا نحو 300–500 سعرة أكثر مما تحرق، واستهدف 0.25–0.5 كغ أسبوعيًا. زن نفسك مرة في الأسبوع في الوقت نفسه.",
+    sport_tip_2: "البروتين: 1.6–2 غ لكل كيلوغرام، أي نحو 100–125 غ يوميًا لك (بيض، حليب/لبن، جبن، دجاج، عدس)، موزعة على 3–4 وجبات.",
+    sport_tip_3: "زيادة الحمل تدريجيًا: إذا أنهيت 3 × 12 بأداء سليم فزد الوزن درجة (2.5–5 كغ) في المرة التالية، وإن نزلت التكرارات إلى 8–10 فارجع تدريجيًا إلى 12.",
+    sport_tip_4: "استرح 90 ثانية على الأجهزة الكبيرة (دفع الأرجل، دفع الصدر، السحب، التجديف، دفع الكتف) و60 ثانية على الصغيرة.",
+    sport_tip_5: "الذراعان كانا يعملان بشكل غير مباشر فقط، فأضفت يوم الثلاثاء مجموعتين لكل من العضلة ذات الرأسين والثلاثية، ويوم الخميس تمرين السمانة. عليها علامة «اقتراح» ويمكنك حذفها.",
+    sport_tip_6: "قم بمجموعة إحماء خفيفة على الجهاز الأول قبل المجموعات الأساسية.",
+    sport_tip_7: "نم 7–9 ساعات: العضلة تنمو أثناء الراحة لا أثناء التمرين.",
+    sport_tip_8: "راجع الأوزان كل 6–8 أسابيع وبدّل جهازًا أو اثنين ليستمر التقدّم.",
+    sport_day_title: "اسم التمرين",
+    sport_day_note: "ملاحظة",
+    sport_move_day: "اليوم",
+    sport_warm_detail: "تفاصيل الإحماء",
+    sport_f_name: "الجهاز / التمرين",
+    sport_f_tr: "الوصف",
+    sport_f_target: "العضلات المستهدفة",
+    sport_f_sets: "المجموعات",
+    sport_f_reps: "التكرارات",
+    sport_f_rest: "الراحة (ث)",
+    sport_add_ex: "أضف تمرينًا",
+    sport_del_day: "احذف يوم التمرين هذا",
+    sport_del_day_confirm: "هل تريد حذف يوم التمرين هذا؟",
+    sport_new_ex: "تمرين جديد",
+    sport_new_day: "تمرين جديد",
+    sport_reset: "ارجع إلى البرنامج الافتراضي",
+    sport_reset_confirm: "إعادة البرنامج إلى الافتراضي؟ سجلاتك وأوزانك تبقى.",
+    sport_timer: "راحة",
+    sport_timer_done: "انتهت الراحة، المجموعة التالية!",
+    mod_countries_desc: "دولة كل يوم: الخريطة والقادة والدين والاقتصاد",
+    mod_summary: "الملخص",
+    mod_countries: "الدول",
+    country_today: "دولة اليوم",
+    country_daily_hint: "دولة جديدة كل يوم",
+    country_prev: "اليوم السابق",
+    country_next: "اليوم التالي",
+    country_map_title: "خريطة {name}",
+    country_open_gmaps: "افتح في خرائط Google",
+    country_basics: "لمحة سريعة",
+    country_people: "السكان",
+    country_median_age: "العمر الوسيط",
+    country_life_exp: "متوسط العمر المتوقع",
+    country_marriage_m: "متوسط سن الزواج الأول، الرجال",
+    country_marriage_f: "متوسط سن الزواج الأول، النساء",
+    country_years: "{n} سنة",
+    country_economy: "المال والاقتصاد",
+    country_gdp_pc: "نصيب الفرد من الناتج المحلي",
+    country_fx_note: "أسعار صرف مرجعية يومية",
+    country_fx_none: "سعر الصرف غير متاح",
+    country_gov: "القيادة",
+    country_hos: "رئيس الدولة",
+    country_hog: "رئيس الحكومة",
+    country_hos_hog: "رئيس الدولة والحكومة",
+    country_since: "منذ {y}",
+    country_prev_hos: "رؤساء الدولة السابقون",
+    country_prev_hog: "رؤساء الحكومة السابقون",
+    country_loading: "جارٍ التحميل…",
+    country_offline: "تعذّر التحميل. تحقّق من اتصالك.",
+    country_about: "نبذة",
+    country_sources: "المصادر: ويكي بيانات، البنك الدولي، الأمم المتحدة وبيو للأبحاث (Our World in Data)، ويكيبيديا، Natural Earth، OpenStreetMap. السنة بين القوسين هي سنة الرقم.",
+    country_founded: "التأسيس",
+    country_decade: "حوالي {y}",
+    country_bc: "{y} ق.م",
+    country_spoken: "لغات أخرى متداولة",
+    country_work: "العمل",
+    country_work_note: "توزّع العاملين حسب القطاع (لا تتوفر بيانات المهن لكل الدول)",
+    country_jobs_srv: "الخدمات (التجارة، الصحة، التعليم، المكاتب…)",
+    country_jobs_ind: "الصناعة (المصانع، البناء، التعدين)",
+    country_jobs_agr: "الزراعة والغابات وصيد الأسماك",
+    country_unemployment: "معدل البطالة",
+    country_year_of: "بيانات البنك الدولي لعام {y}",
+    country_religion: "الدين",
+    country_religion_note: "توزّع السكان حسب الدين الذي يصرّحون به، {y} (مركز بيو للأبحاث)",
+    rel_mus: "مسلمون",
+    rel_chr: "مسيحيون",
+    rel_una: "بلا انتماء ديني",
+    rel_hin: "هندوس",
+    rel_bud: "بوذيون",
+    rel_jew: "يهود",
+    rel_oth: "أديان أخرى",
+    country_wars: "أبرز الحروب التي شاركت فيها"
   }
 };
 
@@ -2287,6 +2734,554 @@ const MarketRates = {
   }
 };
 
+// ================= SPORT MODULE =================
+// The training program (editable), each session's sets and weights, the evening/morning checklists
+// and body weight. Stored in hrt_sport and synced; machine photos stay on this device (hrt_sport_photos).
+const SPORT_SEED_VERSION = 1;
+function sportSeed() {
+  const ex = (id, ex, name, tr, target, sets, reps, rest, search, suggested) => ({ id, ex, name, tr, target, sets, reps, rest, search, suggested: !!suggested });
+  return {
+    v: SPORT_SEED_VERSION,
+    warmup: { name: 'Koşu bandı (Treadmill)', detail: '10 dk, 5.0–6.0 hızında tempolu yürüyüş' },
+    days: [
+      { id: 'tue', wd: 2, title: 'Üst Vücut', note: 'Göğüs, sırt ve omuzları uyararak haftalık güç döngüsünü başlatır.', items: [
+        ex('tue1', 'chest_press', 'Chest Press', 'Düz Göğüs İtme Makinesi', 'Göğüs ve ön omuz', 3, '12', 90, 'Hoist chest press machine'),
+        ex('tue2', 'front_pulldown', 'Hammer Strength Front Pulldown', 'Öne Kanat Çekiş Makinesi', 'Sırt (kanat) ve pazı', 3, '12', 90, 'Hammer Strength front pulldown machine'),
+        ex('tue3', 'seated_row', 'Precor Seated Row', 'Oturarak Kürek Çekme Makinesi', 'Orta sırt, kürek kemikleri çevresi', 3, '12', 90, 'Precor seated row machine'),
+        ex('tue4', 'shoulder_press', 'Hoist Shoulder Press', 'Omuz İtme Makinesi', 'Omuz (deltoid)', 3, '12', 90, 'Hoist shoulder press machine'),
+        ex('tue5', 'rear_delt', 'Hoist Rear Delt / Pec Fly', 'Arka Omuz / Göğüs Açma Makinesi', 'Arka omuz ve göğüs', 3, '12', 60, 'Hoist rear delt pec fly machine'),
+        ex('tue6', 'biceps_curl', 'Biceps Curl', 'Pazı Bükme (makine veya kablo)', 'Pazı (biceps)', 2, '12', 60, 'Hoist biceps curl machine', true),
+        ex('tue7', 'triceps_pushdown', 'Triceps Pushdown', 'Kablo ile Arka Kol İtme', 'Arka kol (triceps)', 2, '12', 60, 'cable triceps pushdown', true)
+      ] },
+      { id: 'thu', wd: 4, title: 'Alt Vücut ve Karın', note: 'Tüm bacak kaslarını ve merkez bölgeyi çalıştırarak güç altyapısını artırır.', items: [
+        ex('thu1', 'leg_press', 'Hoist Leg Press', 'Bacak İtme Makinesi', 'Ön bacak ve kalça', 3, '12', 90, 'Hoist leg press machine'),
+        ex('thu2', 'leg_ext', 'Hoist Leg Extension', 'Ön Bacak Uzatma Makinesi', 'Ön bacak (quadriceps)', 3, '12', 60, 'Hoist leg extension machine'),
+        ex('thu3', 'leg_curl', 'Hoist Prone Leg Curl', 'Yüzüstü Arka Bacak Bükme Makinesi', 'Arka bacak (hamstring)', 3, '12', 60, 'Hoist prone leg curl machine'),
+        ex('thu4', 'calf_raise', 'Calf Raise', 'Leg press makinesinde baldır itme', 'Baldır', 3, '15', 60, 'leg press calf raise', true),
+        ex('thu5', 'plank', 'Plank / Mekik', 'Mat üzerinde, vücut ağırlığı', 'Karın', 3, '30–45 sn / 15', 60, 'plank exercise')
+      ] },
+      { id: 'sat', wd: 6, title: 'Tüm Vücut Güç', note: 'Temel bileşik makinelerle haftalık kas uyarımı tamamlanır.', items: [
+        ex('sat1', 'leg_press', 'Hoist Leg Press', 'Bacak İtme Makinesi', 'Tüm bacak', 3, '12', 90, 'Hoist leg press machine'),
+        ex('sat2', 'chest_press', 'Chest Press', 'Göğüs İtme Makinesi', 'Göğüs', 3, '12', 90, 'Hoist chest press machine'),
+        ex('sat3', 'front_pulldown', 'Hammer Strength Front Pulldown', 'Öne Kanat Çekiş Makinesi', 'Sırt (kanat)', 3, '12', 90, 'Hammer Strength front pulldown machine'),
+        ex('sat4', 'shoulder_press', 'Hoist Shoulder Press', 'Omuz İtme Makinesi', 'Omuz', 3, '12', 90, 'Hoist shoulder press machine'),
+        ex('sat5', 'seated_row', 'Precor Seated Row', 'Oturarak Kürek Çekme Makinesi', 'Sırt', 3, '12', 90, 'Precor seated row machine')
+      ] }
+    ],
+    evening: [
+      { id: 'e1', text: 'Spor çantası kapının yanında: ayakkabı, temiz çorap, havlu, su matarası' },
+      { id: 'e2', text: 'Atıştırmalık tezgahta: 1 muz, 2–3 hurma, fıstık ezmesi veya ceviz' },
+      { id: 'e3', text: 'En geç 23:00\'te yatakta' }
+    ],
+    morning: [
+      { id: 'm1', text: '06:30 · 1 büyük bardak su, 1 muz + 2 hurma + biraz fıstık ezmesi (ağır yemek yok)' },
+      { id: 'm2', text: '07:00 · Salonda: 10 dk ısınma + 35–40 dk makine antrenmanı' },
+      { id: 'm3', text: '08:00 · 1 bardak su + bir tutam tuz + limon' },
+      { id: 'm4', text: '08:30 · Proteinli kahvaltı: yumurta, peynir, ekmek/yulaf (yanına süt veya ayran)' }
+    ]
+  };
+}
+
+const Sport = {
+  KEY: 'hrt_sport',
+  PHOTO_KEY: 'hrt_sport_photos',
+  selectedWd: null,
+  editing: false,
+  _timer: null,
+
+  read() {
+    let s = null;
+    try { s = JSON.parse(localStorage.getItem(this.KEY)); } catch (e) { s = null; }
+    if (!s || typeof s !== 'object') s = {};
+    if (!s.program || !Array.isArray(s.program.days)) s.program = sportSeed();
+    if (!s.log || typeof s.log !== 'object') s.log = {};
+    if (!s.body || typeof s.body !== 'object') s.body = {};
+    return s;
+  },
+
+  write(s) {
+    localStorage.setItem(this.KEY, JSON.stringify(s));
+    if (typeof SyncEngine !== 'undefined' && SyncEngine.markChanged) SyncEngine.markChanged();
+  },
+
+  photos() {
+    try { return JSON.parse(localStorage.getItem(this.PHOTO_KEY)) || {}; } catch (e) { return {}; }
+  },
+
+  dict() { return TRANSLATIONS[STATE.language] || TRANSLATIONS.en; },
+  todayKey() { return formatDateKey(new Date()); },
+  dayFor(program, wd) { return program.days.find(d => d.wd === wd) || null; },
+  weekdayName(wd, style = 'long') {
+    const ref = new Date(2024, 0, 7 + wd); // 7 Jan 2024 was a Sunday
+    return ref.toLocaleDateString(appLocale(), { weekday: style });
+  },
+  newId(prefix) { return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); },
+
+  nextTraining(program, fromWd) {
+    for (let i = 1; i <= 7; i++) {
+      const wd = (fromWd + i) % 7;
+      const d = this.dayFor(program, wd);
+      if (d) return { day: d, inDays: i };
+    }
+    return null;
+  },
+
+  // Weight used last time on this machine, before today
+  lastKg(s, ex) {
+    const today = this.todayKey();
+    const dates = Object.keys(s.log).filter(d => d < today).sort().reverse();
+    for (const d of dates) {
+      const kg = s.log[d] && s.log[d].kg && s.log[d].kg[ex];
+      if (kg) return { kg, date: d };
+    }
+    return null;
+  },
+
+  todayProgress(s) {
+    const day = this.dayFor(s.program, new Date().getDay());
+    if (!day) return null;
+    const log = s.log[this.todayKey()] || {};
+    const done = day.items.filter(it => {
+      const sets = (log.sets || {})[it.id] || [];
+      return sets.filter(Boolean).length >= Number(it.sets || 0) && Number(it.sets || 0) > 0;
+    }).length;
+    return { day, done, total: day.items.length };
+  },
+
+  // Line on the Modules card
+  peek() {
+    const s = this.read();
+    const dict = this.dict();
+    const p = this.todayProgress(s);
+    if (p) return dict.sport_peek_today.replace('{t}', p.day.title).replace('{n}', p.done).replace('{m}', p.total);
+    const next = this.nextTraining(s.program, new Date().getDay());
+    return next ? dict.sport_peek_rest.replace('{d}', this.weekdayName(next.day.wd)).replace('{t}', next.day.title) : dict.sport_rest_day;
+  },
+
+  render() {
+    const root = document.getElementById('sport-root');
+    if (!root) return;
+    if (!this._bound) this.bind(root);
+    const s = this.read();
+    const dict = this.dict();
+    const todayWd = new Date().getDay();
+    if (this.selectedWd === null) this.selectedWd = todayWd;
+    const wd = this.selectedWd;
+    const day = this.dayFor(s.program, wd);
+    const isToday = wd === todayWd;
+    const log = s.log[this.todayKey()] || {};
+    const photos = this.photos();
+    const e = escapeHTML;
+
+    // Week strip, Monday first
+    const order = [1, 2, 3, 4, 5, 6, 0];
+    const strip = order.map(w => {
+      const d = this.dayFor(s.program, w);
+      const cls = ['sport-wd', d ? 'has-workout' : '', w === wd ? 'is-selected' : '', w === todayWd ? 'is-today' : ''].join(' ');
+      return `<button type="button" class="${cls}" data-act="pick-day" data-wd="${w}" aria-pressed="${w === wd}">
+        <span>${e(this.weekdayName(w, 'short'))}</span><i aria-hidden="true"></i></button>`;
+    }).join('');
+
+    let body = '';
+    if (!day) {
+      const next = this.nextTraining(s.program, wd);
+      body = `<div class="card sport-rest">
+        <h2>${e(isToday ? dict.sport_rest_day : dict.sport_rest_of.replace('{d}', this.weekdayName(wd)))}</h2>
+        ${next ? `<p>${e(dict.sport_next.replace('{d}', this.weekdayName(next.day.wd)).replace('{t}', next.day.title))}</p>` : ''}
+        ${this.editing ? `<button type="button" class="btn btn-primary btn-sm" data-act="add-day">${e(dict.sport_add_day)}</button>` : ''}
+      </div>`;
+    } else {
+      body = this.editing ? this.editDayHTML(s, day, dict) : this.dayHTML(s, day, dict, isToday, log, photos);
+    }
+
+    // Checklists, ticked for today
+    const chk = log.chk || {};
+    const list = (kind, title) => `<div class="sport-check">
+      <h3>${e(title)}</h3>
+      <ul>${s.program[kind].map(it => this.editing
+        ? `<li class="sport-check-edit"><input type="text" value="${e(it.text)}" data-edit="check-text" data-kind="${kind}" data-id="${it.id}" aria-label="${e(title)}">
+           <button type="button" class="icon-btn" data-act="del-check" data-kind="${kind}" data-id="${it.id}" aria-label="${e(dict.sport_delete)}"><svg class="icon"><use href="#i-close"/></svg></button></li>`
+        : `<li><label><input type="checkbox" data-act="tick" data-id="${it.id}" ${chk[it.id] ? 'checked' : ''}><span>${e(it.text)}</span></label></li>`).join('')}</ul>
+      ${this.editing ? `<button type="button" class="link-btn" data-act="add-check" data-kind="${kind}">+ ${e(dict.sport_add_item)}</button>` : ''}
+    </div>`;
+    const tomorrowTraining = !!this.dayFor(s.program, (todayWd + 1) % 7);
+    const todayTraining = !!this.dayFor(s.program, todayWd);
+    const checklists = `<section class="card sport-block">
+      <h2>${e(dict.sport_checklist)}</h2>
+      <p class="country-muted">${e(todayTraining ? dict.sport_check_hint_today : tomorrowTraining ? dict.sport_check_hint_eve : dict.sport_check_hint)}</p>
+      ${list('evening', dict.sport_evening)}${list('morning', dict.sport_morning)}
+    </section>`;
+
+    root.innerHTML = `
+      <div class="sport-top">
+        <div class="sport-week" role="group" aria-label="${e(dict.sport_week)}">${strip}</div>
+        <button type="button" class="btn ${this.editing ? 'btn-primary' : 'btn-secondary'} btn-sm sport-edit-btn" data-act="toggle-edit">
+          <svg class="icon"><use href="#${this.editing ? 'i-check-mark' : 'i-edit'}"/></svg><span>${e(this.editing ? dict.sport_done_edit : dict.sport_edit)}</span></button>
+      </div>
+      ${body}
+      ${checklists}
+      ${this.bodyHTML(s, dict)}
+      ${this.tipsHTML(dict)}
+      ${this.editing ? `<button type="button" class="link-btn sport-reset" data-act="reset">${e(dict.sport_reset)}</button>` : ''}
+      <input type="file" accept="image/*" id="sport-photo-input" hidden>`;
+  },
+
+  dayHTML(s, day, dict, isToday, log, photos) {
+    const e = escapeHTML;
+    const sets = log.sets || {};
+    const kg = log.kg || {};
+    const minutes = 10 + day.items.reduce((m, it) => m + Number(it.sets || 0) * (0.75 + Number(it.rest || 60) / 60), 0);
+    const progress = isToday ? this.todayProgress(s) : null;
+    const items = day.items.map((it, i) => {
+      const photo = photos[it.ex];
+      const done = (sets[it.id] || []);
+      const n = Number(it.sets || 0);
+      const last = this.lastKg(s, it.ex);
+      const complete = isToday && n > 0 && done.filter(Boolean).length >= n;
+      const bubbles = isToday ? Array.from({ length: n }, (_, k) =>
+        `<button type="button" class="sport-set ${done[k] ? 'is-done' : ''}" data-act="set" data-id="${it.id}" data-k="${k}" data-rest="${Number(it.rest || 60)}" aria-pressed="${!!done[k]}" aria-label="${e(dict.sport_set_n.replace('{n}', k + 1))}">${k + 1}</button>`).join('') : '';
+      return `<article class="card sport-ex ${complete ? 'is-complete' : ''}">
+        <div class="sport-ex-media">
+          ${photo ? `<img src="${photo}" alt="${e(it.name)}">` : `<span class="sport-ex-num" aria-hidden="true">${i + 1}</span>`}
+        </div>
+        <div class="sport-ex-main">
+          <div class="sport-ex-head">
+            <h3>${e(it.name)}${it.suggested ? ` <em class="sport-badge">${e(dict.sport_suggested)}</em>` : ''}</h3>
+            ${it.tr ? `<p>${e(it.tr)}</p>` : ''}
+          </div>
+          <div class="sport-ex-meta">
+            <span class="sport-chip sport-chip--strong" dir="ltr">${e(`${it.sets} × ${it.reps}`)}</span>
+            <span class="sport-chip">${e(dict.sport_rest_s.replace('{n}', it.rest))}</span>
+            ${it.target ? `<span class="sport-chip">${e(it.target)}</span>` : ''}
+          </div>
+          ${isToday ? `<div class="sport-log">
+            <div class="sport-sets">${bubbles}</div>
+            <label class="sport-kg"><input type="number" inputmode="decimal" min="0" step="0.5" value="${kg[it.ex] || ''}" placeholder="${last ? last.kg : '–'}" data-edit="kg" data-ex="${it.ex}" aria-label="${e(dict.sport_weight_aria.replace('{name}', it.name))}"><span>kg</span></label>
+          </div>` : ''}
+          <div class="sport-ex-foot">
+            ${last ? `<small>${e(dict.sport_last.replace('{kg}', last.kg))}</small>` : '<small></small>'}
+            <span class="sport-ex-links">
+              <a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(it.search || it.name)}" target="_blank" rel="noopener">${e(dict.sport_find_images)}</a>
+              <button type="button" class="link-btn" data-act="photo" data-ex="${it.ex}">${e(photo ? dict.sport_change_photo : dict.sport_add_photo)}</button>
+            </span>
+          </div>
+        </div>
+      </article>`;
+    }).join('');
+    const warmDone = !!log.warm;
+    return `<section class="sport-day">
+      <div class="card sport-day-head">
+        <div>
+          <small>${e(this.weekdayName(day.wd))}${isToday ? ` · ${e(dict.sport_today)}` : ''}</small>
+          <h2>${e(day.title)}</h2>
+          ${day.note ? `<p>${e(day.note)}</p>` : ''}
+        </div>
+        <div class="sport-day-stats">
+          <span><b>${day.items.length}</b> ${e(dict.sport_moves)}</span>
+          <span><b>~${Math.round(minutes / 5) * 5}</b> ${e(dict.sport_min)}</span>
+          ${progress ? `<span><b>${progress.done}/${progress.total}</b> ${e(dict.sport_done_word)}</span>` : ''}
+        </div>
+        ${progress && progress.done === progress.total && progress.total ? `<p class="sport-cheer">${e(dict.sport_all_done)}</p>` : ''}
+        ${!isToday ? `<p class="country-muted">${e(dict.sport_view_only)}</p>` : ''}
+      </div>
+      <div class="card sport-warm ${isToday && warmDone ? 'is-complete' : ''}">
+        ${isToday ? `<label><input type="checkbox" data-act="warm" ${warmDone ? 'checked' : ''}>` : '<div>'}
+          <span><b>${e(dict.sport_warmup)}:</b> ${e(s.program.warmup.name)} · ${e(s.program.warmup.detail)}</span>
+        ${isToday ? '</label>' : '</div>'}
+      </div>
+      <div class="sport-ex-list">${items}</div>
+    </section>`;
+  },
+
+  editDayHTML(s, day, dict) {
+    const e = escapeHTML;
+    const options = [1, 2, 3, 4, 5, 6, 0].map(w => {
+      const taken = w !== day.wd && this.dayFor(s.program, w);
+      return `<option value="${w}" ${w === day.wd ? 'selected' : ''} ${taken ? 'disabled' : ''}>${e(this.weekdayName(w))}</option>`;
+    }).join('');
+    const f = (label, attr, value, type = 'text', extra = '') =>
+      `<label class="sport-field"><span>${e(label)}</span><input type="${type}" value="${e(String(value ?? ''))}" ${attr} ${extra}></label>`;
+    const items = day.items.map((it, i) => `<div class="card sport-ex-edit">
+      <div class="sport-ex-edit-head">
+        <b>${i + 1}.</b>
+        <span class="sport-ex-edit-tools">
+          <button type="button" class="icon-btn" data-act="move" data-dir="-1" data-id="${it.id}" ${i === 0 ? 'disabled' : ''} aria-label="${e(dict.sport_up)}"><svg class="icon sport-up"><use href="#i-chevron-down"/></svg></button>
+          <button type="button" class="icon-btn" data-act="move" data-dir="1" data-id="${it.id}" ${i === day.items.length - 1 ? 'disabled' : ''} aria-label="${e(dict.sport_down)}"><svg class="icon"><use href="#i-chevron-down"/></svg></button>
+          <button type="button" class="icon-btn" data-act="del-ex" data-id="${it.id}" aria-label="${e(dict.sport_delete)}"><svg class="icon"><use href="#i-close"/></svg></button>
+        </span>
+      </div>
+      <div class="sport-fields">
+        ${f(dict.sport_f_name, `data-edit="ex" data-field="name" data-id="${it.id}"`, it.name)}
+        ${f(dict.sport_f_tr, `data-edit="ex" data-field="tr" data-id="${it.id}"`, it.tr)}
+        ${f(dict.sport_f_target, `data-edit="ex" data-field="target" data-id="${it.id}"`, it.target)}
+        <div class="sport-fields-row">
+          ${f(dict.sport_f_sets, `data-edit="ex" data-field="sets" data-id="${it.id}"`, it.sets, 'number', 'min="1" max="10" inputmode="numeric"')}
+          ${f(dict.sport_f_reps, `data-edit="ex" data-field="reps" data-id="${it.id}"`, it.reps)}
+          ${f(dict.sport_f_rest, `data-edit="ex" data-field="rest" data-id="${it.id}"`, it.rest, 'number', 'min="0" max="600" step="15" inputmode="numeric"')}
+        </div>
+      </div>
+    </div>`).join('');
+    return `<section class="sport-day">
+      <div class="card sport-day-edit">
+        ${f(dict.sport_day_title, 'data-edit="day" data-field="title"', day.title)}
+        ${f(dict.sport_day_note, 'data-edit="day" data-field="note"', day.note)}
+        <label class="sport-field"><span>${e(dict.sport_move_day)}</span><select data-edit="day" data-field="wd">${options}</select></label>
+        ${f(dict.sport_warmup, 'data-edit="warm" data-field="name"', s.program.warmup.name)}
+        ${f(dict.sport_warm_detail, 'data-edit="warm" data-field="detail"', s.program.warmup.detail)}
+      </div>
+      <div class="sport-ex-list">${items}</div>
+      <div class="sport-edit-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-act="add-ex"><svg class="icon"><use href="#i-plus"/></svg><span>${e(dict.sport_add_ex)}</span></button>
+        <button type="button" class="btn btn-secondary btn-sm sport-danger" data-act="del-day">${e(dict.sport_del_day)}</button>
+      </div>
+    </section>`;
+  },
+
+  bodyHTML(s, dict) {
+    const e = escapeHTML;
+    const entries = Object.entries(s.body).filter(([, kg]) => kg > 0).sort(([a], [b]) => a.localeCompare(b));
+    const loc = appLocale();
+    const fmt = (n) => Number(n).toLocaleString(loc, { maximumFractionDigits: 1 });
+    let stats = `<p class="country-muted">${e(dict.sport_body_none)}</p>`;
+    let chart = '';
+    if (entries.length) {
+      const first = entries[0][1];
+      const last = entries[entries.length - 1][1];
+      const diff = Math.round((last - first) * 10) / 10;
+      stats = `<div class="sport-body-stats">
+        <span><small>${e(dict.sport_body_start)}</small><b dir="ltr">${fmt(first)} kg</b></span>
+        <span><small>${e(dict.sport_body_now)}</small><b dir="ltr">${fmt(last)} kg</b></span>
+        <span><small>${e(dict.sport_body_change)}</small><b dir="ltr" class="${diff > 0 ? 'is-up' : diff < 0 ? 'is-down' : ''}">${diff > 0 ? '+' : ''}${fmt(diff)} kg</b></span>
+      </div>`;
+      if (entries.length > 1) {
+        const pts = entries.slice(-16);
+        const ys = pts.map(p => p[1]);
+        const min = Math.min(...ys) - 0.5, max = Math.max(...ys) + 0.5;
+        const xy = pts.map((p, i) => [(i / (pts.length - 1)) * 300, 70 - ((p[1] - min) / (max - min)) * 60]);
+        chart = `<svg class="sport-body-chart" viewBox="-6 0 312 80" preserveAspectRatio="none" aria-hidden="true">
+          <polyline points="${xy.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ')}" />
+          ${xy.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3" />`).join('')}</svg>`;
+      }
+    }
+    const today = s.body[this.todayKey()];
+    const recent = entries.slice(-4).reverse().map(([d, kg]) =>
+      `<li><span>${e(new Date(d + 'T12:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'short' }))}</span><b dir="ltr">${fmt(kg)} kg</b>
+       <button type="button" class="icon-btn" data-act="del-body" data-date="${d}" aria-label="${e(dict.sport_delete)}"><svg class="icon"><use href="#i-close"/></svg></button></li>`).join('');
+    return `<section class="card sport-block">
+      <h2>${e(dict.sport_body)}</h2>
+      ${stats}${chart}
+      <form class="sport-body-form" data-form="body">
+        <input type="number" inputmode="decimal" min="25" max="250" step="0.1" name="kg" value="${today || ''}" placeholder="${e(dict.sport_body_ph)}" aria-label="${e(dict.sport_body_ph)}">
+        <button type="submit" class="btn btn-primary btn-sm">${e(dict.sport_body_save)}</button>
+      </form>
+      ${recent ? `<ul class="sport-body-list">${recent}</ul>` : ''}
+    </section>`;
+  },
+
+  tipsHTML(dict) {
+    const tips = [1, 2, 3, 4, 5, 6, 7, 8].map(n => dict[`sport_tip_${n}`]).filter(Boolean);
+    return `<details class="card sport-block sport-tips">
+      <summary><h2>${escapeHTML(dict.sport_tips)}</h2></summary>
+      <ol>${tips.map(t => `<li>${escapeHTML(t)}</li>`).join('')}</ol>
+      <p class="country-muted">${escapeHTML(dict.sport_tips_note)}</p>
+    </details>`;
+  },
+
+  // ---------- Interaction ----------
+  bind(root) {
+    this._bound = true;
+    root.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('[data-act]');
+      if (!btn || !root.contains(btn)) return;
+      const act = btn.dataset.act;
+      if (act === 'tick' || act === 'warm') return; // handled on change
+      const s = this.read();
+      const day = this.dayFor(s.program, this.selectedWd);
+      const dict = this.dict();
+      if (act === 'pick-day') { this.selectedWd = Number(btn.dataset.wd); return this.render(); }
+      if (act === 'toggle-edit') { this.editing = !this.editing; return this.render(); }
+      if (act === 'set') {
+        const key = this.todayKey();
+        const log = (s.log[key] = s.log[key] || {});
+        log.sets = log.sets || {};
+        const arr = (log.sets[btn.dataset.id] = log.sets[btn.dataset.id] || []);
+        const k = Number(btn.dataset.k);
+        arr[k] = !arr[k];
+        this.write(s);
+        if (arr[k]) this.startTimer(Number(btn.dataset.rest) || 60);
+        return this.render();
+      }
+      if (act === 'photo') { this._photoEx = btn.dataset.ex; return document.getElementById('sport-photo-input').click(); }
+      if (act === 'add-day') {
+        s.program.days.push({ id: this.newId('d'), wd: this.selectedWd, title: dict.sport_new_day, note: '', items: [] });
+      } else if (act === 'del-day' && day) {
+        if (!confirm(dict.sport_del_day_confirm)) return;
+        s.program.days = s.program.days.filter(d => d !== day);
+      } else if (act === 'add-ex' && day) {
+        day.items.push({ id: this.newId('x'), ex: this.newId('c'), name: dict.sport_new_ex, tr: '', target: '', sets: 3, reps: '12', rest: 60, search: '', suggested: false });
+      } else if (act === 'del-ex' && day) {
+        day.items = day.items.filter(it => it.id !== btn.dataset.id);
+      } else if (act === 'move' && day) {
+        const i = day.items.findIndex(it => it.id === btn.dataset.id);
+        const j = i + Number(btn.dataset.dir);
+        if (i < 0 || j < 0 || j >= day.items.length) return;
+        [day.items[i], day.items[j]] = [day.items[j], day.items[i]];
+      } else if (act === 'add-check') {
+        s.program[btn.dataset.kind].push({ id: this.newId('k'), text: '' });
+      } else if (act === 'del-check') {
+        s.program[btn.dataset.kind] = s.program[btn.dataset.kind].filter(it => it.id !== btn.dataset.id);
+      } else if (act === 'del-body') {
+        delete s.body[btn.dataset.date];
+      } else if (act === 'reset') {
+        if (!confirm(dict.sport_reset_confirm)) return;
+        s.program = sportSeed();
+      } else return;
+      this.write(s);
+      this.render();
+    });
+
+    root.addEventListener('change', (ev) => {
+      const t = ev.target;
+      const s = this.read();
+      const key = this.todayKey();
+      if (t.dataset.act === 'tick' || t.dataset.act === 'warm') {
+        const log = (s.log[key] = s.log[key] || {});
+        if (t.dataset.act === 'warm') log.warm = t.checked;
+        else { log.chk = log.chk || {}; log.chk[t.dataset.id] = t.checked; }
+        this.write(s);
+        return this.render();
+      }
+      if (t.id === 'sport-photo-input') return this.savePhoto(t);
+      const edit = t.dataset.edit;
+      if (!edit) return;
+      const day = this.dayFor(s.program, this.selectedWd);
+      if (edit === 'kg') {
+        const log = (s.log[key] = s.log[key] || {});
+        log.kg = log.kg || {};
+        const v = parseFloat(String(t.value).replace(',', '.'));
+        if (v > 0) log.kg[t.dataset.ex] = Math.round(v * 2) / 2; else delete log.kg[t.dataset.ex];
+        this.write(s);
+        return;
+      }
+      if (edit === 'ex' && day) {
+        const it = day.items.find(x => x.id === t.dataset.id);
+        if (!it) return;
+        const f = t.dataset.field;
+        it[f] = f === 'sets' ? Math.min(Math.max(parseInt(t.value, 10) || 1, 1), 10)
+          : f === 'rest' ? Math.min(Math.max(parseInt(t.value, 10) || 0, 0), 600) : t.value.trim();
+        if (f === 'name' && !it.search) it.search = it.name;
+        it.suggested = false;
+      } else if (edit === 'day' && day) {
+        if (t.dataset.field === 'wd') { day.wd = Number(t.value); this.selectedWd = day.wd; } else day[t.dataset.field] = t.value.trim();
+      } else if (edit === 'warm') {
+        s.program.warmup[t.dataset.field] = t.value.trim();
+      } else if (edit === 'check-text') {
+        const it = s.program[t.dataset.kind].find(x => x.id === t.dataset.id);
+        if (it) it.text = t.value.trim();
+      } else return;
+      this.write(s);
+      if (t.dataset.field === 'wd') this.render();
+    });
+
+    root.addEventListener('submit', (ev) => {
+      if (ev.target.dataset.form !== 'body') return;
+      ev.preventDefault();
+      const v = parseFloat(String(ev.target.elements.kg.value).replace(',', '.'));
+      if (!(v >= 25 && v <= 250)) return;
+      const s = this.read();
+      s.body[this.todayKey()] = Math.round(v * 10) / 10;
+      this.write(s);
+      this.render();
+    });
+  },
+
+  // Photos of the machines, shrunk to a small JPEG and kept on this device only
+  savePhoto(input) {
+    const file = input.files && input.files[0];
+    input.value = '';
+    if (!file || !this._photoEx) return;
+    const ex = this._photoEx;
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const scale = Math.min(1, 480 / Math.max(img.width, img.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      const photos = this.photos();
+      photos[ex] = canvas.toDataURL('image/jpeg', 0.72);
+      try { localStorage.setItem(this.PHOTO_KEY, JSON.stringify(photos)); } catch (e) { alert(this.dict().sport_photo_full); }
+      this.render();
+    };
+    img.onerror = () => URL.revokeObjectURL(url);
+    img.src = url;
+  },
+
+  // Rest countdown after a set is ticked; tap to stop
+  startTimer(seconds) {
+    const dict = this.dict();
+    let pill = document.getElementById('sport-timer');
+    if (!pill) {
+      pill = document.createElement('button');
+      pill.type = 'button';
+      pill.id = 'sport-timer';
+      pill.className = 'sport-timer';
+      pill.addEventListener('click', () => this.stopTimer());
+      document.body.appendChild(pill);
+    }
+    clearInterval(this._timer);
+    const end = Date.now() + seconds * 1000;
+    const tick = () => {
+      const left = Math.max(0, Math.round((end - Date.now()) / 1000));
+      pill.textContent = left
+        ? `${dict.sport_timer} ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`
+        : dict.sport_timer_done;
+      pill.classList.toggle('is-done', !left);
+      if (!left) {
+        clearInterval(this._timer);
+        if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+        setTimeout(() => this.stopTimer(), 4000);
+      }
+    };
+    pill.hidden = false;
+    tick();
+    this._timer = setInterval(tick, 500);
+  },
+
+  stopTimer() {
+    clearInterval(this._timer);
+    const pill = document.getElementById('sport-timer');
+    if (pill) pill.hidden = true;
+  },
+
+  // Sync: the program is one record, each day's log and weigh-in one record each
+  toRecords() {
+    if (localStorage.getItem(this.KEY) === null) return {}; // never opened: nothing to sync yet
+    const s = this.read();
+    const out = { program: s.program };
+    Object.entries(s.log).forEach(([d, v]) => { out[`log:${d}`] = v; });
+    Object.entries(s.body).forEach(([d, v]) => { out[`body:${d}`] = v; });
+    return out;
+  },
+
+  fromRecords(values) {
+    const s = { program: null, log: {}, body: {} };
+    Object.entries(values || {}).forEach(([k, v]) => {
+      if (k === 'program') s.program = v;
+      else if (k.startsWith('log:')) s.log[k.slice(4)] = v;
+      else if (k.startsWith('body:')) s.body[k.slice(5)] = v;
+    });
+    if (!s.program) {
+      // Nothing synced yet: keep this device's program
+      try { s.program = (JSON.parse(localStorage.getItem(this.KEY)) || {}).program || null; } catch (e) { s.program = null; }
+    }
+    if (!s.program) delete s.program;
+    localStorage.setItem(this.KEY, JSON.stringify(s));
+  }
+};
+
 // Self-rewards for milestones: halal, useful for growth, and something to look forward to. Each
 // reward is earned once its condition has been reached at any time; the user marks it as taken.
 // The texts are suggestions the user can rewrite; claims and edits stay on this device (and backups).
@@ -2871,7 +3866,7 @@ const StreakEngine = {
 // device stays checked. Records that were only auto-created (blank days, first-run accounts) carry
 // no time, so they never override real data coming from another device.
 const SYNC_FILE_NAME = "horizon-sync.json";
-const SYNC_COLLECTIONS = ['db', 'journal', 'tx', 'acc', 'cal'];
+const SYNC_COLLECTIONS = ['db', 'journal', 'tx', 'acc', 'cal', 'sport'];
 // Seeded by old versions on first run; never treated as real data.
 const DEMO_EVENT_IDS = ['cal-1', 'cal-2', 'cal-3'];
 const DEMO_ACCOUNT_BALANCES = [1500, 8450, -450, 24500];
@@ -3259,7 +4254,8 @@ const SyncEngine = {
       journal: this.readJSON('hrt_journal', {}),
       tx,
       acc: finance.accounts || {},
-      cal
+      cal,
+      sport: Sport.toRecords()
     };
   },
 
@@ -3419,7 +4415,7 @@ const SyncEngine = {
 
   // Write a merged payload back to the normal storage keys and rebuild the metadata.
   applyLocal(payload) {
-    const meta = { db: {}, journal: {}, tx: {}, acc: {}, cal: {} };
+    const meta = { db: {}, journal: {}, tx: {}, acc: {}, cal: {}, sport: {} };
     const current = this.collections();
     const values = {};
     SYNC_COLLECTIONS.forEach(c => {
@@ -3445,6 +4441,7 @@ const SyncEngine = {
     // Google Calendar events stay per device; only local events sync.
     const googleEvents = this.readJSON('hrt_calendar', []).filter(e => e && !e.isLocal);
     localStorage.setItem('hrt_calendar', JSON.stringify([...Object.values(values.cal), ...googleEvents]));
+    if (Object.keys(values.sport).length) Sport.fromRecords(values.sport);
     const best = Math.max(payload.best_streak || 0, parseInt(localStorage.getItem('hrt_best_streak') || '0', 10));
     localStorage.setItem('hrt_best_streak', String(best));
 
@@ -3817,6 +4814,7 @@ const UIController = {
       this.renderHeatmap();
       this.renderJournal();
       this.renderFinance();
+      if (document.getElementById('modules-tab').classList.contains('active-pane')) this.renderModule();
       this.renderCalendar();
     }
   },
@@ -3848,6 +4846,7 @@ const UIController = {
     this.setupFinanceTab();
     this.setupCalendarTab();
     this.setupProgressTabs();
+    this.setupModules();
 
     // Unlock Web Audio API on first user gesture (required on iOS / WebKit)
     const unlockAudio = () => {
@@ -4067,9 +5066,8 @@ const UIController = {
     if (targetTab === 'overview-tab') setTimeout(() => { MarketRates.render(); MarketRates.refreshIfDue(); });
     if (targetTab === 'overview-tab' || targetTab === 'today-tab') {
       this.renderToday();
-    } else if (targetTab === 'summary-tab') {
-      this.renderPeriodSummary();
-      Rewards.render();
+    } else if (targetTab === 'modules-tab') {
+      this.renderModule();
     } else if (targetTab === 'progress-tab') {
       this.renderNotionGrid();
       this.renderAnalytics();
@@ -4095,10 +5093,17 @@ const UIController = {
 
   setupNavigation() {
     this.dom.tabBtns.forEach(btn => {
-      btn.addEventListener('click', () => this.showTab(btn.getAttribute('data-tab')));
+      btn.addEventListener('click', () => {
+        // The Modules tab always starts at its launcher
+        if (btn.getAttribute('data-tab') === 'modules-tab') this.activeModule = null;
+        this.showTab(btn.getAttribute('data-tab'));
+      });
     });
     document.querySelectorAll('.tab-trigger-btn').forEach(btn => {
-      btn.addEventListener('click', () => this.showTab(btn.getAttribute('data-target-tab')));
+      btn.addEventListener('click', () => {
+        if (btn.dataset.module) this.activeModule = btn.dataset.module;
+        this.showTab(btn.getAttribute('data-target-tab'));
+      });
     });
   },
 
@@ -5390,6 +6395,432 @@ const UIController = {
     this.renderTodayAgenda();
     this.renderMonthSummary();
     this.renderLastJournal();
+  },
+
+  // Modules tab: a launcher of large cards; a module opens only when picked, with a way back.
+  renderModule() {
+    const mod = ['sport', 'summary', 'countries', 'rewards'].includes(this.activeModule) ? this.activeModule : null;
+    if (mod !== 'sport') Sport.stopTimer();
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    document.getElementById('mod-home').hidden = !!mod;
+    document.getElementById('mod-bar').hidden = !mod;
+    document.querySelectorAll('.mod-pane').forEach(p => { p.hidden = p.dataset.module !== mod; });
+    if (!mod) {
+      // Today's country on its card, so the launcher already says something
+      if (typeof DAILY_COUNTRIES !== 'undefined') {
+        const c = dailyItem(DAILY_COUNTRIES, new Date());
+        if (c) {
+          const flag = document.getElementById('mod-peek-flag');
+          flag.src = `https://flagcdn.com/${c.cc.toLowerCase()}.svg`;
+          document.getElementById('mod-peek-country').textContent = c.name[STATE.language] || c.name.en;
+        }
+      }
+      document.getElementById('mod-peek-sport').textContent = Sport.peek();
+      // Rewards: how many are earned, and whether one is waiting to be taken
+      const store = Rewards.read();
+      const items = Rewards.status(Rewards.progress());
+      const earned = items.filter(r => r.earned).length;
+      const ready = items.filter(r => r.earned && !store.claimed[r.id]).length;
+      document.getElementById('mod-peek-earned').textContent = dict.mod_rewards_earned.replace('{n}', earned).replace('{t}', items.length);
+      const readyEl = document.getElementById('mod-peek-ready');
+      readyEl.hidden = !ready;
+      readyEl.textContent = dict.mod_rewards_ready.replace('{n}', ready);
+      return;
+    }
+    document.getElementById('mod-title').textContent = dict[`mod_${mod}`];
+    if (mod === 'sport') { Sport.selectedWd = null; Sport.render(); } else if (mod === 'summary') this.renderPeriodSummary();
+    else if (mod === 'rewards') Rewards.render();
+    else this.renderCountry();
+  },
+
+  openModule(mod) {
+    this.activeModule = mod;
+    this.renderModule();
+    window.scrollTo(0, 0);
+  },
+
+  setupModules() {
+    document.querySelectorAll('[data-open-module]').forEach(b => b.addEventListener('click', () => this.openModule(b.dataset.openModule)));
+    document.getElementById('mod-back').addEventListener('click', () => this.openModule(null));
+    this.countryOffset = 0;
+    document.getElementById('country-prev').addEventListener('click', () => { this.countryOffset--; this.renderCountry(); });
+    document.getElementById('country-next').addEventListener('click', () => {
+      if (this.countryOffset < 0) { this.countryOffset++; this.renderCountry(); }
+    });
+  },
+
+  // Countries: one country a day, browsable backwards. The facts ship in countries.js (Wikidata,
+  // World Bank, UN); leaders, exchange rates and the Wikipedia summary are fetched and kept for the day.
+  renderCountry() {
+    const nameEl = document.getElementById('country-name');
+    if (!nameEl || typeof DAILY_COUNTRIES === 'undefined') return;
+    const day = new Date();
+    day.setDate(day.getDate() + (this.countryOffset || 0));
+    const c = dailyItem(DAILY_COUNTRIES, day);
+    if (!c) return;
+    const lang = STATE.language;
+    const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+    const loc = appLocale();
+    const pick = (o) => (o && (o[lang] || o.en)) || '';
+    const name = pick(c.name);
+
+    document.getElementById('country-day').textContent = this.countryOffset
+      ? day.toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long' })
+      : dict.country_today;
+    document.getElementById('country-next').disabled = (this.countryOffset || 0) >= 0;
+
+    const flag = document.getElementById('country-flag');
+    flag.src = `https://flagcdn.com/${c.cc.toLowerCase()}.svg`;
+    flag.alt = dict.country_flag_alt.replace('{name}', name);
+    nameEl.textContent = name;
+    const native = document.getElementById('country-native');
+    native.textContent = lang === 'ar' ? '' : c.name.ar;
+    native.hidden = lang === 'ar';
+
+    // Size next to Türkiye, the easiest way to picture it
+    const compare = document.getElementById('country-compare');
+    const TR_AREA = 783562;
+    let cmp = '';
+    if (c.cc !== 'TR' && c.area) {
+      const ratio = c.area / TR_AREA;
+      if (ratio >= 1.15) cmp = dict.country_bigger.replace('{n}', ratio >= 10 ? Math.round(ratio) : ratio.toLocaleString(loc, { maximumFractionDigits: 1 }));
+      else if (ratio < 0.5) {
+        const times = 1 / ratio;
+        cmp = dict.country_smaller.replace('{n}', times >= 10 ? Math.round(times).toLocaleString(loc) : times.toLocaleString(loc, { maximumFractionDigits: 1 }));
+      } else if (ratio <= 0.87) cmp = dict.country_fraction.replace('{n}', ratio.toLocaleString(loc, { maximumFractionDigits: 1 }));
+      else cmp = dict.country_same;
+    }
+    compare.textContent = cmp;
+    compare.hidden = !cmp;
+
+    // Facts: [label, value html, numbers only (kept left to right in Arabic)]
+    const num = (n, digits = 0) => n.toLocaleString(loc, { maximumFractionDigits: digits });
+    const year = (y) => (y ? ` <small>(${escapeHTML(String(y))})</small>` : '');
+    const stat = (s, fmt) => (s ? `${fmt(s.v)}${year(s.y)}` : '–');
+    const ageText = (v) => escapeHTML(dict.country_years.replace('{n}', num(v, 1)));
+    let currency = c.currencies.join(', ');
+    try {
+      const names = new Intl.DisplayNames([loc], { type: 'currency' });
+      currency = c.currencies.map(code => `${names.of(code)} (${code})`).join(', ');
+    } catch (e) { /* codes only */ }
+    const dl = (id, rows) => {
+      document.getElementById(id).innerHTML = rows.map(([k, v, ltr, wide]) =>
+        `<div class="country-fact${wide ? ' country-fact--wide' : ''}"><dt>${escapeHTML(k)}</dt><dd${ltr ? ' dir="ltr"' : ''}>${v}</dd></div>`).join('');
+    };
+    dl('country-facts', [
+      [dict.country_capital, escapeHTML(pick(c.capital))],
+      [dict.country_founded, escapeHTML(this.foundedText(c.founded, dict, loc))],
+      [dict.country_population, `${num(c.population)}${year(c.popYear)}`, true],
+      [dict.country_area, `${num(c.area)} km²`, true],
+      [dict.country_density, `${num(Math.round(c.population / Math.max(c.area, 1)))} / km²`, true],
+      [dict.country_continent, escapeHTML(c.continents.map(pick).join(', '))],
+      [dict.country_languages, escapeHTML(c.languages.map(pick).join(', ') || '–')],
+      [dict.country_currency, escapeHTML(currency || '–')],
+      [dict.country_coast, escapeHTML(c.landlocked ? dict.country_coast_no : dict.country_coast_yes)],
+      [dict.country_spoken, escapeHTML(this.spokenText(c, pick) || '–'), false, true]
+    ]);
+    const s = c.stats || {};
+    dl('country-people', [
+      [dict.country_median_age, stat(s.medianAge, ageText)],
+      [dict.country_life_exp, stat(s.lifeExp, ageText)],
+      [dict.country_marriage_m, stat(s.marriageM, ageText)],
+      [dict.country_marriage_f, stat(s.marriageF, ageText)]
+    ]);
+    document.getElementById('country-gdp').innerHTML = s.gdpPc
+      ? `<span dir="ltr">${escapeHTML(s.gdpPc.v.toLocaleString(loc, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }))}</span>${year(s.gdpPc.y)}`
+      : '–';
+
+    this.renderCountryBars(c, dict, loc);
+    this.renderCountryWars(c, pick, dict);
+    this.renderCountryMap(c, name, dict, pick);
+    this.loadCountryRates(c, dict, loc);
+    this.loadCountryLeaders(c, lang, dict);
+
+    const title = pick(c.wiki);
+    document.getElementById('country-wiki').href = `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`;
+    this.loadCountrySummary(c.cc, lang, title);
+  },
+
+  // "29 October 1923", "1523" or "900", from a Wikidata date and its precision (11 day, 10 month, 9 year)
+  foundedText(f, dict, loc) {
+    if (!f) return '–';
+    const m = f.d.match(/^(-?)(\d+)-(\d\d)-(\d\d)/);
+    if (!m) return '–';
+    const year = Number(m[2]);
+    if (m[1]) return dict.country_bc.replace('{y}', year);
+    if (f.p >= 10 && year >= 1000) {
+      const date = new Date(Date.UTC(year, Number(m[3]) - 1, Number(m[4]) || 1));
+      return date.toLocaleDateString(loc, f.p >= 11 ? { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' } : { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    }
+    return f.p === 8 ? dict.country_decade.replace('{y}', year) : String(year);
+  },
+
+  // Languages spoken besides the official ones
+  spokenText(c, pick) {
+    const official = new Set(c.languages.map(l => l.en));
+    return (c.spoken || []).filter(l => !official.has(l.en)).slice(0, 5).map(pick).join(', ');
+  },
+
+  // Work by sector (World Bank) and religion (Pew Research) as labelled bars
+  renderCountryBars(c, dict, loc) {
+    const pct = (v) => `${v < 1 ? '<1' : v.toLocaleString(loc, { maximumFractionDigits: v < 10 ? 1 : 0 })}%`;
+    const bars = (rows) => rows.map(([label, v, color]) => `<div class="cbar" style="--bar:${color}">
+        <span class="cbar-label">${escapeHTML(label)}</span><span class="cbar-value" dir="ltr">${pct(v)}</span>
+        <span class="cbar-track"><i style="width:${Math.max(Math.min(v, 100), 1)}%"></i></span></div>`).join('');
+    const s = c.stats || {};
+    const work = [['country_jobs_srv', s.jobsSrv, '#0891a8'], ['country_jobs_ind', s.jobsInd, '#6366f1'], ['country_jobs_agr', s.jobsAgr, '#16a34a']]
+      .filter(([, v]) => v).map(([k, v, color]) => [dict[k], v.v, color]).sort((a, b) => b[1] - a[1]);
+    const workYear = (s.jobsSrv || s.jobsAgr || {}).y;
+    document.getElementById('country-work').innerHTML = work.length
+      ? `${bars(work)}${s.unemployment ? `<div class="country-fact cbar-extra"><dt>${escapeHTML(dict.country_unemployment)}</dt><dd><span dir="ltr">${pct(s.unemployment.v)}</span> <small>(${escapeHTML(String(s.unemployment.y))})</small></dd></div>` : ''}
+         ${workYear ? `<small class="country-muted">${escapeHTML(dict.country_year_of.replace('{y}', workYear))}</small>` : ''}`
+      : `<p class="country-muted">–</p>`;
+
+    const r = c.religion;
+    const COLORS = { mus: '#0e9f6e', chr: '#6366f1', una: '#94a3b8', hin: '#f59e0b', bud: '#d97706', jew: '#3b82f6', oth: '#a855f7' };
+    const rel = r ? Object.keys(COLORS).filter(k => r[k] >= 0.1).map(k => [dict[`rel_${k}`], r[k], COLORS[k]]).sort((a, b) => b[1] - a[1]) : [];
+    document.getElementById('country-religion').innerHTML = rel.length ? bars(rel) : `<p class="country-muted">–</p>`;
+    document.getElementById('country-religion-note').textContent = r ? dict.country_religion_note.replace('{y}', r.y) : '';
+  },
+
+  renderCountryWars(c, pick, dict) {
+    const box = document.getElementById('country-wars');
+    const wars = (c.wars || []).filter(w => pick(w.n)).sort((a, b) => (a.s || 0) - (b.s || 0));
+    box.innerHTML = wars.length ? `<h3>${escapeHTML(dict.country_wars)}</h3><ul>${wars.map(w => {
+      const years = w.s ? (w.e && w.e !== w.s ? `${w.s}–${w.e}` : String(w.s)) : '';
+      return `<li><span>${escapeHTML(pick(w.n))}</span>${years ? `<span class="leader-years" dir="ltr">${years}</span>` : ''}</li>`;
+    }).join('')}</ul>` : '';
+  },
+
+  // Leaflet and the border outlines are only downloaded the first time the map is shown
+  loadMapKit() {
+    if (this._mapKit) return this._mapKit;
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'vendor/leaflet/leaflet.css';
+    document.head.appendChild(css);
+    const script = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'vendor/leaflet/leaflet.js';
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+    const borders = fetch('borders.json').then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+    this._mapKit = Promise.all([script, borders]).then(([, b]) => { this._borders = b; });
+    this._mapKit.catch(() => { this._mapKit = null; }); // try again next time
+    return this._mapKit;
+  },
+
+  // Map: OpenStreetMap tiles, the country's border drawn on top and its capital pinned
+  async renderCountryMap(c, name, dict, pick) {
+    const el = document.getElementById('country-map');
+    el.setAttribute('aria-label', dict.country_map_title.replace('{name}', name));
+    document.getElementById('country-gmaps').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.name.en)}`;
+    const key = `${c.cc}:${STATE.language}`;
+    this._mapWant = key;
+    try { await this.loadMapKit(); } catch (e) { return; }
+    if (this._mapWant !== key || typeof L === 'undefined') return;
+    if (!this._map) {
+      this._map = L.map(el, { scrollWheelZoom: false, dragging: !L.Browser.mobile, zoomSnap: 0.25 });
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Natural Earth'
+      }).addTo(this._map);
+      this._map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+      this._mapLayer = L.layerGroup().addTo(this._map);
+    }
+    this._map.invalidateSize();
+    if (this._mapShown === key) return;
+    this._mapShown = key;
+    this._mapLayer.clearLayers();
+
+    const polys = this._borders && this._borders[c.cc];
+    // Countries across the 180° line (Russia, Fiji…) are drawn east of it so they stay in one piece
+    let shift = false;
+    if (polys) {
+      const lons = polys.flat(2).map(p => p[0]);
+      shift = Math.max(...lons) - Math.min(...lons) > 180;
+    }
+    const lon = (x) => (shift && x < 0 ? x + 360 : x);
+    const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#0891a8';
+    let bounds = null;
+    if (polys) {
+      const shape = L.polygon(polys.map(poly => poly.map(ring => ring.map(([x, y]) => [y, lon(x)]))),
+        { color: accent, weight: 2, fillColor: accent, fillOpacity: 0.14, interactive: false }).addTo(this._mapLayer);
+      bounds = shape.getBounds();
+    }
+    if (c.capLat !== null && c.capLat !== undefined) {
+      const capital = L.circleMarker([c.capLat, lon(c.capLon)], { radius: 6, color: '#fff', weight: 2, fillColor: '#e11d48', fillOpacity: 1 })
+        .addTo(this._mapLayer);
+      capital.bindTooltip(`★ ${pick(c.capital)}`, { permanent: true, direction: 'top', offset: [0, -6], className: 'cap-tip' });
+      if (!bounds) bounds = L.latLng(c.capLat, lon(c.capLon)).toBounds(300000);
+    }
+    if (!bounds && c.lat !== null) bounds = L.latLng(c.lat, c.lon).toBounds(300000);
+    if (bounds) this._map.fitBounds(bounds, { padding: [18, 18], maxZoom: 9 });
+  },
+
+  todayStamp() {
+    const d = new Date();
+    return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+  },
+
+  // Daily reference rates against the dollar (same open source the market card falls back to)
+  async loadCountryRates(c, dict, loc) {
+    const box = document.getElementById('country-fx');
+    const codes = c.currencies.filter(code => code !== 'USD');
+    const fmt = (n) => n.toLocaleString(loc, n >= 100 ? { maximumFractionDigits: 0 } : n >= 1 ? { maximumFractionDigits: 2 } : { maximumSignificantDigits: 3 });
+    const show = (rates) => {
+      const rows = [];
+      const list = codes.length ? codes : ['USD'];
+      list.forEach(code => {
+        const perUsd = code === 'USD' ? 1 : rates[code.toLowerCase()];
+        if (!(perUsd > 0)) return;
+        if (code !== 'USD') {
+          rows.push(`<div class="fx-row"><span dir="ltr">1 USD = <b>${fmt(perUsd)}</b> ${code}</span></div>`);
+          rows.push(`<div class="fx-row"><span dir="ltr">1 ${code} = <b>${fmt(1 / perUsd)}</b> USD</span></div>`);
+        }
+        if (code !== 'TRY' && rates.try > 0) rows.push(`<div class="fx-row"><span dir="ltr">1 ${code} = <b>${fmt(rates.try / perUsd)}</b> TRY</span></div>`);
+      });
+      box.innerHTML = rows.length ? rows.join('') : `<p class="country-muted">${escapeHTML(dict.country_fx_none)}</p>`;
+    };
+    let cache = null;
+    try { cache = JSON.parse(localStorage.getItem('hrt_fx_usd')); } catch (e) { cache = null; }
+    if (cache && cache.d === this.todayStamp() && cache.rates) return show(cache.rates);
+    box.innerHTML = `<p class="country-muted">${escapeHTML(dict.country_loading)}</p>`;
+    const key = c.cc;
+    this._fxKey = key;
+    try {
+      const j = await MarketRates.fetchJSON('https://latest.currency-api.pages.dev/v1/currencies/usd.min.json');
+      if (!j.usd) throw new Error('no rates');
+      try { localStorage.setItem('hrt_fx_usd', JSON.stringify({ d: this.todayStamp(), rates: j.usd })); } catch (e) { /* storage full */ }
+      if (this._fxKey === key) show(j.usd);
+    } catch (e) {
+      if (cache && cache.rates) show(cache.rates); // yesterday's rates beat none
+      else if (this._fxKey === key) box.innerHTML = `<p class="country-muted">${escapeHTML(dict.country_offline)}</p>`;
+    }
+  },
+
+  // Heads of state and government, current and previous, straight from Wikidata
+  async loadCountryLeaders(c, lang, dict) {
+    const box = document.getElementById('country-leaders');
+    const key = c.qid;
+    this._leadersKey = key;
+    let cache = {};
+    try { cache = JSON.parse(localStorage.getItem('hrt_country_leaders')) || {}; } catch (e) { cache = {}; }
+    if (cache[key] && cache[key].d === this.todayStamp()) return this.renderLeaders(cache[key].rows, lang, dict);
+    box.innerHTML = `<p class="country-muted">${escapeHTML(dict.country_loading)}</p>`;
+    const q = `SELECT ?st ?kind ?p ?start ?end ?rank ?img ?tr ?en ?ar WHERE {
+      { wd:${key} p:P35 ?st . ?st ps:P35 ?p ; wikibase:rank ?rank . BIND("hos" AS ?kind)
+        OPTIONAL { ?st pq:P580 ?start } OPTIONAL { ?st pq:P582 ?end } }
+      UNION { wd:${key} p:P6 ?st . ?st ps:P6 ?p ; wikibase:rank ?rank . BIND("hog" AS ?kind)
+        OPTIONAL { ?st pq:P580 ?start } OPTIONAL { ?st pq:P582 ?end } }
+      UNION { wd:${key} wdt:P1906 ?p . BIND("hosOffice" AS ?kind) }
+      UNION { wd:${key} wdt:P1313 ?p . BIND("hogOffice" AS ?kind) }
+      OPTIONAL { ?p wdt:P18 ?img }
+      OPTIONAL { ?p rdfs:label ?tr FILTER(lang(?tr) = "tr") }
+      OPTIONAL { ?p rdfs:label ?en FILTER(lang(?en) = "en") }
+      OPTIONAL { ?p rdfs:label ?ar FILTER(lang(?ar) = "ar") }
+    }`;
+    try {
+      const j = await MarketRates.fetchJSON('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(q));
+      const v = (b, k) => (b[k] ? b[k].value : '');
+      const seen = new Set();
+      const rows = [];
+      for (const b of j.results.bindings) {
+        const id = (v(b, 'st') || v(b, 'kind')) + v(b, 'p');
+        if (seen.has(id) || /DeprecatedRank$/.test(v(b, 'rank'))) continue;
+        seen.add(id);
+        rows.push({
+          k: v(b, 'kind'), p: v(b, 'p').split('/').pop(),
+          s: v(b, 'start').slice(0, 10), e: v(b, 'end').slice(0, 10),
+          pref: /PreferredRank$/.test(v(b, 'rank')),
+          img: v(b, 'img').replace(/^http:/, 'https:'),
+          n: { tr: v(b, 'tr'), en: v(b, 'en'), ar: v(b, 'ar') }
+        });
+      }
+      Object.keys(cache).forEach(k => { if (cache[k].d !== this.todayStamp()) delete cache[k]; });
+      cache[key] = { d: this.todayStamp(), rows };
+      try { localStorage.setItem('hrt_country_leaders', JSON.stringify(cache)); } catch (e) { /* storage full */ }
+      if (this._leadersKey === key) this.renderLeaders(rows, lang, dict);
+    } catch (e) {
+      if (this._leadersKey === key) box.innerHTML = `<p class="country-muted">${escapeHTML(dict.country_offline)}</p>`;
+    }
+  },
+
+  renderLeaders(rows, lang, dict) {
+    const box = document.getElementById('country-leaders');
+    const label = (r) => r.n[lang] || r.n.en || r.n.tr || r.n.ar || '';
+    const yr = (d) => (d ? String(Number(d.slice(0, 4))) : '');
+    const office = (k) => { const r = rows.find(x => x.k === k); return r ? label(r) : ''; };
+    const current = (k) => {
+      let list = rows.filter(r => r.k === k && !r.e && label(r));
+      if (list.some(r => r.pref)) list = list.filter(r => r.pref);
+      return list.sort((a, b) => b.s.localeCompare(a.s)).slice(0, 2);
+    };
+    // Ended terms, most recent first, one line per person
+    const previous = (k) => {
+      const out = [];
+      rows.filter(r => r.k === k && r.e && label(r)).sort((a, b) => b.e.localeCompare(a.e)).forEach(r => {
+        if (!out.some(o => o.p === r.p)) out.push(r);
+      });
+      return out.slice(0, 8);
+    };
+    const hos = current('hos');
+    const hog = current('hog');
+    const person = (r, role, off) => {
+      const initials = label(r).split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('');
+      const photo = r.img
+        ? `<img class="leader-photo" src="${escapeHTML(r.img)}?width=120" alt="" loading="lazy" referrerpolicy="no-referrer">`
+        : `<span class="leader-photo leader-photo--none" aria-hidden="true">${escapeHTML(initials)}</span>`;
+      return `<div class="leader">${photo}<div class="leader-text">
+        <small>${escapeHTML(role)}${off ? ` · ${escapeHTML(off)}` : ''}</small>
+        <strong>${escapeHTML(label(r))}</strong>
+        ${r.s ? `<span>${escapeHTML(dict.country_since.replace('{y}', yr(r.s)))}</span>` : ''}
+      </div></div>`;
+    };
+    let now = '';
+    const both = hos.length === 1 && hog.length === 1 && hos[0].p === hog[0].p;
+    if (both) now = person(hos[0], dict.country_hos_hog, office('hosOffice'));
+    else {
+      now = hos.map(r => person(r, dict.country_hos, hos.length === 1 ? office('hosOffice') : '')).join('')
+        + hog.map(r => person(r, dict.country_hog, hog.length === 1 ? office('hogOffice') : '')).join('');
+    }
+    const list = (k, title, open) => {
+      const items = previous(k);
+      if (!items.length) return '';
+      return `<details class="leader-history"${open ? ' open' : ''}><summary>${escapeHTML(title)}</summary><ol>
+        ${items.map(r => `<li><span>${escapeHTML(label(r))}</span><span class="leader-years" dir="ltr">${r.s ? yr(r.s) : '…'}–${yr(r.e)}</span></li>`).join('')}
+      </ol></details>`;
+    };
+    const html = `${now ? `<div class="leader-now">${now}</div>` : ''}${list('hos', dict.country_prev_hos, true)}${list('hog', dict.country_prev_hog, false)}`;
+    box.innerHTML = html || `<p class="country-muted">–</p>`;
+  },
+
+  async loadCountrySummary(cc, lang, title) {
+    const box = document.getElementById('country-summary');
+    const key = `${cc}:${lang}:lead`;
+    let cache = {};
+    try { cache = JSON.parse(localStorage.getItem('hrt_country_cache')) || {}; } catch (e) { cache = {}; }
+    const show = (text) => {
+      box.textContent = text || '';
+      box.hidden = !text;
+    };
+    if (cache[key]) return show(cache[key]);
+    show('');
+    this._countryKey = key;
+    try {
+      const res = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, '_'))}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      // The article's lead paragraph, capped at six sentences
+      const text = (data.extract || '').split(/(?<=[.!?。])\s+/).slice(0, 6).join(' ');
+      if (this._countryKey !== key) return; // moved to another day meanwhile
+      show(text);
+      Object.keys(cache).slice(0, -6).forEach(k => delete cache[k]); // keep a handful
+      cache[key] = text;
+      try { localStorage.setItem('hrt_country_cache', JSON.stringify(cache)); } catch (e) { /* storage full */ }
+    } catch (e) { /* offline: the facts are enough */ }
   },
 
 

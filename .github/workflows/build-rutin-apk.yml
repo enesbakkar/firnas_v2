@@ -36,8 +36,8 @@ jobs:
         run: |
           cd rutin
           mkdir -p www
-          cp index.html style.css app.js daily.js logo.svg manifest.json icon-192.png icon-512.png www/
-          cp -r banks www/
+          cp index.html style.css app.js daily.js countries.js borders.json logo.svg manifest.json icon-192.png icon-512.png www/
+          cp -r banks vendor www/
 
       - name: Initialize Capacitor & Add Android
         run: |

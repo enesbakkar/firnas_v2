@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com https://api.binance.com https://open.er-api.com https://latest.currency-api.pages.dev; img-src 'self' data: https:; frame-src https://accounts.google.com;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://query.wikidata.org https://tr.wikipedia.org https://en.wikipedia.org https://ar.wikipedia.org https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com https://api.binance.com https://open.er-api.com https://latest.currency-api.pages.dev; img-src 'self' data: https:; frame-src https://accounts.google.com;">
   <meta name="theme-color" content="#0b2236">
   <title>İstikâmet</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8.3">
+  <link rel="stylesheet" href="style.css?v=8.6">
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=1">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
   <link rel="apple-touch-icon" href="icon-192.png?v=5">
@@ -47,6 +47,8 @@
     <symbol id="i-cat-clothes" viewBox="0 0 24 24"><path d="M8.5 3.5 3.5 6.5l2 4 2-1V20.5h9V9.5l2 1 2-4-5-3c-.6 1.6-2 2.6-3.5 2.6S9.1 5.1 8.5 3.5Z"/></symbol>
     <symbol id="i-cat-charity" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.8-7.5-10.4A4.1 4.1 0 0 1 12 7.2a4.1 4.1 0 0 1 7.5 2.4C19.5 15.2 12 20 12 20Z"/></symbol>
     <symbol id="i-summary" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9V3Z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15V3.5Z"/></symbol>
+    <symbol id="i-modules" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></symbol>
     <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m14 8 2.5 2.5"/></symbol>
     <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M18 7V5.5A1.5 1.5 0 0 0 16.5 4H5.5A2.5 2.5 0 0 0 3 6.5v11A2.5 2.5 0 0 0 5.5 20H20a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1H5.5A2.5 2.5 0 0 1 3 4.5"/><circle cx="16.5" cy="13.5" r="1.2"/></symbol>
     <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5H3ZM5.5 9.5V17M10 9.5V17M14 9.5V17M18.5 9.5V17M3 20h18"/></symbol>
@@ -148,10 +150,10 @@
       <nav class="sidebar-nav">
         <button class="tab-btn active" data-tab="overview-tab"><svg class="icon"><use href="#i-today"/></svg><span data-i18n="nav_overview">Overview</span></button>
         <button class="tab-btn" data-tab="today-tab"><svg class="icon"><use href="#i-check"/></svg><span data-i18n="nav_routines">Routines</span></button>
-        <button class="tab-btn" data-tab="summary-tab"><svg class="icon"><use href="#i-summary"/></svg><span data-i18n="nav_summary">Summary</span></button>
         <button class="tab-btn" data-tab="progress-tab"><svg class="icon"><use href="#i-progress"/></svg><span data-i18n="nav_progress">Progress</span></button>
         <button data-feature="journal" class="tab-btn" data-tab="journal-tab"><svg class="icon"><use href="#i-journal"/></svg><span data-i18n="nav_journal">Mind Log</span></button>
         <button class="tab-btn" data-tab="finance-tab"><svg class="icon"><use href="#i-finance"/></svg><span data-i18n="nav_finance">FinFlow+</span></button>
+        <button class="tab-btn" data-tab="modules-tab"><svg class="icon"><use href="#i-modules"/></svg><span data-i18n="nav_modules">Modules</span></button>
         <button data-feature="calendar" class="tab-btn" data-tab="calendar-tab"><svg class="icon"><use href="#i-calendar"/></svg><span data-i18n="nav_calendar">Scheduler</span></button>
         <button class="tab-btn" data-tab="settings-tab"><svg class="icon"><use href="#i-settings"/></svg><span data-i18n="nav_settings">Settings</span></button>
       </nav>
@@ -239,7 +241,7 @@
                   <span class="reward-cond" data-i18n="reward_earned_title">You earned a reward</span>
                   <strong id="reward-banner-text"></strong>
                 </div>
-                <button type="button" id="reward-go-btn" class="btn btn-gold btn-sm tab-trigger-btn" data-target-tab="summary-tab" data-i18n="reward_go">See rewards</button>
+                <button type="button" id="reward-go-btn" class="btn btn-gold btn-sm tab-trigger-btn" data-target-tab="modules-tab" data-module="rewards" data-i18n="reward_go">See rewards</button>
               </div>
             </section>
 
@@ -334,6 +336,7 @@
                 <figcaption id="hadith-source"></figcaption>
               </figure>
             </section>
+
 
             <!-- Latest Mind Log entry -->
             <section data-feature="journal" class="today-section today-section--journal">
@@ -535,14 +538,76 @@
         </section>
 
         <!-- ================= PROGRESS ================= -->
-        <!-- ================= SUMMARY (weekly / monthly) ================= -->
-        <section id="summary-tab" class="tab-pane">
-          <div class="page-head">
-            <div>
-              <h1 data-i18n="nav_summary">Summary</h1>
-              <p data-i18n="summary_subtitle">Your weeks and months at a glance.</p>
+        <!-- ================= MODULES: summary and countries ================= -->
+        <section id="modules-tab" class="tab-pane">
+          <!-- Launcher: nothing opens until a module is picked -->
+          <div class="mod-home" id="mod-home">
+            <div class="page-head">
+              <div>
+                <h1 data-i18n="nav_modules">Modules</h1>
+                <p data-i18n="modules_subtitle">Pick a module to open.</p>
+              </div>
+            </div>
+            <div class="mod-launcher">
+              <button type="button" class="mod-card mod-card--sport" data-open-module="sport">
+                <span class="mod-card-icon"><svg class="icon"><use href="#i-cat-sport"/></svg></span>
+                <span class="mod-card-text">
+                  <strong data-i18n="mod_sport">Sport</strong>
+                  <small data-i18n="mod_sport_desc">Your training plan, weights and body weight</small>
+                </span>
+                <span class="mod-card-peek"><span class="mod-chip" id="mod-peek-sport"></span></span>
+                <svg class="icon mod-card-go" aria-hidden="true"><use href="#i-chevron-end"/></svg>
+              </button>
+              <button type="button" class="mod-card mod-card--summary" data-open-module="summary">
+                <span class="mod-card-icon"><svg class="icon"><use href="#i-summary"/></svg></span>
+                <span class="mod-card-text">
+                  <strong data-i18n="mod_summary">Summary</strong>
+                  <small data-i18n="mod_summary_desc">Your weekly and monthly report, and rewards</small>
+                </span>
+                <span class="mod-card-peek">
+                  <span class="mod-chip" data-i18n="sum_week">Weekly</span>
+                  <span class="mod-chip" data-i18n="sum_month">Monthly</span>
+                </span>
+                <svg class="icon mod-card-go" aria-hidden="true"><use href="#i-chevron-end"/></svg>
+              </button>
+              <button type="button" class="mod-card mod-card--rewards" data-open-module="rewards">
+                <span class="mod-card-icon"><svg class="icon"><use href="#i-trophy"/></svg></span>
+                <span class="mod-card-text">
+                  <strong data-i18n="mod_rewards">Rewards</strong>
+                  <small data-i18n="mod_rewards_desc">Halal rewards you earn with steady days</small>
+                </span>
+                <span class="mod-card-peek">
+                  <span class="mod-chip" id="mod-peek-earned"></span>
+                  <span class="mod-chip mod-chip--hot" id="mod-peek-ready" hidden></span>
+                </span>
+                <svg class="icon mod-card-go" aria-hidden="true"><use href="#i-chevron-end"/></svg>
+              </button>
+              <button type="button" class="mod-card mod-card--countries" data-open-module="countries">
+                <span class="mod-card-icon"><svg class="icon"><use href="#i-globe"/></svg></span>
+                <span class="mod-card-text">
+                  <strong data-i18n="mod_countries">Countries</strong>
+                  <small data-i18n="mod_countries_desc">A country a day: map, leaders, religion, economy</small>
+                </span>
+                <span class="mod-card-peek">
+                  <img id="mod-peek-flag" class="mod-peek-flag" alt="" width="36" height="24" decoding="async">
+                  <span><small data-i18n="country_today">Today's country</small><b id="mod-peek-country"></b></span>
+                </span>
+                <svg class="icon mod-card-go" aria-hidden="true"><use href="#i-chevron-end"/></svg>
+              </button>
             </div>
           </div>
+
+          <!-- Open module: back to the launcher -->
+          <div class="mod-bar" id="mod-bar" hidden>
+            <button type="button" class="mod-back" id="mod-back"><svg class="icon"><use href="#i-chevron-start"/></svg><span data-i18n="nav_modules">Modules</span></button>
+            <h1 id="mod-title"></h1>
+          </div>
+
+          <div class="mod-pane" data-module="sport" hidden>
+            <div class="sport-page" id="sport-root"></div>
+          </div>
+
+          <div class="mod-pane" data-module="summary" hidden>
           <div class="summary-layout">
             <div class="card sum-head">
               <div class="segmented segmented--sm" id="sum-kind">
@@ -565,6 +630,10 @@
             <div class="sum-section-head"><h2 data-i18n="nav_finance_short">Finance</h2><small data-i18n="sum_tap_hint">Tap a row for details</small></div>
             <div class="card sum-finance" id="sum-finance"></div>
             </div>
+          </div>
+          </div>
+
+          <div class="mod-pane" data-module="rewards" hidden>
           <section class="card rewards-card" aria-labelledby="rewards-title">
             <div class="card-head">
               <h2 id="rewards-title" data-i18n="section_rewards">Rewards</h2>
@@ -573,6 +642,75 @@
             <ol class="rewards-list" id="rewards-list"></ol>
             <button type="button" class="link-btn rewards-toggle" id="rewards-toggle" hidden>Show all</button>
           </section>
+          </div>
+
+          <div class="mod-pane country-page" data-module="countries" hidden>
+            <div class="card country-nav">
+              <button type="button" id="country-prev" class="icon-btn" data-i18n-aria="country_prev" aria-label="Previous day"><svg class="icon"><use href="#i-chevron-start"/></svg></button>
+              <div class="country-nav-text">
+                <strong id="country-day"></strong>
+                <small data-i18n="country_daily_hint">A new country every day</small>
+              </div>
+              <button type="button" id="country-next" class="icon-btn" data-i18n-aria="country_next" aria-label="Next day"><svg class="icon"><use href="#i-chevron-end"/></svg></button>
+            </div>
+
+            <div class="card country-hero">
+              <img id="country-flag" class="country-flag" alt="" width="132" height="88" decoding="async">
+              <div class="country-title">
+                <strong id="country-name"></strong>
+                <span id="country-native" lang="ar" dir="rtl"></span>
+                <small id="country-compare"></small>
+              </div>
+            </div>
+
+            <div class="card country-map-card">
+              <div id="country-map" class="country-map" role="img" dir="ltr"></div>
+              <a id="country-gmaps" class="btn btn-secondary btn-sm country-gmaps" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-globe"/></svg><span data-i18n="country_open_gmaps">Open in Google Maps</span></a>
+            </div>
+
+            <section class="card country-block">
+              <h2 data-i18n="country_basics">At a glance</h2>
+              <dl class="country-facts" id="country-facts"></dl>
+            </section>
+
+            <section class="card country-block">
+              <h2 data-i18n="country_people">People</h2>
+              <dl class="country-facts country-facts--2" id="country-people"></dl>
+            </section>
+
+            <section class="card country-block">
+              <h2 data-i18n="country_economy">Money</h2>
+              <div class="country-fx" id="country-fx"></div>
+              <small class="country-muted" data-i18n="country_fx_note">Daily reference rate</small>
+              <dl class="country-facts country-facts--1"><div class="country-fact"><dt data-i18n="country_gdp_pc">GDP per person</dt><dd id="country-gdp"></dd></div></dl>
+            </section>
+
+            <section class="card country-block">
+              <h2 data-i18n="country_work">Work</h2>
+              <p class="country-muted" data-i18n="country_work_note">Share of workers by sector</p>
+              <div class="country-bars" id="country-work"></div>
+            </section>
+
+            <section class="card country-block">
+              <h2 data-i18n="country_religion">Religion</h2>
+              <p class="country-muted" id="country-religion-note"></p>
+              <div class="country-bars" id="country-religion"></div>
+            </section>
+
+            <section class="card country-block country-block--leaders">
+              <h2 data-i18n="country_gov">Leadership</h2>
+              <div id="country-leaders"></div>
+            </section>
+
+            <section class="card country-block country-block--about">
+              <div class="country-block-head">
+                <h2 data-i18n="country_about">About</h2>
+                <a class="link-btn" id="country-wiki" href="#" target="_blank" rel="noopener" data-i18n="country_read_more">Read on Wikipedia</a>
+              </div>
+              <p class="country-summary" id="country-summary" hidden></p>
+              <div class="country-wars" id="country-wars"></div>
+              <small class="country-muted" data-i18n="country_sources">Sources</small>
+            </section>
           </div>
         </section>
 
@@ -975,10 +1113,10 @@
     <nav class="tabbar">
       <button class="tab-btn active" data-tab="overview-tab"><svg class="icon"><use href="#i-today"/></svg><span data-i18n="nav_overview">Overview</span></button>
       <button class="tab-btn" data-tab="today-tab"><svg class="icon"><use href="#i-check"/></svg><span data-i18n="nav_routines">Routines</span></button>
-      <button class="tab-btn" data-tab="summary-tab"><svg class="icon"><use href="#i-summary"/></svg><span data-i18n="nav_summary">Summary</span></button>
       <button class="tab-btn" data-tab="progress-tab"><svg class="icon"><use href="#i-progress"/></svg><span data-i18n="nav_progress">Progress</span></button>
       <button data-feature="journal" class="tab-btn" data-tab="journal-tab"><svg class="icon"><use href="#i-journal"/></svg><span data-i18n="nav_journal_short">Journal</span></button>
       <button class="tab-btn" data-tab="finance-tab"><svg class="icon"><use href="#i-finance"/></svg><span data-i18n="nav_finance_short">Finance</span></button>
+      <button class="tab-btn" data-tab="modules-tab"><svg class="icon"><use href="#i-modules"/></svg><span data-i18n="nav_modules">Modules</span></button>
     </nav>
   </div>
 
@@ -1119,6 +1257,7 @@
   </div>
 
   <script src="daily.js?v=1" defer></script>
-  <script src="app.js?v=7.5" defer></script>
+  <script src="countries.js?v=3" defer></script>
+  <script src="app.js?v=7.8" defer></script>
 </body>
 </html>
