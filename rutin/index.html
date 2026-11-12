@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://query.wikidata.org https://tr.wikipedia.org https://en.wikipedia.org https://ar.wikipedia.org https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com https://api.binance.com https://open.er-api.com https://latest.currency-api.pages.dev; img-src 'self' data: https:; frame-src https://accounts.google.com;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://query.wikidata.org https://tr.wikipedia.org https://en.wikipedia.org https://ar.wikipedia.org https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com https://api.binance.com https://open.er-api.com https://latest.currency-api.pages.dev; img-src 'self' data: https:; frame-src 'self' https://accounts.google.com;">
   <meta name="theme-color" content="#0b2236">
   <title>İstikâmet</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8.6">
+  <link rel="stylesheet" href="style.css?v=8.7">
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=1">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
   <link rel="apple-touch-icon" href="icon-192.png?v=5">
@@ -48,6 +48,7 @@
     <symbol id="i-cat-charity" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.8-7.5-10.4A4.1 4.1 0 0 1 12 7.2a4.1 4.1 0 0 1 7.5 2.4C19.5 15.2 12 20 12 20Z"/></symbol>
     <symbol id="i-summary" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9V3Z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15V3.5Z"/></symbol>
     <symbol id="i-modules" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-atlas" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12"/><rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="2.2"/></symbol>
     <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></symbol>
     <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m14 8 2.5 2.5"/></symbol>
     <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M18 7V5.5A1.5 1.5 0 0 0 16.5 4H5.5A2.5 2.5 0 0 0 3 6.5v11A2.5 2.5 0 0 0 5.5 20H20a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1H5.5A2.5 2.5 0 0 1 3 4.5"/><circle cx="16.5" cy="13.5" r="1.2"/></symbol>
@@ -594,6 +595,18 @@
                 </span>
                 <svg class="icon mod-card-go" aria-hidden="true"><use href="#i-chevron-end"/></svg>
               </button>
+              <button type="button" class="mod-card mod-card--atlas" data-open-module="atlas">
+                <span class="mod-card-icon"><svg class="icon"><use href="#i-atlas"/></svg></span>
+                <span class="mod-card-text">
+                  <strong data-i18n="mod_atlas">Islamic Atlas</strong>
+                  <small data-i18n="mod_atlas_desc">Lands of the Muslim states, 632–1914, on an interactive map</small>
+                </span>
+                <span class="mod-card-peek">
+                  <span class="mod-chip">632–1914</span>
+                  <span class="mod-chip" data-i18n="mod_atlas_chip">24 snapshots</span>
+                </span>
+                <svg class="icon mod-card-go" aria-hidden="true"><use href="#i-chevron-end"/></svg>
+              </button>
             </div>
           </div>
 
@@ -642,6 +655,11 @@
             <ol class="rewards-list" id="rewards-list"></ol>
             <button type="button" class="link-btn rewards-toggle" id="rewards-toggle" hidden>Show all</button>
           </section>
+          </div>
+
+          <!-- The atlas is its own page (/2050/); it loads only when the module is first opened -->
+          <div class="mod-pane atlas-pane" data-module="atlas" hidden>
+            <iframe id="atlas-frame" class="atlas-frame" data-i18n-title="mod_atlas" title="Islamic Atlas" allow="fullscreen"></iframe>
           </div>
 
           <div class="mod-pane country-page" data-module="countries" hidden>
@@ -1258,6 +1276,6 @@
 
   <script src="daily.js?v=1" defer></script>
   <script src="countries.js?v=3" defer></script>
-  <script src="app.js?v=7.8" defer></script>
+  <script src="app.js?v=7.9" defer></script>
 </body>
 </html>

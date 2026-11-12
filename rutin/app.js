@@ -911,6 +911,9 @@ const TRANSLATIONS = {
     mod_countries_desc: "A country a day: map, leaders, religion, economy",
     mod_summary: "Summary",
     mod_countries: "Countries",
+    mod_atlas: "Islamic Atlas",
+    mod_atlas_desc: "Lands of the Muslim states, 632–1914, on an interactive map",
+    mod_atlas_chip: "24 snapshots",
     country_today: "Today's country",
     country_daily_hint: "A new country every day",
     country_prev: "Previous day",
@@ -1498,6 +1501,9 @@ const TRANSLATIONS = {
     mod_countries_desc: "Her gün bir ülke: harita, liderler, din, ekonomi",
     mod_summary: "Özet",
     mod_countries: "Ülkeler",
+    mod_atlas: "İslam Coğrafyası Atlası",
+    mod_atlas_desc: "Müslüman devletlerin 632–1914 arası toprakları, etkileşimli haritada",
+    mod_atlas_chip: "24 dönem",
     country_today: "Bugünün ülkesi",
     country_daily_hint: "Her gün yeni bir ülke",
     country_prev: "Önceki gün",
@@ -2085,6 +2091,9 @@ const TRANSLATIONS = {
     mod_countries_desc: "دولة كل يوم: الخريطة والقادة والدين والاقتصاد",
     mod_summary: "الملخص",
     mod_countries: "الدول",
+    mod_atlas: "أطلس الجغرافيا الإسلامية",
+    mod_atlas_desc: "أراضي الدول الإسلامية بين ٦٣٢ و١٩١٤م على خريطة تفاعلية",
+    mod_atlas_chip: "٢٤ لقطة زمنية",
     country_today: "دولة اليوم",
     country_daily_hint: "دولة جديدة كل يوم",
     country_prev: "اليوم السابق",
@@ -6399,7 +6408,7 @@ const UIController = {
 
   // Modules tab: a launcher of large cards; a module opens only when picked, with a way back.
   renderModule() {
-    const mod = ['sport', 'summary', 'countries', 'rewards'].includes(this.activeModule) ? this.activeModule : null;
+    const mod = ['sport', 'summary', 'countries', 'rewards', 'atlas'].includes(this.activeModule) ? this.activeModule : null;
     if (mod !== 'sport') Sport.stopTimer();
     const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
     document.getElementById('mod-home').hidden = !!mod;
@@ -6430,7 +6439,10 @@ const UIController = {
     document.getElementById('mod-title').textContent = dict[`mod_${mod}`];
     if (mod === 'sport') { Sport.selectedWd = null; Sport.render(); } else if (mod === 'summary') this.renderPeriodSummary();
     else if (mod === 'rewards') Rewards.render();
-    else this.renderCountry();
+    else if (mod === 'atlas') {
+      const frame = document.getElementById('atlas-frame');
+      if (!frame.getAttribute('src')) frame.src = '../2050/?embed=1';
+    } else this.renderCountry();
   },
 
   openModule(mod) {

@@ -104,6 +104,9 @@
     const ICON_PAUSE = '<svg viewBox="0 0 16 16"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>';
     const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const MOBILE = window.innerWidth < 640;
+    // Opened as a module inside the İstikamet app (an iframe)
+    const EMBED = window.self !== window.top || new URLSearchParams(location.search).has('embed');
+    if (EMBED) document.documentElement.classList.add('embed');
     const HOME = { center: MOBILE ? [26, 32] : [30, 40], zoom: MOBILE ? 2 : 3 };
 
     // ───── Formatting ─────
@@ -743,6 +746,11 @@
         drawSites();
     });
     els.full.addEventListener('click', () => {
+        if (EMBED && document.fullscreenEnabled) {
+            if (document.fullscreenElement) document.exitFullscreen();
+            else document.documentElement.requestFullscreen();
+            return;
+        }
         const on = !els.area.classList.contains('full');
         els.area.classList.toggle('full', on);
         els.full.setAttribute('aria-label', on ? 'الخروج من ملء الشاشة' : 'ملء الشاشة');
