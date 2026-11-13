@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8.7">
+  <link rel="stylesheet" href="style.css?v=8.8">
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=1">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
   <link rel="apple-touch-icon" href="icon-192.png?v=5">
@@ -657,9 +657,14 @@
           </section>
           </div>
 
-          <!-- The atlas is its own page (/2050/); it loads only when the module is first opened -->
+          <!-- The atlas is its own page (/2050/); it loads only when the module is first opened, and
+               then fills everything outside the navigation. Its bar carries the way back. -->
           <div class="mod-pane atlas-pane" data-module="atlas" hidden>
             <iframe id="atlas-frame" class="atlas-frame" data-i18n-title="mod_atlas" title="Islamic Atlas" allow="fullscreen"></iframe>
+            <div class="atlas-offline" id="atlas-offline" hidden>
+              <p data-i18n="atlas_offline">The atlas needs an internet connection.</p>
+              <button type="button" class="btn btn-sm" id="atlas-offline-back" data-i18n="nav_modules">Modules</button>
+            </div>
           </div>
 
           <div class="mod-pane country-page" data-module="countries" hidden>
@@ -1276,6 +1281,6 @@
 
   <script src="daily.js?v=1" defer></script>
   <script src="countries.js?v=3" defer></script>
-  <script src="app.js?v=7.9" defer></script>
+  <script src="app.js?v=8.0" defer></script>
 </body>
 </html>

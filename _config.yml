@@ -38,6 +38,9 @@ exclude:
   - rutin/capacitor.config.json
   - rutin/file.pdf
 
+  # Islamic atlas: the scripts that build and correct its data
+  - 2050/tools
+
   # Design source files and duplicate logos that no page uses
   - "asset/T3 Gir*"
   - "asset/*.pdf"

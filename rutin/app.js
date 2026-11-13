@@ -914,6 +914,7 @@ const TRANSLATIONS = {
     mod_atlas: "Islamic Atlas",
     mod_atlas_desc: "Lands of the Muslim states, 632–1914, on an interactive map",
     mod_atlas_chip: "24 snapshots",
+    atlas_offline: "The atlas needs an internet connection.",
     country_today: "Today's country",
     country_daily_hint: "A new country every day",
     country_prev: "Previous day",
@@ -1504,6 +1505,7 @@ const TRANSLATIONS = {
     mod_atlas: "İslam Coğrafyası Atlası",
     mod_atlas_desc: "Müslüman devletlerin 632–1914 arası toprakları, etkileşimli haritada",
     mod_atlas_chip: "24 dönem",
+    atlas_offline: "Atlas için internet bağlantısı gerekiyor.",
     country_today: "Bugünün ülkesi",
     country_daily_hint: "Her gün yeni bir ülke",
     country_prev: "Önceki gün",
@@ -2094,6 +2096,7 @@ const TRANSLATIONS = {
     mod_atlas: "أطلس الجغرافيا الإسلامية",
     mod_atlas_desc: "أراضي الدول الإسلامية بين ٦٣٢ و١٩١٤م على خريطة تفاعلية",
     mod_atlas_chip: "٢٤ لقطة زمنية",
+    atlas_offline: "يحتاج الأطلس إلى اتصال بالإنترنت.",
     country_today: "دولة اليوم",
     country_daily_hint: "دولة جديدة كل يوم",
     country_prev: "اليوم السابق",
@@ -5098,6 +5101,7 @@ const UIController = {
     } else if (targetTab === 'settings-tab') {
       this.renderSyncStatus();
     }
+    this.syncAtlasLayout();
   },
 
   setupNavigation() {
@@ -6409,6 +6413,7 @@ const UIController = {
   // Modules tab: a launcher of large cards; a module opens only when picked, with a way back.
   renderModule() {
     const mod = ['sport', 'summary', 'countries', 'rewards', 'atlas'].includes(this.activeModule) ? this.activeModule : null;
+    this.syncAtlasLayout();
     if (mod !== 'sport') Sport.stopTimer();
     const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
     document.getElementById('mod-home').hidden = !!mod;
@@ -6439,10 +6444,25 @@ const UIController = {
     document.getElementById('mod-title').textContent = dict[`mod_${mod}`];
     if (mod === 'sport') { Sport.selectedWd = null; Sport.render(); } else if (mod === 'summary') this.renderPeriodSummary();
     else if (mod === 'rewards') Rewards.render();
-    else if (mod === 'atlas') {
-      const frame = document.getElementById('atlas-frame');
-      if (!frame.getAttribute('src')) frame.src = '../2050/?embed=1';
-    } else this.renderCountry();
+    else if (mod === 'atlas') this.renderAtlas();
+    else this.renderCountry();
+  },
+
+  // Islamic atlas: the /2050/ page in a frame. It is not part of the offline shell, so without a
+  // connection there is only a notice; the "back to the modules" label follows the app's language.
+  renderAtlas() {
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    const frame = document.getElementById('atlas-frame');
+    const loaded = !!frame.getAttribute('src');
+    document.getElementById('atlas-offline').hidden = loaded || navigator.onLine;
+    if (loaded) frame.contentWindow.postMessage({ type: 'atlas-2050:label', label: dict.nav_modules }, location.origin);
+    else if (navigator.onLine) frame.src = '../2050/?embed=1&back=' + encodeURIComponent(dict.nav_modules);
+  },
+
+  // The atlas fills everything outside the navigation; every other page keeps the padded layout
+  syncAtlasLayout() {
+    const open = this.activeModule === 'atlas' && document.getElementById('modules-tab').classList.contains('active-pane');
+    document.body.classList.toggle('atlas-open', open);
   },
 
   openModule(mod) {
@@ -6454,6 +6474,13 @@ const UIController = {
   setupModules() {
     document.querySelectorAll('[data-open-module]').forEach(b => b.addEventListener('click', () => this.openModule(b.dataset.openModule)));
     document.getElementById('mod-back').addEventListener('click', () => this.openModule(null));
+    // The atlas draws the way back in its own bar and reports the click
+    document.getElementById('atlas-offline-back').addEventListener('click', () => this.openModule(null));
+    window.addEventListener('message', (e) => {
+      const frame = document.getElementById('atlas-frame');
+      if (e.origin === location.origin && e.source === frame.contentWindow && e.data && e.data.type === 'atlas-2050:back') this.openModule(null);
+    });
+    window.addEventListener('online', () => { if (this.activeModule === 'atlas') this.renderAtlas(); });
     this.countryOffset = 0;
     document.getElementById('country-prev').addEventListener('click', () => { this.countryOffset--; this.renderCountry(); });
     document.getElementById('country-next').addEventListener('click', () => {

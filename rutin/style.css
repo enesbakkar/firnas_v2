@@ -931,9 +931,19 @@ input:focus-visible + .check, .chip input:focus-visible + span { outline: 2px so
 .mod-card--rewards { --mod-bg: linear-gradient(135deg, #0b2f4f 0%, #7a5a12 70%, #b8860b 100%); }
 .mod-card--atlas { --mod-bg: linear-gradient(135deg, #07130f 0%, #0f3a2b 60%, #1f6b4a 100%); }
 
-/* Islamic atlas: the /2050/ page in a frame, as tall as the screen allows */
-.atlas-frame { display: block; width: 100%; height: calc(100dvh - 190px); min-height: 520px; border: 0; border-radius: var(--radius); background: #070b0a; box-shadow: 0 10px 28px rgba(8, 40, 64, 0.18); }
-@media (max-width: 760px) { .atlas-frame { height: calc(100dvh - 210px); border-radius: 12px; } }
+/* Islamic atlas: the /2050/ page in a frame that fills everything outside the navigation, edge to
+   edge. The page keeps to the screen's height, and the frame scrolls inside itself. */
+body.atlas-open .main { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+body.atlas-open .content {
+  flex: 1; min-height: 0; display: flex; flex-direction: column; width: 100%; max-width: none; margin: 0;
+  padding: 0 0 calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+}
+body.atlas-open #modules-tab { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+body.atlas-open #mod-bar { display: none; }
+.atlas-pane { position: relative; flex: 1; min-height: 0; background: #070b0a; }
+.atlas-frame { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; background: #070b0a; }
+.atlas-offline { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; color: #a7b8b0; text-align: center; }
+@media (min-width: 1024px) { body.atlas-open .content { padding: 0; } }
 .mod-chip--hot { background: #fbbf24; color: #3b2a00; }
 .mod-card-icon { width: 58px; height: 58px; border-radius: 16px; display: grid; place-items: center; background: rgba(255, 255, 255, 0.16); }
 .mod-card-icon .icon { width: 30px; height: 30px; }
