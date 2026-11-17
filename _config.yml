@@ -41,6 +41,13 @@ exclude:
   # Islamic atlas: the scripts that build and correct its data
   - 2050/tools
 
+  # Former team members: profile pages and photos stay in the repo as an
+  # archive but are not published. Remove these lines to bring them back.
+  - haydar-irmak
+  - emin-turkmen
+  - asset/haydar_irmak.jpeg
+  - asset/emin_turkmen.jpg
+
   # Design source files and duplicate logos that no page uses
   - "asset/T3 Gir*"
   - "asset/*.pdf"

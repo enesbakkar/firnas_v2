@@ -259,6 +259,9 @@ const translations = {
         "store_label_notes": "Özel Talepleriniz / Notlar",
         
         "team_4_role": "Mekanik Tasarım Sorumlusu",
+        "team_6_name": "Serkan Yıldırım",
+        "team_6_role": "Elektronik Donanım Geliştirici",
+        "team_6_edu": "İstanbul Medeniyet Üniversitesi, Elektrik-Elektronik Mühendisliği 4. sınıf",
 
         // Emin Türkmen Profile Translations
         "team_5_name": "Emin Türkmen",
@@ -545,6 +548,9 @@ const translations = {
         "store_label_notes": "Custom Requests / Notes",
         
         "team_4_role": "Mechanical Design Lead",
+        "team_6_name": "Serkan Yıldırım",
+        "team_6_role": "Electronics Hardware Developer",
+        "team_6_edu": "Istanbul Medeniyet University, Electrical and Electronics Engineering, 4th year",
 
         // Emin Türkmen Profile Translations (EN)
         "team_5_name": "Emin Türkmen",
@@ -831,6 +837,9 @@ const translations = {
         "store_label_notes": "طلبات خاصة / ملاحظات",
         
         "team_4_role": "مسؤول التصميم الميكانيكي",
+        "team_6_name": "سركان يلدريم",
+        "team_6_role": "مطوّر العتاد الإلكتروني",
+        "team_6_edu": "جامعة إسطنبول مدنيت، هندسة الكهرباء والإلكترونيات، السنة الرابعة",
 
         // Emin Türkmen Profile Translations (AR)
         "team_5_name": "أمين تركمان",
