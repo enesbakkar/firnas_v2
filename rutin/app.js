@@ -908,6 +908,40 @@ const TRANSLATIONS = {
     sport_reset_confirm: "Reset the plan to the default? Your logs and weights stay.",
     sport_timer: "Rest",
     sport_timer_done: "Rest over: next set!",
+    rem_title: "Notifications",
+    rem_web_note: "Reminders arrive in the Android app. You can set them up here; they start once the app is open on your phone.",
+    rem_daily: "Daily check-in reminder",
+    rem_daily_time: "Time",
+    rem_prayers: "Prayer reminders",
+    rem_prayers_desc: "From the Diyanet prayer times of your district: Fajr after imsak, the others after the adhan. The notification asks whether you prayed at the mosque.",
+    rem_city: "Province",
+    rem_district: "District",
+    rem_fajr_after: "Fajr: minutes after imsak",
+    rem_other_after: "Others: minutes after the adhan",
+    rem_test: "Send a test notification",
+    rem_exact_btn: "Allow on-time alarms",
+    rem_daily_title: "How was your day?",
+    rem_daily_body: "Fill in today: mark your routines before you sleep.",
+    rem_prayer_title: "{p} prayer",
+    rem_prayer_body: "Did you pray {p} at the mosque? Mark it so you don't forget.",
+    rem_action_yes: "Yes, at the mosque",
+    rem_action_open: "Open",
+    rem_pick_city: "Choose a province",
+    rem_pick_district: "Choose a district",
+    rem_offline: "Prayer times couldn't be loaded; check your connection.",
+    rem_need_place: "Choose your province and district to get prayer reminders.",
+    rem_col_prayer: "Prayer",
+    rem_col_time: "Time",
+    rem_col_alert: "Reminder",
+    rem_imsak: "imsak",
+    rem_source: "Diyanet prayer times for {place}, today.",
+    rem_no_permission: "Notifications are off for the app. Allow them in the phone's settings.",
+    rem_scheduled: "{n} reminders set for the coming week.",
+    rem_next: "Next: {t}.",
+    rem_not_exact: "On-time alarms are off, so reminders may come a few minutes late.",
+    rem_error: "Reminders couldn't be set.",
+    rem_web_only: "Test notifications work in the Android app.",
+    rem_test_sent: "A test notification arrives in 5 seconds.",
     mod_countries_desc: "A country a day: map, leaders, religion, economy",
     mod_summary: "Summary",
     mod_countries: "Countries",
@@ -1499,6 +1533,40 @@ const TRANSLATIONS = {
     sport_reset_confirm: "Program varsayılana dönsün mü? Kayıtların ve ağırlıkların silinmez.",
     sport_timer: "Dinlenme",
     sport_timer_done: "Dinlenme bitti, sıradaki set!",
+    rem_title: "Bildirimler",
+    rem_web_note: "Hatırlatmalar Android uygulamasına gelir. Ayarları buradan yapabilirsin; telefonda uygulama açılınca çalışmaya başlar.",
+    rem_daily: "Günlük hatırlatma",
+    rem_daily_time: "Saat",
+    rem_prayers: "Namaz hatırlatmaları",
+    rem_prayers_desc: "İlçenin Diyanet namaz vakitlerine göre: sabah imsaktan, diğerleri ezandan sonra. Bildirim namazı camide kılıp kılmadığını sorar.",
+    rem_city: "İl",
+    rem_district: "İlçe",
+    rem_fajr_after: "Sabah: imsaktan kaç dk sonra",
+    rem_other_after: "Diğerleri: ezandan kaç dk sonra",
+    rem_test: "Deneme bildirimi gönder",
+    rem_exact_btn: "Tam zamanlı alarmlara izin ver",
+    rem_daily_title: "Bugün nasıl geçti?",
+    rem_daily_body: "Günü doldur: yatmadan önce rutinlerini işaretle.",
+    rem_prayer_title: "{p} namazı",
+    rem_prayer_body: "{p} namazını camide kıldın mı? Unutmadan işaretle.",
+    rem_action_yes: "Evet, camide kıldım",
+    rem_action_open: "Aç",
+    rem_pick_city: "İl seç",
+    rem_pick_district: "İlçe seç",
+    rem_offline: "Namaz vakitleri alınamadı, bağlantını kontrol et.",
+    rem_need_place: "Namaz hatırlatmaları için ilini ve ilçeni seç.",
+    rem_col_prayer: "Vakit",
+    rem_col_time: "Saat",
+    rem_col_alert: "Bildirim",
+    rem_imsak: "imsak",
+    rem_source: "{place} için bugünün Diyanet vakitleri.",
+    rem_no_permission: "Uygulamanın bildirimleri kapalı. Telefonun ayarlarından izin ver.",
+    rem_scheduled: "Önümüzdeki hafta için {n} hatırlatma kuruldu.",
+    rem_next: "Sıradaki: {t}.",
+    rem_not_exact: "Tam zamanlı alarm izni kapalı; bildirimler birkaç dakika gecikebilir.",
+    rem_error: "Hatırlatmalar kurulamadı.",
+    rem_web_only: "Deneme bildirimi Android uygulamasında çalışır.",
+    rem_test_sent: "5 saniye içinde deneme bildirimi gelecek.",
     mod_countries_desc: "Her gün bir ülke: harita, liderler, din, ekonomi",
     mod_summary: "Özet",
     mod_countries: "Ülkeler",
@@ -2090,6 +2158,40 @@ const TRANSLATIONS = {
     sport_reset_confirm: "إعادة البرنامج إلى الافتراضي؟ سجلاتك وأوزانك تبقى.",
     sport_timer: "راحة",
     sport_timer_done: "انتهت الراحة، المجموعة التالية!",
+    rem_title: "الإشعارات",
+    rem_web_note: "تصل التذكيرات في تطبيق أندرويد. يمكنك ضبطها هنا، وتبدأ عند فتح التطبيق على هاتفك.",
+    rem_daily: "تذكير يومي",
+    rem_daily_time: "الوقت",
+    rem_prayers: "تذكيرات الصلاة",
+    rem_prayers_desc: "حسب مواقيت رئاسة الشؤون الدينية لمنطقتك: الفجر بعد الإمساك، والبقية بعد الأذان. يسألك الإشعار هل صليت في المسجد.",
+    rem_city: "الولاية",
+    rem_district: "المنطقة",
+    rem_fajr_after: "الفجر: دقائق بعد الإمساك",
+    rem_other_after: "البقية: دقائق بعد الأذان",
+    rem_test: "أرسل إشعارًا تجريبيًا",
+    rem_exact_btn: "اسمح بالمنبهات الدقيقة",
+    rem_daily_title: "كيف كان يومك؟",
+    rem_daily_body: "أكمل يومك: سجّل عاداتك قبل النوم.",
+    rem_prayer_title: "صلاة {p}",
+    rem_prayer_body: "هل صليت {p} في المسجد؟ سجّلها حتى لا تنسى.",
+    rem_action_yes: "نعم، في المسجد",
+    rem_action_open: "افتح",
+    rem_pick_city: "اختر الولاية",
+    rem_pick_district: "اختر المنطقة",
+    rem_offline: "تعذّر تحميل مواقيت الصلاة، تحقّق من اتصالك.",
+    rem_need_place: "اختر ولايتك ومنطقتك لتصلك تذكيرات الصلاة.",
+    rem_col_prayer: "الصلاة",
+    rem_col_time: "الوقت",
+    rem_col_alert: "التذكير",
+    rem_imsak: "الإمساك",
+    rem_source: "مواقيت اليوم لـ {place}.",
+    rem_no_permission: "إشعارات التطبيق معطّلة. فعّلها من إعدادات الهاتف.",
+    rem_scheduled: "ضُبط {n} تذكيرًا للأسبوع القادم.",
+    rem_next: "التالي: {t}.",
+    rem_not_exact: "المنبهات الدقيقة معطّلة، فقد تتأخر التذكيرات بضع دقائق.",
+    rem_error: "تعذّر ضبط التذكيرات.",
+    rem_web_only: "الإشعار التجريبي يعمل في تطبيق أندرويد.",
+    rem_test_sent: "سيصل إشعار تجريبي خلال 5 ثوانٍ.",
     mod_countries_desc: "دولة كل يوم: الخريطة والقادة والدين والاقتصاد",
     mod_summary: "الملخص",
     mod_countries: "الدول",
@@ -2743,6 +2845,335 @@ const MarketRates = {
     const time = d.at ? new Date(d.at).toLocaleTimeString(appLocale(), { hour: '2-digit', minute: '2-digit' }) : '';
     document.getElementById('market-updated').textContent = !d.at ? dict.market_loading
       : fresh ? `${dict.market_live} · ${time}` : dict.market_last.replace('{time}', time);
+  }
+};
+
+// ================= REMINDERS =================
+// Local notifications in the Android app: a daily check-in (default 21:45) and, from the Diyanet
+// prayer times of the chosen district, a reminder after each prayer to mark it (Fajr 45 minutes
+// after imsak, the others 15 minutes after the adhan). Times come from ezanvakti.emushaf.net, which
+// serves the Diyanet monthly calendar; a month is cached and refreshed before it runs out.
+const PRAYER_SLOTS = [
+  { slot: 1, key: 'fajr_fard', time: 'imsak', name: 'prayer_fajr', fajr: true },
+  { slot: 2, key: 'dhuhr_fard', time: 'ogle', name: 'prayer_dhuhr' },
+  { slot: 3, key: 'asr_fard', time: 'ikindi', name: 'prayer_asr' },
+  { slot: 4, key: 'maghrib_fard', time: 'aksam', name: 'prayer_maghrib' },
+  { slot: 5, key: 'isha_fard', time: 'yatsi', name: 'prayer_isha' }
+];
+
+const Reminders = {
+  KEY: 'hrt_reminders',
+  TIMES_KEY: 'hrt_prayer_times',
+  API: 'https://ezanvakti.emushaf.net',
+  ID_BASE: 700000,
+  DAYS_AHEAD: 7,
+
+  plugin() {
+    return window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() && Capacitor.Plugins && Capacitor.Plugins.LocalNotifications
+      ? Capacitor.Plugins.LocalNotifications : null;
+  },
+
+  settings() {
+    let s = null;
+    try { s = JSON.parse(localStorage.getItem(this.KEY)); } catch (e) { s = null; }
+    return Object.assign({ daily: true, dailyTime: '21:45', prayers: true, fajrAfter: 45, otherAfter: 15, cityId: '', cityName: '', districtId: '', districtName: '' }, s || {});
+  },
+
+  save(s) {
+    localStorage.setItem(this.KEY, JSON.stringify(s));
+  },
+
+  times() {
+    try { return JSON.parse(localStorage.getItem(this.TIMES_KEY)) || null; } catch (e) { return null; }
+  },
+
+  async fetchJSON(path) {
+    const res = await fetch(this.API + path, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
+  },
+
+  // Keep at least DAYS_AHEAD days of Diyanet times for the chosen district
+  async ensureTimes() {
+    const s = this.settings();
+    if (!s.districtId) return null;
+    const cached = this.times();
+    const lastNeeded = new Date();
+    lastNeeded.setDate(lastNeeded.getDate() + this.DAYS_AHEAD);
+    if (cached && cached.districtId === s.districtId && cached.days && cached.days[formatDateKey(lastNeeded)]) return cached;
+    const rows = await this.fetchJSON(`/vakitler/${encodeURIComponent(s.districtId)}`);
+    const days = {};
+    (rows || []).forEach(r => {
+      const m = String(r.MiladiTarihKisa || '').match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+      if (!m) return;
+      const key = `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+      days[key] = { imsak: r.Imsak, gunes: r.Gunes, ogle: r.Ogle, ikindi: r.Ikindi, aksam: r.Aksam, yatsi: r.Yatsi };
+    });
+    if (!Object.keys(days).length) throw new Error('no times');
+    const data = { districtId: s.districtId, fetchedAt: Date.now(), days };
+    localStorage.setItem(this.TIMES_KEY, JSON.stringify(data));
+    return data;
+  },
+
+  at(dateKey, hhmm, plusMinutes) {
+    const [h, m] = String(hhmm || '').split(':').map(Number);
+    if (!Number.isFinite(h) || !Number.isFinite(m)) return null;
+    const [y, mo, d] = dateKey.split('-').map(Number);
+    return new Date(y, mo - 1, d, h, m + (plusMinutes || 0), 0, 0);
+  },
+
+  // Everything to schedule for the coming days, soonest first
+  plan(s, times) {
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    const now = Date.now();
+    const out = [];
+    for (let i = 0; i <= this.DAYS_AHEAD; i++) {
+      const day = new Date();
+      day.setDate(day.getDate() + i);
+      const key = formatDateKey(day);
+      if (s.daily) {
+        const at = this.at(key, s.dailyTime || '21:45', 0);
+        if (at && at.getTime() > now + 5000) {
+          out.push({ id: this.ID_BASE + i * 10, at, title: dict.rem_daily_title, body: dict.rem_daily_body, extra: { kind: 'daily', date: key } });
+        }
+      }
+      const t = s.prayers && times && times.days ? times.days[key] : null;
+      if (!t) continue;
+      PRAYER_SLOTS.forEach(p => {
+        const after = p.fajr ? Number(s.fajrAfter) : Number(s.otherAfter);
+        const at = this.at(key, t[p.time], Number.isFinite(after) ? after : 15);
+        if (!at || at.getTime() <= now + 5000) return;
+        const name = dict[p.name];
+        out.push({
+          id: this.ID_BASE + i * 10 + p.slot, at,
+          title: dict.rem_prayer_title.replace('{p}', name),
+          body: dict.rem_prayer_body.replace('{p}', name),
+          actionTypeId: 'istikamet-prayer',
+          extra: { kind: 'prayer', date: key, key: p.key }
+        });
+      });
+    }
+    return out.sort((a, b) => a.at - b.at);
+  },
+
+  async ensurePermission(LN, ask) {
+    let perm = await LN.checkPermissions();
+    if (perm.display !== 'granted' && ask) perm = await LN.requestPermissions();
+    return perm.display === 'granted';
+  },
+
+  // Replace every pending reminder of ours with a fresh plan
+  async reschedule(ask = false) {
+    const LN = this.plugin();
+    if (!LN) return { native: false };
+    const s = this.settings();
+    if (!(await this.ensurePermission(LN, ask))) return { native: true, permission: false };
+    await this.setupNative(LN);
+    let times = null;
+    let timesError = false;
+    if (s.prayers && s.districtId) {
+      try { times = await this.ensureTimes(); } catch (e) { times = this.times(); timesError = true; }
+    }
+    const pending = await LN.getPending();
+    const ours = (pending.notifications || []).filter(n => n.id >= this.ID_BASE && n.id < this.ID_BASE + 1000);
+    if (ours.length) await LN.cancel({ notifications: ours.map(n => ({ id: n.id })) });
+    const list = this.plan(s, times);
+    if (list.length) {
+      await LN.schedule({
+        notifications: list.map(n => ({
+          id: n.id, title: n.title, body: n.body, extra: n.extra,
+          actionTypeId: n.actionTypeId, channelId: 'istikamet-reminders',
+          smallIcon: 'ic_stat_istikamet', iconColor: '#0891a8',
+          schedule: { at: n.at, allowWhileIdle: true }
+        }))
+      });
+    }
+    let exact = true;
+    try { if (LN.checkExactNotificationSetting) exact = (await LN.checkExactNotificationSetting()).exact_alarm === 'granted'; } catch (e) { /* older Android */ }
+    this._last = { native: true, permission: true, count: list.length, next: list[0] || null, timesError, exact };
+    return this._last;
+  },
+
+  async setupNative(LN) {
+    if (this._native) return;
+    this._native = true;
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    try {
+      await LN.createChannel({ id: 'istikamet-reminders', name: dict.rem_title, importance: 4, visibility: 1, vibration: true });
+    } catch (e) { /* channels need Android 8+ */ }
+    await LN.registerActionTypes({ types: [{ id: 'istikamet-prayer', actions: [
+      { id: 'mosque', title: dict.rem_action_yes },
+      { id: 'open', title: dict.rem_action_open }
+    ] }] });
+  },
+
+  // Tapping a reminder opens the day; "Prayed with the congregation" marks the fard right away
+  listen() {
+    const LN = this.plugin();
+    if (!LN || this._listening) return;
+    this._listening = true;
+    LN.addListener('localNotificationActionPerformed', ({ actionId, notification }) => {
+      const extra = (notification && notification.extra) || {};
+      if (!extra.date) return;
+      if (actionId === 'mosque' && extra.key) {
+        StorageManager.loadDatabase(); // the app may still be locked: never save over unloaded data
+        const dayData = StorageManager.getDayState(extra.date);
+        dayData[extra.key] = true;
+        StorageManager.saveDayState(extra.date, dayData);
+      }
+      const [y, m, d] = extra.date.split('-').map(Number);
+      STATE.activeDate = new Date(y, m - 1, d);
+      if (STATE.authenticated) {
+        UIController.loadDateData();
+        UIController.showTab('today-tab');
+      }
+    });
+  },
+
+  // ---------- Settings card ----------
+  async renderSettings() {
+    const box = document.getElementById('reminder-section');
+    if (!box) return;
+    const s = this.settings();
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    document.getElementById('rem-daily-on').checked = s.daily;
+    document.getElementById('rem-daily-time').value = s.dailyTime;
+    document.getElementById('rem-prayer-on').checked = s.prayers;
+    document.getElementById('rem-fajr-off').value = s.fajrAfter;
+    document.getElementById('rem-other-off').value = s.otherAfter;
+    document.getElementById('rem-web-note').hidden = !!this.plugin();
+    await this.fillCities(s);
+    this.renderToday();
+    if (this._last && this._last.native) this.showStatus(this._last, dict);
+  },
+
+  async fillCities(s) {
+    const city = document.getElementById('rem-city');
+    const district = document.getElementById('rem-district');
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    const opt = (v, t, sel) => `<option value="${escapeHTML(v)}"${sel ? ' selected' : ''}>${escapeHTML(t)}</option>`;
+    try {
+      if (!this._cities) this._cities = await this.fetchJSON('/sehirler/2');
+      city.innerHTML = opt('', dict.rem_pick_city, !s.cityId) + this._cities.map(c => opt(c.SehirID, c.SehirAdi, c.SehirID === s.cityId)).join('');
+      if (s.cityId) {
+        this._districts = this._districts || {};
+        if (!this._districts[s.cityId]) this._districts[s.cityId] = await this.fetchJSON(`/ilceler/${encodeURIComponent(s.cityId)}`);
+        district.innerHTML = opt('', dict.rem_pick_district, !s.districtId) + this._districts[s.cityId].map(d => opt(d.IlceID, d.IlceAdi, d.IlceID === s.districtId)).join('');
+        district.disabled = false;
+      } else {
+        district.innerHTML = opt('', dict.rem_pick_district, true);
+        district.disabled = true;
+      }
+    } catch (e) {
+      document.getElementById('rem-status').textContent = dict.rem_offline;
+    }
+  },
+
+  // Today's Diyanet times next to when each reminder goes off
+  async renderToday() {
+    const box = document.getElementById('rem-today');
+    const s = this.settings();
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    if (!s.districtId) { box.innerHTML = `<p class="muted">${escapeHTML(dict.rem_need_place)}</p>`; return; }
+    let times = this.times();
+    try { times = await this.ensureTimes(); } catch (e) { /* use the cache */ }
+    const t = times && times.days && times.days[formatDateKey(new Date())];
+    if (!t) { box.innerHTML = `<p class="muted">${escapeHTML(dict.rem_offline)}</p>`; return; }
+    const fmt = (d) => d ? `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` : '–';
+    const key = formatDateKey(new Date());
+    box.innerHTML = `<table class="rem-table">
+      <thead><tr><th>${escapeHTML(dict.rem_col_prayer)}</th><th>${escapeHTML(dict.rem_col_time)}</th><th>${escapeHTML(dict.rem_col_alert)}</th></tr></thead>
+      <tbody>${PRAYER_SLOTS.map(p => {
+        const after = p.fajr ? Number(s.fajrAfter) : Number(s.otherAfter);
+        return `<tr><td>${escapeHTML(dict[p.name])}${p.fajr ? ` <small>(${escapeHTML(dict.rem_imsak)})</small>` : ''}</td>
+          <td dir="ltr">${escapeHTML(t[p.time] || '–')}</td><td dir="ltr">${s.prayers ? fmt(this.at(key, t[p.time], after)) : '–'}</td></tr>`;
+      }).join('')}</tbody></table>
+      <p class="muted rem-source">${escapeHTML(dict.rem_source.replace('{place}', `${s.districtName}, ${s.cityName}`))}</p>`;
+  },
+
+  showStatus(r, dict) {
+    const el = document.getElementById('rem-status');
+    if (!r.native) { el.textContent = ''; return; }
+    if (!r.permission) { el.textContent = dict.rem_no_permission; return; }
+    let text = dict.rem_scheduled.replace('{n}', r.count);
+    if (r.next) text += ' ' + dict.rem_next.replace('{t}', r.next.at.toLocaleString(appLocale(), { weekday: 'short', hour: '2-digit', minute: '2-digit' }));
+    if (r.timesError) text += ' ' + dict.rem_offline;
+    if (!r.exact) text += ' ' + dict.rem_not_exact;
+    el.textContent = text;
+    document.getElementById('rem-exact-btn').hidden = r.exact !== false;
+  },
+
+  async apply(ask) {
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    try {
+      const r = await this.reschedule(ask);
+      this.showStatus(r, dict);
+    } catch (e) {
+      document.getElementById('rem-status').textContent = dict.rem_error;
+    }
+    this.renderToday();
+  },
+
+  setupSettings() {
+    const box = document.getElementById('reminder-section');
+    if (!box || this._setup) return;
+    this._setup = true;
+    const update = (patch, ask) => { this.save(Object.assign(this.settings(), patch)); this.apply(ask); };
+    document.getElementById('rem-daily-on').addEventListener('change', e => update({ daily: e.target.checked }, true));
+    document.getElementById('rem-daily-time').addEventListener('change', e => { if (/^\d{2}:\d{2}$/.test(e.target.value)) update({ dailyTime: e.target.value }); });
+    document.getElementById('rem-prayer-on').addEventListener('change', e => update({ prayers: e.target.checked }, true));
+    const minutes = (v) => Math.min(Math.max(parseInt(v, 10) || 0, 0), 180);
+    document.getElementById('rem-fajr-off').addEventListener('change', e => update({ fajrAfter: minutes(e.target.value) }));
+    document.getElementById('rem-other-off').addEventListener('change', e => update({ otherAfter: minutes(e.target.value) }));
+    document.getElementById('rem-city').addEventListener('change', async e => {
+      const c = (this._cities || []).find(x => x.SehirID === e.target.value);
+      this.save(Object.assign(this.settings(), { cityId: c ? c.SehirID : '', cityName: c ? c.SehirAdi : '', districtId: '', districtName: '' }));
+      await this.fillCities(this.settings());
+      this.renderToday();
+    });
+    document.getElementById('rem-district').addEventListener('change', e => {
+      const s = this.settings();
+      const d = ((this._districts || {})[s.cityId] || []).find(x => x.IlceID === e.target.value);
+      localStorage.removeItem(this.TIMES_KEY);
+      update({ districtId: d ? d.IlceID : '', districtName: d ? d.IlceAdi : '' }, true);
+    });
+    document.getElementById('rem-test').addEventListener('click', async () => {
+      const LN = this.plugin();
+      const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+      const status = document.getElementById('rem-status');
+      if (!LN) { status.textContent = dict.rem_web_only; return; }
+      if (!(await this.ensurePermission(LN, true))) { status.textContent = dict.rem_no_permission; return; }
+      await this.setupNative(LN);
+      const p = PRAYER_SLOTS[1];
+      await LN.schedule({ notifications: [{
+        id: this.ID_BASE + 999, title: dict.rem_prayer_title.replace('{p}', dict[p.name]), body: dict.rem_prayer_body.replace('{p}', dict[p.name]),
+        actionTypeId: 'istikamet-prayer', channelId: 'istikamet-reminders', smallIcon: 'ic_stat_istikamet', iconColor: '#0891a8',
+        extra: { kind: 'test', date: formatDateKey(new Date()) }, schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true }
+      }] });
+      status.textContent = dict.rem_test_sent;
+    });
+    document.getElementById('rem-exact-btn').addEventListener('click', async () => {
+      const LN = this.plugin();
+      try { if (LN && LN.changeExactNotificationSetting) await LN.changeExactNotificationSetting(); } catch (e) { /* not available */ }
+      this.apply(false);
+    });
+  },
+
+  // On start and whenever the app comes back to the front (at most every few hours)
+  start() {
+    this.listen();
+    this.setupSettings();
+    const run = () => {
+      if (!this.plugin()) return;
+      if (this._ranAt && Date.now() - this._ranAt < 3 * 3600 * 1000) return;
+      this._ranAt = Date.now();
+      // The first run in the app asks for notification permission once
+      const ask = !localStorage.getItem('hrt_rem_asked');
+      if (ask) localStorage.setItem('hrt_rem_asked', '1');
+      this.reschedule(ask).catch(() => {});
+    };
+    run();
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') run(); });
   }
 };
 
@@ -4859,6 +5290,7 @@ const UIController = {
     this.setupCalendarTab();
     this.setupProgressTabs();
     this.setupModules();
+    Reminders.start();
 
     // Unlock Web Audio API on first user gesture (required on iOS / WebKit)
     const unlockAudio = () => {
@@ -5099,6 +5531,7 @@ const UIController = {
         this.syncGoogleCalendar(token).finally(() => { this._isSyncingCalendar = false; });
       }
     } else if (targetTab === 'settings-tab') {
+      Reminders.renderSettings();
       this.renderSyncStatus();
     }
     this.syncAtlasLayout();

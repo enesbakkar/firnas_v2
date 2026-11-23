@@ -31,7 +31,7 @@ const STUB = `(function () {
     if (u.origin === 'https://www.googleapis.com') return realFetch('/__mockdrive' + u.pathname + u.search, init);
     if (['https://api.binance.com','https://open.er-api.com', 'https://latest.currency-api.pages.dev'].includes(u.origin) && !params.has('nomarket')) return realFetch(input, init);
     if (['https://tr.wikipedia.org', 'https://en.wikipedia.org', 'https://ar.wikipedia.org'].includes(u.origin)) return realFetch(input, init);
-    if (u.origin === 'https://query.wikidata.org') return realFetch(input, init);
+    if (['https://query.wikidata.org', 'https://ezanvakti.emushaf.net'].includes(u.origin)) return realFetch(input, init);
     if (u.origin !== location.origin) {
       window.__blocked.push(url.split('?')[0]);
       return Promise.reject(new TypeError('devserver: blocked outbound request'));
