@@ -246,6 +246,17 @@
               </div>
             </section>
 
+            <section class="today-section today-section--reward" id="rem-banner" hidden>
+              <div class="card reward-banner rem-banner">
+                <span class="reward-icon" aria-hidden="true"><svg class="icon"><use href="#i-calendar"/></svg></span>
+                <div class="reward-body">
+                  <span class="reward-cond" data-i18n="rem_banner_title">Prayer reminders are not set</span>
+                  <strong id="rem-banner-text"></strong>
+                </div>
+                <button type="button" id="rem-banner-go" class="btn btn-primary btn-sm tab-trigger-btn" data-target-tab="settings-tab" data-i18n="rem_banner_go">Set up</button>
+              </div>
+            </section>
+
             <!-- Live market rates -->
             <section class="today-section today-section--market">
               <div class="section-head">
@@ -1307,6 +1318,6 @@
 
   <script src="daily.js?v=1" defer></script>
   <script src="countries.js?v=3" defer></script>
-  <script src="app.js?v=8.1" defer></script>
+  <script src="app.js?v=8.2" defer></script>
 </body>
 </html>

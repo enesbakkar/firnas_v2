@@ -937,6 +937,9 @@ const TRANSLATIONS = {
     rem_source: "Diyanet prayer times for {place}, today.",
     rem_no_permission: "Notifications are off for the app. Allow them in the phone's settings.",
     rem_scheduled: "{n} reminders set for the coming week.",
+    rem_scheduled_split: "Set for the coming week: {p} prayer reminders, {d} daily check-ins.",
+    rem_banner_title: "Prayer reminders are not set",
+    rem_banner_go: "Set up",
     rem_next: "Next: {t}.",
     rem_not_exact: "On-time alarms are off, so reminders may come a few minutes late.",
     rem_error: "Reminders couldn't be set.",
@@ -1562,6 +1565,9 @@ const TRANSLATIONS = {
     rem_source: "{place} için bugünün Diyanet vakitleri.",
     rem_no_permission: "Uygulamanın bildirimleri kapalı. Telefonun ayarlarından izin ver.",
     rem_scheduled: "Önümüzdeki hafta için {n} hatırlatma kuruldu.",
+    rem_scheduled_split: "Önümüzdeki hafta için {p} namaz ve {d} günlük hatırlatma kuruldu.",
+    rem_banner_title: "Namaz bildirimleri kurulamadı",
+    rem_banner_go: "Ayarla",
     rem_next: "Sıradaki: {t}.",
     rem_not_exact: "Tam zamanlı alarm izni kapalı; bildirimler birkaç dakika gecikebilir.",
     rem_error: "Hatırlatmalar kurulamadı.",
@@ -2187,6 +2193,9 @@ const TRANSLATIONS = {
     rem_source: "مواقيت اليوم لـ {place}.",
     rem_no_permission: "إشعارات التطبيق معطّلة. فعّلها من إعدادات الهاتف.",
     rem_scheduled: "ضُبط {n} تذكيرًا للأسبوع القادم.",
+    rem_scheduled_split: "للأسبوع القادم: {p} تذكير صلاة و{d} تذكير يومي.",
+    rem_banner_title: "لم تُضبط تذكيرات الصلاة",
+    rem_banner_go: "اضبط",
     rem_next: "التالي: {t}.",
     rem_not_exact: "المنبهات الدقيقة معطّلة، فقد تتأخر التذكيرات بضع دقائق.",
     rem_error: "تعذّر ضبط التذكيرات.",
@@ -2881,6 +2890,51 @@ const Reminders = {
 
   save(s) {
     localStorage.setItem(this.KEY, JSON.stringify(s));
+    if (typeof SyncEngine !== 'undefined' && SyncEngine.markChanged) SyncEngine.markChanged();
+  },
+
+  // Sync: the settings (district, times, offsets) follow the account to every device
+  toRecords() {
+    const raw = localStorage.getItem(this.KEY);
+    if (raw === null) return {};
+    try { return { reminders: JSON.parse(raw) }; } catch (e) { return {}; }
+  },
+
+  fromRecords(values) {
+    if (!values || !values.reminders) return;
+    const before = localStorage.getItem(this.KEY);
+    const next = JSON.stringify(values.reminders);
+    if (before === next) return;
+    localStorage.setItem(this.KEY, next);
+    this._ranAt = 0;
+    setTimeout(() => { this.reschedule(false).then(r => this.afterSchedule(r)).catch(() => {}); }, 0);
+  },
+
+  // What the last scheduling did, kept so the app can say why prayer reminders are missing
+  afterSchedule(r) {
+    if (r && r.native) {
+      try { localStorage.setItem('hrt_rem_last', JSON.stringify({ at: Date.now(), permission: r.permission !== false, daily: r.daily || 0, prayers: r.prayers || 0, problem: r.problem || null })); } catch (e) { /* full */ }
+    }
+    this.renderNotice();
+    return r;
+  },
+
+  // Home: a short notice when prayer reminders are on but can't be set
+  renderNotice() {
+    const box = document.getElementById('rem-banner');
+    if (!box) return;
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    const s = this.settings();
+    let last = null;
+    try { last = JSON.parse(localStorage.getItem('hrt_rem_last')); } catch (e) { last = null; }
+    let text = '';
+    if (this.plugin()) {
+      if (last && last.permission === false) text = dict.rem_no_permission;
+      else if (s.prayers && !s.districtId) text = dict.rem_need_place;
+      else if (s.prayers && last && last.problem === 'times') text = dict.rem_offline;
+    }
+    box.hidden = !text;
+    if (text) document.getElementById('rem-banner-text').textContent = text;
   },
 
   times() {
@@ -2967,7 +3021,7 @@ const Reminders = {
     const LN = this.plugin();
     if (!LN) return { native: false };
     const s = this.settings();
-    if (!(await this.ensurePermission(LN, ask))) return { native: true, permission: false };
+    if (!(await this.ensurePermission(LN, ask))) return this.afterSchedule({ native: true, permission: false });
     await this.setupNative(LN);
     let times = null;
     let timesError = false;
@@ -2990,7 +3044,10 @@ const Reminders = {
     }
     let exact = true;
     try { if (LN.checkExactNotificationSetting) exact = (await LN.checkExactNotificationSetting()).exact_alarm === 'granted'; } catch (e) { /* older Android */ }
-    this._last = { native: true, permission: true, count: list.length, next: list[0] || null, timesError, exact };
+    const prayers = list.filter(n => n.extra.kind === 'prayer').length;
+    const problem = !s.prayers ? null : !s.districtId ? 'no_place' : !prayers ? 'times' : null;
+    this._last = { native: true, permission: true, count: list.length, daily: list.length - prayers, prayers, problem, next: list[0] || null, timesError, exact };
+    this.afterSchedule(this._last);
     return this._last;
   },
 
@@ -3095,9 +3152,11 @@ const Reminders = {
     const el = document.getElementById('rem-status');
     if (!r.native) { el.textContent = ''; return; }
     if (!r.permission) { el.textContent = dict.rem_no_permission; return; }
-    let text = dict.rem_scheduled.replace('{n}', r.count);
+    let text = dict.rem_scheduled_split.replace('{p}', r.prayers || 0).replace('{d}', r.daily || 0);
+    if (r.problem === 'no_place') text += ' ' + dict.rem_need_place;
+    else if (r.problem === 'times') text += ' ' + dict.rem_offline;
     if (r.next) text += ' ' + dict.rem_next.replace('{t}', r.next.at.toLocaleString(appLocale(), { weekday: 'short', hour: '2-digit', minute: '2-digit' }));
-    if (r.timesError) text += ' ' + dict.rem_offline;
+    if (r.timesError && r.problem !== 'times') text += ' ' + dict.rem_offline;
     if (!r.exact) text += ' ' + dict.rem_not_exact;
     el.textContent = text;
     document.getElementById('rem-exact-btn').hidden = r.exact !== false;
@@ -3172,6 +3231,12 @@ const Reminders = {
       if (ask) localStorage.setItem('hrt_rem_asked', '1');
       this.reschedule(ask).catch(() => {});
     };
+    this.renderNotice();
+    const banner = document.getElementById('rem-banner-go');
+    if (banner) banner.addEventListener('click', () => setTimeout(() => {
+      const card = document.getElementById('reminder-section');
+      if (card) card.scrollIntoView({ block: 'start' });
+    }, 300));
     run();
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') run(); });
   }
@@ -4309,7 +4374,7 @@ const StreakEngine = {
 // device stays checked. Records that were only auto-created (blank days, first-run accounts) carry
 // no time, so they never override real data coming from another device.
 const SYNC_FILE_NAME = "horizon-sync.json";
-const SYNC_COLLECTIONS = ['db', 'journal', 'tx', 'acc', 'cal', 'sport'];
+const SYNC_COLLECTIONS = ['db', 'journal', 'tx', 'acc', 'cal', 'sport', 'prefs'];
 // Seeded by old versions on first run; never treated as real data.
 const DEMO_EVENT_IDS = ['cal-1', 'cal-2', 'cal-3'];
 const DEMO_ACCOUNT_BALANCES = [1500, 8450, -450, 24500];
@@ -4698,7 +4763,8 @@ const SyncEngine = {
       tx,
       acc: finance.accounts || {},
       cal,
-      sport: Sport.toRecords()
+      sport: Sport.toRecords(),
+      prefs: Reminders.toRecords()
     };
   },
 
@@ -4858,7 +4924,7 @@ const SyncEngine = {
 
   // Write a merged payload back to the normal storage keys and rebuild the metadata.
   applyLocal(payload) {
-    const meta = { db: {}, journal: {}, tx: {}, acc: {}, cal: {}, sport: {} };
+    const meta = { db: {}, journal: {}, tx: {}, acc: {}, cal: {}, sport: {}, prefs: {} };
     const current = this.collections();
     const values = {};
     SYNC_COLLECTIONS.forEach(c => {
@@ -4885,6 +4951,7 @@ const SyncEngine = {
     const googleEvents = this.readJSON('hrt_calendar', []).filter(e => e && !e.isLocal);
     localStorage.setItem('hrt_calendar', JSON.stringify([...Object.values(values.cal), ...googleEvents]));
     if (Object.keys(values.sport).length) Sport.fromRecords(values.sport);
+    if (Object.keys(values.prefs).length) Reminders.fromRecords(values.prefs);
     const best = Math.max(payload.best_streak || 0, parseInt(localStorage.getItem('hrt_best_streak') || '0', 10));
     localStorage.setItem('hrt_best_streak', String(best));
 
