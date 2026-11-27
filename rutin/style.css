@@ -1388,6 +1388,11 @@ body.atlas-open #mod-bar { display: none; }
 .rem-table td { padding: 6px; border-top: 1px solid var(--border); }
 .rem-table td small { color: var(--muted); }
 .rem-source { font-size: 0.75rem; margin: 6px 0 0; }
+.rem-label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin: 10px 0 6px; }
+.rem-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.rem-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; font-size: 0.85rem; cursor: pointer; }
+.rem-chip input { width: 16px; height: 16px; accent-color: var(--accent); margin: 0; }
+.rem-chip:has(input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
 
 /* Sport module */
 .sport-page { display: grid; gap: 14px; min-width: 0; }

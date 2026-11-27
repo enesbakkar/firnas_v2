@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8.9">
+  <link rel="stylesheet" href="style.css?v=9.0">
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=1">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
   <link rel="apple-touch-icon" href="icon-192.png?v=5">
@@ -1078,6 +1078,15 @@
                 <div class="field"><label for="rem-other-off" data-i18n="rem_other_after">Others: minutes after the adhan</label><input type="number" id="rem-other-off" min="0" max="180" inputmode="numeric"></div>
               </div>
               <div class="rem-today" id="rem-today"></div>
+              <label class="rem-toggle"><input type="checkbox" id="rem-dhikr-on"><span data-i18n="rem_dhikr">Dhikr reminders through the day</span></label>
+              <p class="muted" data-i18n="rem_dhikr_desc">At random moments: some days only a few, some days more, never on a fixed beat.</p>
+              <div class="rem-row">
+                <div class="field"><label for="rem-dhikr-from" data-i18n="rem_dhikr_from">From</label><input type="time" id="rem-dhikr-from" dir="ltr"></div>
+                <div class="field"><label for="rem-dhikr-to" data-i18n="rem_dhikr_to">Until</label><input type="time" id="rem-dhikr-to" dir="ltr"></div>
+              </div>
+              <span class="rem-label" data-i18n="rem_dhikr_cats">Which dhikr</span>
+              <div class="rem-chips" id="rem-dhikr-cats"></div>
+              <p class="muted rem-source" id="rem-dhikr-today"></p>
               <div class="btn-row">
                 <button type="button" id="rem-test" class="btn btn-secondary btn-sm" data-i18n="rem_test">Send a test notification</button>
                 <button type="button" id="rem-exact-btn" class="btn btn-secondary btn-sm" data-i18n="rem_exact_btn" hidden>Allow on-time alarms</button>
@@ -1318,6 +1327,6 @@
 
   <script src="daily.js?v=1" defer></script>
   <script src="countries.js?v=3" defer></script>
-  <script src="app.js?v=8.2" defer></script>
+  <script src="app.js?v=8.3" defer></script>
 </body>
 </html>

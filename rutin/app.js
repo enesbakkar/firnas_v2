@@ -937,7 +937,20 @@ const TRANSLATIONS = {
     rem_source: "Diyanet prayer times for {place}, today.",
     rem_no_permission: "Notifications are off for the app. Allow them in the phone's settings.",
     rem_scheduled: "{n} reminders set for the coming week.",
-    rem_scheduled_split: "Set for the coming week: {p} prayer reminders, {d} daily check-ins.",
+    rem_scheduled_split: "Set for the coming week: {p} prayer reminders, {z} dhikr reminders, {d} daily check-ins.",
+    rem_dhikr: "Dhikr reminders through the day",
+    rem_dhikr_desc: "At random moments: some days only a few, some days more, never on a fixed beat.",
+    rem_dhikr_from: "From",
+    rem_dhikr_to: "Until",
+    rem_dhikr_cats: "Which dhikr",
+    rem_dhikr_today: "Today: {n} reminders, {left} still to come.",
+    rem_dhikr_count: "{n}×",
+    rem_cat_salavat: "Salawat",
+    rem_cat_tevhid: "Tawhid",
+    rem_cat_tesbih: "Tasbih",
+    rem_cat_istigfar: "Istighfar",
+    rem_cat_tawakkul: "Hawqala & trust",
+    rem_cat_dua: "Duas",
     rem_banner_title: "Prayer reminders are not set",
     rem_banner_go: "Set up",
     rem_next: "Next: {t}.",
@@ -1565,7 +1578,20 @@ const TRANSLATIONS = {
     rem_source: "{place} için bugünün Diyanet vakitleri.",
     rem_no_permission: "Uygulamanın bildirimleri kapalı. Telefonun ayarlarından izin ver.",
     rem_scheduled: "Önümüzdeki hafta için {n} hatırlatma kuruldu.",
-    rem_scheduled_split: "Önümüzdeki hafta için {p} namaz ve {d} günlük hatırlatma kuruldu.",
+    rem_scheduled_split: "Önümüzdeki hafta için {p} namaz, {z} zikir ve {d} günlük hatırlatma kuruldu.",
+    rem_dhikr: "Gün içinde zikir hatırlatmaları",
+    rem_dhikr_desc: "Rastgele anlarda gelir: bazı günler az, bazı günler çok; hiçbir zaman saat başı gibi sabit değil.",
+    rem_dhikr_from: "Başlangıç",
+    rem_dhikr_to: "Bitiş",
+    rem_dhikr_cats: "Hangi zikirler",
+    rem_dhikr_today: "Bugün {n} hatırlatma var, {left} tanesi daha gelecek.",
+    rem_dhikr_count: "{n} kez",
+    rem_cat_salavat: "Salavat",
+    rem_cat_tevhid: "Tevhid",
+    rem_cat_tesbih: "Tesbih",
+    rem_cat_istigfar: "İstiğfar",
+    rem_cat_tawakkul: "Havkale ve tevekkül",
+    rem_cat_dua: "Dualar",
     rem_banner_title: "Namaz bildirimleri kurulamadı",
     rem_banner_go: "Ayarla",
     rem_next: "Sıradaki: {t}.",
@@ -2193,7 +2219,20 @@ const TRANSLATIONS = {
     rem_source: "مواقيت اليوم لـ {place}.",
     rem_no_permission: "إشعارات التطبيق معطّلة. فعّلها من إعدادات الهاتف.",
     rem_scheduled: "ضُبط {n} تذكيرًا للأسبوع القادم.",
-    rem_scheduled_split: "للأسبوع القادم: {p} تذكير صلاة و{d} تذكير يومي.",
+    rem_scheduled_split: "للأسبوع القادم: {p} تذكير صلاة و{z} تذكير ذكر و{d} تذكير يومي.",
+    rem_dhikr: "تذكير بالذكر خلال اليوم",
+    rem_dhikr_desc: "في أوقات عشوائية: أيام قليلة وأيام أكثر، ولا يأتي بإيقاع ثابت.",
+    rem_dhikr_from: "من",
+    rem_dhikr_to: "إلى",
+    rem_dhikr_cats: "أي الأذكار",
+    rem_dhikr_today: "اليوم {n} تذكيرات، بقي منها {left}.",
+    rem_dhikr_count: "{n} مرة",
+    rem_cat_salavat: "الصلاة على النبي",
+    rem_cat_tevhid: "التوحيد",
+    rem_cat_tesbih: "التسبيح",
+    rem_cat_istigfar: "الاستغفار",
+    rem_cat_tawakkul: "الحوقلة والتوكل",
+    rem_cat_dua: "الأدعية",
     rem_banner_title: "لم تُضبط تذكيرات الصلاة",
     rem_banner_go: "اضبط",
     rem_next: "التالي: {t}.",
@@ -2870,6 +2909,33 @@ const PRAYER_SLOTS = [
   { slot: 5, key: 'isha_fard', time: 'yatsi', name: 'prayer_isha' }
 ];
 
+// Dhikr sent at random moments of the day; `n` is how many times to repeat it
+const DHIKR_CATS = ['salavat', 'tevhid', 'tesbih', 'istigfar', 'tawakkul', 'dua'];
+const DHIKRS = [
+  { cat: 'salavat', ar: 'صَلُّوا عَلَى النَّبِيِّ ﷺ', tl: "Sallû ale'n-Nebî", tr: "Peygamberimize salavat getir.", en: "Send blessings upon the Prophet ﷺ.", n: 10 },
+  { cat: 'salavat', ar: 'اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ', tl: "Allâhümme salli alâ seyyidinâ Muhammedin ve alâ âli seyyidinâ Muhammed", tr: "Allah'ım, efendimiz Muhammed'e ve ailesine salât eyle.", en: "O Allah, bless our master Muhammad and his family.", n: 10 },
+  { cat: 'salavat', ar: 'صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ', tl: "Sallallâhu aleyhi ve sellem", tr: "Allah'ın salât ve selamı onun üzerine olsun.", en: "May Allah bless him and grant him peace.", n: 10 },
+  { cat: 'tevhid', ar: 'لَا إِلَٰهَ إِلَّا اللَّهُ', tl: "Lâ ilâhe illallah", tr: "Allah'tan başka ilah yoktur.", en: "There is no god but Allah.", n: 33 },
+  { cat: 'tevhid', ar: 'لَا إِلَٰهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ', tl: "Lâ ilâhe illallah Muhammedün Resûlullah", tr: "Allah'tan başka ilah yoktur, Muhammed O'nun elçisidir.", en: "There is no god but Allah, Muhammad is His Messenger.", n: 10 },
+  { cat: 'tevhid', ar: 'لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ', tl: "Lâ ilâhe illallâhu vahdehû lâ şerîke leh, lehü'l-mülkü ve lehü'l-hamdü ve hüve alâ külli şey'in kadîr", tr: "Allah'tan başka ilah yoktur, O tektir, ortağı yoktur. Mülk de hamd de O'nundur, O her şeye kadirdir.", en: "None is worthy of worship but Allah alone, without partner; His is the dominion and the praise, and He has power over all things.", n: 10 },
+  { cat: 'tesbih', ar: 'سُبْحَانَ اللَّهِ', tl: "Sübhânallah", tr: "Allah her türlü eksiklikten uzaktır.", en: "Glory be to Allah.", n: 33 },
+  { cat: 'tesbih', ar: 'الْحَمْدُ لِلَّهِ', tl: "Elhamdülillah", tr: "Hamd Allah'a mahsustur.", en: "All praise is for Allah.", n: 33 },
+  { cat: 'tesbih', ar: 'اللَّهُ أَكْبَرُ', tl: "Allâhu ekber", tr: "Allah en büyüktür.", en: "Allah is the Greatest.", n: 33 },
+  { cat: 'tesbih', ar: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ', tl: "Sübhânallâhi ve bi-hamdihî, sübhânallâhi'l-azîm", tr: "Allah'ı hamd ile tesbih ederim; yüce Allah'ı tesbih ederim.", en: "Glory and praise be to Allah; glory be to Allah, the Almighty.", n: 10 },
+  { cat: 'tesbih', ar: 'سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ', tl: "Sübhânallâhi ve'l-hamdü lillâhi ve lâ ilâhe illallâhu vallâhu ekber", tr: "Allah'ı tesbih ederim, hamd Allah'adır, Allah'tan başka ilah yoktur, Allah en büyüktür.", en: "Glory be to Allah, praise be to Allah, there is no god but Allah, and Allah is the Greatest.", n: 10 },
+  { cat: 'istigfar', ar: 'أَسْتَغْفِرُ اللَّهَ', tl: "Estağfirullah", tr: "Allah'tan bağışlanma dilerim.", en: "I seek Allah's forgiveness.", n: 33 },
+  { cat: 'istigfar', ar: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْحَيَّ الْقَيُّومَ وَأَتُوبُ إِلَيْهِ', tl: "Estağfirullâhe'l-azîm ellezî lâ ilâhe illâ hüve'l-hayye'l-kayyûme ve etûbü ileyh", tr: "Kendisinden başka ilah olmayan, Hayy ve Kayyûm olan yüce Allah'tan bağışlanma diler, O'na tövbe ederim.", en: "I seek forgiveness from Allah the Almighty, besides whom there is no god, the Ever-Living, the Sustainer, and I repent to Him.", n: 3 },
+  { cat: 'istigfar', ar: 'رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ', tl: "Rabbiğfir lî ve tüb aleyye inneke ente't-tevvâbü'r-rahîm", tr: "Rabbim, beni bağışla, tövbemi kabul et; Sen tövbeleri çok kabul eden, çok merhametli olansın.", en: "My Lord, forgive me and accept my repentance; You are the Accepter of repentance, the Merciful.", n: 10 },
+  { cat: 'istigfar', ar: 'لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ', tl: "Lâ ilâhe illâ ente sübhâneke innî küntü mine'z-zâlimîn", tr: "Senden başka ilah yoktur, Seni tesbih ederim; ben gerçekten zalimlerden oldum.", en: "There is no god but You, glory be to You; I have been among the wrongdoers.", n: 3 },
+  { cat: 'tawakkul', ar: 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', tl: "Lâ havle ve lâ kuvvete illâ billâh", tr: "Güç ve kuvvet ancak Allah'ın yardımıyladır.", en: "There is no might nor power except with Allah.", n: 10 },
+  { cat: 'tawakkul', ar: 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ', tl: "Hasbünallâhu ve ni'me'l-vekîl", tr: "Allah bize yeter, O ne güzel vekildir.", en: "Allah is sufficient for us, and He is the best Disposer of affairs.", n: 7 },
+  { cat: 'tawakkul', ar: 'يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ', tl: "Yâ Hayyu yâ Kayyûm, bi-rahmetike esteğîs", tr: "Ey Hayy, ey Kayyûm! Rahmetinle yardım dilerim.", en: "O Ever-Living, O Sustainer, by Your mercy I seek help.", n: 3 },
+  { cat: 'dua', ar: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ', tl: "Rabbenâ âtinâ fi'd-dünyâ haseneten ve fi'l-âhirati haseneten ve kınâ azâbe'n-nâr", tr: "Rabbimiz, bize dünyada da ahirette de iyilik ver, bizi ateş azabından koru.", en: "Our Lord, give us good in this world and in the Hereafter, and protect us from the punishment of the Fire.", n: 3 },
+  { cat: 'dua', ar: 'يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَىٰ دِينِكَ', tl: "Yâ mukallibe'l-kulûb, sebbit kalbî alâ dînik", tr: "Ey kalpleri evirip çeviren, kalbimi dinin üzere sabit kıl.", en: "O Turner of hearts, keep my heart firm upon Your religion.", n: 3 },
+  { cat: 'dua', ar: 'رَبِّ زِدْنِي عِلْمًا', tl: "Rabbi zidnî ilmâ", tr: "Rabbim, ilmimi artır.", en: "My Lord, increase me in knowledge.", n: 3 },
+  { cat: 'dua', ar: 'اللَّهُمَّ أَعِنِّي عَلَىٰ ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ', tl: "Allâhümme e'innî alâ zikrike ve şükrike ve husni ibâdetik", tr: "Allah'ım, Seni anmak, Sana şükretmek ve Sana güzelce ibadet etmek için bana yardım et.", en: "O Allah, help me to remember You, to thank You and to worship You well.", n: 3 }
+];
+
 const Reminders = {
   KEY: 'hrt_reminders',
   TIMES_KEY: 'hrt_prayer_times',
@@ -2885,7 +2951,62 @@ const Reminders = {
   settings() {
     let s = null;
     try { s = JSON.parse(localStorage.getItem(this.KEY)); } catch (e) { s = null; }
-    return Object.assign({ daily: true, dailyTime: '21:45', prayers: true, fajrAfter: 45, otherAfter: 15, cityId: '', cityName: '', districtId: '', districtName: '' }, s || {});
+    return Object.assign({ daily: true, dailyTime: '21:45', prayers: true, fajrAfter: 45, otherAfter: 15, cityId: '', cityName: '', districtId: '', districtName: '',
+      dhikr: true, dhikrFrom: '06:00', dhikrTo: '22:00', dhikrCats: DHIKR_CATS.slice() }, s || {});
+  },
+
+  // Seeded per device and day, so rescheduling during the day keeps the same moments
+  rng(seedText) {
+    let h = 1779033703 ^ seedText.length;
+    for (let i = 0; i < seedText.length; i++) { h = Math.imul(h ^ seedText.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+    return () => {
+      h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16;
+      return (h >>> 0) / 4294967296;
+    };
+  },
+
+  deviceSeed() {
+    let seed = localStorage.getItem('hrt_rem_seed');
+    if (!seed) { seed = Math.random().toString(36).slice(2); try { localStorage.setItem('hrt_rem_seed', seed); } catch (e) { /* full */ } }
+    return seed;
+  },
+
+  // A day's dhikr moments: some days light, some busy, never on a fixed beat
+  dhikrMoments(s, key, avoid) {
+    const toMin = (t, d) => { const m = String(t || d).match(/^(\d{1,2}):(\d{2})$/); return m ? Number(m[1]) * 60 + Number(m[2]) : toMin(d, d); };
+    const from = toMin(s.dhikrFrom, '06:00');
+    const to = toMin(s.dhikrTo, '22:00');
+    if (to - from < 30) return [];
+    const rand = this.rng(this.deviceSeed() + '|' + key);
+    const r = rand();
+    const range = r < 0.25 ? [2, 4] : r < 0.75 ? [5, 8] : [9, 12];
+    const count = Math.min(range[0] + Math.floor(rand() * (range[1] - range[0] + 1)), Math.floor((to - from) / 20));
+    const picked = [];
+    for (let tries = 0; picked.length < count && tries < 400; tries++) {
+      const m = from + Math.floor(rand() * (to - from));
+      if (picked.some(p => Math.abs(p - m) < 20)) continue;
+      if (avoid.some(a => Math.abs(a - m) < 10)) continue;
+      picked.push(m);
+    }
+    picked.sort((a, b) => a - b);
+    const cats = (s.dhikrCats || []).filter(c => DHIKR_CATS.includes(c));
+    const pool = DHIKRS.map((d, i) => i).filter(i => cats.includes(DHIKRS[i].cat));
+    if (!pool.length) return [];
+    let prev = -1;
+    return picked.map(m => {
+      let idx = pool[Math.floor(rand() * pool.length)];
+      if (idx === prev && pool.length > 1) idx = pool[(pool.indexOf(idx) + 1) % pool.length];
+      prev = idx;
+      return { minute: m, dhikr: idx };
+    });
+  },
+
+  dhikrText(idx, dict) {
+    const d = DHIKRS[idx];
+    const lang = STATE.language;
+    const count = dict.rem_dhikr_count.replace('{n}', d.n);
+    if (lang === 'ar') return { title: d.ar, body: `${dict['rem_cat_' + d.cat]} · ${count}` };
+    return { title: d.ar, body: `${d.tl} — ${lang === 'tr' ? d.tr : d.en} (${count})` };
   },
 
   save(s) {
@@ -2992,6 +3113,20 @@ const Reminders = {
         }
       }
       const t = s.prayers && times && times.days ? times.days[key] : null;
+      if (s.dhikr) {
+        const avoid = [];
+        if (t) PRAYER_SLOTS.forEach(p => {
+          const at = this.at(key, t[p.time], p.fajr ? Number(s.fajrAfter) || 0 : Number(s.otherAfter) || 0);
+          if (at) avoid.push(at.getHours() * 60 + at.getMinutes());
+        });
+        if (s.daily) { const at = this.at(key, s.dailyTime || '21:45', 0); if (at) avoid.push(at.getHours() * 60 + at.getMinutes()); }
+        this.dhikrMoments(s, key, avoid).forEach((z, n) => {
+          const at = this.at(key, '00:00', z.minute);
+          if (!at || at.getTime() <= now + 5000) return;
+          const text = this.dhikrText(z.dhikr, dict);
+          out.push({ id: this.ID_BASE + 100 + i * 20 + n, at, title: text.title, body: text.body, channelId: 'istikamet-dhikr', extra: { kind: 'dhikr', date: key } });
+        });
+      }
       if (!t) continue;
       PRAYER_SLOTS.forEach(p => {
         const after = p.fajr ? Number(s.fajrAfter) : Number(s.otherAfter);
@@ -3036,7 +3171,7 @@ const Reminders = {
       await LN.schedule({
         notifications: list.map(n => ({
           id: n.id, title: n.title, body: n.body, extra: n.extra,
-          actionTypeId: n.actionTypeId, channelId: 'istikamet-reminders',
+          actionTypeId: n.actionTypeId, channelId: n.channelId || 'istikamet-reminders',
           smallIcon: 'ic_stat_istikamet', iconColor: '#0891a8',
           schedule: { at: n.at, allowWhileIdle: true }
         }))
@@ -3044,9 +3179,10 @@ const Reminders = {
     }
     let exact = true;
     try { if (LN.checkExactNotificationSetting) exact = (await LN.checkExactNotificationSetting()).exact_alarm === 'granted'; } catch (e) { /* older Android */ }
-    const prayers = list.filter(n => n.extra.kind === 'prayer').length;
+    const kinds = k => list.filter(n => n.extra.kind === k).length;
+    const prayers = kinds('prayer');
     const problem = !s.prayers ? null : !s.districtId ? 'no_place' : !prayers ? 'times' : null;
-    this._last = { native: true, permission: true, count: list.length, daily: list.length - prayers, prayers, problem, next: list[0] || null, timesError, exact };
+    this._last = { native: true, permission: true, count: list.length, daily: kinds('daily'), dhikr: kinds('dhikr'), prayers, problem, next: list[0] || null, timesError, exact };
     this.afterSchedule(this._last);
     return this._last;
   },
@@ -3057,6 +3193,7 @@ const Reminders = {
     const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
     try {
       await LN.createChannel({ id: 'istikamet-reminders', name: dict.rem_title, importance: 4, visibility: 1, vibration: true });
+      await LN.createChannel({ id: 'istikamet-dhikr', name: dict.rem_dhikr, importance: 3, visibility: 1, vibration: true });
     } catch (e) { /* channels need Android 8+ */ }
     await LN.registerActionTypes({ types: [{ id: 'istikamet-prayer', actions: [
       { id: 'mosque', title: dict.rem_action_yes },
@@ -3071,7 +3208,7 @@ const Reminders = {
     this._listening = true;
     LN.addListener('localNotificationActionPerformed', ({ actionId, notification }) => {
       const extra = (notification && notification.extra) || {};
-      if (!extra.date) return;
+      if (!extra.date || extra.kind === 'dhikr') return;
       if (actionId === 'mosque' && extra.key) {
         StorageManager.loadDatabase(); // the app may still be locked: never save over unloaded data
         const dayData = StorageManager.getDayState(extra.date);
@@ -3098,6 +3235,15 @@ const Reminders = {
     document.getElementById('rem-prayer-on').checked = s.prayers;
     document.getElementById('rem-fajr-off').value = s.fajrAfter;
     document.getElementById('rem-other-off').value = s.otherAfter;
+    document.getElementById('rem-dhikr-on').checked = s.dhikr;
+    document.getElementById('rem-dhikr-from').value = s.dhikrFrom;
+    document.getElementById('rem-dhikr-to').value = s.dhikrTo;
+    document.getElementById('rem-dhikr-cats').innerHTML = DHIKR_CATS.map(c => `<label class="rem-chip"><input type="checkbox" value="${c}"${(s.dhikrCats || []).includes(c) ? ' checked' : ''}><span>${escapeHTML(dict['rem_cat_' + c])}</span></label>`).join('');
+    const todayKey = formatDateKey(new Date());
+    const moments = s.dhikr ? this.dhikrMoments(s, todayKey, []) : [];
+    const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
+    document.getElementById('rem-dhikr-today').textContent = s.dhikr
+      ? dict.rem_dhikr_today.replace('{n}', moments.length).replace('{left}', moments.filter(z => z.minute > nowMin).length) : '';
     document.getElementById('rem-web-note').hidden = !!this.plugin();
     await this.fillCities(s);
     this.renderToday();
@@ -3152,7 +3298,7 @@ const Reminders = {
     const el = document.getElementById('rem-status');
     if (!r.native) { el.textContent = ''; return; }
     if (!r.permission) { el.textContent = dict.rem_no_permission; return; }
-    let text = dict.rem_scheduled_split.replace('{p}', r.prayers || 0).replace('{d}', r.daily || 0);
+    let text = dict.rem_scheduled_split.replace('{p}', r.prayers || 0).replace('{d}', r.daily || 0).replace('{z}', r.dhikr || 0);
     if (r.problem === 'no_place') text += ' ' + dict.rem_need_place;
     else if (r.problem === 'times') text += ' ' + dict.rem_offline;
     if (r.next) text += ' ' + dict.rem_next.replace('{t}', r.next.at.toLocaleString(appLocale(), { weekday: 'short', hour: '2-digit', minute: '2-digit' }));
@@ -3184,6 +3330,15 @@ const Reminders = {
     const minutes = (v) => Math.min(Math.max(parseInt(v, 10) || 0, 0), 180);
     document.getElementById('rem-fajr-off').addEventListener('change', e => update({ fajrAfter: minutes(e.target.value) }));
     document.getElementById('rem-other-off').addEventListener('change', e => update({ otherAfter: minutes(e.target.value) }));
+    document.getElementById('rem-dhikr-on').addEventListener('change', e => { update({ dhikr: e.target.checked }, true); this.renderSettings(); });
+    const hhmm = v => /^\d{2}:\d{2}$/.test(v);
+    document.getElementById('rem-dhikr-from').addEventListener('change', e => { if (hhmm(e.target.value)) { update({ dhikrFrom: e.target.value }); this.renderSettings(); } });
+    document.getElementById('rem-dhikr-to').addEventListener('change', e => { if (hhmm(e.target.value)) { update({ dhikrTo: e.target.value }); this.renderSettings(); } });
+    document.getElementById('rem-dhikr-cats').addEventListener('change', () => {
+      const cats = [...document.querySelectorAll('#rem-dhikr-cats input:checked')].map(i => i.value);
+      update({ dhikrCats: cats });
+      this.renderSettings();
+    });
     document.getElementById('rem-city').addEventListener('change', async e => {
       const c = (this._cities || []).find(x => x.SehirID === e.target.value);
       this.save(Object.assign(this.settings(), { cityId: c ? c.SehirID : '', cityName: c ? c.SehirAdi : '', districtId: '', districtName: '' }));
