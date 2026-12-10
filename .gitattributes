@@ -1,3 +1,6 @@
 # Force LF line endings for gradlew shell script (prevents CRLF issues on Linux runners)
 android/gradlew text eol=lf
 android/gradlew.bat text eol=crlf
+
+# vCards keep CRLF line endings as the spec requires
+*.vcf -text
