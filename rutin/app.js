@@ -945,6 +945,17 @@ const TRANSLATIONS = {
     rem_dhikr_cats: "Which dhikr",
     rem_dhikr_today: "Today: {n} reminders, {left} still to come.",
     rem_dhikr_count: "{n}×",
+    rem_overlay_off: "To have a dhikr pop up in the middle of the screen while you're in another app (WhatsApp and so on), allow \"Display over other apps\".",
+    rem_overlay_on: "Pops up over other apps: on.",
+    rem_overlay_btn: "Allow",
+    rem_dhikr_test_pop: "In 5 seconds a dhikr pops up. Switch to another app to see it over it.",
+    rem_dhikr_of: "of {n}",
+    rem_dhikr_tap: "Tap with each one",
+    rem_dhikr_done: "Done, may Allah accept it",
+    rem_dhikr_later: "Later",
+    rem_dhikr_test: "Try a dhikr reminder",
+    rem_dhikr_test_sent: "A dhikr reminder pops up in 5 seconds. Lock the screen or switch apps to see it.",
+    rem_dhikr_popup_note: "If it doesn't pop up over the screen: Android Settings → Apps → İstikâmet → Notifications → Dhikr reminders → turn on \"Pop on screen\".",
     rem_cat_salavat: "Salawat",
     rem_cat_tevhid: "Tawhid",
     rem_cat_tesbih: "Tasbih",
@@ -1586,6 +1597,17 @@ const TRANSLATIONS = {
     rem_dhikr_cats: "Hangi zikirler",
     rem_dhikr_today: "Bugün {n} hatırlatma var, {left} tanesi daha gelecek.",
     rem_dhikr_count: "{n} kez",
+    rem_overlay_off: "WhatsApp gibi başka bir uygulamadayken zikrin ekranın ortasında açılması için \"Diğer uygulamaların üzerinde göster\" iznini ver.",
+    rem_overlay_on: "Diğer uygulamaların üzerinde açılma: açık.",
+    rem_overlay_btn: "İzin ver",
+    rem_dhikr_test_pop: "5 saniye içinde zikir penceresi açılacak. Başka bir uygulamaya geç, onun üzerinde açılsın.",
+    rem_dhikr_of: "/ {n}",
+    rem_dhikr_tap: "Her birinde dokun",
+    rem_dhikr_done: "Tamam, Allah kabul etsin",
+    rem_dhikr_later: "Sonra",
+    rem_dhikr_test: "Zikir bildirimini dene",
+    rem_dhikr_test_sent: "5 saniye içinde zikir bildirimi açılır. Görmek için ekranı kilitle ya da başka uygulamaya geç.",
+    rem_dhikr_popup_note: "Ekranın üstünde açılmazsa: Android Ayarlar → Uygulamalar → İstikâmet → Bildirimler → Gün içinde zikir hatırlatmaları → \"Ekranda açılır pencere\"yi aç.",
     rem_cat_salavat: "Salavat",
     rem_cat_tevhid: "Tevhid",
     rem_cat_tesbih: "Tesbih",
@@ -2227,6 +2249,17 @@ const TRANSLATIONS = {
     rem_dhikr_cats: "أي الأذكار",
     rem_dhikr_today: "اليوم {n} تذكيرات، بقي منها {left}.",
     rem_dhikr_count: "{n} مرة",
+    rem_overlay_off: "ليظهر الذكر وسط الشاشة وأنت في تطبيق آخر (واتساب وغيره)، فعّل إذن «الظهور فوق التطبيقات الأخرى».",
+    rem_overlay_on: "الظهور فوق التطبيقات الأخرى: مفعّل.",
+    rem_overlay_btn: "اسمح",
+    rem_dhikr_test_pop: "بعد 5 ثوانٍ تظهر نافذة الذكر. انتقل إلى تطبيق آخر لتراها فوقه.",
+    rem_dhikr_of: "من {n}",
+    rem_dhikr_tap: "اضغط مع كل ذكر",
+    rem_dhikr_done: "تم، تقبّل الله",
+    rem_dhikr_later: "لاحقًا",
+    rem_dhikr_test: "جرّب تذكير الذكر",
+    rem_dhikr_test_sent: "سيظهر تذكير الذكر خلال 5 ثوانٍ. أقفل الشاشة أو انتقل إلى تطبيق آخر لتراه.",
+    rem_dhikr_popup_note: "إن لم يظهر فوق الشاشة: إعدادات أندرويد ← التطبيقات ← İstikâmet ← الإشعارات ← تذكير بالذكر ← فعّل «الظهور على الشاشة».",
     rem_cat_salavat: "الصلاة على النبي",
     rem_cat_tevhid: "التوحيد",
     rem_cat_tesbih: "التسبيح",
@@ -2941,7 +2974,40 @@ const Reminders = {
   TIMES_KEY: 'hrt_prayer_times',
   API: 'https://ezanvakti.emushaf.net',
   ID_BASE: 700000,
+  DHIKR_CHANNEL: 'istikamet-dhikr-pop',
   DAYS_AHEAD: 7,
+
+  // The APK's own pop-up over other apps (newer APKs only)
+  overlay() {
+    const P = window.Capacitor && Capacitor.Plugins;
+    if (!this.plugin() || !P || !P.DhikrOverlay) return null;
+    if (Capacitor.isPluginAvailable && !Capacitor.isPluginAvailable('DhikrOverlay')) return null;
+    return P.DhikrOverlay;
+  },
+
+  overlayLabels(dict) {
+    return { tap: dict.rem_dhikr_tap, done: dict.rem_dhikr_done, later: dict.rem_dhikr_later, of: dict.rem_dhikr_of, channel: dict.rem_dhikr };
+  },
+
+  overlayItem(idx, dict, id, at, extra) {
+    const d = DHIKRS[idx];
+    const lang = STATE.language;
+    const text = this.dhikrText(idx, dict);
+    return Object.assign({
+      id, at, idx, ar: d.ar, n: d.n, cat: dict['rem_cat_' + d.cat],
+      tl: lang === 'ar' ? '' : d.tl, mean: lang === 'ar' ? '' : (lang === 'tr' ? d.tr : d.en),
+      title: text.title, body: text.body
+    }, extra || {});
+  },
+
+  async takeOpened() {
+    const OV = this.overlay();
+    if (!OV) return;
+    try {
+      const { item } = await OV.takeOpened();
+      if (item && Number.isInteger(item.idx) && DHIKRS[item.idx]) this.showDhikr(item.idx);
+    } catch (e) { /* older APK */ }
+  },
 
   plugin() {
     return window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() && Capacitor.Plugins && Capacitor.Plugins.LocalNotifications
@@ -3124,7 +3190,7 @@ const Reminders = {
           const at = this.at(key, '00:00', z.minute);
           if (!at || at.getTime() <= now + 5000) return;
           const text = this.dhikrText(z.dhikr, dict);
-          out.push({ id: this.ID_BASE + 100 + i * 20 + n, at, title: text.title, body: text.body, channelId: 'istikamet-dhikr', extra: { kind: 'dhikr', date: key } });
+          out.push({ id: this.ID_BASE + 100 + i * 20 + n, at, title: text.title, body: text.body, channelId: this.DHIKR_CHANNEL, extra: { kind: 'dhikr', date: key, idx: z.dhikr } });
         });
       }
       if (!t) continue;
@@ -3166,7 +3232,21 @@ const Reminders = {
     const pending = await LN.getPending();
     const ours = (pending.notifications || []).filter(n => n.id >= this.ID_BASE && n.id < this.ID_BASE + 1000);
     if (ours.length) await LN.cancel({ notifications: ours.map(n => ({ id: n.id })) });
-    const list = this.plan(s, times);
+    const all = this.plan(s, times);
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    // With the pop-up plugin, dhikr go through it: over other apps when the phone is in use, a notification otherwise
+    const OV = this.overlay();
+    const list = OV ? all.filter(n => n.extra.kind !== 'dhikr') : all;
+    let overlay = null;
+    if (OV) {
+      try {
+        await OV.schedule({
+          items: all.filter(n => n.extra.kind === 'dhikr').map(n => this.overlayItem(n.extra.idx, dict, n.id, n.at.getTime())),
+          labels: this.overlayLabels(dict)
+        });
+        overlay = !!(await OV.status()).overlay;
+      } catch (e) { overlay = null; }
+    }
     if (list.length) {
       await LN.schedule({
         notifications: list.map(n => ({
@@ -3179,10 +3259,10 @@ const Reminders = {
     }
     let exact = true;
     try { if (LN.checkExactNotificationSetting) exact = (await LN.checkExactNotificationSetting()).exact_alarm === 'granted'; } catch (e) { /* older Android */ }
-    const kinds = k => list.filter(n => n.extra.kind === k).length;
+    const kinds = k => all.filter(n => n.extra.kind === k).length;
     const prayers = kinds('prayer');
     const problem = !s.prayers ? null : !s.districtId ? 'no_place' : !prayers ? 'times' : null;
-    this._last = { native: true, permission: true, count: list.length, daily: kinds('daily'), dhikr: kinds('dhikr'), prayers, problem, next: list[0] || null, timesError, exact };
+    this._last = { native: true, permission: true, count: all.length, daily: kinds('daily'), dhikr: kinds('dhikr'), prayers, problem, next: all[0] || null, timesError, exact, overlay };
     this.afterSchedule(this._last);
     return this._last;
   },
@@ -3193,7 +3273,10 @@ const Reminders = {
     const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
     try {
       await LN.createChannel({ id: 'istikamet-reminders', name: dict.rem_title, importance: 4, visibility: 1, vibration: true });
-      await LN.createChannel({ id: 'istikamet-dhikr', name: dict.rem_dhikr, importance: 3, visibility: 1, vibration: true });
+      // Importance 5 makes Android pop the notification over the screen. A channel's importance
+      // can't change after creation, so the old quiet channel is replaced by a new id.
+      await LN.createChannel({ id: this.DHIKR_CHANNEL, name: dict.rem_dhikr, importance: 5, visibility: 1, vibration: true });
+      if (LN.deleteChannel) await LN.deleteChannel({ id: 'istikamet-dhikr' }).catch(() => {});
     } catch (e) { /* channels need Android 8+ */ }
     await LN.registerActionTypes({ types: [{ id: 'istikamet-prayer', actions: [
       { id: 'mosque', title: dict.rem_action_yes },
@@ -3202,13 +3285,91 @@ const Reminders = {
   },
 
   // Tapping a reminder opens the day; "Prayed with the congregation" marks the fard right away
+  // ---------- Dhikr pop-up: big text and a tap counter ----------
+  dhikrIndex(notification) {
+    const extra = (notification && notification.extra) || {};
+    if (Number.isInteger(extra.idx) && DHIKRS[extra.idx]) return extra.idx;
+    const byTitle = DHIKRS.findIndex(d => d.ar === (notification && notification.title));
+    return byTitle >= 0 ? byTitle : null;
+  },
+
+  showDhikr(idx) {
+    const d = DHIKRS[idx];
+    const modal = document.getElementById('dhikr-modal');
+    if (!d || !modal) return;
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    const lang = STATE.language;
+    document.getElementById('dhikr-cat').textContent = dict['rem_cat_' + d.cat];
+    document.getElementById('dhikr-ar').textContent = d.ar;
+    const tl = document.getElementById('dhikr-tl');
+    tl.textContent = lang === 'ar' ? '' : d.tl;
+    tl.hidden = lang === 'ar';
+    document.getElementById('dhikr-mean').textContent = lang === 'ar' ? '' : (lang === 'tr' ? d.tr : d.en);
+    this._dhikrCount = 0;
+    this._dhikrTarget = d.n;
+    this.renderDhikrCount();
+    modal.classList.add('active');
+    try { if (navigator.vibrate) navigator.vibrate(60); } catch (e) { /* no vibration */ }
+    setTimeout(() => document.getElementById('dhikr-tap').focus(), 50);
+  },
+
+  renderDhikrCount() {
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    const done = this._dhikrCount >= this._dhikrTarget;
+    document.getElementById('dhikr-num').textContent = this._dhikrCount;
+    document.getElementById('dhikr-target').textContent = dict.rem_dhikr_of.replace('{n}', this._dhikrTarget);
+    document.getElementById('dhikr-ring').style.setProperty('--p', Math.min(this._dhikrCount / this._dhikrTarget, 1));
+    document.getElementById('dhikr-tap').classList.toggle('done', done);
+    document.getElementById('dhikr-close').textContent = done ? dict.rem_dhikr_done : dict.rem_dhikr_later;
+  },
+
+  setupDhikrModal() {
+    const modal = document.getElementById('dhikr-modal');
+    if (!modal || this._dhikrSetup) return;
+    this._dhikrSetup = true;
+    const close = () => modal.classList.remove('active');
+    document.getElementById('dhikr-tap').addEventListener('click', () => {
+      this._dhikrCount++;
+      try { if (navigator.vibrate) navigator.vibrate(this._dhikrCount === this._dhikrTarget ? [40, 60, 40] : 15); } catch (e) { /* no vibration */ }
+      this.renderDhikrCount();
+    });
+    document.getElementById('dhikr-close').addEventListener('click', close);
+    modal.addEventListener('click', e => { if (e.target === modal) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('active')) close(); });
+  },
+
+  // Opening the app: a dhikr that arrived while it was closed and wasn't tapped is shown big
+  async showMissedDhikr() {
+    const LN = this.plugin();
+    if (!LN || !LN.getDeliveredNotifications) return;
+    try {
+      const { notifications = [] } = await LN.getDeliveredNotifications();
+      const dhikrs = notifications.filter(n => this.dhikrIndex(n) !== null);
+      if (!dhikrs.length) return;
+      const latest = dhikrs.reduce((a, b) => (b.id > a.id ? b : a));
+      this.showDhikr(this.dhikrIndex(latest));
+      if (LN.removeDeliveredNotifications) await LN.removeDeliveredNotifications({ notifications: dhikrs });
+    } catch (e) { /* not supported on this device */ }
+  },
+
   listen() {
+    this.setupDhikrModal();
     const LN = this.plugin();
     if (!LN || this._listening) return;
     this._listening = true;
+    // Arrives while the app is open: show it right away
+    LN.addListener('localNotificationReceived', notification => {
+      const idx = this.dhikrIndex(notification);
+      if (idx !== null && (notification.extra || {}).kind !== 'prayer') this.showDhikr(idx);
+    });
     LN.addListener('localNotificationActionPerformed', ({ actionId, notification }) => {
       const extra = (notification && notification.extra) || {};
-      if (!extra.date || extra.kind === 'dhikr') return;
+      if (extra.kind === 'dhikr' || extra.kind === 'dhikr-test') {
+        const idx = this.dhikrIndex(notification);
+        if (idx !== null) this.showDhikr(idx);
+        return;
+      }
+      if (!extra.date) return;
       if (actionId === 'mosque' && extra.key) {
         StorageManager.loadDatabase(); // the app may still be locked: never save over unloaded data
         const dayData = StorageManager.getDayState(extra.date);
@@ -3244,6 +3405,7 @@ const Reminders = {
     const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
     document.getElementById('rem-dhikr-today').textContent = s.dhikr
       ? dict.rem_dhikr_today.replace('{n}', moments.length).replace('{left}', moments.filter(z => z.minute > nowMin).length) : '';
+    this.renderOverlayRow();
     document.getElementById('rem-web-note').hidden = !!this.plugin();
     await this.fillCities(s);
     this.renderToday();
@@ -3292,6 +3454,23 @@ const Reminders = {
           <td dir="ltr">${escapeHTML(t[p.time] || '–')}</td><td dir="ltr">${s.prayers ? fmt(this.at(key, t[p.time], after)) : '–'}</td></tr>`;
       }).join('')}</tbody></table>
       <p class="muted rem-source">${escapeHTML(dict.rem_source.replace('{place}', `${s.districtName}, ${s.cityName}`))}</p>`;
+  },
+
+  // Settings: the "display over other apps" permission the pop-up needs
+  async renderOverlayRow() {
+    const OV = this.overlay();
+    const row = document.getElementById('rem-overlay-row');
+    const note = document.getElementById('rem-dhikr-popup-note');
+    if (!row) return;
+    row.hidden = !OV;
+    if (note) note.hidden = !!OV;
+    if (!OV) return;
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    let granted = false;
+    try { granted = !!(await OV.status()).overlay; } catch (e) { granted = false; }
+    document.getElementById('rem-overlay-text').textContent = granted ? dict.rem_overlay_on : dict.rem_overlay_off;
+    document.getElementById('rem-overlay-btn').hidden = granted;
+    row.classList.toggle('is-on', granted);
   },
 
   showStatus(r, dict) {
@@ -3366,6 +3545,37 @@ const Reminders = {
       }] });
       status.textContent = dict.rem_test_sent;
     });
+    document.getElementById('rem-overlay-btn').addEventListener('click', async () => {
+      const OV = this.overlay();
+      if (!OV) return;
+      try { await OV.openOverlaySettings(); } catch (e) { /* settings screen missing */ }
+      this._ranAt = 0; // reschedule when the user comes back
+    });
+    document.getElementById('rem-dhikr-test').addEventListener('click', async () => {
+      const LN = this.plugin();
+      const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+      const status = document.getElementById('rem-status');
+      const idx = Math.floor(Math.random() * DHIKRS.length);
+      if (!LN) { this.showDhikr(idx); return; }
+      const OV = this.overlay();
+      if (OV) {
+        try {
+          await OV.test({ item: this.overlayItem(idx, dict, 700998, Date.now() + 5000, { kind: 'dhikr-test' }), labels: this.overlayLabels(dict), delayMs: 5000 });
+          const granted = !!(await OV.status()).overlay;
+          status.textContent = granted ? dict.rem_dhikr_test_pop : dict.rem_dhikr_test_sent;
+          return;
+        } catch (e) { /* fall back to a plain notification */ }
+      }
+      if (!(await this.ensurePermission(LN, true))) { status.textContent = dict.rem_no_permission; return; }
+      await this.setupNative(LN);
+      const text = this.dhikrText(idx, dict);
+      await LN.schedule({ notifications: [{
+        id: this.ID_BASE + 998, title: text.title, body: text.body, channelId: this.DHIKR_CHANNEL,
+        smallIcon: 'ic_stat_istikamet', iconColor: '#0891a8',
+        extra: { kind: 'dhikr-test', idx }, schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true }
+      }] });
+      status.textContent = dict.rem_dhikr_test_sent;
+    });
     document.getElementById('rem-exact-btn').addEventListener('click', async () => {
       const LN = this.plugin();
       try { if (LN && LN.changeExactNotificationSetting) await LN.changeExactNotificationSetting(); } catch (e) { /* not available */ }
@@ -3393,7 +3603,15 @@ const Reminders = {
       if (card) card.scrollIntoView({ block: 'start' });
     }, 300));
     run();
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') run(); });
+    this.takeOpened();
+    this.showMissedDhikr();
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible') return;
+      run();
+      this.takeOpened();
+      this.showMissedDhikr();
+      if (document.getElementById('settings-tab') && document.getElementById('settings-tab').classList.contains('active')) this.renderOverlayRow();
+    });
   }
 };
 

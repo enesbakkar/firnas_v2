@@ -1,0 +1,96 @@
+package com.horizon.rutin;
+
+import android.app.KeyguardManager;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.media.AudioManager;
+import android.os.Build;
+import android.os.PowerManager;
+import android.provider.Settings;
+
+import androidx.core.app.NotificationCompat;
+
+import org.json.JSONObject;
+
+/**
+ * Fires at a dhikr moment. Phone in use: the dhikr pops up over the open app.
+ * Screen off, locked or in a call: a heads-up notification instead.
+ */
+public class DhikrReceiver extends BroadcastReceiver {
+    static final String CHANNEL = "istikamet-dhikr-pop";
+
+    @Override
+    public void onReceive(Context ctx, Intent intent) {
+        String action = intent.getAction();
+        if (Intent.ACTION_BOOT_COMPLETED.equals(action) || Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)) {
+            DhikrScheduler.setAll(ctx);
+            return;
+        }
+        JSONObject item;
+        JSONObject labels;
+        try {
+            item = new JSONObject(intent.getStringExtra("item"));
+            String l = intent.getStringExtra("labels");
+            labels = new JSONObject(l == null ? "{}" : l);
+        } catch (Exception e) {
+            return;
+        }
+        Context app = ctx.getApplicationContext();
+        if (canPopUp(app)) {
+            try {
+                DhikrOverlay.show(app, item, labels);
+                return;
+            } catch (Exception e) { /* window refused: fall back to a notification */ }
+        }
+        notify(app, item, labels);
+    }
+
+    private static boolean canPopUp(Context ctx) {
+        if (!Settings.canDrawOverlays(ctx)) return false;
+        PowerManager pm = (PowerManager) ctx.getSystemService(Context.POWER_SERVICE);
+        KeyguardManager km = (KeyguardManager) ctx.getSystemService(Context.KEYGUARD_SERVICE);
+        AudioManager audio = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
+        if (pm != null && !pm.isInteractive()) return false;
+        if (km != null && km.isKeyguardLocked()) return false;
+        if (audio != null) {
+            int mode = audio.getMode();
+            if (mode == AudioManager.MODE_IN_CALL || mode == AudioManager.MODE_IN_COMMUNICATION) return false;
+        }
+        return true;
+    }
+
+    static void notify(Context ctx, JSONObject item, JSONObject labels) {
+        NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm == null) return;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && nm.getNotificationChannel(CHANNEL) == null) {
+            NotificationChannel ch = new NotificationChannel(CHANNEL, labels.optString("channel", "Dhikr"), NotificationManager.IMPORTANCE_HIGH);
+            ch.enableVibration(true);
+            nm.createNotificationChannel(ch);
+        }
+        Intent open = ctx.getPackageManager().getLaunchIntentForPackage(ctx.getPackageName());
+        if (open == null) return;
+        open.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        open.putExtra(DhikrOverlayPlugin.EXTRA_OPENED, item.toString());
+        int id = item.optInt("id");
+        PendingIntent pi = PendingIntent.getActivity(ctx, id, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        int icon = ctx.getResources().getIdentifier("ic_stat_istikamet", "drawable", ctx.getPackageName());
+        NotificationCompat.Builder b = new NotificationCompat.Builder(ctx, CHANNEL)
+            .setSmallIcon(icon != 0 ? icon : android.R.drawable.ic_dialog_info)
+            .setColor(0xFF0891A8)
+            .setContentTitle(item.optString("title", item.optString("ar")))
+            .setContentText(item.optString("body"))
+            .setStyle(new NotificationCompat.BigTextStyle().bigText(item.optString("body")))
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .setDefaults(NotificationCompat.DEFAULT_ALL)
+            .setAutoCancel(true)
+            .setContentIntent(pi);
+        try {
+            nm.notify(id, b.build());
+        } catch (SecurityException e) { /* notifications not allowed */ }
+    }
+}

@@ -62,6 +62,11 @@ jobs:
           PY
           grep -n "istikamet\|EXACT_ALARM" android/app/src/main/AndroidManifest.xml
 
+      - name: Dhikr pop-up over other apps (native plugin)
+        run: |
+          cd rutin
+          bash native/android/install.sh
+
       - name: Notification icon (white crescent, as Android expects)
         run: |
           cd rutin
