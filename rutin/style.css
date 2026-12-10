@@ -1223,23 +1223,10 @@ body.atlas-open #mod-bar { display: none; }
 }
 .modal-card--wide { max-width: 760px; }
 
-/* Dhikr pop-up: above everything, the lock screen included */
-.dhikr-modal { z-index: 1000; align-items: center; padding: 20px; backdrop-filter: blur(6px); }
-.dhikr-card { text-align: center; border-radius: 24px; padding: 24px 20px; display: grid; justify-items: center; gap: 6px; animation: dhikr-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.15); }
-@keyframes dhikr-in { from { opacity: 0; transform: scale(0.92) translateY(12px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .dhikr-card { animation: none; } }
-.dhikr-cat { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent-text); background: color-mix(in srgb, var(--accent) 12%, transparent); padding: 4px 12px; border-radius: 999px; }
-.dhikr-ar { font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif; font-size: clamp(1.7rem, 7vw, 2.3rem); line-height: 1.9; margin: 8px 0 0; color: var(--text); }
-.dhikr-tl { font-weight: 600; margin: 0; }
-.dhikr-mean { margin: 0 0 8px; font-size: 0.9rem; max-width: 34ch; }
-.dhikr-tap { position: relative; width: 148px; height: 148px; border-radius: 50%; border: 0; background: var(--surface-2, var(--bg)); cursor: pointer; display: grid; place-content: center; margin: 8px 0 0; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: transform 0.1s; }
-.dhikr-tap:active { transform: scale(0.95); }
-.dhikr-ring { position: absolute; inset: 0; border-radius: 50%; --p: 0; background: conic-gradient(var(--accent) calc(var(--p) * 360deg), var(--border) 0); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px)); mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px)); transition: background 0.2s; }
-.dhikr-num { font-size: 2.6rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
-.dhikr-target { font-size: 0.8rem; color: var(--muted); }
-.dhikr-tap.done .dhikr-num { color: var(--accent-text); }
-.dhikr-hint { font-size: 0.8rem; margin: 0; }
-.dhikr-close { width: 100%; margin-top: 10px; }
+/* Dhikr pop-up: the shared dhikr-popup.html page, above everything (the lock screen too) */
+.dhikr-frame { position: fixed; inset: 0; z-index: 1000; }
+.dhikr-frame[hidden] { display: none; }
+.dhikr-frame iframe { width: 100%; height: 100%; border: 0; background: transparent; display: block; }
 .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .modal-actions { justify-content: flex-end; margin-top: 4px; }
 .modal-actions .btn-danger-ghost { margin-inline-end: auto; }

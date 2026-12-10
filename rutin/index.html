@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9.2">
+  <link rel="stylesheet" href="style.css?v=9.3">
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=1">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
   <link rel="apple-touch-icon" href="icon-192.png?v=5">
@@ -1196,21 +1196,7 @@
   </div>
 
   <!-- ================= DHIKR POP-UP ================= -->
-  <div id="dhikr-modal" class="modal dhikr-modal" role="dialog" aria-modal="true" aria-labelledby="dhikr-ar">
-    <div class="modal-card dhikr-card">
-      <span class="dhikr-cat" id="dhikr-cat"></span>
-      <p class="dhikr-ar" id="dhikr-ar" lang="ar" dir="rtl"></p>
-      <p class="dhikr-tl" id="dhikr-tl"></p>
-      <p class="dhikr-mean muted" id="dhikr-mean"></p>
-      <button type="button" class="dhikr-tap" id="dhikr-tap">
-        <span class="dhikr-ring" id="dhikr-ring"></span>
-        <span class="dhikr-num" id="dhikr-num">0</span>
-        <span class="dhikr-target" id="dhikr-target"></span>
-      </button>
-      <p class="muted dhikr-hint" data-i18n="rem_dhikr_tap">Tap with each one</p>
-      <button type="button" class="btn btn-primary dhikr-close" id="dhikr-close" data-i18n="rem_dhikr_later">Later</button>
-    </div>
-  </div>
+  <div id="dhikr-modal" class="dhikr-frame" hidden></div>
 
   <!-- ================= TRANSACTION MODAL ================= -->
   <div id="fin-tx-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="fin-modal-title">
@@ -1350,6 +1336,6 @@
 
   <script src="daily.js?v=1" defer></script>
   <script src="countries.js?v=3" defer></script>
-  <script src="app.js?v=8.5" defer></script>
+  <script src="app.js?v=8.6" defer></script>
 </body>
 </html>

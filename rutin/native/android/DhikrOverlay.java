@@ -11,6 +11,7 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Handler;
+import android.net.Uri;
 import android.os.Looper;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -18,6 +19,13 @@ import android.view.HapticFeedbackConstants;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
@@ -26,9 +34,15 @@ import android.widget.TextView;
 
 import org.json.JSONObject;
 
-/** The pop-up window drawn over other apps: the dhikr, a tap counter and a close button. */
+/**
+ * The pop-up window drawn over other apps. It shows dhikr-popup.html from the site (so its design
+ * can change without a new APK), the copy bundled in the APK when offline, and plain native
+ * views if the web view can't be used at all.
+ */
 final class DhikrOverlay {
     private static View current;
+    private static WebView currentWeb;
+    private static final String BUNDLED = "file:///android_asset/public/dhikr-popup.html";
     private static final Handler main = new Handler(Looper.getMainLooper());
     private static final Runnable autoClose = DhikrOverlay::dismiss;
     private static final long AUTO_CLOSE_MS = 3 * 60 * 1000;
@@ -40,14 +54,148 @@ final class DhikrOverlay {
         if (current == null) return;
         View v = current;
         current = null;
+        WebView web = currentWeb;
+        currentWeb = null;
         try {
             WindowManager wm = (WindowManager) v.getContext().getSystemService(Context.WINDOW_SERVICE);
             wm.removeView(v);
         } catch (Exception ignored) { /* already gone */ }
+        if (web != null) {
+            try { web.destroy(); } catch (Exception ignored) { /* already destroyed */ }
+        }
+    }
+
+    static void show(Context ctx, JSONObject item, JSONObject labels) {
+        String page = labels.optString("page", "");
+        if (page.startsWith("https://") || page.startsWith("http://")) {
+            try {
+                showWeb(ctx, item, labels, page);
+                return;
+            } catch (Throwable t) {
+                dismiss(); // no usable web view: draw it natively
+            }
+        }
+        showNative(ctx, item, labels);
+    }
+
+    private static FrameLayout backClosingRoot(Context ctx) {
+        return new FrameLayout(ctx) {
+            @Override
+            public boolean dispatchKeyEvent(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.KEYCODE_BACK && e.getAction() == KeyEvent.ACTION_UP) {
+                    dismiss();
+                    return true;
+                }
+                return super.dispatchKeyEvent(e);
+            }
+        };
+    }
+
+    private static WindowManager.LayoutParams windowParams() {
+        WindowManager.LayoutParams lp = new WindowManager.LayoutParams(
+            WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+            WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+            PixelFormat.TRANSLUCENT);
+        lp.gravity = Gravity.CENTER;
+        return lp;
+    }
+
+    @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
+    private static void showWeb(Context ctx, JSONObject item, JSONObject labels, String page) throws Exception {
+        dismiss();
+        JSONObject payload = new JSONObject();
+        payload.put("item", item);
+        payload.put("labels", labels);
+        final String hash = "#" + Uri.encode(payload.toString());
+        final boolean[] ready = {false};
+        final boolean[] bundled = {false};
+
+        FrameLayout root = backClosingRoot(ctx);
+        final WebView web = new WebView(ctx);
+        web.setBackgroundColor(Color.TRANSPARENT);
+        WebSettings ws = web.getSettings();
+        ws.setJavaScriptEnabled(true);
+        ws.setAllowFileAccess(false);
+        ws.setAllowContentAccess(false);
+        web.setVerticalScrollBarEnabled(false);
+        web.setHorizontalScrollBarEnabled(false);
+        web.addJavascriptInterface(new Bridge(web, ready), "IstikametPopup");
+        final Runnable useBundled = () -> {
+            if (bundled[0] || currentWeb != web) return;
+            bundled[0] = true;
+            web.loadUrl(BUNDLED + hash);
+        };
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                return true; // the pop-up never navigates away
+            }
+
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                if (request.isForMainFrame()) main.post(useBundled);
+            }
+
+            @Override
+            public void onReceivedHttpError(WebView view, WebResourceRequest request, WebResourceResponse response) {
+                if (request.isForMainFrame()) main.post(useBundled);
+            }
+        });
+        root.addView(web, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        WindowManager wm = (WindowManager) ctx.getSystemService(Context.WINDOW_SERVICE);
+        wm.addView(root, windowParams());
+        current = root;
+        currentWeb = web;
+        web.loadUrl(page + hash);
+        root.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+        // Slow network: the bundled copy. Still nothing on screen: the native card.
+        main.postDelayed(() -> { if (!ready[0]) useBundled.run(); }, 3500);
+        main.postDelayed(() -> {
+            if (!ready[0] && currentWeb == web) {
+                dismiss();
+                showNative(ctx, item, labels);
+            }
+        }, 8000);
+        main.postDelayed(autoClose, AUTO_CLOSE_MS);
+    }
+
+    /** What the page may ask of the app: close the window, a haptic tick, "I'm on screen", "still in use". */
+    private static final class Bridge {
+        private final WebView web;
+        private final boolean[] ready;
+
+        Bridge(WebView web, boolean[] ready) {
+            this.web = web;
+            this.ready = ready;
+        }
+
+        @JavascriptInterface
+        public void close() {
+            main.post(() -> { if (currentWeb == web) dismiss(); });
+        }
+
+        @JavascriptInterface
+        public void haptic(String kind) {
+            main.post(() -> web.performHapticFeedback("done".equals(kind) ? HapticFeedbackConstants.LONG_PRESS : HapticFeedbackConstants.KEYBOARD_TAP));
+        }
+
+        @JavascriptInterface
+        public void ready() {
+            main.post(() -> ready[0] = true);
+        }
+
+        @JavascriptInterface
+        public void touch() {
+            main.post(() -> {
+                main.removeCallbacks(autoClose);
+                main.postDelayed(autoClose, AUTO_CLOSE_MS);
+            });
+        }
     }
 
     @SuppressLint("SetTextI18n")
-    static void show(Context ctx, JSONObject item, JSONObject labels) {
+    static void showNative(Context ctx, JSONObject item, JSONObject labels) {
         dismiss();
         boolean dark = (ctx.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
         int surface = dark ? 0xFF10232F : 0xFFFFFFFF;

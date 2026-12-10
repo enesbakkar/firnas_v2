@@ -2986,7 +2986,8 @@ const Reminders = {
   },
 
   overlayLabels(dict) {
-    return { tap: dict.rem_dhikr_tap, done: dict.rem_dhikr_done, later: dict.rem_dhikr_later, of: dict.rem_dhikr_of, channel: dict.rem_dhikr };
+    return { tap: dict.rem_dhikr_tap, done: dict.rem_dhikr_done, later: dict.rem_dhikr_later, of: dict.rem_dhikr_of, channel: dict.rem_dhikr,
+      lang: STATE.language, page: new URL('dhikr-popup.html', location.href).href };
   },
 
   overlayItem(idx, dict, id, at, extra) {
@@ -3293,49 +3294,39 @@ const Reminders = {
     return byTitle >= 0 ? byTitle : null;
   },
 
-  showDhikr(idx) {
-    const d = DHIKRS[idx];
-    const modal = document.getElementById('dhikr-modal');
-    if (!d || !modal) return;
-    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
-    const lang = STATE.language;
-    document.getElementById('dhikr-cat').textContent = dict['rem_cat_' + d.cat];
-    document.getElementById('dhikr-ar').textContent = d.ar;
-    const tl = document.getElementById('dhikr-tl');
-    tl.textContent = lang === 'ar' ? '' : d.tl;
-    tl.hidden = lang === 'ar';
-    document.getElementById('dhikr-mean').textContent = lang === 'ar' ? '' : (lang === 'tr' ? d.tr : d.en);
-    this._dhikrCount = 0;
-    this._dhikrTarget = d.n;
-    this.renderDhikrCount();
-    modal.classList.add('active');
-    try { if (navigator.vibrate) navigator.vibrate(60); } catch (e) { /* no vibration */ }
-    setTimeout(() => document.getElementById('dhikr-tap').focus(), 50);
+  // Payload for dhikr-popup.html (same page in the app and over other apps on Android)
+  popupPayload(idx, dict) {
+    const item = this.overlayItem(idx, dict, 0, 0);
+    return { item: { ar: item.ar, tl: item.tl, mean: item.mean, cat: item.cat, n: item.n, idx }, labels: this.overlayLabels(dict) };
   },
 
-  renderDhikrCount() {
+  showDhikr(idx) {
+    const host = document.getElementById('dhikr-modal');
+    if (!DHIKRS[idx] || !host) return;
     const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
-    const done = this._dhikrCount >= this._dhikrTarget;
-    document.getElementById('dhikr-num').textContent = this._dhikrCount;
-    document.getElementById('dhikr-target').textContent = dict.rem_dhikr_of.replace('{n}', this._dhikrTarget);
-    document.getElementById('dhikr-ring').style.setProperty('--p', Math.min(this._dhikrCount / this._dhikrTarget, 1));
-    document.getElementById('dhikr-tap').classList.toggle('done', done);
-    document.getElementById('dhikr-close').textContent = done ? dict.rem_dhikr_done : dict.rem_dhikr_later;
+    const payload = this.popupPayload(idx, dict);
+    payload.scheme = getComputedStyle(document.documentElement).colorScheme || 'normal';
+    const frame = document.createElement('iframe');
+    frame.title = dict.rem_dhikr;
+    frame.src = 'dhikr-popup.html#' + encodeURIComponent(JSON.stringify(payload));
+    host.replaceChildren(frame);
+    host.hidden = false;
+    frame.addEventListener('load', () => { try { frame.contentWindow.focus(); } catch (e) { /* not ready */ } });
+  },
+
+  closeDhikr() {
+    const host = document.getElementById('dhikr-modal');
+    if (!host) return;
+    host.hidden = true;
+    host.replaceChildren();
   },
 
   setupDhikrModal() {
-    const modal = document.getElementById('dhikr-modal');
-    if (!modal || this._dhikrSetup) return;
+    if (this._dhikrSetup) return;
     this._dhikrSetup = true;
-    const close = () => modal.classList.remove('active');
-    document.getElementById('dhikr-tap').addEventListener('click', () => {
-      this._dhikrCount++;
-      try { if (navigator.vibrate) navigator.vibrate(this._dhikrCount === this._dhikrTarget ? [40, 60, 40] : 15); } catch (e) { /* no vibration */ }
-      this.renderDhikrCount();
+    window.addEventListener('message', e => {
+      if (e.origin === location.origin && e.data && e.data.type === 'istikamet-dhikr-close') this.closeDhikr();
     });
-    document.getElementById('dhikr-close').addEventListener('click', close);
-    modal.addEventListener('click', e => { if (e.target === modal) close(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('active')) close(); });
   },
 
   // Opening the app: a dhikr that arrived while it was closed and wasn't tapped is shown big
