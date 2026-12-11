@@ -4,7 +4,6 @@
    ========================================================================== */
 
 import { saveCustomForm } from '../core/apiService.js';
-import { icon } from '../utils/icons.js';
 import { slugify, escapeHtml, showAlertDialog, showToastNotification } from '../utils/stringHelpers.js';
 
 export function setupFormBuilder(container, store) {
@@ -13,7 +12,7 @@ export function setupFormBuilder(container, store) {
         {
             id: 'q_default_1',
             type: 'text',
-            title: 'Katılımcı notu veya ilgi alanı',
+            title: 'Katılımcı Notu veya İlgi Alanı',
             required: false,
             fontWeight: 'bold',
             fontSize: 'normal',
@@ -21,7 +20,7 @@ export function setupFormBuilder(container, store) {
         }
     ];
 
-    let currentTheme = 'turkuaz';
+    let currentTheme = 'cyan';
     let currentBannerUrl = '';
     let currentVideoUrl = '';
 
@@ -35,17 +34,17 @@ export function setupFormBuilder(container, store) {
         if (!formId || !state.formDefinitions[formId]) {
             // Create New Blank Form Mode
             editingFormId = null;
-            if (titleInput) titleInput.value = 'Başlıksız form';
+            if (titleInput) titleInput.value = 'Başlıksız Form';
             if (descInput) descInput.value = 'Form açıklaması giriniz...';
             if (slugInput) slugInput.value = 'yeni-form-' + Math.random().toString(36).substring(2, 6);
             currentBannerUrl = '';
             currentVideoUrl = '';
-            currentTheme = 'turkuaz';
+            currentTheme = 'cyan';
             builderQuestions = [
                 {
                     id: 'q_1',
                     type: 'text',
-                    title: 'Özel soru metni',
+                    title: 'Özel Soru Metni',
                     required: false,
                     options: []
                 }
@@ -59,7 +58,7 @@ export function setupFormBuilder(container, store) {
             if (slugInput) slugInput.value = f.id || slugify(f.title);
             currentBannerUrl = f.banner || '';
             currentVideoUrl = f.videoUrl || '';
-            currentTheme = f.theme || 'turkuaz';
+            currentTheme = f.theme || 'cyan';
 
 
             // Extract custom fields from form steps into builderQuestions
@@ -93,7 +92,7 @@ export function setupFormBuilder(container, store) {
                 {
                     id: 'q_custom_1',
                     type: 'text',
-                    title: 'Katılımcı notu / özel detay',
+                    title: 'Katılımcı Notu / Özel Detay',
                     required: false,
                     options: []
                 }
@@ -147,8 +146,8 @@ export function setupFormBuilder(container, store) {
         if (builderQuestions.length === 0) {
             canvasList.innerHTML = `
                 <div class="gform-empty-card text-center py-5">
-                    <svg class="icon" style="font-size: 2.5rem; color: var(--link); margin-bottom: 1rem;" aria-hidden="true"><use href="/icons.svg#note_add"></use></svg>
-                    <h4 style="color:var(--ink);">Henüz soru eklenmedi</h4>
+                    <i class="fas fa-file-circle-plus" style="font-size: 2.5rem; color: var(--form-accent); margin-bottom: 1rem;"></i>
+                    <h4 style="color:#ffffff;">Henüz soru eklenmedi</h4>
                     <p class="text-muted small">Yeni bir soru eklemek için "Soru Ekle" butonuna tıklayın.</p>
                 </div>
             `;
@@ -166,13 +165,13 @@ export function setupFormBuilder(container, store) {
                         <div class="gform-options-editor" style="margin-top: 1rem; padding-left: 0.5rem;">
                             ${opts.map((optVal, optIdx) => `
                                 <div class="gform-option-row" style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
-                                    ${icon(q.type === 'choice' ? 'fa-circle' : 'fa-caret-right', 'text-accent')}
+                                    <i class="${q.type === 'choice' ? 'far fa-circle' : 'fas fa-caret-right'}" style="color:var(--form-accent);"></i>
                                     <input type="text" class="form-control gform-opt-input" data-qidx="${qIdx}" data-optidx="${optIdx}" value="${escapeHtml(optVal)}" placeholder="Seçenek ${optIdx + 1}">
-                                    ${opts.length > 1 ? `<button type="button" class="btn-icon-danger btn-delete-opt" data-qidx="${qIdx}" data-optidx="${optIdx}" title="Seçeneği sil"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>` : ''}
+                                    ${opts.length > 1 ? `<button type="button" class="btn-icon-danger btn-delete-opt" data-qidx="${qIdx}" data-optidx="${optIdx}" title="Seçeneği Sil"><i class="fas fa-times"></i></button>` : ''}
                                 </div>
                             `).join('')}
                             <button type="button" class="btn btn-secondary btn-sm btn-add-opt" data-qidx="${qIdx}" style="margin-top:4px;">
-                                <svg class="icon" aria-hidden="true"><use href="/icons.svg#add"></use></svg> Seçenek ekle
+                                <i class="fas fa-plus"></i> Seçenek Ekle
                             </button>
                         </div>
                     `;
@@ -183,8 +182,8 @@ export function setupFormBuilder(container, store) {
                 if (q.imageUrl) {
                     qMediaHtml += `
                         <div class="q-media-box" style="margin-top:0.75rem; position:relative;">
-                            <img src="${escapeHtml(q.imageUrl)}" alt="Soru Görseli" style="max-height:160px; border-radius: var(--radius-0); object-fit:cover;">
-                            <button type="button" class="btn-icon-danger btn-remove-q-image" data-qidx="${qIdx}" style="position:absolute; top:5px; right:5px;"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
+                            <img src="${escapeHtml(q.imageUrl)}" alt="Soru Görseli" style="max-height:160px; border-radius:10px; object-fit:cover;">
+                            <button type="button" class="btn-icon-danger btn-remove-q-image" data-qidx="${qIdx}" style="position:absolute; top:5px; right:5px;"><i class="fas fa-times"></i></button>
                         </div>
                     `;
                 }
@@ -196,8 +195,8 @@ export function setupFormBuilder(container, store) {
                             <button type="button" class="btn-fmt ${isBold ? 'active' : ''}" data-qidx="${qIdx}" data-fmt="bold" title="Kalın (Bold)"><strong>B</strong></button>
                             <button type="button" class="btn-fmt ${isItalic ? 'active' : ''}" data-qidx="${qIdx}" data-fmt="italic" title="İtalik (Italic)"><em>I</em></button>
                             <button type="button" class="btn-fmt ${isUnderline ? 'active' : ''}" data-qidx="${qIdx}" data-fmt="underline" title="Altı Çizili"><u>U</u></button>
-                            <div style="width:1px; height:18px; background:var(--surface); margin:0 4px;"></div>
-                            <button type="button" class="btn-fmt btn-add-q-image" data-qidx="${qIdx}" title="Soruya fotoğraf ekle"><svg class="icon text-accent" aria-hidden="true"><use href="/icons.svg#image"></use></svg></button>
+                            <div style="width:1px; height:18px; background:rgba(255,255,255,0.15); margin:0 4px;"></div>
+                            <button type="button" class="btn-fmt btn-add-q-image" data-qidx="${qIdx}" title="Soruya Fotoğraf Ekle"><i class="fas fa-image text-accent"></i></button>
                         </div>
 
                         <div class="gform-card-top-bar">
@@ -206,10 +205,10 @@ export function setupFormBuilder(container, store) {
                             </div>
                             <div class="gform-q-type-select-wrapper">
                                 <select class="gform-q-type-select" data-qidx="${qIdx}">
-                                    <option value="text" ${q.type === 'text' ? 'selected' : ''}>Kısa yanıt</option>
-                                    <option value="textarea" ${q.type === 'textarea' ? 'selected' : ''}>Paragraf</option>
-                                    <option value="choice" ${q.type === 'choice' ? 'selected' : ''}>Çoktan seçmeli</option>
-                                    <option value="dropdown" ${q.type === 'dropdown' ? 'selected' : ''}>Açılır liste</option>
+                                    <option value="text" ${q.type === 'text' ? 'selected' : ''}>📝 Kısa Yanıt</option>
+                                    <option value="textarea" ${q.type === 'textarea' ? 'selected' : ''}>📄 Paragraf Metni</option>
+                                    <option value="choice" ${q.type === 'choice' ? 'selected' : ''}>🔘 Çoktan Seçmeli</option>
+                                    <option value="dropdown" ${q.type === 'dropdown' ? 'selected' : ''}>▼ Açılır Liste</option>
                                 </select>
                             </div>
                         </div>
@@ -220,10 +219,10 @@ export function setupFormBuilder(container, store) {
                         <div class="gform-card-footer">
                             <div class="gform-footer-left">
                                 <button type="button" class="btn-gform-action btn-duplicate-q" data-qidx="${qIdx}" title="Soruyu Çoğalt">
-                                    <svg class="icon" aria-hidden="true"><use href="/icons.svg#content_copy"></use></svg> Çoğalt
+                                    <i class="fas fa-copy"></i> Çoğalt
                                 </button>
-                                <button type="button" class="btn-gform-action btn-delete-q" data-qidx="${qIdx}" title="Soruyu sil">
-                                    <svg class="icon" aria-hidden="true"><use href="/icons.svg#delete"></use></svg> Sil
+                                <button type="button" class="btn-gform-action btn-delete-q" data-qidx="${qIdx}" title="Soruyu Sil">
+                                    <i class="fas fa-trash-can"></i> Sil
                                 </button>
                             </div>
                             <div class="gform-footer-right">
@@ -414,7 +413,7 @@ export function setupFormBuilder(container, store) {
                 builderQuestions.push({
                     id: 'q_' + Math.random().toString(36).substr(2, 6),
                     type: 'text',
-                    title: 'Yeni soru metni',
+                    title: 'Yeni Soru Metni',
                     required: false,
                     options: []
                 });
@@ -456,17 +455,17 @@ export function setupFormBuilder(container, store) {
 
         if (applyThemeBtn) {
             applyThemeBtn.onclick = () => {
-                const themeColors = {
-                    turkuaz: "var(--turkuaz)",
-                    "turkuaz-koyu": "var(--turkuaz-koyu)",
-                    antrasit: "var(--antrasit)",
-                    gece: "var(--gece)"
+                const themeGradients = {
+                    cyan: 'linear-gradient(90deg, #00b8d4 0%, #38bdf8 100%)',
+                    purple: 'linear-gradient(90deg, #a855f7 0%, #c084fc 100%)',
+                    green: 'linear-gradient(90deg, #10b981 0%, #34d399 100%)',
+                    amber: 'linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%)'
                 };
                 if (themeAccentLine) {
-                    themeAccentLine.style.background = themeColors[currentTheme] || themeColors.turkuaz;
+                    themeAccentLine.style.background = themeGradients[currentTheme] || themeGradients.cyan;
                 }
                 if (themeModal) themeModal.classList.remove('active');
-                showToastNotification(`Form teması güncellendi.`);
+                showToastNotification(`Form teması "${currentTheme.toUpperCase()}" olarak güncellendi.`);
             };
         }
 
@@ -477,7 +476,7 @@ export function setupFormBuilder(container, store) {
         const desc = (descInput?.value || '').trim();
 
         if (!title) {
-            showAlertDialog('Eksik bilgi', 'Yayınlamak için bir form başlığı girin.');
+            showAlertDialog('Eksik Bilgi', 'Lütfen yayınlamak için geçerli bir form başlığı giriniz.');
             return;
         }
 
@@ -496,22 +495,22 @@ export function setupFormBuilder(container, store) {
             category: existingForm?.category || 'Özel Tasarım',
             banner: currentBannerUrl || null,
             videoUrl: currentVideoUrl || null,
-            theme: currentTheme || 'turkuaz',
+            theme: currentTheme || 'cyan',
             meta: [
-                { icon: 'fa-wand-magic-sparkles', text: 'Google Forms tasarımı' },
-                { icon: 'fa-check-circle', text: 'Aktif form' }
+                { icon: 'fa-wand-magic-sparkles', text: 'Google Forms Tasarımı' },
+                { icon: 'fa-check-circle', text: 'Aktif Form' }
             ],
             description: desc || 'Özel oluşturulmuş başvuru formu.',
             steps: [
                 {
                     id: 'step_1',
-                    title: 'Form bilgileri',
+                    title: 'Form Bilgileri',
                     icon: 'fa-pen',
                     desc: 'Lütfen istenen alanları doldurun.',
                     fields: [
-                        { id: 'fullName', label: 'İsim soyisim', type: 'text', required: true, icon: 'fa-user', placeholder: 'Ad soyad' },
-                        { id: 'phone', label: 'Telefon numarası', type: 'tel', required: true, icon: 'fa-phone', placeholder: '0555 123 45 67', validate: 'phone' },
-                        { id: 'email', label: 'E-posta adresi', type: 'email', required: true, icon: 'fa-envelope', placeholder: 'ornek@domain.com', validate: 'email' },
+                        { id: 'fullName', label: 'İsim Soyisim', type: 'text', required: true, icon: 'fa-user', placeholder: 'Ad Soyad' },
+                        { id: 'phone', label: 'Telefon Numarası', type: 'tel', required: true, icon: 'fa-phone', placeholder: '0555 123 45 67', validate: 'phone' },
+                        { id: 'email', label: 'E-posta Adresi', type: 'email', required: true, icon: 'fa-envelope', placeholder: 'ornek@domain.com', validate: 'email' },
                         { id: 'district', label: 'İlçe', type: 'text', required: true, icon: 'fa-map-pin', placeholder: 'İlçe' },
                         ...builderQuestions.map(q => ({
                             id: q.id,
@@ -521,7 +520,7 @@ export function setupFormBuilder(container, store) {
                             icon: 'fa-circle-question',
                             options: q.options || []
                         })),
-                        { id: 'kvkk', label: 'KVKK onayı', type: 'kvkk_checkbox', required: true }
+                        { id: 'kvkk', label: 'KVKK Onayı', type: 'kvkk_checkbox', required: true }
                     ]
                 }
             ]
@@ -548,7 +547,7 @@ export function setupFormBuilder(container, store) {
             formData: {}
         });
 
-        showToastNotification(`"${title}" formu güncellendi ve yayınlandı.`);
+        showToastNotification(`"${title}" formu başarıyla güncellendi & yayınlandı!`);
 
         if (window.openFormShareModal) {
             window.openFormShareModal(formSlug);

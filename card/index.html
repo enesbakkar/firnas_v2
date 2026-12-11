@@ -6,65 +6,68 @@
 <title>Enes Bakkar · Firnas Technologies</title>
 <meta name="description" content="Enes Bakkar, Firnas Technologies Kurucu & CEO. Kişiyi tek dokunuşla rehbere kaydedin.">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#051421">
 <meta property="og:title" content="Enes Bakkar · Firnas Technologies">
 <meta property="og:description" content="Kurucu & CEO. Rehbere kaydetmek için dokunun.">
 <meta property="og:image" content="https://firnastechnologies.com/card/enes.jpg">
 <meta property="og:url" content="https://firnastechnologies.com/card/">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon-180.png">
+    <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" as="image" href="enes.jpg">
-<link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon-180.png">
-<link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#1E252B">
-<link rel="stylesheet" href="/tokens.css">
 <style>
-  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+  :root { --bg:#051421; --card:#0a1f31; --line:rgba(0,184,212,.18); --accent:#00b8d4; --accent2:#00e5ff; --text:#fff; --muted:#94a3b8; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; background:var(--bg); color:var(--text); }
   body {
-    font-family: var(--font-sans); font-size: 16px; line-height: 24px;
-    background: var(--surface); color: var(--ink);
-    min-height: 100dvh; display: flex; justify-content: center;
-    padding: max(var(--space-6), env(safe-area-inset-top)) var(--space-4) max(var(--space-6), env(safe-area-inset-bottom));
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    min-height:100dvh; display:flex; justify-content:center;
+    padding: max(20px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+    background-image: radial-gradient(rgba(0,184,212,.06) 1.5px, transparent 1.5px); background-size:22px 22px;
   }
-  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-  main { width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; text-align: center; }
-  .icon { width: 24px; height: 24px; fill: currentColor; flex-shrink: 0; }
-  .avatar { width: 144px; height: 144px; object-fit: cover; margin-top: var(--space-6); border-radius: 0; }
-  h1 { font-size: 32px; line-height: 40px; font-weight: 700; margin: var(--space-4) 0 var(--space-1); }
-  .role { color: var(--link); font-size: 12px; line-height: 16px; font-weight: 500; text-transform: uppercase; letter-spacing: .12em; }
-  .org { display: block; padding: 13px; line-height: 0; margin: var(--space-3) 0 var(--space-6); }
-  .org img { width: 200px; height: auto; }
-  .save { width: 100%; display: flex; align-items: center; justify-content: center; gap: var(--space-2);
-    padding: var(--space-4); border-radius: var(--radius-md); font-size: 18px; line-height: 28px; font-weight: 500;
-    color: var(--on-action); background: var(--action); text-decoration: none; }
-  .hint { color: var(--ink-muted); font-size: 14px; line-height: 20px; margin: var(--space-3) 0 var(--space-6); }
-  .row { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: var(--space-2); }
-  .row + .row { margin-top: var(--space-2); }
-  .tile { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-1);
-    border-radius: var(--radius-md); background: var(--surface-alt); border: 1px solid var(--line); color: var(--ink);
-    text-decoration: none; font-size: 14px; line-height: 20px; font-weight: 500; }
-  .tile .icon { color: var(--link); }
-  .tile:active { border-color: var(--line-strong); }
-  .more { margin-top: var(--space-6); color: var(--link); font-weight: 500; font-size: 14px; line-height: 20px; }
-  .qrbtn { margin-top: var(--space-4); background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink);
-    padding: var(--space-2) var(--space-4); border-radius: var(--radius-md); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
-  dialog { border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-6); background: var(--surface); color: var(--ink);
-    text-align: center; max-width: 340px; width: calc(100% - var(--space-8)); box-shadow: var(--shadow-float); }
-  dialog::backdrop { background: color-mix(in srgb, var(--gece) 80%, transparent); }
-  dialog img { width: 100%; display: block; }
-  dialog p { margin: var(--space-3) 0 0; font-weight: 500; }
-  dialog button { margin-top: var(--space-4); width: 100%; padding: var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--line-strong);
-    background: var(--surface); color: var(--ink); font: inherit; font-weight: 500; cursor: pointer; }
-  [hidden] { display: none !important; }
-  .langs { display: flex; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-md); border: 1px solid var(--line); align-self: flex-end; }
-  .langs button { border: 0; background: none; color: var(--ink-muted); font: inherit; font-size: 14px; line-height: 20px; font-weight: 500;
-    padding: var(--space-1) var(--space-3); border-radius: var(--radius-sm); cursor: pointer; }
-  .langs button[aria-pressed="true"] { background: var(--action); color: var(--on-action); }
-  html[dir="rtl"] body { font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", var(--font-sans); }
-  html[dir="rtl"] .role { letter-spacing: 0; }
-  html[dir="rtl"] .langs { align-self: flex-start; }
+  main { width:100%; max-width:420px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+  .avatar { width:144px; height:144px; border-radius:50%; object-fit:cover; margin-top:20px;
+    border:3px solid var(--accent); box-shadow:0 0 36px rgba(0,184,212,.35); }
+  h1 { font-size:1.9rem; font-weight:800; margin:18px 0 4px; letter-spacing:-.01em; }
+  .role { color:var(--accent); font-weight:700; text-transform:uppercase; letter-spacing:.08em; font-size:.85rem; margin:0; }
+  .org { display:flex; align-items:center; gap:8px; color:#cbd5e1; margin:10px 0 26px; font-weight:600; }
+  .org img { height:22px; }
+
+  .save { width:100%; display:flex; align-items:center; justify-content:center; gap:10px;
+    padding:18px; border-radius:16px; border:0; font-size:1.1rem; font-weight:800; color:var(--bg); text-decoration:none;
+    background:linear-gradient(135deg,var(--accent),var(--accent2)); box-shadow:0 12px 30px rgba(0,184,212,.3);
+    transition:transform .15s ease; }
+  .save:active { transform:scale(.97); }
+  .hint { color:var(--muted); font-size:.8rem; margin:10px 0 22px; }
+
+  .row { width:100%; display:grid; grid-template-columns:repeat(auto-fit,minmax(0,1fr)); gap:10px; }
+  .tile { display:flex; flex-direction:column; align-items:center; gap:6px; padding:14px 6px; border-radius:14px;
+    background:var(--card); border:1px solid var(--line); color:var(--text); text-decoration:none; font-size:.8rem; font-weight:600;
+    transition:transform .15s ease, border-color .15s ease; }
+  .tile:active { transform:scale(.96); border-color:var(--accent); }
+  .tile svg { width:22px; height:22px; fill:var(--accent); }
+  .row + .row { margin-top:10px; }
+
+  .more { margin-top:22px; color:var(--accent); font-weight:700; text-decoration:none; font-size:.9rem; }
+  .qrbtn { margin-top:14px; background:none; border:1px solid var(--line); color:var(--muted); padding:10px 16px; border-radius:12px; font:inherit; font-size:.85rem; cursor:pointer; }
+
+  dialog { border:0; border-radius:24px; padding:24px; background:#fff; color:var(--bg); text-align:center; max-width:340px; width:calc(100% - 40px); }
+  dialog::backdrop { background:rgba(2,8,14,.85); }
+  dialog img { width:100%; display:block; }
+  dialog p { margin:14px 0 0; font-weight:700; }
+  dialog button { margin-top:16px; width:100%; padding:12px; border-radius:12px; border:0; background:var(--bg); color:#fff; font:inherit; font-weight:700; }
+  [hidden] { display:none !important; }
+
+  .langs { display:flex; gap:4px; padding:4px; border-radius:12px; background:var(--card); border:1px solid var(--line); align-self:flex-end; }
+  .langs button { border:0; background:none; color:var(--muted); font:inherit; font-size:.8rem; font-weight:700; padding:7px 12px; border-radius:9px; cursor:pointer; }
+  .langs button[aria-pressed="true"] { background:var(--accent); color:var(--bg); }
+  html[dir="rtl"] body { font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif; }
+  html[dir="rtl"] .role { letter-spacing:0; }
+  html[dir="rtl"] .langs { align-self:flex-start; }
 </style>
 </head>
-<body data-theme="dark">
+<body>
 <main>
   <div class="langs" role="group" aria-label="Language">
     <button type="button" data-lang="tr" lang="tr">TR</button>
@@ -74,24 +77,24 @@
   <img class="avatar" src="enes.jpg" width="400" height="400" alt="Enes Bakkar">
   <h1 data-t="name">Enes Bakkar</h1>
   <p class="role" data-t="role">Kurucu &amp; CEO</p>
-  <a class="org" href="/"><img src="/brand/09-yatay-koyu-zemin-seffaf.svg" alt="Firnas Technologies" width="200"></a>
+  <div class="org"><img src="/brand/02-amblem-koyu-zemin-seffaf.svg" alt="">Firnas Technologies</div>
 
   <a class="save" id="save" href="enes-bakkar.vcf">
-    <svg class="icon" aria-hidden="true"><use href="/icons.svg#person_add"></use></svg>
-    <span data-t="save">Rehbere kaydet</span>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 12c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg>
+    <span data-t="save">Rehbere Kaydet</span>
   </a>
   <p class="hint" data-t="hint">Fotoğraf ve tüm bilgiler tek dokunuşla kaydedilir.</p>
 
   <div class="row">
-    <a class="tile" id="call" hidden><svg class="icon" aria-hidden="true"><use href="/icons.svg#call"></use></svg><span data-t="call">Ara</span></a>
-    <a class="tile" id="wa" hidden><svg class="icon" aria-hidden="true"><use href="/icons.svg#chat"></use></svg>WhatsApp</a>
-    <a class="tile" href="mailto:firnastechno@gmail.com"><svg class="icon" aria-hidden="true"><use href="/icons.svg#mail"></use></svg><span data-t="mail">E-posta</span></a>
-    <a class="tile" href="https://firnastechnologies.com/"><svg class="icon" aria-hidden="true"><use href="/icons.svg#language"></use></svg>Web</a>
+    <a class="tile" id="call" hidden><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><span data-t="call">Ara</span></a>
+    <a class="tile" id="wa" hidden><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.5z"/></svg>WhatsApp</a>
+    <a class="tile" href="mailto:firnastechno@gmail.com"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg><span data-t="mail">E-posta</span></a>
+    <a class="tile" href="https://firnastechnologies.com/"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.4 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3zm.8 2h3c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.3-3.6C8.9 5.5 8.4 6.7 8.1 8zM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.4-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h3a8 8 0 0 1-4.4 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4h-3.4z"/></svg>Web</a>
   </div>
   <div class="row">
-    <a class="tile" href="https://www.linkedin.com/in/ens-bkkr/"><svg class="icon" aria-hidden="true"><use href="/icons.svg#brand-linkedin"></use></svg>LinkedIn</a>
-    <a class="tile" href="https://www.instagram.com/ens_bkkr/"><svg class="icon" aria-hidden="true"><use href="/icons.svg#brand-instagram"></use></svg>Instagram</a>
-    <a class="tile" href="https://x.com/ens_bkkr"><svg class="icon" aria-hidden="true"><use href="/icons.svg#brand-x"></use></svg>X</a>
+    <a class="tile" href="https://www.linkedin.com/in/ens-bkkr/"><svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5c0-1.1.9-2 2-2h14zM8.3 18.3V10H5.7v8.3h2.6zM7 8.9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm11.3 9.4v-4.6c0-2.4-1.3-3.6-3.1-3.6-1.4 0-2.1.8-2.4 1.3V10h-2.6v8.3h2.6v-4.4c0-1.1.2-2.2 1.6-2.2s1.4 1.3 1.4 2.3v4.3h2.5z"/></svg>LinkedIn</a>
+    <a class="tile" href="https://www.instagram.com/ens_bkkr/"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.2 5.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7c-.1-1.6-.4-3-1.6-4.2C19.1 1.6 17.6 1.2 16 1.1 14.4 1 9.6 1 8 1.1c-1.6.1-3 .4-4.2 1.6S2.2 5.4 2.1 7C2 8.6 2 13.4 2.1 15c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.4.2-8zm-2.1 9.8a3.3 3.3 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4a3.3 3.3 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7A3.3 3.3 0 0 1 6.4 3.6C7.6 3.1 10.6 3.2 12 3.2s4.4-.1 5.7.4a3.3 3.3 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7z"/></svg>Instagram</a>
+    <a class="tile" href="https://x.com/ens_bkkr"><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.7 7.6L22 21h-6.2l-4.8-6.3L5.5 21H2.4l7.2-8.2L2 3h6.3l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>X</a>
   </div>
 
   <a class="more" href="/enes-bakkar/" data-t="more">Tam profili gör →</a>
@@ -115,7 +118,7 @@
   document.getElementById('qrbtn').onclick = function () { document.getElementById('qr').showModal(); };
 
   var T = {
-    tr: { name:'Enes Bakkar', role:'Kurucu & CEO', save:'Rehbere kaydet', hint:'Fotoğraf ve tüm bilgiler tek dokunuşla kaydedilir.',
+    tr: { name:'Enes Bakkar', role:'Kurucu & CEO', save:'Rehbere Kaydet', hint:'Fotoğraf ve tüm bilgiler tek dokunuşla kaydedilir.',
           call:'Ara', mail:'E-posta', more:'Tam profili gör →', qr:'QR kodu göster', close:'Kapat', vcf:'enes-bakkar.vcf' },
     en: { name:'Anas Bakkar', role:'Founder & CEO', save:'Save Contact', hint:'Photo and all details are saved in one tap.',
           call:'Call', mail:'Email', more:'View full profile →', qr:'Show QR code', close:'Close', vcf:'anas-bakkar.vcf' },

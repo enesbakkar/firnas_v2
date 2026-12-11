@@ -7,7 +7,6 @@ import { renderFormField } from './FormField.js';
 import { validateStepFields } from '../core/validators.js';
 import { saveDraft, clearDraft, submitResponse, saveResponseToLocal } from '../core/apiService.js';
 import { IS_GAS_CONFIGURED } from '../config/appConstants.js';
-import { icon } from '../utils/icons.js';
 import { generateRefCode, escapeHtml, showAlertDialog } from '../utils/stringHelpers.js';
 
 export function setupFormWizard(container, store) {
@@ -53,13 +52,13 @@ export function setupFormWizard(container, store) {
             <!-- NEW FORM CREATION CARD -->
             <div class="dashboard-form-card new-form-create-card" id="btn-card-create-new-form">
                 <div class="create-card-inner" style="padding: 1.5rem 1rem;">
-                    <div class="card-icon-box icon-cyan" style="width:52px; height:52px; font-size:1.4rem; background:var(--surface-alt); margin-bottom:0.75rem;">
-                        <svg class="icon" aria-hidden="true"><use href="/icons.svg#add"></use></svg>
+                    <div class="card-icon-box icon-cyan" style="width:52px; height:52px; font-size:1.4rem; background:rgba(0,184,212,0.15); margin-bottom:0.75rem;">
+                        <i class="fas fa-plus"></i>
                     </div>
-                    <h4 style="color:var(--ink); font-weight: 700; margin-bottom:0.4rem;">Yeni form oluştur</h4>
-                    <p class="card-desc" style="color:var(--ink-muted); font-size:0.82rem; margin-bottom:1.25rem; text-align:center;">Soru tiplerini belirleyip özel başvuru veya kayıt formu tasarlayın.</p>
+                    <h4 style="color:#ffffff; font-weight:800; margin-bottom:0.4rem;">Yeni Form Oluştur</h4>
+                    <p class="card-desc" style="color:#94a3b8; font-size:0.82rem; margin-bottom:1.25rem; text-align:center;">Soru tiplerini belirleyip özel başvuru veya kayıt formu tasarlayın.</p>
                     <button type="button" class="btn-card-edit full-width" style="margin-top:auto;">
-                        <svg class="icon" aria-hidden="true"><use href="/icons.svg#wand_stars"></use></svg> Form düzenleyiciyi aç
+                        <i class="fas fa-wand-magic-sparkles"></i> Form Düzenleyiciyi Aç
                     </button>
                 </div>
             </div>
@@ -76,16 +75,16 @@ export function setupFormWizard(container, store) {
                 <div class="card-thumb-box ${!hasBanner ? 'placeholder-thumb' : ''}">
                     ${hasBanner 
                         ? `<img src="${escapeHtml(f.banner)}" alt="${escapeHtml(f.title)}" class="card-thumb-img">`
-                        : `<div class="thumb-icon-placeholder"><svg class="icon" aria-hidden="true"><use href="/icons.svg#description"></use></svg></div>`
+                        : `<div class="thumb-icon-placeholder"><i class="fas fa-file-lines"></i></div>`
                     }
                     <span class="form-badge-tag tag-cyan card-thumb-badge">${escapeHtml(f.category || 'FORM')}</span>
                     <div class="card-thumb-actions">
-                        <button type="button" class="thumb-action-btn btn-share-form" data-form-id="${f.id}" title="Form bağlantısını paylaş">
-                            <svg class="icon" aria-hidden="true"><use href="/icons.svg#share"></use></svg>
+                        <button type="button" class="thumb-action-btn btn-share-form" data-form-id="${f.id}" title="Form Bağlantısını Paylaş">
+                            <i class="fas fa-share-nodes"></i>
                         </button>
                         ${isCustom ? `
-                            <button type="button" class="thumb-action-btn btn-delete-custom-form" data-form-id="${f.id}" title="Formu sil">
-                                <svg class="icon" aria-hidden="true"><use href="/icons.svg#delete"></use></svg>
+                            <button type="button" class="thumb-action-btn btn-delete-custom-form" data-form-id="${f.id}" title="Formu Sil" style="color:#ef4444;">
+                                <i class="fas fa-trash-can"></i>
                             </button>
                         ` : ''}
                     </div>
@@ -102,14 +101,14 @@ export function setupFormWizard(container, store) {
                     
                     <div class="card-footer-bar">
                         <button type="button" class="btn-card-edit btn-edit-form-card" data-form-id="${f.id}" title="Formu Google Forms mantığında düzenleyin">
-                            <svg class="icon" aria-hidden="true"><use href="/icons.svg#edit_square"></use></svg> Formu düzenle
+                            <i class="fas fa-pen-to-square"></i> Formu Düzenle
                         </button>
                         <div class="card-actions-row">
-                            <button type="button" class="btn-card-sub-pill btn-preview-form" data-form-id="${f.id}" title="Formu doldur / önizle" style="flex:1;">
-                                <svg class="icon text-accent" aria-hidden="true"><use href="/icons.svg#visibility"></use></svg> Doldur
+                            <button type="button" class="btn-card-sub-pill btn-preview-form" data-form-id="${f.id}" title="Formu Doldur / Önizle" style="flex:1;">
+                                <i class="fas fa-eye text-accent"></i> Doldur
                             </button>
-                            <button type="button" class="btn-card-sub-pill btn-open-responses" data-form-id="${f.id}" title="E-tablo yanıtlarını incele" style="flex:1;">
-                                <svg class="icon text-accent" aria-hidden="true"><use href="/icons.svg#grid_on"></use></svg> <strong>${responsesCount}</strong> Yanıt
+                            <button type="button" class="btn-card-sub-pill btn-open-responses" data-form-id="${f.id}" title="E-Tablo Yanıtlarını İncele" style="flex:1;">
+                                <i class="fas fa-table-cells text-accent"></i> <strong>${responsesCount}</strong> Yanıt
                             </button>
                         </div>
                     </div>
@@ -238,7 +237,7 @@ export function setupFormWizard(container, store) {
                     <div class="form-group" style="margin-top: 1.5rem;">
                         <label>Başvuru Özeti İncelemesi</label>
                         <div class="summary-review-card">
-                            <div class="summary-item"><span class="s-label">Ad soyad:</span><span class="s-val" id="sum-val-fullName">${state.formData.fullName || '-'}</span></div>
+                            <div class="summary-item"><span class="s-label">Ad Soyad:</span><span class="s-val" id="sum-val-fullName">${state.formData.fullName || '-'}</span></div>
                             <div class="summary-item"><span class="s-label">İletişim:</span><span class="s-val" id="sum-val-contact">${state.formData.email || '-'} / ${state.formData.phone || '-'}</span></div>
                             <div class="summary-item"><span class="s-label">Okul & Bölüm:</span><span class="s-val" id="sum-val-school">${state.formData.university || '-'} - ${state.formData.department || '-'}</span></div>
                             <div class="summary-item"><span class="s-label">Sınıf & İlçe:</span><span class="s-val" id="sum-val-grade">${state.formData.grade || '-'} | ${state.formData.district || '-'}</span></div>
@@ -249,7 +248,7 @@ export function setupFormWizard(container, store) {
 
             return `
                 <div class="form-step-panel ${isActive ? 'active' : ''}" data-panel="${idx + 1}">
-                    <h2 class="step-heading">${icon(step.icon || 'fa-pen')} ${step.title}</h2>
+                    <h2 class="step-heading"><i class="fas ${step.icon || 'fa-pen'}"></i> ${step.title}</h2>
                     <p class="step-desc">${step.desc || ''}</p>
                     ${fieldsHtml}
                     ${summaryHtml}
@@ -275,7 +274,7 @@ export function setupFormWizard(container, store) {
         const metaContainer = container.querySelector('#form-meta-bar');
         if (metaContainer && formDef.meta) {
             metaContainer.innerHTML = formDef.meta.map(m => `
-                <div class="meta-pill">${icon(m.icon)} <span>${m.text}</span></div>
+                <div class="meta-pill"><i class="fas ${m.icon}"></i> <span>${m.text}</span></div>
             `).join('');
         }
 
@@ -308,12 +307,12 @@ function isPreviewActive() {
         const draftBadge = container.querySelector('#draft-saved-badge');
 
         if (titleDisplay && currentStepDef) titleDisplay.innerText = `Adım ${currentStep}: ${currentStepDef.title}`;
-        if (percentDisplay) percentDisplay.innerText = `%${percent} tamamlandı`;
+        if (percentDisplay) percentDisplay.innerText = `%${percent} Tamamlandı`;
         if (fillBar) fillBar.style.width = `${percent}%`;
 
         if (draftBadge) {
             if (state.draftSavedTimestamp) {
-                draftBadge.innerHTML = `<svg class="icon text-accent" aria-hidden="true"><use href="/icons.svg#cloud_upload"></use></svg> Taslak otomatik kaydedildi (${state.draftSavedTimestamp})`;
+                draftBadge.innerHTML = `<i class="fas fa-cloud-arrow-up text-accent"></i> Taslak Otomatik Kaydedildi (${state.draftSavedTimestamp})`;
                 draftBadge.style.display = 'inline-flex';
             } else {
                 draftBadge.style.display = 'none';
@@ -329,7 +328,7 @@ function isPreviewActive() {
                 else if (stepNum < currentStep) statusClass = 'completed';
 
                 return `
-                    <div class="step-dot ${statusClass}" data-step="${stepNum}" style="cursor:pointer;" title="${inPreview ? 'Adıma gitmek için tıklayın' : 'Adım ' + stepNum}">
+                    <div class="step-dot ${statusClass}" data-step="${stepNum}" style="cursor:pointer;" title="${inPreview ? 'Tıkla ve Adıma Git' : 'Adım ' + stepNum}">
                         <span>${stepNum}</span>
                         <label>${step.title.split(' ')[0]}</label>
                     </div>
@@ -473,7 +472,7 @@ function isPreviewActive() {
                 }
 
                 if (inPreview) {
-                    showToastNotification('Önizleme modu: test kaydı simüle edildi.');
+                    showToastNotification('ℹ️ Önizleme Modu: Test kaydı başarıyla simüle edildi.');
                 }
 
 
@@ -481,7 +480,7 @@ function isPreviewActive() {
                 const submitBtn = container.querySelector('#btn-submit-form');
                 if (submitBtn) {
                     submitBtn.disabled = true;
-                    submitBtn.innerHTML = `<svg class="icon icon-spin" aria-hidden="true"><use href="/icons.svg#progress_activity"></use></svg> Gönderiliyor...`;
+                    submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Gönderiliyor...`;
                 }
 
                 // Capture all question answers dynamically (custom + builtin)
@@ -521,13 +520,13 @@ function isPreviewActive() {
 
                 if (submitBtn) {
                     submitBtn.disabled = false;
-                    submitBtn.innerHTML = `<svg class="icon" aria-hidden="true"><use href="/icons.svg#send"></use></svg> Kaydı tamamla ve gönder`;
+                    submitBtn.innerHTML = `<i class="fas fa-paper-plane"></i> Kaydı Tamamla & Gönder`;
                 }
 
                 if (!submitResult.success && !submitResult.local) {
                     // GAS'tan gerçek hata döndü (örn. duplicate, doğrulama hatası)
                     const errMsg = submitResult.error || 'Gönderim sırasında bir hata oluştu.';
-                    showAlertDialog('Gönderim hatası', errMsg);
+                    showAlertDialog('Gönderim Hatası', errMsg);
                     return;
                 }
 
@@ -572,7 +571,7 @@ function isPreviewActive() {
             saveDraft(state.currentFormId, state.formData);
             const draftBadge = container.querySelector('#draft-saved-badge');
             if (draftBadge && state.draftSavedTimestamp) {
-                draftBadge.innerHTML = `<svg class="icon text-accent" aria-hidden="true"><use href="/icons.svg#cloud_upload"></use></svg> Taslak otomatik kaydedildi (${state.draftSavedTimestamp})`;
+                draftBadge.innerHTML = `<i class="fas fa-cloud-arrow-up text-accent"></i> Taslak Otomatik Kaydedildi (${state.draftSavedTimestamp})`;
                 draftBadge.style.display = 'inline-flex';
             }
         }, 400);
