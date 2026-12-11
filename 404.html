@@ -7,31 +7,83 @@
     <script>
         window.location.replace("/");
     </script>
-    <title>Sayfa bulunamadı | Firnas Technologies</title>
+    <title>404 - Sayfa Bulunamadı | Firnas Technologies</title>
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon-180.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#1E252B">
-    <link rel="stylesheet" href="/tokens.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css?v=2.2">
     <style>
-        body { display: flex; align-items: center; justify-content: center; min-height: 100vh; text-align: center; padding: var(--space-8) var(--space-4); }
-        .error-container { max-width: 560px; }
-        .error-logo { display: inline-block; padding: 13px; line-height: 0; margin-bottom: var(--space-8); }
-        .error-logo img { width: 200px; height: auto; }
-        .error-code { font-family: var(--font-condensed); font-size: 14px; line-height: 20px; font-weight: 500; color: var(--link); margin-bottom: var(--space-2); }
-        .error-title { margin-bottom: var(--space-4); }
-        .error-desc { color: var(--ink-muted); margin: 0 auto var(--space-8); }
+        body { 
+            background: #051421; 
+            background-image: radial-gradient(rgba(0, 184, 212, 0.05) 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            color: #ffffff; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            min-height: 100vh; 
+            margin: 0; 
+            text-align: center; 
+            font-family: 'Inter', sans-serif;
+        }
+        .error-container { 
+            max-width: 600px; 
+            padding: 3rem; 
+            background: rgba(5, 20, 33, 0.75);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(0, 184, 212, 0.18);
+            border-radius: 32px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+        }
+        .error-code { 
+            font-family: 'Outfit', sans-serif; 
+            font-size: 8rem; 
+            font-weight: 900; 
+            background: linear-gradient(90deg, #ffffff 0%, #00b8d4 100%); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            margin: 0 0 1rem 0; 
+            line-height: 1; 
+            filter: drop-shadow(0 0 15px rgba(0, 184, 212, 0.3)); 
+        }
+        .error-title { 
+            font-family: 'Outfit', sans-serif; 
+            font-size: 2rem; 
+            margin-bottom: 1rem; 
+            color: #ffffff; 
+        }
+        .error-desc { 
+            font-size: 1.1rem; 
+            color: #94a3b8; 
+            margin-bottom: 2.5rem; 
+            line-height: 1.6;
+        }
+        .btn-home { 
+            display: inline-block; 
+            padding: 1rem 2.5rem; 
+            background: #00b8d4; 
+            color: #051421; 
+            font-weight: 700; 
+            border-radius: 14px; 
+            text-decoration: none; 
+            transition: all 0.3s ease; 
+            box-shadow: 0 0 20px rgba(0, 184, 212, 0.4); 
+        }
+        .btn-home:hover { 
+            background: #00e5ff; 
+            transform: translateY(-3px); 
+            box-shadow: 0 0 30px rgba(0, 184, 212, 0.6); 
+        }
     </style>
 </head>
-<body data-theme="dark">
-    <main class="error-container">
-        <a href="/" class="error-logo"><img src="/brand/09-yatay-koyu-zemin-seffaf.svg" alt="Firnas Technologies" width="200"></a>
-        <p class="error-code">Hata 404</p>
-        <h1 class="error-title">Sayfa bulunamadı</h1>
-        <p class="error-desc">Aradığınız sayfa taşınmış ya da kaldırılmış olabilir. Ana sayfadan devam edebilirsiniz.</p>
-        <a href="/" class="btn btn-primary">Ana sayfaya dön</a>
-    </main>
+<body>
+    <div class="error-container">
+        <h1 class="error-code">404</h1>
+        <h2 class="error-title">Sinyal Kaybedildi</h2>
+        <p class="error-desc">Aradığınız sayfa taşınmış, silinmiş veya geçerliliğini yitirmiş olabilir. Lütfen güvenli bir rotaya yönelin.</p>
+        <a href="/" class="btn-home">Ana Sayfaya Dön</a>
+    </div>
 </body>
 </html>

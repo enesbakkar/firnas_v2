@@ -3,14 +3,13 @@
    ========================================================================== */
 
 import { escapeHtml } from '../utils/stringHelpers.js';
-import { icon } from '../utils/icons.js';
 
 export function renderFormField(fieldDef, value = '', error = '') {
     const fieldId = fieldDef.id;
     const requiredMark = fieldDef.required ? '<span class="required">*</span>' : '';
     const errorClass = error ? 'has-error' : '';
     const errorMsgHtml = `<span class="error-msg" id="err-${fieldId}" style="${error ? 'display:block;' : ''}">${escapeHtml(error)}</span>`;
-    const fieldImageHtml = fieldDef.imageUrl ? `<div class="field-image-wrapper" style="margin-bottom:8px;"><img src="${escapeHtml(fieldDef.imageUrl)}" alt="${escapeHtml(fieldDef.label)}" style="max-height:180px; border-radius: var(--radius-0); object-fit:cover;"></div>` : '';
+    const fieldImageHtml = fieldDef.imageUrl ? `<div class="field-image-wrapper" style="margin-bottom:8px;"><img src="${escapeHtml(fieldDef.imageUrl)}" alt="${escapeHtml(fieldDef.label)}" style="max-height:180px; border-radius:10px; object-fit:cover;"></div>` : '';
 
     if (fieldDef.type === 'kvkk_checkbox') {
         return `
@@ -19,7 +18,7 @@ export function renderFormField(fieldDef, value = '', error = '') {
                     <input type="checkbox" id="fill-${fieldId}" ${value ? 'checked' : ''} required>
                     <span class="checkmark"></span>
                     <span class="kvkk-text">
-                        <a href="#" id="open-kvkk-link">KVKK aydınlatma metni</a>'ni okudum, anladım ve kişisel verilerimin işlenmesini onaylıyorum. ${requiredMark}
+                        <a href="#" id="open-kvkk-link">KVKK Aydınlatma Metni</a>'ni okudum, anladım ve kişisel verilerimin işlenmesini onaylıyorum. ${requiredMark}
                     </span>
                 </label>
                 ${errorMsgHtml}
@@ -37,7 +36,7 @@ export function renderFormField(fieldDef, value = '', error = '') {
                 <label class="category-card">
                     <input type="radio" name="fill_${fieldId}" value="${escapeHtml(optVal)}" ${isChecked ? 'checked' : ''}>
                     <div class="card-content">
-                        ${icon(optIcon)}
+                        <i class="${optIcon}"></i>
                         <h4>${escapeHtml(optVal)}</h4>
                     </div>
                 </label>
@@ -65,7 +64,7 @@ export function renderFormField(fieldDef, value = '', error = '') {
             <div class="form-group ${errorClass}" id="group-${fieldId}">
                 <label for="fill-${fieldId}">${escapeHtml(fieldDef.label)} ${requiredMark}</label>
                 <div class="input-icon-wrapper">
-                    ${icon(fieldDef.icon || 'fa-list')}
+                    <i class="fas ${fieldDef.icon || 'fa-list'}"></i>
                     <select id="fill-${fieldId}" class="form-control" ${fieldDef.required ? 'required' : ''}>
                         <option value="">Lütfen seçim yapınız...</option>
                         ${optionsHtml}
@@ -91,7 +90,7 @@ export function renderFormField(fieldDef, value = '', error = '') {
         <div class="form-group ${errorClass}" id="group-${fieldId}">
             <label for="fill-${fieldId}">${escapeHtml(fieldDef.label)} ${requiredMark}</label>
             <div class="input-icon-wrapper">
-                ${icon(fieldDef.icon || 'fa-pen')}
+                <i class="fas ${fieldDef.icon || 'fa-pen'}"></i>
                 <input type="${fieldDef.type || 'text'}" id="fill-${fieldId}" class="form-control" placeholder="${escapeHtml(fieldDef.placeholder || '')}" value="${escapeHtml(value)}" ${fieldDef.required ? 'required' : ''}>
             </div>
             ${errorMsgHtml}
