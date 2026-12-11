@@ -72,22 +72,7 @@ export function showToastNotification(message) {
 
     const toast = document.createElement('div');
     toast.className = 'toast-msg';
-    toast.style.cssText = `
-        background: #051421;
-        color: #38bdf8;
-        border: 1px solid rgba(0, 184, 212, 0.4);
-        border-radius: 12px;
-        padding: 10px 18px;
-        font-size: 0.88rem;
-        font-weight: 700;
-        box-shadow: 0 10px 25px rgba(0,0,0,0.4);
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        pointer-events: auto;
-        animation: fadeIn 0.3s ease;
-    `;
-    toast.innerHTML = `<i class="fas fa-check-circle" style="color:#00b8d4;"></i> ${escapeHtml(message)}`;
+    toast.innerHTML = `<svg class="icon" aria-hidden="true"><use href="/icons.svg#check_circle"></use></svg> ${escapeHtml(message)}`;
 
     container.appendChild(toast);
 
@@ -106,14 +91,14 @@ export function showConfirmDialog(title, message, onConfirm) {
         overlay.className = 'modal-overlay';
         overlay.innerHTML = `
             <div class="modal-card" style="max-width: 440px; text-align: center;" role="dialog" aria-modal="true">
-                <div class="auth-shield-icon" style="background: rgba(239, 68, 68, 0.15); color: #ef4444; margin: 0 auto 1rem auto;">
-                    <i class="fas fa-triangle-exclamation"></i>
+                <div class="auth-shield-icon" style="background: var(--surface-alt); color: var(--ink); margin: 0 auto 1rem auto;">
+                    <svg class="icon" aria-hidden="true"><use href="/icons.svg#warning"></use></svg>
                 </div>
-                <h3 id="confirm-modal-title" style="margin-bottom: 0.5rem; color:#ffffff;">Onay</h3>
-                <p id="confirm-modal-msg" style="color:#94a3b8; font-size: 0.9rem; margin-bottom: 1.5rem;">Emin misiniz?</p>
+                <h3 id="confirm-modal-title" style="margin-bottom: 0.5rem; color:var(--ink);">Onay</h3>
+                <p id="confirm-modal-msg" style="color:var(--ink-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Emin misiniz?</p>
                 <div style="display:flex; gap:10px;">
                     <button class="btn btn-secondary full-width" id="btn-confirm-cancel">İptal</button>
-                    <button class="btn btn-danger full-width" id="btn-confirm-ok">Evet, Devam Et</button>
+                    <button class="btn btn-danger full-width" id="btn-confirm-ok">Evet, devam et</button>
                 </div>
             </div>
         `;
@@ -148,11 +133,11 @@ export function showAlertDialog(title, message) {
         overlay.className = 'modal-overlay';
         overlay.innerHTML = `
             <div class="modal-card" style="max-width: 420px; text-align: center;" role="dialog" aria-modal="true">
-                <div class="auth-shield-icon" style="background: rgba(0, 184, 212, 0.15); color: var(--form-accent); margin: 0 auto 1rem auto;">
-                    <i class="fas fa-circle-info"></i>
+                <div class="auth-shield-icon" style="background: var(--surface-alt); color: var(--link); margin: 0 auto 1rem auto;">
+                    <svg class="icon" aria-hidden="true"><use href="/icons.svg#info"></use></svg>
                 </div>
-                <h3 id="alert-modal-title" style="margin-bottom: 0.5rem; color:#ffffff;">Bilgi</h3>
-                <p id="alert-modal-msg" style="color:#94a3b8; font-size: 0.9rem; margin-bottom: 1.5rem;">Mesaj</p>
+                <h3 id="alert-modal-title" style="margin-bottom: 0.5rem; color:var(--ink);">Bilgi</h3>
+                <p id="alert-modal-msg" style="color:var(--ink-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Mesaj</p>
                 <button class="btn btn-primary full-width" id="btn-alert-ok">Tamam</button>
             </div>
         `;

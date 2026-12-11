@@ -134,7 +134,7 @@ function setupShareModal(container, store) {
         const currentSlug = (slugInput && slugInput.value.trim()) ? slugInput.value.trim() : f.id;
         const basePath = window.location.origin + window.location.pathname;
         const directUrl = `${basePath}?f=${currentSlug}`;
-        const iframeCode = `<iframe src="${directUrl}" width="100%" height="750px" frameborder="0" style="border:none; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,0.1);"></iframe>`;
+        const iframeCode = `<iframe src="${directUrl}" width="100%" height="750px" frameborder="0" style="border:none; border-radius: var(--radius-md); box-shadow: none;"></iframe>`;
 
         if (titleElem) titleElem.innerText = f.title;
         if (badgeElem) badgeElem.innerText = (f.category || 'FORM').toUpperCase();
@@ -157,10 +157,10 @@ function setupShareModal(container, store) {
         const copyIframeBtn = shareModal.querySelector('#btn-copy-iframe-code');
 
         if (copyUrlBtn) {
-            copyUrlBtn.onclick = () => copyTextToClipboard(directUrl, '✅ Form özel bağlantısı panoya kopyalandı!');
+            copyUrlBtn.onclick = () => copyTextToClipboard(directUrl, 'Form bağlantısı panoya kopyalandı.');
         }
         if (copyIframeBtn) {
-            copyIframeBtn.onclick = () => copyTextToClipboard(iframeCode, '✅ HTML iFrame gömme kodu panoya kopyalandı!');
+            copyIframeBtn.onclick = () => copyTextToClipboard(iframeCode, 'iFrame gömme kodu panoya kopyalandı.');
         }
     }
 
@@ -198,7 +198,7 @@ function setupShareModal(container, store) {
             const newSlug = slugify(rawVal);
 
             if (!newSlug) {
-                showAlertDialog('Geçersiz Uzantı', 'Lütfen geçerli bir bağlantı uzantısı yazın (örn: feam-26).');
+                showAlertDialog('Geçersiz uzantı', 'Lütfen geçerli bir bağlantı uzantısı yazın (örn: feam-26).');
                 return;
             }
 
@@ -247,7 +247,7 @@ function setupShareModal(container, store) {
             activeSharingFormId = newSlug;
             updateShareModalContent(newSlug);
 
-            showToastNotification(`✅ Form bağlantı uzantısı "${newSlug}" olarak başarıyla güncellendi!`);
+            showToastNotification(`Form bağlantı uzantısı "${newSlug}" olarak güncellendi.`);
         };
     }
 

@@ -4,75 +4,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Firnas Technologies web sitesindeki formlarla toplanan kişisel verilerin nasıl işlendiğine dair KVKK aydınlatma metni ve gizlilik politikası.">
-    <title>Gizlilik ve KVKK Aydınlatma Metni | Firnas Technologies</title>
+    <title>Gizlilik ve KVKK aydınlatma metni | Firnas Technologies</title>
     <link rel="canonical" href="https://firnastechnologies.com/gizlilik/">
 
     <!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://firnastechnologies.com/gizlilik/">
-    <meta property="og:title" content="Gizlilik ve KVKK Aydınlatma Metni | Firnas Technologies">
+    <meta property="og:title" content="Gizlilik ve KVKK aydınlatma metni | Firnas Technologies">
     <meta property="og:description" content="Firnas Technologies web sitesindeki formlarla toplanan kişisel verilerin nasıl işlendiğine dair KVKK aydınlatma metni ve gizlilik politikası.">
-    <meta property="og:image" content="https://firnastechnologies.com/asset/firnas_og.png?v=4">
+    <meta property="og:image" content="https://firnastechnologies.com/asset/firnas_og.png?v=5">
 
-    <link rel="icon" type="image/png" sizes="32x32" href="/asset/favicon-32x32.png?v=4">
-    <link rel="icon" type="image/png" sizes="16x16" href="/asset/favicon-16x16.png?v=4">
-    <link rel="icon" type="image/png" href="/asset/firnas_favicon.png?v=4">
-    <link rel="shortcut icon" href="/favicon.ico?v=4">
-    <link rel="apple-touch-icon" sizes="180x180" href="/asset/apple-touch-icon.png?v=4">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon-180.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#1E252B">
+
+    <link rel="stylesheet" href="/tokens.css">
+
     <link rel="stylesheet" href="/styles.css?v=2.2">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        .legal-content {
-            max-width: 820px;
-            margin: 0 auto;
-            color: var(--text-main);
-            line-height: 1.75;
-        }
-        .legal-content h2 {
-            font-family: var(--font-display);
-            font-size: 1.4rem;
-            color: var(--primary);
-            margin: 2.5rem 0 0.75rem;
-        }
-        .legal-content p,
-        .legal-content li {
-            color: var(--text-muted);
-            font-size: 1rem;
-        }
-        .legal-content ul {
-            padding-inline-start: 1.25rem;
-            margin: 0.5rem 0 1rem;
-        }
-        .legal-content li {
-            margin-bottom: 0.4rem;
-        }
-        .legal-content a {
-            color: var(--primary);
-            text-decoration: underline;
-            text-underline-offset: 2px;
-        }
-        .legal-updated {
-            font-size: 0.9rem;
-            margin-top: 3rem;
-        }
+        .legal-content { max-width: 72ch; margin: 0 auto; color: var(--ink); }
+        .legal-content h2 { font-size: 24px; line-height: 32px; font-weight: 500; margin: var(--space-12) 0 var(--space-3); }
+        .legal-content p, .legal-content li { color: var(--ink); }
+        .legal-content p + p { margin-top: var(--space-3); }
+        .legal-content ul { padding-inline-start: var(--space-6); margin: var(--space-2) 0 var(--space-4); }
+        .legal-content li { margin-bottom: var(--space-2); }
+        .legal-updated { font-size: 14px; line-height: 20px; color: var(--ink-muted); margin-top: var(--space-12); }
         /* The English text stays left-to-right when the Arabic interface is on */
-        .legal-lang[dir="ltr"] {
-            text-align: left;
-        }
+        .legal-lang[dir="ltr"] { text-align: left; }
     </style>
 </head>
 <body>
     <nav class="navbar">
         <div class="container nav-container">
-            <a href="/" class="logo-text">
-                <img src="/asset/firnas_logo.webp" alt="Firnas Logo" style="height: 58px; margin-right: 12px;">
-                Firnas Technologies
-            </a>
+            <a href="/" class="logo-text" aria-label="Firnas Technologies ana sayfa"><picture><source media="(max-width: 299px)" srcset="/brand/01-amblem-renkli.svg"><img src="/brand/08-yatay-renkli.svg" alt="Firnas Technologies" width="200"></picture></a>
             <ul class="nav-links" id="site-nav">
-                <li><a href="/" data-i18n="nav_home">Ana Sayfa</a></li>
+                <li><a href="/" data-i18n="nav_home">Ana sayfa</a></li>
                 <li><a href="/about/" data-i18n="nav_about">Hakkımızda</a></li>
                 <li><a href="/products/" data-i18n="nav_projects">Ürünlerimiz</a></li>
                 <li><a href="/store/" data-i18n="nav_store">Mağaza</a></li>
@@ -82,7 +50,7 @@
                         <button class="lang-dropdown-btn" id="lang-btn" aria-expanded="false" aria-controls="lang-menu">
                             <img src="https://flagcdn.com/w20/tr.png" alt="" class="lang-flag" id="current-lang-flag">
                             <span id="current-lang-text">TR</span>
-                            <i class="fas fa-chevron-down lang-arrow"></i>
+                            <svg class="icon lang-arrow" aria-hidden="true"><use href="/icons.svg#keyboard_arrow_down"></use></svg>
                         </button>
                         <ul class="lang-dropdown-menu" id="lang-menu">
                             <li><a href="?lang=tr" hreflang="tr" lang="tr">
@@ -109,7 +77,7 @@
 
     <header class="subpage-header">
         <div class="container">
-            <h1 data-i18n="privacy_title">Gizlilik ve KVKK Aydınlatma Metni</h1>
+            <h1 data-i18n="privacy_title">Gizlilik ve KVKK aydınlatma metni</h1>
         </div>
     </header>
 
@@ -129,7 +97,7 @@
                     <li><strong>E-posta ile yazışmalar:</strong> bize gönderdiğiniz e-postalardaki bilgiler.</li>
                     <li><strong>Teknik veriler:</strong> siteyi barındıran ve koruyan altyapının (GitHub Pages, Cloudflare) tuttuğu IP adresi, tarayıcı bilgisi ve erişim zamanı gibi sunucu kayıtları; Cloudflare Web Analytics ile çerez kullanmadan toplanan anonim ziyaret istatistikleri.</li>
                 </ul>
-                <p>Site kendisi çerez oluşturmaz. Cloudflare, güvenlik amacıyla zorunlu çerezler kullanabilir. Dil tercihiniz yalnızca kendi tarayıcınızda (localStorage) saklanır ve bize iletilmez. Yazı tipleri, ikonlar ve bayrak görselleri üçüncü taraf sunuculardan (Google Fonts, cdnjs, flagcdn) yüklenir; bu sunucular IP adresinizi görebilir.</p>
+                <p>Site kendisi çerez oluşturmaz. Cloudflare, güvenlik amacıyla zorunlu çerezler kullanabilir. Dil tercihiniz yalnızca kendi tarayıcınızda (localStorage) saklanır ve bize iletilmez. Yazı tipleri ve ikonlar sitenin kendi sunucusundan yüklenir. Dil seçicideki bayrak görselleri üçüncü taraf bir sunucudan (flagcdn) yüklenir; bu sunucu IP adresinizi görebilir.</p>
 
                 <h2>3. Hangi amaçlarla işliyoruz?</h2>
                 <ul>
@@ -177,7 +145,7 @@
                     <li><strong>Email:</strong> the information in emails you send us.</li>
                     <li><strong>Technical data:</strong> server logs such as IP address, browser details and access time kept by the infrastructure that hosts and protects the site (GitHub Pages, Cloudflare); anonymous visit statistics from Cloudflare Web Analytics, which uses no cookies.</li>
                 </ul>
-                <p>The site sets no cookies of its own. Cloudflare may use strictly necessary security cookies. Your language choice is stored only in your own browser (localStorage) and is never sent to us. Fonts, icons and flag images load from third-party servers (Google Fonts, cdnjs, flagcdn), which can see your IP address.</p>
+                <p>The site sets no cookies of its own. Cloudflare may use strictly necessary security cookies. Your language choice is stored only in your own browser (localStorage) and is never sent to us. Fonts and icons are served from the site itself. The flag images in the language selector load from a third-party server (flagcdn), which can see your IP address.</p>
 
                 <h2>3. Why we process it</h2>
                 <ul>
@@ -205,19 +173,16 @@
         </div>
     </section>
 
-    <footer>
+    <footer data-theme="dark">
         <div class="container">
             <div class="footer-grid">
                 <div>
-                    <a href="/" class="footer-logo">
-                        <img src="/asset/firnas_logo.webp" alt="Firnas Logo" style="height: 58px; filter: brightness(0) invert(1); margin-right: 12px;">
-                        Firnas Technologies
-                    </a>
+                    <a href="/" class="footer-logo"><img src="/brand/12-tek-satir-koyu-zemin-seffaf.svg" alt="Firnas Technologies" width="260"></a>
                 </div>
                 <div>
-                    <h4 style="margin-bottom: 1.5rem; font-family: var(--font-sans);" data-i18n="footer_corp">Kurumsal</h4>
+                    <h4 data-i18n="footer_corp">Kurumsal</h4>
                     <ul class="footer-links">
-                        <li><a href="/" data-i18n="nav_home">Ana Sayfa</a></li>
+                        <li><a href="/" data-i18n="nav_home">Ana sayfa</a></li>
                         <li><a href="/about/" data-i18n="nav_about">Hakkımızda</a></li>
                         <li><a href="/products/" data-i18n="nav_projects">Ürünlerimiz</a></li>
                         <li><a href="/store/" data-i18n="nav_store">Mağaza</a></li>
@@ -225,20 +190,20 @@
                     </ul>
                 </div>
                 <div>
-                    <h4 style="margin-bottom: 1.5rem; font-family: var(--font-sans);" data-i18n="nav_contact">İletişim</h4>
+                    <h4 data-i18n="nav_contact">İletişim</h4>
                     <ul class="footer-links">
-                        <li><a href="mailto:firnastechno@gmail.com"><i class="fas fa-envelope" style="margin-right: 8px;"></i> firnastechno@gmail.com</a></li>
+                        <li><a href="mailto:firnastechno@gmail.com"><svg class="icon" aria-hidden="true"><use href="/icons.svg#mail"></use></svg> firnastechno@gmail.com</a></li>
                     </ul>
-                    <div class="footer-socials" style="margin-top: 1.5rem; display: flex; gap: 1.25rem;">
-                        <a href="https://www.instagram.com/firnas_technologies/" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="https://www.linkedin.com/company/firnas-technologies/" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://x.com/FirnasTech" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="X"><i class="fab fa-x-twitter"></i></a>
-                        <a href="https://www.youtube.com/@FirnasTechnologies" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <div class="footer-socials">
+                        <a href="https://www.instagram.com/firnas_technologies/" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="/icons.svg#brand-instagram"></use></svg></a>
+                        <a href="https://www.linkedin.com/company/firnas-technologies/" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/icons.svg#brand-linkedin"></use></svg></a>
+                        <a href="https://x.com/FirnasTech" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="X"><svg class="icon" aria-hidden="true"><use href="/icons.svg#brand-x"></use></svg></a>
+                        <a href="https://www.youtube.com/@FirnasTechnologies" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="YouTube"><svg class="icon" aria-hidden="true"><use href="/icons.svg#brand-youtube"></use></svg></a>
                     </div>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p data-i18n="footer_rights">&copy; 2026 Firnas Technologies. Tüm hakları saklıdır.</p>
+                <p data-i18n="footer_rights">© 2026 Firnas Technologies. Tüm hakları saklıdır.</p>
                 <p class="footer-legal"><a href="/gizlilik/" data-i18n="footer_privacy">Gizlilik ve KVKK</a></p>
             </div>
         </div>

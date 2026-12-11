@@ -40,7 +40,7 @@ export function setupAuthModal(container, store) {
             const rawInput = (input.value || '').trim();
             if (!rawInput) return;
 
-            if (submitBtn) { submitBtn.disabled = true; submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Dogrulanıyor...'; }
+            if (submitBtn) { submitBtn.disabled = true; submitBtn.innerHTML = '<svg class="icon icon-spin" aria-hidden="true"><use href="/icons.svg#progress_activity"></use></svg> Doğrulanıyor'; }
 
             let authenticated = false;
 
@@ -59,7 +59,7 @@ export function setupAuthModal(container, store) {
                 authenticated = (inputHash === ADMIN_PASSWORD_HASH);
             }
 
-            if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = '<i class="fas fa-unlock"></i> Giris Yap'; }
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="/icons.svg#lock_open"></use></svg> Giriş yap'; }
 
             if (authenticated) {
                 sessionStorage.setItem(STORAGE_KEYS.AUTH_STATE, 'true');
