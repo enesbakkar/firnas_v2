@@ -92,7 +92,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 .logo-text {
   font-family: var(--font-display);
-  font-size: 1.75rem;
+  font-size: 1.3rem;
+  white-space: nowrap;
   font-weight: 800;
   color: var(--primary);
   text-decoration: none;
@@ -1282,10 +1283,10 @@ html, body {
     transform: translate(50%, 0) !important;
   }
   .logo-text {
-    font-size: 1.35rem !important;
+    font-size: 1.1rem !important;
   }
   .logo-text img {
-    height: 48px !important;
+    height: 30px !important;
   }
   
   .hero { padding-top: 160px; text-align: center; }
