@@ -19,27 +19,27 @@ export const BUILTIN_FORM_DEFINITIONS = {
             { icon: 'fa-location-dot', text: 'Atölye Üsküdar' },
             { icon: 'fa-rocket', text: 'Firnas TEAM Buluşması' }
         ],
-        description: 'Lise ve üniversite öğrencilerinin teknoloji ve inovasyon etrafında bir araya geldiği; proje sunumları, tanışma etkinliği, networking çalışmaları ve ortak üretim odaklı fikir alışverişi yapılan bu özel buluşmada yerinizi almak için aşağıdaki formu eksiksiz doldurun!',
+        description: 'Lise ve üniversite öğrencilerinin teknoloji ve inovasyon etrafında bir araya geldiği; proje sunumları, tanışma etkinliği, networking çalışmaları ve ortak üretim odaklı fikir alışverişi yapılan bu özel buluşmada yerinizi almak için aşağıdaki formu eksiksiz doldurun.',
         steps: [
             {
                 id: 'personal',
-                title: 'Kişisel Bilgiler',
+                title: 'Kişisel bilgiler',
                 icon: 'fa-user',
                 desc: 'İletişim ve yaka kartı doğrulama bilgilendirmeleri için gereklidir.',
                 fields: [
-                    { id: 'fullName', label: 'İsim Soyisim', type: 'text', required: true, icon: 'fa-user', placeholder: 'Ad Soyad giriniz' },
-                    { id: 'phone', label: 'Telefon Numarası', type: 'tel', required: true, icon: 'fa-phone', placeholder: 'Örn: 0555 123 45 67', validate: 'phone' },
-                    { id: 'email', label: 'E-posta Adresi', type: 'email', required: true, icon: 'fa-envelope', placeholder: 'ornek@domain.com', validate: 'email' },
-                    { id: 'district', label: 'İkamet Edilen İlçe', type: 'text', required: true, icon: 'fa-map-pin', placeholder: 'Örn: Üsküdar / Kadıköy' }
+                    { id: 'fullName', label: 'İsim soyisim', type: 'text', required: true, icon: 'fa-user', placeholder: 'Ad soyad giriniz' },
+                    { id: 'phone', label: 'Telefon numarası', type: 'tel', required: true, icon: 'fa-phone', placeholder: 'Örn: 0555 123 45 67', validate: 'phone' },
+                    { id: 'email', label: 'E-posta adresi', type: 'email', required: true, icon: 'fa-envelope', placeholder: 'ornek@domain.com', validate: 'email' },
+                    { id: 'district', label: 'İkamet edilen ilçe', type: 'text', required: true, icon: 'fa-map-pin', placeholder: 'Örn: Üsküdar / Kadıköy' }
                 ]
             },
             {
                 id: 'education',
-                title: 'Eğitim Bilgileri',
+                title: 'Eğitim bilgileri',
                 icon: 'fa-graduation-cap',
                 desc: 'Networking gruplaması ve akademik profil belirleme için istenmektedir.',
                 fields: [
-                    { id: 'university', label: 'Üniversite / Okul', type: 'text', required: true, icon: 'fa-building-columns', placeholder: 'Örn: İTÜ / Yıldız Teknik / Lise' },
+                    { id: 'university', label: 'Üniversite / okul', type: 'text', required: true, icon: 'fa-building-columns', placeholder: 'Örn: İTÜ / Yıldız Teknik / Lise' },
                     { id: 'department', label: 'Bölüm', type: 'text', required: true, icon: 'fa-microchip', placeholder: 'Örn: Bilgisayar Mühendisliği' },
                     { 
                         id: 'grade', 
@@ -59,7 +59,7 @@ export const BUILTIN_FORM_DEFINITIONS = {
                 fields: [
                     { 
                         id: 'hearAbout', 
-                        label: 'Etkinliği Nereden Duydunuz?', 
+                        label: 'Etkinliği nereden duydunuz?', 
                         type: 'radio_cards', 
                         required: true,
                         options: [
@@ -69,56 +69,56 @@ export const BUILTIN_FORM_DEFINITIONS = {
                             { value: 'WhatsApp Grupları', icon: 'fab fa-whatsapp' }
                         ]
                     },
-                    { id: 'notes', label: 'Eklemek İstedikleriniz (İsteğe bağlı)', type: 'textarea', required: false, placeholder: 'Geliştiricilere iletmek istediğiniz not...' },
-                    { id: 'kvkk', label: 'KVKK Onayı', type: 'kvkk_checkbox', required: true }
+                    { id: 'notes', label: 'Eklemek istedikleriniz (isteğe bağlı)', type: 'textarea', required: false, placeholder: 'Geliştiricilere iletmek istediğiniz not...' },
+                    { id: 'kvkk', label: 'KVKK onayı', type: 'kvkk_checkbox', required: true }
                 ]
             }
         ]
     },
     [FORM_TYPES.PROJE]: {
         id: 'proje-basvuru',
-        title: 'Firnas Proje & AR-GE Başvurusu',
+        title: 'Firnas proje & AR-GE başvurusu',
         category: 'Proje & AR-GE',
         banner: null,
         meta: [
-            { icon: 'fa-microchip', text: 'AR-GE & Otonom Sistemler' },
-            { icon: 'fa-laptop-code', text: 'Yazılım, Donanım & STEM' },
-            { icon: 'fa-bolt', text: 'Proje Başvuruları Açık' }
+            { icon: 'fa-microchip', text: 'AR-GE & otonom sistemler' },
+            { icon: 'fa-laptop-code', text: 'Yazılım, donanım & STEM' },
+            { icon: 'fa-bolt', text: 'Proje başvuruları açık' }
         ],
         description: 'Firnas Technologies bünyesinde yürütülen teknoloji, yazılım, robotik ve STEM projelerinde yer almak, kendi projenizle başvuru yapmak veya geliştirme ekibimize dahil olmak için aşağıdaki başvuru formunu doldurun.',
         steps: [
             {
                 id: 'personal',
-                title: 'Kişisel İletişim',
+                title: 'Kişisel iletişim',
                 icon: 'fa-user',
                 desc: 'Başvuru değerlendirme süreciniz için gereklidir.',
                 fields: [
-                    { id: 'fullName', label: 'İsim Soyisim', type: 'text', required: true, icon: 'fa-user', placeholder: 'Ad Soyad giriniz' },
-                    { id: 'phone', label: 'Telefon Numarası', type: 'tel', required: true, icon: 'fa-phone', placeholder: '0555 123 45 67', validate: 'phone' },
-                    { id: 'email', label: 'E-posta Adresi', type: 'email', required: true, icon: 'fa-envelope', placeholder: 'ornek@domain.com', validate: 'email' },
+                    { id: 'fullName', label: 'İsim soyisim', type: 'text', required: true, icon: 'fa-user', placeholder: 'Ad soyad giriniz' },
+                    { id: 'phone', label: 'Telefon numarası', type: 'tel', required: true, icon: 'fa-phone', placeholder: '0555 123 45 67', validate: 'phone' },
+                    { id: 'email', label: 'E-posta adresi', type: 'email', required: true, icon: 'fa-envelope', placeholder: 'ornek@domain.com', validate: 'email' },
                     { id: 'district', label: 'İlçe', type: 'text', required: true, icon: 'fa-map-pin', placeholder: 'İlçe giriniz' }
                 ]
             },
             {
                 id: 'skills',
-                title: 'Teknik Profil & Okul',
+                title: 'Teknik profil & okul',
                 icon: 'fa-laptop-code',
                 desc: 'Yazılım ve donanım tecrübenizi belirtin.',
                 fields: [
-                    { id: 'university', label: 'Üniversite / Okul', type: 'text', required: true, icon: 'fa-building-columns', placeholder: 'Okulunuz' },
+                    { id: 'university', label: 'Üniversite / okul', type: 'text', required: true, icon: 'fa-building-columns', placeholder: 'Okulunuz' },
                     { id: 'department', label: 'Bölüm', type: 'text', required: true, icon: 'fa-microchip', placeholder: 'Bölümünüz' },
                     { id: 'grade', label: 'Sınıf', type: 'select', required: true, icon: 'fa-layer-group', options: ['Hazırlık', '1. Sınıf', '2. Sınıf', '3. Sınıf', '4. Sınıf', 'Yüksek Lisans', 'Mezun'] }
                 ]
             },
             {
                 id: 'details',
-                title: 'Proje Fikri & KVKK',
+                title: 'Proje fikri & KVKK',
                 icon: 'fa-lightbulb',
                 desc: 'Başvuru yapmak istediğiniz alan ve onaylar.',
                 fields: [
                     { 
                         id: 'hearAbout', 
-                        label: 'İlgi Alanınız', 
+                        label: 'İlgi alanınız', 
                         type: 'radio_cards', 
                         required: true,
                         options: [
@@ -128,45 +128,45 @@ export const BUILTIN_FORM_DEFINITIONS = {
                             { value: 'Donanım & İHA', icon: 'fas fa-plane-up' }
                         ]
                     },
-                    { id: 'notes', label: 'Proje Detayınız veya Ek İletmek İstedikleriniz', type: 'textarea', required: false, placeholder: 'Projenizi kısaca özetleyin...' },
-                    { id: 'kvkk', label: 'KVKK Onayı', type: 'kvkk_checkbox', required: true }
+                    { id: 'notes', label: 'Proje detayınız veya ek iletmek istedikleriniz', type: 'textarea', required: false, placeholder: 'Projenizi kısaca özetleyin...' },
+                    { id: 'kvkk', label: 'KVKK onayı', type: 'kvkk_checkbox', required: true }
                 ]
             }
         ]
     },
     [FORM_TYPES.KURUMSAL]: {
         id: 'kurumsal-iletisim',
-        title: 'Kurumsal İletişim & Destek Formu',
+        title: 'Kurumsal iletişim & destek formu',
         category: 'İletişim & Destek',
         banner: null,
         meta: [
-            { icon: 'fa-headset', text: '7/24 İletişim Merkezi' },
-            { icon: 'fa-building', text: 'Firnas Technologies HQ' },
-            { icon: 'fa-envelope-open-text', text: 'Kurumsal Talepler' }
+            { icon: 'fa-headset', text: '7/24 iletişim merkezi' },
+            { icon: 'fa-building', text: 'Firnas Technologies merkez' },
+            { icon: 'fa-envelope-open-text', text: 'Kurumsal talepler' }
         ],
         description: 'Firnas Technologies ürünleri, eğitim kitlerimiz (FiCo) veya kurumsal iş birliği talepleriniz için doğrudan yönetim ve destek ekibimize mesajınızı iletebilirsiniz.',
         steps: [
             {
                 id: 'personal',
-                title: 'İletişim Bilgileri',
+                title: 'İletişim bilgileri',
                 icon: 'fa-user',
                 desc: 'Geri dönüş yapabilmemiz için gereklidir.',
                 fields: [
-                    { id: 'fullName', label: 'İsim Soyisim', type: 'text', required: true, icon: 'fa-user', placeholder: 'Ad Soyad giriniz' },
-                    { id: 'phone', label: 'Telefon Numarası', type: 'tel', required: true, icon: 'fa-phone', placeholder: '0555 123 45 67', validate: 'phone' },
-                    { id: 'email', label: 'E-posta Adresi', type: 'email', required: true, icon: 'fa-envelope', placeholder: 'ornek@domain.com', validate: 'email' },
-                    { id: 'district', label: 'İlçe / Kurum', type: 'text', required: true, icon: 'fa-building', placeholder: 'Kurum veya İlçe' }
+                    { id: 'fullName', label: 'İsim soyisim', type: 'text', required: true, icon: 'fa-user', placeholder: 'Ad soyad giriniz' },
+                    { id: 'phone', label: 'Telefon numarası', type: 'tel', required: true, icon: 'fa-phone', placeholder: '0555 123 45 67', validate: 'phone' },
+                    { id: 'email', label: 'E-posta adresi', type: 'email', required: true, icon: 'fa-envelope', placeholder: 'ornek@domain.com', validate: 'email' },
+                    { id: 'district', label: 'İlçe / kurum', type: 'text', required: true, icon: 'fa-building', placeholder: 'Kurum veya ilçe' }
                 ]
             },
             {
                 id: 'topic',
-                title: 'Konu & Mesaj',
+                title: 'Konu & mesaj',
                 icon: 'fa-headset',
                 desc: 'Talebinizi detaylandırın.',
                 fields: [
-                    { id: 'university', label: 'Kurum / Okul Adı', type: 'text', required: false, icon: 'fa-building-columns', placeholder: 'İsteğe bağlı' },
-                    { id: 'department', label: 'Göreviniz / Unvan', type: 'text', required: false, icon: 'fa-user-tie', placeholder: 'Örn: Öğretmen / Kurucu' },
-                    { id: 'grade', label: 'Destek Türü', type: 'select', required: true, icon: 'fa-list', options: ['FiCo Eğitim Kiti', 'Sponsorluk & İş Birliği', 'Teknik Destek', 'Diğer'] }
+                    { id: 'university', label: 'Kurum / okul adı', type: 'text', required: false, icon: 'fa-building-columns', placeholder: 'İsteğe bağlı' },
+                    { id: 'department', label: 'Göreviniz / unvan', type: 'text', required: false, icon: 'fa-user-tie', placeholder: 'Örn: Öğretmen / Kurucu' },
+                    { id: 'grade', label: 'Destek türü', type: 'select', required: true, icon: 'fa-list', options: ['FiCo Eğitim Kiti', 'Sponsorluk & İş Birliği', 'Teknik Destek', 'Diğer'] }
                 ]
             },
             {
@@ -177,7 +177,7 @@ export const BUILTIN_FORM_DEFINITIONS = {
                 fields: [
                     { 
                         id: 'hearAbout', 
-                        label: 'İletişim Sebebi', 
+                        label: 'İletişim sebebi', 
                         type: 'radio_cards', 
                         required: true,
                         options: [
@@ -187,8 +187,8 @@ export const BUILTIN_FORM_DEFINITIONS = {
                             { value: 'Genel', icon: 'fas fa-envelope' }
                         ]
                     },
-                    { id: 'notes', label: 'Mesaj Detayınız', type: 'textarea', required: true, placeholder: 'Detaylı açıklamanızı buraya yazın...' },
-                    { id: 'kvkk', label: 'KVKK Onayı', type: 'kvkk_checkbox', required: true }
+                    { id: 'notes', label: 'Mesaj detayınız', type: 'textarea', required: true, placeholder: 'Detaylı açıklamanızı buraya yazın...' },
+                    { id: 'kvkk', label: 'KVKK onayı', type: 'kvkk_checkbox', required: true }
                 ]
             }
         ]

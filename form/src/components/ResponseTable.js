@@ -59,21 +59,21 @@ export function setupResponseTable(container, store) {
 
         tbody.innerHTML = filtered.map((r, index) => `
             <tr>
-                <td><strong style="color: var(--form-accent);">${escapeHtml(r.refCode || 'FEAM-0000')}</strong></td>
-                <td><span class="badge-count" style="background:#e0f2fe; color:#0284c7;">${escapeHtml(r.formSlug || 'feam-2026')}</span></td>
+                <td><strong style="color: var(--link);">${escapeHtml(r.refCode || 'FEAM-0000')}</strong></td>
+                <td><span class="badge-count" style="background: var(--surface-alt); color:var(--line);">${escapeHtml(r.formSlug || 'feam-2026')}</span></td>
                 <td><strong>${escapeHtml(r.fullName || '-')}</strong></td>
                 <td>
-                    <div><i class="fas fa-envelope text-muted"></i> ${escapeHtml(r.email || '-')}</div>
-                    <div class="small text-muted"><i class="fas fa-phone"></i> ${escapeHtml(r.phone || '-')}</div>
+                    <div><svg class="icon text-muted" aria-hidden="true"><use href="/icons.svg#mail"></use></svg> ${escapeHtml(r.email || '-')}</div>
+                    <div class="small text-muted"><svg class="icon" aria-hidden="true"><use href="/icons.svg#call"></use></svg> ${escapeHtml(r.phone || '-')}</div>
                 </td>
                 <td>${escapeHtml(r.district || '-')}</td>
                 <td>${escapeHtml(r.university || '-')} <div class="small text-muted">${escapeHtml(r.department || '-')}</div></td>
-                <td><span class="badge-count" style="background:#e2e8f0; color:#0f2e4a;">${escapeHtml(r.grade || '-')}</span></td>
+                <td><span class="badge-count" style="background: var(--surface-alt); color:var(--ink);">${escapeHtml(r.grade || '-')}</span></td>
                 <td class="small text-muted">${r.date || '-'}</td>
                 <td>
                     <div style="display:flex; gap:6px;">
-                        <button class="btn btn-secondary btn-sm btn-detail-view" data-index="${index}" title="Detay"><i class="fas fa-eye"></i></button>
-                        <button class="btn btn-danger btn-sm btn-delete-row" data-ref="${escapeHtml(r.refCode)}" title="Sil"><i class="fas fa-trash"></i></button>
+                        <button class="btn btn-secondary btn-sm btn-detail-view" data-index="${index}" title="Detay"><svg class="icon" aria-hidden="true"><use href="/icons.svg#visibility"></use></svg></button>
+                        <button class="btn btn-danger btn-sm btn-delete-row" data-ref="${escapeHtml(r.refCode)}" title="Sil"><svg class="icon" aria-hidden="true"><use href="/icons.svg#delete"></use></svg></button>
                     </div>
                 </td>
             </tr>
@@ -92,7 +92,7 @@ export function setupResponseTable(container, store) {
                 const refCode = btn.dataset.ref;
                 if (!refCode) return;
                 showConfirmDialog(
-                    'Kayıt Silme',
+                    'Kayıt silme',
                     `"${refCode}" referans kodlu katılımcı kaydı tamamen silinsin mi?`,
                     () => {
                         const newResponses = deleteResponseByRefCode(refCode);
@@ -117,10 +117,10 @@ export function setupResponseTable(container, store) {
 
         if (headerTitle) {
             if (filterSlug !== 'all' && formDef) {
-                headerTitle.innerHTML = `<i class="fas fa-file-excel text-accent"></i> "${escapeHtml(formDef.title)}" E-Tablo Kayıtları`;
+                headerTitle.innerHTML = `<svg class="icon text-accent" aria-hidden="true"><use href="/icons.svg#table_view"></use></svg> "${escapeHtml(formDef.title)}" E-Tablo Kayıtları`;
                 if (headerSub) headerSub.innerText = `Google E-Tablolar uyumlu canlı başvuru listesi. (Form Kimliği: ${formDef.id})`;
             } else {
-                headerTitle.innerHTML = `<i class="fas fa-file-excel text-accent"></i> Katılımcı Kayıt Listesi`;
+                headerTitle.innerHTML = `<svg class="icon text-accent" aria-hidden="true"><use href="/icons.svg#table_view"></use></svg> Katılımcı kayıt listesi`;
                 if (headerSub) headerSub.innerText = `Google E-Tablolar (Sheets) uyumlu canlı kayıt listesi.`;
             }
         }
@@ -166,7 +166,7 @@ export function setupResponseTable(container, store) {
         if (btnClear) {
             btnClear.onclick = () => {
                 showConfirmDialog(
-                    'Tüm Kayıtları Sıfırla',
+                    'Tüm kayıtları sıfırla',
                     'Tüm katılımcı kayıtlarını silmek istediğinize emin misiniz? Bu işlem geri alınamaz.',
                     () => {
                         const emptyResponses = clearAllResponses();
@@ -184,15 +184,15 @@ export function setupResponseTable(container, store) {
 
         if (modalBody) {
             modalBody.innerHTML = `
-                <div class="summary-item"><span class="s-label">Referans Kodu:</span><span class="s-val">${escapeHtml(item.refCode || '-')}</span></div>
-                <div class="summary-item"><span class="s-label">Form Kimliği:</span><span class="s-val">${escapeHtml(item.formSlug || 'feam-2026')}</span></div>
-                <div class="summary-item"><span class="s-label">Ad Soyad:</span><span class="s-val">${escapeHtml(item.fullName || '-')}</span></div>
+                <div class="summary-item"><span class="s-label">Referans kodu:</span><span class="s-val">${escapeHtml(item.refCode || '-')}</span></div>
+                <div class="summary-item"><span class="s-label">Form kimliği:</span><span class="s-val">${escapeHtml(item.formSlug || 'feam-2026')}</span></div>
+                <div class="summary-item"><span class="s-label">Ad soyad:</span><span class="s-val">${escapeHtml(item.fullName || '-')}</span></div>
                 <div class="summary-item"><span class="s-label">E-posta / Tel:</span><span class="s-val">${escapeHtml(item.email || '-')} / ${escapeHtml(item.phone || '-')}</span></div>
                 <div class="summary-item"><span class="s-label">İkamet İlçe:</span><span class="s-val">${escapeHtml(item.district || '-')}</span></div>
                 <div class="summary-item"><span class="s-label">Okul / Bölüm:</span><span class="s-val">${escapeHtml(item.university || '-')} - ${escapeHtml(item.department || '-')}</span></div>
                 <div class="summary-item"><span class="s-label">Sınıf & Duyum:</span><span class="s-val">${escapeHtml(item.grade || '-')} | ${escapeHtml(item.hearAbout || '-')}</span></div>
-                <div class="summary-item full-width"><span class="s-label">Ek Notlar:</span><span class="s-val">${escapeHtml(item.notes || '-')}</span></div>
-                <div class="summary-item full-width"><span class="s-label">Kayıt Tarihi:</span><span class="s-val">${item.date || '-'}</span></div>
+                <div class="summary-item full-width"><span class="s-label">Ek notlar:</span><span class="s-val">${escapeHtml(item.notes || '-')}</span></div>
+                <div class="summary-item full-width"><span class="s-label">Kayıt tarihi:</span><span class="s-val">${item.date || '-'}</span></div>
             `;
         }
         if (modalElem) modalElem.classList.add('active');
@@ -201,7 +201,7 @@ export function setupResponseTable(container, store) {
     function exportResponsesCSV(responses, filterSlug) {
         let list = (filterSlug === 'all') ? responses : responses.filter(r => r.formSlug === filterSlug);
         if (!list || list.length === 0) {
-            showAlertDialog('Dışa Aktarma', 'İndirilecek kayıt bulunmuyor.');
+            showAlertDialog('Dışa aktarma', 'İndirilecek kayıt bulunmuyor.');
             return;
         }
         let csvContent = "\uFEFFReferans Kodu,Form Kimligi,Ad Soyad,Telefon,E-posta,İlçe,Üniversite,Bölüm,Sınıf,Nereden Duydunuz,Ek Notlar,Kayıt Tarihi\n";
@@ -220,7 +220,7 @@ export function setupResponseTable(container, store) {
     function exportResponsesJSON(responses, filterSlug) {
         let list = (filterSlug === 'all') ? responses : responses.filter(r => r.formSlug === filterSlug);
         if (!list || list.length === 0) {
-            showAlertDialog('Dışa Aktarma', 'İndirilecek kayıt bulunmuyor.');
+            showAlertDialog('Dışa aktarma', 'İndirilecek kayıt bulunmuyor.');
             return;
         }
         const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(list, null, 2));

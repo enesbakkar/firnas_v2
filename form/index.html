@@ -3,35 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Firnas Technologies Etkinlik, AR-GE ve Kurumsal Form Portalı.">
-    <title>Firnas Form Portalı | Firnas Technologies</title>
+    <meta name="description" content="Firnas Technologies etkinlik, AR-GE ve kurumsal form portalı.">
+    <title>Form portalı | Firnas Technologies</title>
 
     <!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://firnastechnologies.com/form/">
-    <meta property="og:title" content="Firnas Form Portalı | Firnas Technologies">
-    <meta property="og:description" content="Firnas Technologies Etkinlik, AR-GE ve Kurumsal Form Portalı.">
-    <meta property="og:image" content="https://firnastechnologies.com/asset/firnas_og.png?v=4">
+    <meta property="og:title" content="Form portalı | Firnas Technologies">
+    <meta property="og:description" content="Firnas Technologies etkinlik, AR-GE ve kurumsal form portalı.">
+    <meta property="og:image" content="https://firnastechnologies.com/asset/firnas_og.png?v=5">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Firnas Technologies Logo ve Kurumsal Görseli">
+    <meta property="og:image:alt" content="Firnas Technologies logosu">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://firnastechnologies.com/form/">
-    <meta name="twitter:title" content="Firnas Form Portalı | Firnas Technologies">
-    <meta name="twitter:description" content="Firnas Technologies Etkinlik, AR-GE ve Kurumsal Form Portalı.">
-    <meta name="twitter:image" content="https://firnastechnologies.com/asset/firnas_og.png?v=4">
+    <meta name="twitter:title" content="Form portalı | Firnas Technologies">
+    <meta name="twitter:description" content="Firnas Technologies etkinlik, AR-GE ve kurumsal form portalı.">
+    <meta name="twitter:image" content="https://firnastechnologies.com/asset/firnas_og.png?v=5">
 
-    <link rel="icon" type="image/png" sizes="32x32" href="/asset/favicon-32x32.png?v=4">
-    <link rel="icon" type="image/png" sizes="16x16" href="/asset/favicon-16x16.png?v=4">
-    <link rel="icon" type="image/png" href="/asset/firnas_favicon.png?v=4">
-    <link rel="shortcut icon" href="/favicon.ico?v=4">
-    <link rel="apple-touch-icon" sizes="180x180" href="/asset/apple-touch-icon.png?v=4">
-    <link rel="icon" type="image/png" sizes="192x192" href="/asset/favicon-192x192.png?v=4">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon-180.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#1E252B">
+
+    <link rel="stylesheet" href="/tokens.css">
+
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
 
@@ -39,24 +39,24 @@
     <div id="auth-lock-overlay" class="auth-modal-overlay">
         <div class="auth-card">
             <div class="auth-shield-icon">
-                <i class="fas fa-user-shield"></i>
+                <svg class="icon" aria-hidden="true"><use href="/icons.svg#admin_panel_settings"></use></svg>
             </div>
-            <span class="auth-badge">KORUMALI YÖNETİCİ ALANI</span>
-            <h2>Yönetici Girişi</h2>
-            <p>E-Tablo kayıtlarına ve Form Düzenleyiciye erişmek için şifrenizi girin.</p>
+            <span class="auth-badge">Korumalı yönetici alanı</span>
+            <h2>Yönetici girişi</h2>
+            <p>E-Tablo kayıtlarına ve form düzenleyiciye erişmek için şifrenizi girin.</p>
             
             <form id="auth-form">
                 <div class="form-group">
                     <div class="input-icon-wrapper">
-                        <i class="fas fa-lock"></i>
-                        <input type="password" id="auth-password-input" class="form-control" placeholder="Yönetici Şifresi" required autocomplete="current-password">
+                        <svg class="icon" aria-hidden="true"><use href="/icons.svg#lock"></use></svg>
+                        <input type="password" id="auth-password-input" class="form-control" placeholder="Yönetici şifresi" required autocomplete="current-password">
                     </div>
-                    <span class="auth-error-msg" id="auth-error-msg"><i class="fas fa-circle-exclamation"></i> Hatalı Şifre! Lütfen tekrar deneyin.</span>
+                    <span class="auth-error-msg" id="auth-error-msg"><svg class="icon" aria-hidden="true"><use href="/icons.svg#error"></use></svg> Şifre hatalı. Tekrar deneyin.</span>
                 </div>
                 <div style="display: flex; gap: 10px; margin-top: 1rem;">
                     <button type="button" class="btn btn-secondary full-width" id="btn-cancel-auth">İptal</button>
                     <button type="submit" class="btn btn-primary full-width">
-                        <i class="fas fa-key"></i> Giriş Yap
+                        <svg class="icon" aria-hidden="true"><use href="/icons.svg#key"></use></svg>Giriş yap
                     </button>
                 </div>
             </form>
@@ -64,29 +64,17 @@
     </div>
 
 
-    <!-- DYNAMIC BACKGROUND TECH DECORATIONS -->
-    <div class="bg-decor-wrapper" aria-hidden="true">
-        <div class="bg-decor-circle circle-1"></div>
-        <div class="bg-decor-circle circle-2"></div>
-        <div class="bg-decor-grid-line line-1"></div>
-        <div class="bg-decor-grid-line line-2"></div>
-    </div>
-
-
     <!-- Navigation -->
     <nav class="navbar">
 
         <div class="container nav-container">
-            <a href="/form/" class="logo-text">
-                <img src="/asset/firnas_logo.webp" alt="Firnas Logo">
-                Firnas Technologies <span class="subdomain-tag">Forms Portal</span>
-            </a>
+            <a href="/form/" class="logo-text" aria-label="Firnas Technologies ana sayfa"><picture><source media="(max-width: 299px)" srcset="/brand/01-amblem-renkli.svg"><img src="/brand/08-yatay-renkli.svg" alt="Firnas Technologies" width="200"></picture></a>
             <ul class="nav-links">
-                <li><button id="btn-nav-back-to-portal" class="nav-link-btn hidden" onclick="window.exitPreviewToCatalog()"><i class="fas fa-arrow-left"></i> Form Kataloğuna Dön</button></li>
-                <li><a href="/" class="nav-link-btn"><i class="fas fa-house"></i> Ana Sayfa</a></li>
+                <li><button id="btn-nav-back-to-portal" class="nav-link-btn hidden" onclick="window.exitPreviewToCatalog()"><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow_back"></use></svg> Form kataloğuna dön</button></li>
+                <li><a href="/" class="nav-link-btn"><svg class="icon" aria-hidden="true"><use href="/icons.svg#home"></use></svg> Ana sayfa</a></li>
                 <li>
                     <button id="admin-lock-btn" class="btn-logout-sm hidden">
-                        <i class="fas fa-lock"></i> Oturumu Kapat
+                        <svg class="icon" aria-hidden="true"><use href="/icons.svg#lock"></use></svg> Oturumu kapat
                     </button>
                 </li>
             </ul>
@@ -98,9 +86,9 @@
         <div class="container">
             <!-- Header Section -->
             <div class="form-header text-center" style="margin-bottom: 1.25rem;">
-                <span class="form-badge"><i class="fas fa-shapes"></i> FIRNAS FORMS PORTAL</span>
-                <h1 class="form-main-title" style="font-size: 2rem; margin-bottom: 0.25rem;">Firnas Form Portalı</h1>
-                <p class="form-subtitle" style="font-size: 0.92rem; margin-bottom: 0;">Etkinlik, AR-GE Başvuru ve Kurumsal Formlar Merkezi</p>
+                <span class="form-badge"><svg class="icon" aria-hidden="true"><use href="/icons.svg#category"></use></svg> FIRNAS FORMS PORTAL</span>
+                <h1 class="form-main-title" style="font-size: 2rem; margin-bottom: 0.25rem;">Firnas form portalı</h1>
+                <p class="form-subtitle" style="font-size: 0.92rem; margin-bottom: 0;">Etkinlik, AR-GE başvuru ve kurumsal formlar</p>
             </div>
 
             <!-- TAB 1: FORM PORTAL & DYNAMIC FORM WIZARD -->
@@ -109,8 +97,8 @@
                 <!-- GOOGLE FORMS STYLE DASHBOARD GALLERY -->
                 <div class="portal-gallery-section" style="margin-bottom: 1.5rem;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1rem;">
-                        <h3 style="color:#ffffff; font-family:var(--font-display); font-size: 1.15rem; font-weight:800; margin:0;"><i class="fas fa-layer-group text-accent"></i> Aktif Form Kataloğu</h3>
-                        <span class="small text-muted" style="color: #94a3b8 !important;">Doldurmak istediğiniz formu seçin</span>
+                        <h3 style="color:var(--ink); font-family: var(--font-sans); font-size: 1.15rem; font-weight: 700; margin:0;"><svg class="icon text-accent" aria-hidden="true"><use href="/icons.svg#layers"></use></svg> Aktif form kataloğu</h3>
+                        <span class="small text-muted" style="color: var(--ink-muted) !important;">Doldurmak istediğiniz formu seçin</span>
                     </div>
                     <div class="dashboard-forms-grid" id="portal-dashboard-gallery">
                         <!-- Dynamic Google Forms style cards -->
@@ -119,16 +107,16 @@
 
                 <!-- FORM SWITCHER BAR -->
                 <div class="form-switcher-bar">
-                    <span class="switcher-label"><i class="fas fa-list-check"></i> Form Seçin:</span>
+                    <span class="switcher-label"><svg class="icon" aria-hidden="true"><use href="/icons.svg#checklist"></use></svg> Form seçin:</span>
                     <div class="switcher-pills">
                         <button class="switcher-pill active" data-form-id="feam-2026">
-                            <i class="fas fa-users"></i> FEAM Networking 2026
+                            <svg class="icon" aria-hidden="true"><use href="/icons.svg#group"></use></svg> FEAM Networking 2026
                         </button>
                         <button class="switcher-pill" data-form-id="proje-basvuru">
-                            <i class="fas fa-laptop-code"></i> Proje & AR-GE Başvurusu
+                            <svg class="icon" aria-hidden="true"><use href="/icons.svg#laptop_mac"></use></svg> Proje & AR-GE Başvurusu
                         </button>
                         <button class="switcher-pill" data-form-id="kurumsal-iletisim">
-                            <i class="fas fa-headset"></i> Kurumsal İletişim & Destek
+                            <svg class="icon" aria-hidden="true"><use href="/icons.svg#headset_mic"></use></svg> Kurumsal İletişim & Destek
                         </button>
                     </div>
                 </div>
@@ -136,15 +124,15 @@
                 <!-- FORM PREVIEW TOP BAR -->
                 <div class="form-preview-top-bar" id="form-preview-bar" style="display: none;">
                     <div class="preview-bar-info">
-                        <span class="preview-badge"><i class="fas fa-eye"></i> FORM ÖNİZLEME MODU</span>
+                        <span class="preview-badge"><svg class="icon" aria-hidden="true"><use href="/icons.svg#visibility"></use></svg> FORM ÖNİZLEME MODU</span>
                         <span class="preview-title" id="preview-bar-form-name">Şu an "FEAM Networking 2026" formunu önizliyorsunuz.</span>
                     </div>
                     <div class="preview-bar-actions">
                         <button type="button" class="btn btn-secondary btn-sm" id="btn-preview-edit-form">
-                            <i class="fas fa-pen-to-square text-accent"></i> Formu Düzenle
+                            <svg class="icon text-accent" aria-hidden="true"><use href="/icons.svg#edit_square"></use></svg> Formu düzenle
                         </button>
                         <button type="button" class="btn btn-primary btn-sm" id="btn-preview-back-catalog">
-                            <i class="fas fa-arrow-left"></i> Form Kataloğuna Dön
+                            <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow_back"></use></svg> Form kataloğuna dön
                         </button>
                     </div>
                 </div>
@@ -153,7 +141,7 @@
                 <div class="form-card-wrapper event-form-card" id="selected-form-wrapper">
                     <!-- EVENT BANNER HEADER -->
                     <div class="event-banner-container" id="form-banner-container">
-                        <img src="/asset/feam_banner.webp" alt="Form Banner" class="event-banner-img" id="form-banner-img">
+                        <img src="/asset/feam_banner.webp" alt="Form kapak görseli" class="event-banner-img" id="form-banner-img">
                     </div>
 
                     <!-- Event Metadata Bar -->
@@ -169,9 +157,9 @@
                     <!-- Progress Header & Draft Status -->
                     <div class="form-progress-bar-container">
                         <div class="progress-info">
-                            <span id="step-title-display">Adım 1: Kişisel Bilgiler</span>
+                            <span id="step-title-display">Adım 1: Kişisel bilgiler</span>
                             <div style="display:flex; align-items:center; gap: 10px;">
-                                <span id="draft-saved-badge" class="draft-badge" style="display:none;"><i class="fas fa-cloud-arrow-up text-accent"></i> Taslak Otomatik Kaydedildi</span>
+                                <span id="draft-saved-badge" class="draft-badge" style="display:none;"><svg class="icon text-accent" aria-hidden="true"><use href="/icons.svg#cloud_upload"></use></svg> Taslak otomatik kaydedildi</span>
                                 <span id="progress-percent-display">%33 Tamamlandı</span>
                             </div>
                         </div>
@@ -191,13 +179,13 @@
                         <!-- Step Navigation Buttons -->
                         <div class="form-actions-footer">
                             <button type="button" class="btn btn-secondary" id="btn-prev-step" disabled>
-                                <i class="fas fa-arrow-left"></i> Geri
+                                <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow_back"></use></svg> Geri
                             </button>
                             <button type="button" class="btn btn-primary" id="btn-next-step">
-                                İleri <i class="fas fa-arrow-right"></i>
+                                İleri <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow_forward"></use></svg>
                             </button>
                             <button type="submit" class="btn btn-success hidden" id="btn-submit-form">
-                                <i class="fas fa-paper-plane"></i> Kaydı Tamamla & Gönder
+                                <svg class="icon" aria-hidden="true"><use href="/icons.svg#send"></use></svg> Kaydı tamamla ve gönder
                             </button>
                         </div>
                     </form>
@@ -208,37 +196,37 @@
             <div id="tab-responses" class="tab-content">
                 <div style="margin-bottom: 1rem;">
                     <button class="btn btn-secondary btn-sm" id="btn-back-to-form-catalog">
-                        <i class="fas fa-arrow-left"></i> Form Kataloğuna Dön
+                        <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow_back"></use></svg> Form kataloğuna dön
                     </button>
                 </div>
                 <div class="responses-dashboard-card">
                     <div class="responses-header">
                         <div>
-                            <h2 id="responses-header-title"><i class="fas fa-file-excel text-accent"></i> Katılımcı Kayıt Listesi</h2>
+                            <h2 id="responses-header-title"><svg class="icon text-accent" aria-hidden="true"><use href="/icons.svg#table_view"></use></svg> Katılımcı kayıt listesi</h2>
                             <p class="text-muted" id="responses-header-sub">Google E-Tablolar (Sheets) uyumlu canlı kayıt listesi.</p>
                         </div>
                         <div class="responses-actions">
                             <button class="btn btn-success btn-sm" id="btn-export-csv">
-                                <i class="fas fa-file-csv"></i> Excel / CSV İndir
+                                <svg class="icon" aria-hidden="true"><use href="/icons.svg#csv"></use></svg> Excel / CSV İndir
                             </button>
                             <button class="btn btn-secondary btn-sm" id="btn-export-json">
-                                <i class="fas fa-download"></i> JSON İndir
+                                <svg class="icon" aria-hidden="true"><use href="/icons.svg#download"></use></svg> JSON İndir
                             </button>
                             <button class="btn btn-danger btn-sm" id="btn-clear-all-responses">
-                                <i class="fas fa-trash"></i> Tümünü Sil
+                                <svg class="icon" aria-hidden="true"><use href="/icons.svg#delete"></use></svg> Tümünü sil
                             </button>
                         </div>
                     </div>
 
                     <!-- Search & Filter Controls -->
-                    <div style="background: #f8fafc; padding: 1rem 1.25rem; border-radius: 16px; border: 1px solid #e2e8f0; margin-bottom: 1.5rem; display: flex; gap: 12px; flex-wrap: wrap;">
+                    <div style="background: var(--surface-alt); padding: 1rem 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--line); margin-bottom: 1.5rem; display: flex; gap: 12px; flex-wrap: wrap;">
                         <div style="flex: 1; min-width: 240px;" class="input-icon-wrapper">
-                            <i class="fas fa-search"></i>
-                            <input type="text" id="responses-search-input" class="form-control" placeholder="Ad Soyad, E-posta, Tel veya Ref Kodu ile arayın...">
+                            <svg class="icon" aria-hidden="true"><use href="/icons.svg#search"></use></svg>
+                            <input type="text" id="responses-search-input" class="form-control" placeholder="Ad soyad, e-posta, telefon veya ref. kodu ile arayın">
                         </div>
                         <div style="min-width: 220px;">
                             <select id="responses-form-filter" class="form-control">
-                                <option value="all">Tüm Formlar (Toplam Kayıtlar)</option>
+                                <option value="all">Tüm formlar (toplam kayıt)</option>
                             </select>
                         </div>
                     </div>
@@ -246,17 +234,17 @@
                     <!-- Stat Cards -->
                     <div class="responses-stats-grid">
                         <div class="stat-card">
-                            <div class="stat-icon"><i class="fas fa-users"></i></div>
+                            <div class="stat-icon"><svg class="icon" aria-hidden="true"><use href="/icons.svg#group"></use></svg></div>
                             <div class="stat-info">
                                 <span class="stat-value" id="stat-total-count">0</span>
-                                <span class="stat-label">Toplam Kayıtlı Katılımcı</span>
+                                <span class="stat-label">Toplam kayıtlı katılımcı</span>
                             </div>
                         </div>
                         <div class="stat-card">
-                            <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                            <div class="stat-icon"><svg class="icon" aria-hidden="true"><use href="/icons.svg#check_circle"></use></svg></div>
                             <div class="stat-info">
                                 <span class="stat-value">Canlı</span>
-                                <span class="stat-label">Portal Durumu</span>
+                                <span class="stat-label">Portal durumu</span>
                             </div>
                         </div>
                     </div>
@@ -266,14 +254,14 @@
                         <table class="responses-table" id="responses-data-table">
                             <thead>
                                 <tr>
-                                    <th>Ref Kodu</th>
-                                    <th>Form Kimliği</th>
-                                    <th>Ad Soyad</th>
+                                    <th>Ref. kodu</th>
+                                    <th>Form kimliği</th>
+                                    <th>Ad soyad</th>
                                     <th>İletişim (E-posta / Tel)</th>
                                     <th>İlçe</th>
                                     <th>Okul & Bölüm</th>
                                     <th>Sınıf</th>
-                                    <th>Kayıt Tarihi</th>
+                                    <th>Kayıt tarihi</th>
                                     <th>İşlem</th>
                                 </tr>
                             </thead>
@@ -291,31 +279,31 @@
             <div id="tab-builder" class="tab-content">
                 <div class="gform-builder-header-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
                     <button class="btn btn-secondary btn-sm" id="btn-back-from-builder">
-                        <i class="fas fa-arrow-left"></i> Form Kataloğuna Dön
+                        <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow_back"></use></svg> Form kataloğuna dön
                     </button>
 
                     <!-- GOOGLE FORMS EDITOR SUB-TABS -->
-                    <div class="gform-editor-subtabs" style="display:flex; gap:6px; background:rgba(255,255,255,0.06); padding:4px; border-radius:12px; border:1px solid rgba(255,255,255,0.1);">
-                        <button type="button" class="btn btn-sm gform-subtab-btn active" id="btn-builder-tab-questions" style="color:#ffffff; font-size:0.85rem;">
-                            <i class="fas fa-list-check text-accent"></i> Sorular
+                    <div class="gform-editor-subtabs" style="display:flex; gap:6px; background:var(--surface); padding:4px; border-radius: var(--radius-md); border:1px solid var(--line);">
+                        <button type="button" class="btn btn-sm gform-subtab-btn active" id="btn-builder-tab-questions" style="color:var(--on-action); font-size:0.85rem;">
+                            <svg class="icon text-accent" aria-hidden="true"><use href="/icons.svg#checklist"></use></svg> Sorular
                         </button>
-                        <button type="button" class="btn btn-sm gform-subtab-btn" id="btn-builder-tab-responses" style="color:#94a3b8; font-size:0.85rem;">
-                            <i class="fas fa-chart-pie text-accent"></i> Yanıtlar
+                        <button type="button" class="btn btn-sm gform-subtab-btn" id="btn-builder-tab-responses" style="color:var(--ink-muted); font-size:0.85rem;">
+                            <svg class="icon text-accent" aria-hidden="true"><use href="/icons.svg#pie_chart"></use></svg> Yanıtlar
                         </button>
-                        <button type="button" class="btn btn-sm gform-subtab-btn" id="btn-builder-tab-preview" style="color:#94a3b8; font-size:0.85rem;">
-                            <i class="fas fa-eye text-accent"></i> Önizle
+                        <button type="button" class="btn btn-sm gform-subtab-btn" id="btn-builder-tab-preview" style="color:var(--ink-muted); font-size:0.85rem;">
+                            <svg class="icon text-accent" aria-hidden="true"><use href="/icons.svg#visibility"></use></svg> Önizle
                         </button>
                     </div>
 
                     <div style="display:flex; gap:10px; flex-wrap:wrap;">
                         <button type="button" class="btn btn-secondary btn-sm" id="btn-open-theme-modal">
-                            <i class="fas fa-palette text-accent"></i> Tema Özelleştir
+                            <svg class="icon text-accent" aria-hidden="true"><use href="/icons.svg#palette"></use></svg> Tema Özelleştir
                         </button>
                         <button type="button" class="btn btn-secondary btn-sm" id="btn-gform-add-question">
-                            <i class="fas fa-plus text-accent"></i> Soru Ekle
+                            <svg class="icon text-accent" aria-hidden="true"><use href="/icons.svg#add"></use></svg> Soru ekle
                         </button>
                         <button type="button" class="btn btn-primary btn-sm" id="btn-publish-builder-form">
-                            <i class="fas fa-paper-plane"></i> Formu Kaydet & Yayınla
+                            <svg class="icon" aria-hidden="true"><use href="/icons.svg#send"></use></svg> Formu kaydet ve yayınla
                         </button>
                     </div>
                 </div>
@@ -327,18 +315,18 @@
                         
                         <!-- Optional Form Banner Preview -->
                         <div id="gform-banner-preview-box" class="gform-media-preview-box" style="display:none; margin-bottom: 1rem;">
-                            <img id="gform-banner-preview-img" src="" alt="Form Banner" style="width:100%; max-height:180px; object-fit:cover; border-radius:12px;">
-                            <button type="button" class="btn-icon-danger btn-remove-banner" id="btn-remove-banner" title="Görseli Kaldır"><i class="fas fa-times"></i></button>
+                            <img id="gform-banner-preview-img" src="" alt="Form kapak görseli" style="width:100%; max-height:180px; object-fit:cover; border-radius: var(--radius-0);">
+                            <button type="button" class="btn-icon-danger btn-remove-banner" id="btn-remove-banner" title="Görseli kaldır"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
                         </div>
 
                         <!-- Optional Form Video Preview -->
                         <div id="gform-video-preview-box" class="gform-media-preview-box" style="display:none; margin-bottom: 1rem;">
-                            <iframe id="gform-video-preview-iframe" width="100%" height="220" src="" frameborder="0" allowfullscreen style="border-radius:12px;"></iframe>
-                            <button type="button" class="btn-icon-danger btn-remove-video" id="btn-remove-video" title="Videoyu Kaldır"><i class="fas fa-times"></i></button>
+                            <iframe id="gform-video-preview-iframe" width="100%" height="220" src="" frameborder="0" allowfullscreen style="border-radius: var(--radius-md);"></iframe>
+                            <button type="button" class="btn-icon-danger btn-remove-video" id="btn-remove-video" title="Videoyu kaldır"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
                         </div>
 
                         <div class="form-group" style="margin-bottom: 0.75rem;">
-                            <input type="text" id="builder-form-title" class="gform-main-title-input" value="Başlıksız Form" placeholder="Form Başlığı">
+                            <input type="text" id="builder-form-title" class="gform-main-title-input" value="Başlıksız form" placeholder="Form başlığı">
                         </div>
                         <div class="form-group" style="margin-bottom: 1rem;">
                             <input type="text" id="builder-form-desc" class="gform-main-desc-input" value="Firnas Katılımcı Kayıt ve İletişim Formu" placeholder="Form açıklaması...">
@@ -346,12 +334,12 @@
 
 
                         <!-- Top Card Media Buttons -->
-                        <div class="gform-header-media-tools" style="display:flex; gap:10px; border-top:1px dashed rgba(255,255,255,0.1); padding-top:0.75rem;">
+                        <div class="gform-header-media-tools" style="display:flex; gap:10px; border-top:1px dashed var(--line); padding-top:0.75rem;">
                             <button type="button" class="btn-gform-action" id="btn-add-header-banner">
-                                <i class="fas fa-image text-accent"></i> Banner Görseli Ekle
+                                <svg class="icon text-accent" aria-hidden="true"><use href="/icons.svg#image"></use></svg> Kapak görseli ekle
                             </button>
                             <button type="button" class="btn-gform-action" id="btn-add-header-video">
-                                <i class="fab fa-youtube style-red" style="color:#ef4444;"></i> Video Linki Ekle
+                                <svg class="icon style-red" style="color:var(--ink);" aria-hidden="true"><use href="/icons.svg#brand-youtube"></use></svg> Video bağlantısı ekle
                             </button>
                         </div>
                     </div>
@@ -369,27 +357,27 @@
     <!-- SUCCESS REGISTRATION MODAL -->
     <div id="form-success-modal" class="modal-overlay">
         <div class="modal-card" style="max-width: 500px; padding: 2.25rem 2rem; text-align: center;">
-            <div class="auth-shield-icon" style="background: rgba(16, 185, 129, 0.15); color: #10b981; box-shadow: 0 0 25px rgba(16, 185, 129, 0.3); margin: 0 auto 1.25rem;">
-                <i class="fas fa-circle-check"></i>
+            <div class="auth-shield-icon" style="background: var(--surface-alt); color: var(--link); box-shadow: none; margin: 0 auto 1.25rem;">
+                <svg class="icon" aria-hidden="true"><use href="/icons.svg#check_circle"></use></svg>
             </div>
-            <span class="auth-badge" style="background: rgba(16, 185, 129, 0.12); color: #10b981; margin-bottom: 0.75rem; padding: 4px 14px; border-radius: 20px; font-weight: 800;">TEŞEKKÜRLER</span>
-            <h2 style="font-size: 1.65rem; margin-bottom: 0.5rem; color: #ffffff; font-weight: 800;">Yanıtınız Başarıyla Alındı!</h2>
-            <p style="font-size: 0.92rem; color: #94a3b8; margin-bottom: 1.25rem; line-height: 1.5;">
+            <span class="auth-badge" style="background: var(--surface-alt); color: var(--link); margin-bottom: 0.75rem; padding: 4px 14px; border-radius: var(--radius-md); font-weight: 700;">Teşekkürler</span>
+            <h2 style="font-size: 1.65rem; margin-bottom: 0.5rem; color: var(--ink); font-weight: 700;">Yanıtınız alındı</h2>
+            <p style="font-size: 0.92rem; color: var(--ink-muted); margin-bottom: 1.25rem; line-height: 1.5;">
                 Başvurunuz kaydedilmiştir. Firnas Technologies topluluğuna katıldığınız için teşekkür ederiz.
             </p>
 
             <!-- Countdown Box -->
-            <div class="redirect-countdown-box" style="background: rgba(0, 184, 212, 0.08); border: 1px solid rgba(0, 184, 212, 0.3); border-radius: 14px; padding: 12px 16px; margin-bottom: 1.5rem; font-size: 0.88rem; color: #e2e8f0; display: flex; align-items: center; justify-content: center; gap: 8px;">
-                <i class="fas fa-spinner fa-spin text-accent"></i>
-                <span><strong id="countdown-seconds" style="color: var(--form-accent); font-size: 1.1rem;">5</strong> saniye içinde ana sayfaya yönlendiriliyorsunuz...</span>
+            <div class="redirect-countdown-box" style="background: var(--surface-alt); border: 1px solid var(--line-strong); border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 1.5rem; font-size: 0.88rem; color: var(--line); display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <svg class="icon icon-spin text-accent" aria-hidden="true"><use href="/icons.svg#progress_activity"></use></svg>
+                <span><strong id="countdown-seconds" style="color: var(--link); font-size: 1.1rem;">5</strong> saniye içinde ana sayfaya yönlendiriliyorsunuz.</span>
             </div>
             
             <div style="display: flex; flex-direction: column; gap: 10px;">
-                <a href="https://firnastechnologies.com/" class="btn btn-primary full-width" style="padding: 12px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
-                    <i class="fas fa-globe"></i> Hemen Ana Sayfaya Git
+                <a href="https://firnastechnologies.com/" class="btn btn-primary full-width" style="padding: 12px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+                    <svg class="icon" aria-hidden="true"><use href="/icons.svg#language"></use></svg> Ana sayfaya git
                 </a>
                 <button type="button" class="btn btn-secondary full-width" id="btn-close-success-modal" style="padding: 10px; font-size: 0.88rem;">
-                    <i class="fas fa-rotate-left"></i> Başka Bir Yanıt Gönder
+                    <svg class="icon" aria-hidden="true"><use href="/icons.svg#undo"></use></svg> Başka bir yanıt gönder
                 </button>
             </div>
         </div>
@@ -399,24 +387,24 @@
     <!-- KVKK AYDINLATMA METNİ MODAL -->
     <div id="kvkk-modal" class="modal-overlay">
         <div class="modal-card" style="max-width: 650px; text-align: left; max-height: 85vh; display: flex; flex-direction: column;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.75rem;">
-                <h3 style="margin:0; font-size: 1.3rem;"><i class="fas fa-file-contract text-accent"></i> KVKK Aydınlatma Metni</h3>
-                <button type="button" class="password-toggle-btn" id="btn-close-kvkk-modal"><i class="fas fa-times" style="font-size: 1.2rem;"></i></button>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--line); padding-bottom: 0.75rem;">
+                <h3 style="margin:0; font-size: 1.3rem;"><svg class="icon text-accent" aria-hidden="true"><use href="/icons.svg#contract"></use></svg> KVKK aydınlatma metni</h3>
+                <button type="button" class="password-toggle-btn" id="btn-close-kvkk-modal"><svg class="icon" style="font-size: 1.2rem;" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
             </div>
             
-            <div class="kvkk-modal-scrollable-content" style="overflow-y: auto; padding-right: 8px; color: #cbd5e1; font-size: 0.88rem; line-height: 1.6; margin-bottom: 1.5rem;">
-                <p><strong>Firnas Technologies Kişisel Verilerin Korunması ve İşlenmesi Aydınlatma Metni</strong></p>
-                <p>6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca, Firnas Technologies olarak; kayıt ve başvuru süreçlerinde siz değerli katılımcılarımızın kişisel verilerinin güvenliğine azami önem vermekteyiz.</p>                
-                <h5 style="color: #ffffff; margin-top: 1rem;">1. İşlenen Kişisel Verileriniz</h5>
-                <p>Form kapsamında topladığımız Ad Soyad, Telefon Numarası, E-posta Adresi, İkamet Edilen İlçe, Okul/Üniversite, Bölüm ve Sınıf bilgileriniz işlenmektedir.</p>
-                <h5 style="color: #ffffff; margin-top: 1rem;">2. Veri İşleme Amaçları</h5>
+            <div class="kvkk-modal-scrollable-content" style="overflow-y: auto; padding-right: 8px; color: var(--line); font-size: 0.88rem; line-height: 1.6; margin-bottom: 1.5rem;">
+                <p><strong>Firnas Technologies kişisel verilerin korunması ve işlenmesi aydınlatma metni</strong></p>
+                <p>6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca, Firnas Technologies olarak; kayıt ve başvuru süreçlerinde kişisel verilerinizin güvenliğine önem veriyoruz.</p>                
+                <h5 style="color: var(--ink); margin-top: 1rem;">1. İşlenen kişisel verileriniz</h5>
+                <p>Form kapsamında topladığımız ad soyad, telefon numarası, e-posta adresi, ikamet edilen ilçe, okul/üniversite, bölüm ve sınıf bilgileriniz işlenmektedir.</p>
+                <h5 style="color: var(--ink); margin-top: 1rem;">2. Veri işleme amaçları</h5>
                 <p>Kişisel verileriniz; organizasyon listelerinin oluşturulması, başvuru erişim teyitlerinin sağlanması ve bilgilendirme süreçlerinin yürütülmesi amaçlarıyla sınırlı olarak işlenmektedir.</p>
-                <h5 style="color: #ffffff; margin-top: 1rem;">3. Verilerin Aktarılması ve Güvenliği</h5>
+                <h5 style="color: var(--ink); margin-top: 1rem;">3. Verilerin aktarılması ve güvenliği</h5>
                 <p>Kişisel verileriniz 3. şahıslarla reklam veya pazarlamacılığı amacıyla kesinlikle paylaşılmamaktadır.</p>
             </div>
 
             <button type="button" class="btn btn-primary full-width" id="btn-accept-kvkk-modal">
-                <i class="fas fa-check"></i> Okudum, Anladım & Kabul Ediyorum
+                <svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg> Okudum, Anladım & Kabul Ediyorum
             </button>
         </div>
     </div>
@@ -424,7 +412,7 @@
     <!-- DETAIL MODAL -->
     <div id="response-detail-modal" class="modal-overlay">
         <div class="modal-card" style="max-width: 600px; text-align: left;">
-            <h3 style="margin-bottom: 1rem;"><i class="fas fa-user-gear text-accent"></i> Katılımcı Kayıt Detayı</h3>
+            <h3 style="margin-bottom: 1rem;"><svg class="icon text-accent" aria-hidden="true"><use href="/icons.svg#manage_accounts"></use></svg> Katılımcı kayıt detayı</h3>
             <div id="modal-detail-body" class="summary-review-card" style="margin-bottom: 1.5rem;"></div>
             <button class="btn btn-secondary full-width" id="btn-close-detail-modal">Kapat</button>
         </div>
@@ -434,46 +422,46 @@
     <div id="form-share-modal" class="modal-overlay">
         <div class="modal-card share-modal-card" style="max-width: 540px; text-align: left; padding: 1.75rem;">
             <!-- Modal Header -->
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.85rem;">
-                <h3 style="margin:0; font-size: 1.2rem; font-weight:800; color:#ffffff; display:flex; align-items:center; gap:8px;">
-                    <i class="fa-solid fa-share-nodes text-accent"></i> Form Paylaşım & Erişim
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 1px solid var(--line); padding-bottom: 0.85rem;">
+                <h3 style="margin:0; font-size: 1.2rem; font-weight: 700; color:var(--ink); display:flex; align-items:center; gap:8px;">
+                    <svg class="icon text-accent" aria-hidden="true"><use href="/icons.svg#share"></use></svg> Form paylaşımı ve erişim
                 </h3>
                 <button type="button" class="modal-close-btn" id="btn-close-share-modal" title="Kapat">
-                    <i class="fa-solid fa-xmark"></i>
+                    <svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg>
                 </button>
             </div>
 
             <!-- Form Title Banner Info Card -->
             <div class="share-info-card">
                 <span class="form-badge-tag tag-cyan" id="share-modal-form-badge">FORM PAYLAŞIMI</span>
-                <h4 id="share-modal-form-title">Form Başlığı</h4>
-                <p>Katılımcıların formu doldurması için aşağıdaki özel bağlantıyı kopyalayabilir veya paylaşabilirsiniz.</p>
+                <h4 id="share-modal-form-title">Form başlığı</h4>
+                <p>Katılımcıların formu doldurması için aşağıdaki özel bağlantıyı kopyalayıp paylaşabilirsiniz.</p>
             </div>
 
             <!-- CUSTOMIZABLE URL EXTENSION (SLUG) SETTING -->
-            <div class="form-group" style="margin-bottom: 1.25rem; background: #f8fafc; border: 1px solid rgba(15,46,74,0.12); border-radius: 12px; padding: 12px 14px;">
-                <label style="color: var(--form-primary); font-weight:700; font-size:0.82rem; display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                    <span><i class="fa-solid fa-link text-accent"></i> Özel Bağlantı Uzantısı (URL Slug)</span>
-                    <span style="font-size:0.75rem; color:#64748b; font-weight:normal;">Uzantıyı değiştirip güncelleyebilirsiniz</span>
+            <div class="form-group" style="margin-bottom: 1.25rem; background: var(--surface-alt); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 12px 14px;">
+                <label style="color: var(--ink); font-weight:700; font-size:0.82rem; display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                    <span><svg class="icon text-accent" aria-hidden="true"><use href="/icons.svg#link"></use></svg> Özel bağlantı uzantısı (URL slug)</span>
+                    <span style="font-size:0.75rem; color:var(--ink-muted); font-weight:normal;">Uzantıyı değiştirip güncelleyebilirsiniz</span>
                 </label>
                 
-                <div style="display: flex; align-items: center; background: #ffffff; border: 1px solid rgba(0,184,212,0.4); border-radius: 8px; overflow: hidden; padding: 0 10px; margin-bottom: 10px;">
-                    <span style="color: var(--form-accent); font-family: monospace; font-size: 0.85rem; font-weight: 700; white-space: nowrap; user-select: none;">
+                <div style="display: flex; align-items: center; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-md); overflow: hidden; padding: 0 10px; margin-bottom: 10px;">
+                    <span style="color: var(--link); font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; white-space: nowrap; user-select: none;">
                         firnastechnologies.com/form/?f=
                     </span>
-                    <input type="text" id="share-modal-slug-input" style="background: transparent; border: none; color: var(--form-primary); font-family: monospace; font-weight: 800; font-size: 0.9rem; padding: 8px 4px; outline: none; width: 100%;" placeholder="ozel-uzanti">
-                    <button type="button" class="btn btn-primary" id="btn-save-share-slug" style="white-space: nowrap; padding: 6px 14px; font-size: 0.8rem; border-radius: 6px; background: var(--form-primary);">
-                        <i class="fa-solid fa-floppy-disk"></i> Güncelle
+                    <input type="text" id="share-modal-slug-input" style="background: transparent; border: none; color: var(--ink); font-family: var(--font-mono); font-weight: 700; font-size: 0.9rem; padding: 8px 4px; outline: none; width: 100%;" placeholder="ozel-uzanti">
+                    <button type="button" class="btn btn-primary" id="btn-save-share-slug" style="white-space: nowrap; padding: 6px 14px; font-size: 0.8rem; border-radius: var(--radius-md); background: var(--ink);">
+                        <svg class="icon" aria-hidden="true"><use href="/icons.svg#save"></use></svg> Güncelle
                     </button>
                 </div>
 
                 <div style="display: flex; gap: 8px;">
                     <div class="input-icon-wrapper" style="flex: 1;">
-                        <i class="fa-solid fa-globe" style="color: var(--form-accent);"></i>
-                        <input type="text" id="share-modal-direct-url" class="form-control" readonly style="font-weight: 700; color: var(--form-primary); background: #ffffff; border-color: rgba(0,184,212,0.3); font-size:0.84rem;">
+                        <svg class="icon" style="color: var(--link);" aria-hidden="true"><use href="/icons.svg#language"></use></svg>
+                        <input type="text" id="share-modal-direct-url" class="form-control" readonly style="font-weight: 700; color: var(--ink); background: var(--surface); border-color: var(--line-strong); font-size:0.84rem;">
                     </div>
                     <button type="button" class="btn btn-primary" id="btn-copy-share-url" style="white-space: nowrap; padding: 0 16px;">
-                        <i class="fa-solid fa-copy"></i> Kopyala
+                        <svg class="icon" aria-hidden="true"><use href="/icons.svg#content_copy"></use></svg> Kopyala
                     </button>
                 </div>
             </div>
@@ -482,35 +470,35 @@
             <!-- Social Share Quick Buttons -->
 
             <div class="form-group" style="margin-bottom: 1.25rem;">
-                <label style="color: #cbd5e1; font-weight:700; font-size:0.85rem; display:flex; align-items:center; gap:6px; margin-bottom:6px;">
-                    <i class="fa-solid fa-paper-plane text-accent"></i> Hızlı Sosyal Medya Paylaşımı
+                <label style="color: var(--line); font-weight:700; font-size:0.85rem; display:flex; align-items:center; gap:6px; margin-bottom:6px;">
+                    <svg class="icon text-accent" aria-hidden="true"><use href="/icons.svg#send"></use></svg> Sosyal medyada paylaş
                 </label>
                 <div class="social-buttons-grid">
                     <a id="btn-share-whatsapp" href="#" target="_blank" class="btn-social btn-wa">
-                        <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                        <svg class="icon" aria-hidden="true"><use href="/icons.svg#chat"></use></svg> WhatsApp
                     </a>
                     <a id="btn-share-linkedin" href="#" target="_blank" class="btn-social btn-li">
-                        <i class="fa-brands fa-linkedin"></i> LinkedIn
+                        <svg class="icon" aria-hidden="true"><use href="/icons.svg#brand-linkedin"></use></svg> LinkedIn
                     </a>
                     <a id="btn-share-email" href="#" class="btn-social btn-mail">
-                        <i class="fa-solid fa-envelope"></i> E-posta
+                        <svg class="icon" aria-hidden="true"><use href="/icons.svg#mail"></use></svg> E-posta
                     </a>
                 </div>
             </div>
 
             <!-- iFrame Embed Code -->
             <div class="form-group" style="margin-bottom: 1.5rem;">
-                <label style="color: #cbd5e1; font-weight:700; font-size:0.85rem; display:flex; align-items:center; gap:6px; margin-bottom:6px;">
-                    <i class="fa-solid fa-code text-accent"></i> Web Sitesine Gömme Kodu (HTML iFrame)
+                <label style="color: var(--line); font-weight:700; font-size:0.85rem; display:flex; align-items:center; gap:6px; margin-bottom:6px;">
+                    <svg class="icon text-accent" aria-hidden="true"><use href="/icons.svg#code"></use></svg> Web sitesine gömme kodu (HTML iFrame)
                 </label>
                 <textarea id="share-modal-iframe-code" class="share-code-textarea" rows="2" readonly></textarea>
                 <button type="button" class="btn-card-sub-pill full-width" id="btn-copy-iframe-code" style="margin-top: 8px; padding: 10px 14px; font-size:0.85rem;">
-                    <i class="fa-solid fa-code text-accent"></i> iFrame Kodunu Kopyala
+                    <svg class="icon text-accent" aria-hidden="true"><use href="/icons.svg#code"></use></svg> iFrame Kodunu Kopyala
                 </button>
             </div>
 
-            <button type="button" class="btn btn-primary full-width" id="btn-done-share-modal" style="padding: 12px; font-weight:800;">
-                <i class="fa-solid fa-check"></i> Tamam
+            <button type="button" class="btn btn-primary full-width" id="btn-done-share-modal" style="padding: 12px; font-weight: 700;">
+                <svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg> Tamam
             </button>
         </div>
     </div>
@@ -519,38 +507,30 @@
     <!-- THEME CUSTOMIZER MODAL -->
     <div id="form-theme-modal" class="modal-overlay">
         <div class="modal-card" style="max-width: 520px; text-align: left;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.75rem;">
-                <h3 style="margin:0; font-size: 1.25rem;"><i class="fas fa-palette text-accent"></i> Form Teması & Renk Paleti</h3>
-                <button type="button" class="password-toggle-btn" id="btn-close-theme-modal"><i class="fas fa-times" style="font-size: 1.2rem;"></i></button>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--line); padding-bottom: 0.75rem;">
+                <h3 style="margin:0; font-size: 1.25rem;"><svg class="icon text-accent" aria-hidden="true"><use href="/icons.svg#palette"></use></svg> Form teması</h3>
+                <button type="button" class="password-toggle-btn" id="btn-close-theme-modal"><svg class="icon" style="font-size: 1.2rem;" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
             </div>
             
-            <p class="small text-muted" style="margin-bottom: 1.25rem;">Formunuzun görsel temasını ve renk tonunu özelleştirin.</p>
+            <p class="small text-muted" style="margin-bottom: 1.25rem;">Formun vurgu rengini kurumsal paletten seçin.</p>
             
-            <div class="theme-presets-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 1.5rem;">
-                <button type="button" class="theme-preset-card active" data-theme="cyan" style="background: rgba(0,184,212,0.15); border: 2px solid #00b8d4; border-radius: 12px; padding: 12px; text-align: left; cursor: pointer;">
-                    <div style="display:flex; align-items:center; gap:8px; color:#ffffff; font-weight:700;">
-                        <span style="width:16px; height:16px; border-radius:50%; background:#00b8d4; display:inline-block;"></span> Firnas Cyan (Orijinal)
-                    </div>
+            <div class="theme-presets-grid">
+                <button type="button" class="theme-preset-card active" data-theme="turkuaz">
+                    <span class="theme-swatch" style="background: var(--turkuaz);"></span> Turkuaz
                 </button>
-                <button type="button" class="theme-preset-card" data-theme="purple" style="background: rgba(168,85,247,0.15); border: 1px solid rgba(168,85,247,0.4); border-radius: 12px; padding: 12px; text-align: left; cursor: pointer;">
-                    <div style="display:flex; align-items:center; gap:8px; color:#ffffff; font-weight:700;">
-                        <span style="width:16px; height:16px; border-radius:50%; background:#a855f7; display:inline-block;"></span> Neon Violet (Mor)
-                    </div>
+                <button type="button" class="theme-preset-card" data-theme="turkuaz-koyu">
+                    <span class="theme-swatch" style="background: var(--turkuaz-koyu);"></span> Turkuaz koyu
                 </button>
-                <button type="button" class="theme-preset-card" data-theme="green" style="background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.4); border-radius: 12px; padding: 12px; text-align: left; cursor: pointer;">
-                    <div style="display:flex; align-items:center; gap:8px; color:#ffffff; font-weight:700;">
-                        <span style="width:16px; height:16px; border-radius:50%; background:#10b981; display:inline-block;"></span> Emerald Green (Yeşil)
-                    </div>
+                <button type="button" class="theme-preset-card" data-theme="antrasit">
+                    <span class="theme-swatch" style="background: var(--antrasit);"></span> Antrasit
                 </button>
-                <button type="button" class="theme-preset-card" data-theme="amber" style="background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.4); border-radius: 12px; padding: 12px; text-align: left; cursor: pointer;">
-                    <div style="display:flex; align-items:center; gap:8px; color:#ffffff; font-weight:700;">
-                        <span style="width:16px; height:16px; border-radius:50%; background:#f59e0b; display:inline-block;"></span> Sunset Gold (Altın)
-                    </div>
+                <button type="button" class="theme-preset-card" data-theme="gece">
+                    <span class="theme-swatch" style="background: var(--gece);"></span> Gece
                 </button>
             </div>
 
             <button type="button" class="btn btn-primary full-width" id="btn-apply-theme-modal">
-                <i class="fas fa-check"></i> Temayı Uygula
+                <svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg> Temayı uygula
             </button>
         </div>
     </div>
