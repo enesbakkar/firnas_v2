@@ -13,6 +13,7 @@ import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
@@ -23,10 +24,25 @@ import org.json.JSONObject;
 public class DhikrOverlayPlugin extends Plugin {
 
     static final String EXTRA_OPENED = "istikamet_dhikr_opened";
+    private static DhikrOverlayPlugin instance;
 
     @Override
     public void load() {
+        instance = this;
         remember(getActivity().getIntent());
+    }
+
+    /** "Prayed at the mosque" from the pop-up or the notification: kept until the page takes it */
+    static synchronized void addMark(Context ctx, String date, JSONArray keys) {
+        if (date == null || date.isEmpty() || keys == null || keys.length() == 0) return;
+        SharedPreferences p = prefs(ctx);
+        try {
+            JSONArray marks = new JSONArray(p.getString("marks", "[]"));
+            marks.put(new JSONObject().put("date", date).put("keys", keys));
+            p.edit().putString("marks", marks.toString()).apply();
+        } catch (Exception ignored) { /* bad data: dropped */ }
+        DhikrOverlayPlugin plugin = instance;
+        if (plugin != null) plugin.notifyListeners("marked", new JSObject());
     }
 
     @Override
@@ -52,6 +68,7 @@ public class DhikrOverlayPlugin extends Plugin {
         r.put("overlay", Settings.canDrawOverlays(getContext()));
         r.put("exact", DhikrScheduler.canExact(getContext()));
         r.put("scheduled", DhikrScheduler.count(getContext()));
+        r.put("prayer", true); // this APK pops up prayers and can mark them
         call.resolve(r);
     }
 
@@ -87,7 +104,7 @@ public class DhikrOverlayPlugin extends Plugin {
         JSObject labels = call.getObject("labels", new JSObject());
         long delay = call.getLong("delayMs", 5000L);
         try {
-            item.put("id", 700998);
+            item.put("id", item.optInt("id", 700998));
             item.put("at", System.currentTimeMillis() + delay);
             DhikrScheduler.set(getContext(), new JSONObject(item.toString()), labels.toString());
         } catch (Exception e) {
@@ -95,6 +112,21 @@ public class DhikrOverlayPlugin extends Plugin {
             return;
         }
         call.resolve();
+    }
+
+    @PluginMethod
+    public void takeMarks(PluginCall call) {
+        JSObject r = new JSObject();
+        synchronized (DhikrOverlayPlugin.class) {
+            SharedPreferences p = prefs(getContext());
+            try {
+                r.put("marks", new JSArray(p.getString("marks", "[]")));
+            } catch (Exception e) {
+                r.put("marks", new JSArray());
+            }
+            p.edit().remove("marks").apply();
+        }
+        call.resolve(r);
     }
 
     @PluginMethod

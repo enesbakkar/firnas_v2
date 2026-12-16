@@ -75,7 +75,13 @@ final class DhikrOverlay {
                 dismiss(); // no usable web view: draw it natively
             }
         }
-        showNative(ctx, item, labels);
+        fallback(ctx, item, labels);
+    }
+
+    /** No page on screen: a dhikr gets the native card, a prayer its notification with the mosque button */
+    private static void fallback(Context ctx, JSONObject item, JSONObject labels) {
+        if ("prayer".equals(item.optString("kind"))) DhikrReceiver.notify(ctx, item, labels);
+        else showNative(ctx, item, labels);
     }
 
     private static FrameLayout backClosingRoot(Context ctx) {
@@ -120,7 +126,7 @@ final class DhikrOverlay {
         ws.setAllowContentAccess(false);
         web.setVerticalScrollBarEnabled(false);
         web.setHorizontalScrollBarEnabled(false);
-        web.addJavascriptInterface(new Bridge(web, ready), "IstikametPopup");
+        web.addJavascriptInterface(new Bridge(ctx, web, ready), "IstikametPopup");
         final Runnable useBundled = () -> {
             if (bundled[0] || currentWeb != web) return;
             bundled[0] = true;
@@ -154,7 +160,7 @@ final class DhikrOverlay {
         main.postDelayed(() -> {
             if (!ready[0] && currentWeb == web) {
                 dismiss();
-                showNative(ctx, item, labels);
+                fallback(ctx, item, labels);
             }
         }, 8000);
         main.postDelayed(autoClose, AUTO_CLOSE_MS);
@@ -162,12 +168,21 @@ final class DhikrOverlay {
 
     /** What the page may ask of the app: close the window, a haptic tick, "I'm on screen", "still in use". */
     private static final class Bridge {
+        private final Context ctx;
         private final WebView web;
         private final boolean[] ready;
 
-        Bridge(WebView web, boolean[] ready) {
+        Bridge(Context ctx, WebView web, boolean[] ready) {
+            this.ctx = ctx;
             this.web = web;
             this.ready = ready;
+        }
+
+        @JavascriptInterface
+        public void mark(String date, String keysJson) {
+            try {
+                DhikrOverlayPlugin.addMark(ctx, date, new org.json.JSONArray(keysJson));
+            } catch (Exception ignored) { /* bad data: nothing marked */ }
         }
 
         @JavascriptInterface

@@ -1,6 +1,6 @@
 // Offline support for the web version. Network first, so a new deploy is picked up on the
 // next load; the cache is only the fallback when there is no connection.
-const CACHE = 'istiqamah-shell-v6';
+const CACHE = 'istiqamah-shell-v7';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'daily.js', 'countries.js', 'dhikr-popup.html', 'dhikr-popup.js', 'borders.json', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'logo.svg', 'banks/ziraat.jpg', 'banks/albaraka.svg', 'banks/kuveyt.png', 'banks/papara.png', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (event) => {

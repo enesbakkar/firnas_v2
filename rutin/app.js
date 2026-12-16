@@ -917,7 +917,8 @@ const TRANSLATIONS = {
     rem_city: "Province",
     rem_district: "District",
     rem_fajr_after: "Fajr: minutes after imsak",
-    rem_other_after: "Others: minutes after the adhan",
+    rem_other_after: "Dhuhr, asr, isha: minutes after the adhan",
+    rem_maghrib_after: "Maghrib: minutes after the adhan",
     rem_test: "Send a test notification",
     rem_exact_btn: "Allow on-time alarms",
     rem_daily_title: "How was your day?",
@@ -925,6 +926,9 @@ const TRANSLATIONS = {
     rem_prayer_title: "{p} prayer",
     rem_prayer_body: "Did you pray {p} at the mosque? Mark it so you don't forget.",
     rem_action_yes: "Yes, at the mosque",
+    rem_prayer_q: "Mark what you prayed at {p}",
+    rem_prayer_cat: "Prayer",
+    rem_adhan_at: "Adhan {t}",
     rem_action_open: "Open",
     rem_pick_city: "Choose a province",
     rem_pick_district: "Choose a district",
@@ -1569,7 +1573,8 @@ const TRANSLATIONS = {
     rem_city: "İl",
     rem_district: "İlçe",
     rem_fajr_after: "Sabah: imsaktan kaç dk sonra",
-    rem_other_after: "Diğerleri: ezandan kaç dk sonra",
+    rem_other_after: "Öğle, ikindi, yatsı: ezandan kaç dk sonra",
+    rem_maghrib_after: "Akşam: ezandan kaç dk sonra",
     rem_test: "Deneme bildirimi gönder",
     rem_exact_btn: "Tam zamanlı alarmlara izin ver",
     rem_daily_title: "Bugün nasıl geçti?",
@@ -1577,6 +1582,9 @@ const TRANSLATIONS = {
     rem_prayer_title: "{p} namazı",
     rem_prayer_body: "{p} namazını camide kıldın mı? Unutmadan işaretle.",
     rem_action_yes: "Evet, camide kıldım",
+    rem_prayer_q: "{p} namazında kıldıklarını işaretle",
+    rem_prayer_cat: "Namaz",
+    rem_adhan_at: "Ezan {t}",
     rem_action_open: "Aç",
     rem_pick_city: "İl seç",
     rem_pick_district: "İlçe seç",
@@ -2221,7 +2229,8 @@ const TRANSLATIONS = {
     rem_city: "الولاية",
     rem_district: "المنطقة",
     rem_fajr_after: "الفجر: دقائق بعد الإمساك",
-    rem_other_after: "البقية: دقائق بعد الأذان",
+    rem_other_after: "الظهر والعصر والعشاء: دقائق بعد الأذان",
+    rem_maghrib_after: "المغرب: دقائق بعد الأذان",
     rem_test: "أرسل إشعارًا تجريبيًا",
     rem_exact_btn: "اسمح بالمنبهات الدقيقة",
     rem_daily_title: "كيف كان يومك؟",
@@ -2229,6 +2238,9 @@ const TRANSLATIONS = {
     rem_prayer_title: "صلاة {p}",
     rem_prayer_body: "هل صليت {p} في المسجد؟ سجّلها حتى لا تنسى.",
     rem_action_yes: "نعم، في المسجد",
+    rem_prayer_q: "سجّل ما صليته في {p}",
+    rem_prayer_cat: "الصلاة",
+    rem_adhan_at: "الأذان {t}",
     rem_action_open: "افتح",
     rem_pick_city: "اختر الولاية",
     rem_pick_district: "اختر المنطقة",
@@ -2935,11 +2947,16 @@ const MarketRates = {
 // after imsak, the others 15 minutes after the adhan). Times come from ezanvakti.emushaf.net, which
 // serves the Diyanet monthly calendar; a month is cached and refreshed before it runs out.
 const PRAYER_SLOTS = [
-  { slot: 1, key: 'fajr_fard', time: 'imsak', name: 'prayer_fajr', fajr: true },
-  { slot: 2, key: 'dhuhr_fard', time: 'ogle', name: 'prayer_dhuhr' },
-  { slot: 3, key: 'asr_fard', time: 'ikindi', name: 'prayer_asr' },
-  { slot: 4, key: 'maghrib_fard', time: 'aksam', name: 'prayer_maghrib' },
-  { slot: 5, key: 'isha_fard', time: 'yatsi', name: 'prayer_isha' }
+  { slot: 1, key: 'fajr_fard', time: 'imsak', name: 'prayer_fajr', fajr: true, ar: 'صَلَاةُ الفَجْر',
+    chips: [{ key: 'fajr_sunnah', n: 2, t: 's' }, { key: 'fajr_fard', n: 2, t: 'f' }, { key: 'fajr_tasbih', t: 't' }] },
+  { slot: 2, key: 'dhuhr_fard', time: 'ogle', name: 'prayer_dhuhr', ar: 'صَلَاةُ الظُّهْر',
+    chips: [{ key: 'dhuhr_sunnah1', n: 4, t: 's' }, { key: 'dhuhr_fard', n: 4, t: 'f' }, { key: 'dhuhr_sunnah2', n: 2, t: 's' }, { key: 'dhuhr_tasbih', t: 't' }] },
+  { slot: 3, key: 'asr_fard', time: 'ikindi', name: 'prayer_asr', ar: 'صَلَاةُ العَصْر',
+    chips: [{ key: 'asr_sunnah', n: 4, t: 's' }, { key: 'asr_fard', n: 4, t: 'f' }, { key: 'asr_tasbih', t: 't' }] },
+  { slot: 4, key: 'maghrib_fard', time: 'aksam', name: 'prayer_maghrib', ar: 'صَلَاةُ المَغْرِب',
+    chips: [{ key: 'maghrib_fard', n: 3, t: 'f' }, { key: 'maghrib_sunnah', n: 2, t: 's' }, { key: 'maghrib_tasbih', t: 't' }] },
+  { slot: 5, key: 'isha_fard', time: 'yatsi', name: 'prayer_isha', ar: 'صَلَاةُ العِشَاء',
+    chips: [{ key: 'isha_sunnah1', n: 4, t: 's' }, { key: 'isha_fard', n: 4, t: 'f' }, { key: 'isha_sunnah2', n: 2, t: 's' }, { key: 'isha_tasbih', t: 't' }] }
 ];
 
 // Dhikr sent at random moments of the day; `n` is how many times to repeat it
@@ -2987,6 +3004,8 @@ const Reminders = {
 
   overlayLabels(dict) {
     return { tap: dict.rem_dhikr_tap, done: dict.rem_dhikr_done, later: dict.rem_dhikr_later, of: dict.rem_dhikr_of, channel: dict.rem_dhikr,
+      yes: dict.rem_action_yes, prayerChannel: dict.rem_title, save: dict.journal_save, abbrS: dict.abbr_sunnah, abbrF: dict.abbr_fard,
+      jamaat: dict.chip_legend_jamaat, tekbir: dict.chip_legend_tekbir, fardHint: `${dict.chip_legend_jamaat} · ${dict.chip_legend_tekbir}`,
       lang: STATE.language, page: new URL('dhikr-popup.html', location.href).href };
   },
 
@@ -3001,12 +3020,49 @@ const Reminders = {
     }, extra || {});
   },
 
+  // A prayer reminder for the pop-up: "did you pray {p} at the mosque?"
+  prayerItem(extra, dict, id, at) {
+    const p = PRAYER_SLOTS.find(x => x.key === extra.key) || PRAYER_SLOTS[1];
+    const name = dict[p.name];
+    return { id, at, kind: 'prayer', date: extra.date || '', key: extra.key || '', ar: p.ar,
+      tl: dict.rem_prayer_title.replace('{p}', name), mean: dict.rem_prayer_q.replace('{p}', name), cat: dict.rem_prayer_cat,
+      adhan: extra.adhan ? dict.rem_adhan_at.replace('{t}', extra.adhan) : '',
+      chips: p.chips.map(c => Object.assign({ label: dict[`habit_${c.key}_title`] || c.key }, c)),
+      title: dict.rem_prayer_title.replace('{p}', name), body: dict.rem_prayer_body.replace('{p}', name) };
+  },
+
+  // Marks what the pop-up or the notification said was prayed: only a prayer's own boxes, only ever on
+  markKeys(date, keys) {
+    const allowed = new Set(PRAYER_SLOTS.flatMap(p => p.chips.map(c => c.key).concat(`${p.key}_tekbir`)));
+    keys = (Array.isArray(keys) ? keys : []).filter(k => allowed.has(k));
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '') || !keys.length) return false;
+    StorageManager.loadDatabase(); // the app may still be locked: never save over unloaded data
+    const dayData = StorageManager.getDayState(date);
+    keys.forEach(k => { dayData[k] = true; });
+    StorageManager.saveDayState(date, dayData);
+    if (STATE.authenticated && formatDateKey(STATE.activeDate) === date) UIController.loadDateData();
+    return true;
+  },
+
+  // Marks made on the pop-up over other apps, kept by Android until the app opens
+  async applyMarks() {
+    const OV = this.overlay();
+    if (!OV || !OV.takeMarks) return;
+    try {
+      const { marks = [] } = await OV.takeMarks();
+      marks.forEach(m => this.markKeys(m.date, m.keys || [m.key]));
+    } catch (e) { /* older APK */ }
+  },
+
   async takeOpened() {
     const OV = this.overlay();
     if (!OV) return;
     try {
       const { item } = await OV.takeOpened();
-      if (item && Number.isInteger(item.idx) && DHIKRS[item.idx]) this.showDhikr(item.idx);
+      if (item && item.kind === 'prayer') {
+        const day = item.date && StorageManager.getDayState(item.date);
+        if (item.key && !(day && day[item.key])) this.showPopup({ item, labels: this.overlayLabels(TRANSLATIONS[STATE.language] || TRANSLATIONS.en) });
+      } else if (item && Number.isInteger(item.idx) && DHIKRS[item.idx]) this.showDhikr(item.idx);
     } catch (e) { /* older APK */ }
   },
 
@@ -3018,8 +3074,17 @@ const Reminders = {
   settings() {
     let s = null;
     try { s = JSON.parse(localStorage.getItem(this.KEY)); } catch (e) { s = null; }
-    return Object.assign({ daily: true, dailyTime: '21:45', prayers: true, fajrAfter: 45, otherAfter: 15, cityId: '', cityName: '', districtId: '', districtName: '',
+    s = Object.assign({ daily: true, dailyTime: '21:45', prayers: true, fajrAfter: 45, otherAfter: 20, maghribAfter: 15, cityId: '', cityName: '', districtId: '', districtName: '',
       dhikr: true, dhikrFrom: '06:00', dhikrTo: '22:00', dhikrCats: DHIKR_CATS.slice() }, s || {});
+    // v2 offsets: the old shared 15 min becomes 20 for dhuhr/asr/isha, maghrib keeps its own 15
+    if (!s.offV2) { if (Number(s.otherAfter) === 15) s.otherAfter = 20; s.offV2 = true; }
+    return s;
+  },
+
+  // Minutes after the prayer's time: fajr after imsak, maghrib its own, the rest after the adhan
+  offset(p, s) {
+    const v = Number(p.fajr ? s.fajrAfter : p.key === 'maghrib_fard' ? s.maghribAfter : s.otherAfter);
+    return Number.isFinite(v) ? v : 20;
   },
 
   // Seeded per device and day, so rescheduling during the day keeps the same moments
@@ -3183,7 +3248,7 @@ const Reminders = {
       if (s.dhikr) {
         const avoid = [];
         if (t) PRAYER_SLOTS.forEach(p => {
-          const at = this.at(key, t[p.time], p.fajr ? Number(s.fajrAfter) || 0 : Number(s.otherAfter) || 0);
+          const at = this.at(key, t[p.time], this.offset(p, s));
           if (at) avoid.push(at.getHours() * 60 + at.getMinutes());
         });
         if (s.daily) { const at = this.at(key, s.dailyTime || '21:45', 0); if (at) avoid.push(at.getHours() * 60 + at.getMinutes()); }
@@ -3196,8 +3261,7 @@ const Reminders = {
       }
       if (!t) continue;
       PRAYER_SLOTS.forEach(p => {
-        const after = p.fajr ? Number(s.fajrAfter) : Number(s.otherAfter);
-        const at = this.at(key, t[p.time], Number.isFinite(after) ? after : 15);
+        const at = this.at(key, t[p.time], this.offset(p, s));
         if (!at || at.getTime() <= now + 5000) return;
         const name = dict[p.name];
         out.push({
@@ -3205,7 +3269,7 @@ const Reminders = {
           title: dict.rem_prayer_title.replace('{p}', name),
           body: dict.rem_prayer_body.replace('{p}', name),
           actionTypeId: 'istikamet-prayer',
-          extra: { kind: 'prayer', date: key, key: p.key }
+          extra: { kind: 'prayer', date: key, key: p.key, adhan: t[p.time] }
         });
       });
     }
@@ -3236,16 +3300,22 @@ const Reminders = {
     const all = this.plan(s, times);
     const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
     // With the pop-up plugin, dhikr go through it: over other apps when the phone is in use, a notification otherwise
+    // and so do prayers on APKs that can mark them (status.prayer)
     const OV = this.overlay();
-    const list = OV ? all.filter(n => n.extra.kind !== 'dhikr') : all;
+    let st = null;
+    if (OV) { try { st = await OV.status(); } catch (e) { st = null; } }
+    const popKinds = !st ? [] : st.prayer ? ['dhikr', 'prayer'] : ['dhikr'];
+    const list = all.filter(n => !popKinds.includes(n.extra.kind));
     let overlay = null;
-    if (OV) {
+    if (st) {
       try {
         await OV.schedule({
-          items: all.filter(n => n.extra.kind === 'dhikr').map(n => this.overlayItem(n.extra.idx, dict, n.id, n.at.getTime())),
+          items: all.filter(n => popKinds.includes(n.extra.kind)).map(n => n.extra.kind === 'prayer'
+            ? this.prayerItem(n.extra, dict, n.id, n.at.getTime())
+            : this.overlayItem(n.extra.idx, dict, n.id, n.at.getTime())),
           labels: this.overlayLabels(dict)
         });
-        overlay = !!(await OV.status()).overlay;
+        overlay = !!st.overlay;
       } catch (e) { overlay = null; }
     }
     if (list.length) {
@@ -3301,10 +3371,14 @@ const Reminders = {
   },
 
   showDhikr(idx) {
+    if (!DHIKRS[idx]) return;
+    this.showPopup(this.popupPayload(idx, TRANSLATIONS[STATE.language] || TRANSLATIONS.en));
+  },
+
+  showPopup(payload) {
     const host = document.getElementById('dhikr-modal');
-    if (!DHIKRS[idx] || !host) return;
+    if (!host) return;
     const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
-    const payload = this.popupPayload(idx, dict);
     payload.scheme = getComputedStyle(document.documentElement).colorScheme || 'normal';
     const frame = document.createElement('iframe');
     frame.title = dict.rem_dhikr;
@@ -3325,7 +3399,9 @@ const Reminders = {
     if (this._dhikrSetup) return;
     this._dhikrSetup = true;
     window.addEventListener('message', e => {
-      if (e.origin === location.origin && e.data && e.data.type === 'istikamet-dhikr-close') this.closeDhikr();
+      if (e.origin !== location.origin || !e.data) return;
+      if (e.data.type === 'istikamet-dhikr-close') this.closeDhikr();
+      if (e.data.type === 'istikamet-prayer-mark') this.markKeys(e.data.date, e.data.keys);
     });
   },
 
@@ -3348,6 +3424,8 @@ const Reminders = {
     const LN = this.plugin();
     if (!LN || this._listening) return;
     this._listening = true;
+    const OV = this.overlay();
+    if (OV && OV.addListener) Promise.resolve(OV.addListener('marked', () => this.applyMarks())).catch(() => {});
     // Arrives while the app is open: show it right away
     LN.addListener('localNotificationReceived', notification => {
       const idx = this.dhikrIndex(notification);
@@ -3361,12 +3439,7 @@ const Reminders = {
         return;
       }
       if (!extra.date) return;
-      if (actionId === 'mosque' && extra.key) {
-        StorageManager.loadDatabase(); // the app may still be locked: never save over unloaded data
-        const dayData = StorageManager.getDayState(extra.date);
-        dayData[extra.key] = true;
-        StorageManager.saveDayState(extra.date, dayData);
-      }
+      if (actionId === 'mosque' && extra.key) this.markKeys(extra.date, [extra.key]);
       const [y, m, d] = extra.date.split('-').map(Number);
       STATE.activeDate = new Date(y, m - 1, d);
       if (STATE.authenticated) {
@@ -3387,6 +3460,7 @@ const Reminders = {
     document.getElementById('rem-prayer-on').checked = s.prayers;
     document.getElementById('rem-fajr-off').value = s.fajrAfter;
     document.getElementById('rem-other-off').value = s.otherAfter;
+    document.getElementById('rem-maghrib-off').value = s.maghribAfter;
     document.getElementById('rem-dhikr-on').checked = s.dhikr;
     document.getElementById('rem-dhikr-from').value = s.dhikrFrom;
     document.getElementById('rem-dhikr-to').value = s.dhikrTo;
@@ -3440,7 +3514,7 @@ const Reminders = {
     box.innerHTML = `<table class="rem-table">
       <thead><tr><th>${escapeHTML(dict.rem_col_prayer)}</th><th>${escapeHTML(dict.rem_col_time)}</th><th>${escapeHTML(dict.rem_col_alert)}</th></tr></thead>
       <tbody>${PRAYER_SLOTS.map(p => {
-        const after = p.fajr ? Number(s.fajrAfter) : Number(s.otherAfter);
+        const after = this.offset(p, s);
         return `<tr><td>${escapeHTML(dict[p.name])}${p.fajr ? ` <small>(${escapeHTML(dict.rem_imsak)})</small>` : ''}</td>
           <td dir="ltr">${escapeHTML(t[p.time] || '–')}</td><td dir="ltr">${s.prayers ? fmt(this.at(key, t[p.time], after)) : '–'}</td></tr>`;
       }).join('')}</tbody></table>
@@ -3500,6 +3574,7 @@ const Reminders = {
     const minutes = (v) => Math.min(Math.max(parseInt(v, 10) || 0, 0), 180);
     document.getElementById('rem-fajr-off').addEventListener('change', e => update({ fajrAfter: minutes(e.target.value) }));
     document.getElementById('rem-other-off').addEventListener('change', e => update({ otherAfter: minutes(e.target.value) }));
+    document.getElementById('rem-maghrib-off').addEventListener('change', e => update({ maghribAfter: minutes(e.target.value) }));
     document.getElementById('rem-dhikr-on').addEventListener('change', e => { update({ dhikr: e.target.checked }, true); this.renderSettings(); });
     const hhmm = v => /^\d{2}:\d{2}$/.test(v);
     document.getElementById('rem-dhikr-from').addEventListener('change', e => { if (hhmm(e.target.value)) { update({ dhikrFrom: e.target.value }); this.renderSettings(); } });
@@ -3529,6 +3604,18 @@ const Reminders = {
       if (!(await this.ensurePermission(LN, true))) { status.textContent = dict.rem_no_permission; return; }
       await this.setupNative(LN);
       const p = PRAYER_SLOTS[1];
+      const OV = this.overlay();
+      try {
+        const st = OV ? await OV.status() : null;
+        if (st && st.prayer) {
+          // no date: trying it out never marks a real prayer
+          const item = this.prayerItem({ key: p.key, adhan: '12:00' }, dict, this.ID_BASE + 999, Date.now() + 5000);
+          item.date = '';
+          await OV.test({ item, labels: this.overlayLabels(dict), delayMs: 5000 });
+          status.textContent = st.overlay ? dict.rem_dhikr_test_pop : dict.rem_test_sent;
+          return;
+        }
+      } catch (e) { /* fall back to a plain notification */ }
       await LN.schedule({ notifications: [{
         id: this.ID_BASE + 999, title: dict.rem_prayer_title.replace('{p}', dict[p.name]), body: dict.rem_prayer_body.replace('{p}', dict[p.name]),
         actionTypeId: 'istikamet-prayer', channelId: 'istikamet-reminders', smallIcon: 'ic_stat_istikamet', iconColor: '#0891a8',
@@ -3594,11 +3681,13 @@ const Reminders = {
       if (card) card.scrollIntoView({ block: 'start' });
     }, 300));
     run();
+    this.applyMarks();
     this.takeOpened();
     this.showMissedDhikr();
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState !== 'visible') return;
       run();
+      this.applyMarks();
       this.takeOpened();
       this.showMissedDhikr();
       if (document.getElementById('settings-tab') && document.getElementById('settings-tab').classList.contains('active')) this.renderOverlayRow();
@@ -5755,7 +5844,7 @@ const UIController = {
     const apply = (theme) => {
       document.documentElement.dataset.theme = theme;
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.content = theme === 'night' ? '#06111c' : '#0b2236';
+      if (meta) meta.content = theme === 'night' ? '#021418' : '#08404d';
     };
     const saved = localStorage.getItem('hrt_theme') === 'night' ? 'night' : 'light';
     apply(saved);

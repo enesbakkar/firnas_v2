@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://ezanvakti.emushaf.net https://query.wikidata.org https://tr.wikipedia.org https://en.wikipedia.org https://ar.wikipedia.org https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com https://api.binance.com https://open.er-api.com https://latest.currency-api.pages.dev; img-src 'self' data: https:; frame-src 'self' https://accounts.google.com;">
-  <meta name="theme-color" content="#0b2236">
+  <meta name="theme-color" content="#08404d">
   <title>İstikâmet</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9.3">
+  <link rel="stylesheet" href="style.css?v=9.4">
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=1">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
   <link rel="apple-touch-icon" href="icon-192.png?v=5">
@@ -1075,7 +1075,8 @@
               </div>
               <div class="rem-row">
                 <div class="field"><label for="rem-fajr-off" data-i18n="rem_fajr_after">Fajr: minutes after imsak</label><input type="number" id="rem-fajr-off" min="0" max="180" inputmode="numeric"></div>
-                <div class="field"><label for="rem-other-off" data-i18n="rem_other_after">Others: minutes after the adhan</label><input type="number" id="rem-other-off" min="0" max="180" inputmode="numeric"></div>
+                <div class="field"><label for="rem-other-off" data-i18n="rem_other_after">Dhuhr, asr, isha: minutes after the adhan</label><input type="number" id="rem-other-off" min="0" max="180" inputmode="numeric"></div>
+                <div class="field"><label for="rem-maghrib-off" data-i18n="rem_maghrib_after">Maghrib: minutes after the adhan</label><input type="number" id="rem-maghrib-off" min="0" max="180" inputmode="numeric"></div>
               </div>
               <div class="rem-today" id="rem-today"></div>
               <label class="rem-toggle"><input type="checkbox" id="rem-dhikr-on"><span data-i18n="rem_dhikr">Dhikr reminders through the day</span></label>
@@ -1336,6 +1337,6 @@
 
   <script src="daily.js?v=1" defer></script>
   <script src="countries.js?v=3" defer></script>
-  <script src="app.js?v=8.6" defer></script>
+  <script src="app.js?v=8.7" defer></script>
 </body>
 </html>
