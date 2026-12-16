@@ -5844,7 +5844,7 @@ const UIController = {
     const apply = (theme) => {
       document.documentElement.dataset.theme = theme;
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.content = theme === 'night' ? '#021418' : '#08404d';
+      if (meta) meta.content = theme === 'night' ? '#071015' : '#0d2830';
     };
     const saved = localStorage.getItem('hrt_theme') === 'night' ? 'night' : 'light';
     apply(saved);
