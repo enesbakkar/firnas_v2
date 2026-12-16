@@ -94,7 +94,7 @@
   const NS = 'http://www.w3.org/2000/svg';
   const ring = document.createElementNS(NS, 'circle');
   ring.setAttribute('cx', 98); ring.setAttribute('cy', 98); ring.setAttribute('r', 88);
-  ring.setAttribute('fill', 'none'); ring.setAttribute('stroke', 'rgba(230,199,121,0.18)'); ring.setAttribute('stroke-width', '1');
+  ring.setAttribute('fill', 'none'); ring.setAttribute('stroke', 'rgba(255,255,255,0.12)'); ring.setAttribute('stroke-width', '1');
   svg.appendChild(ring);
   const r = beadCount <= 3 ? 9 : beadCount <= 10 ? 7.5 : 5;
   const beads = [];

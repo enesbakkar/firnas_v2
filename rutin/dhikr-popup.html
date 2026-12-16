@@ -9,10 +9,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --gold: #e6c779;
-      --gold-soft: rgba(230, 199, 121, 0.55);
-      --gold-faint: rgba(230, 199, 121, 0.16);
-      --cream: #f7ecd0;
+      --gold: #5fd4cb;
+      --gold-soft: rgba(95, 212, 203, 0.55);
+      --gold-faint: rgba(95, 212, 203, 0.16);
+      --cream: #ffffff;
       --ink: #eaf4f6;
       --ink-soft: rgba(234, 244, 246, 0.72);
       --teal-1: #0f6474;
@@ -21,6 +21,7 @@
       --ease-out: cubic-bezier(0.2, 0.9, 0.25, 1);
     }
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     html, body { margin: 0; height: 100%; background: transparent; }
     body {
       font-family: "Inter", system-ui, sans-serif; color: var(--ink);
@@ -38,24 +39,19 @@
 
     .card {
       position: relative; width: min(100%, 380px); max-height: 100%; overflow: auto;
-      border-radius: 28px; padding: 26px 22px 20px; text-align: center;
+      border-radius: 24px; padding: 26px 22px 20px; text-align: center;
       background:
-        radial-gradient(90% 55% at 50% 0%, rgba(230, 199, 121, 0.14), transparent 70%),
-        linear-gradient(165deg, var(--teal-1) 0%, var(--teal-2) 48%, var(--teal-3) 100%);
-      box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(230, 199, 121, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        linear-gradient(150deg, #12323a 0%, #0d2830 55%, #0a1f26 100%);
+      box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       opacity: 0; transform: translateY(18px) scale(0.94);
       transition: opacity 0.35s var(--ease-out), transform 0.45s var(--ease-out);
       scrollbar-width: none;
     }
     .card::-webkit-scrollbar { display: none; }
     .ready .card { opacity: 1; transform: none; }
-    /* Thin inner frame, like an illuminated page */
-    .card::before {
-      content: ""; position: absolute; inset: 8px; border-radius: 21px; pointer-events: none;
-      border: 1px solid var(--gold-faint);
-    }
+
     .pattern {
-      position: absolute; inset: 0 0 auto; height: 170px; pointer-events: none; opacity: 0.5;
+      position: absolute; inset: 0 0 auto; height: 170px; pointer-events: none; opacity: 0.12;
       -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
     }
     .pattern svg { width: 100%; height: 100%; display: block; }
@@ -72,7 +68,6 @@
     .ar {
       font-family: "Amiri", "Traditional Arabic", serif; font-weight: 700; color: var(--cream);
       font-size: clamp(1.75rem, 8.2vw, 2.35rem); line-height: 1.85; margin: 18px 0 2px;
-      text-shadow: 0 2px 18px rgba(230, 199, 121, 0.22);
     }
     .ar.long { font-size: clamp(1.35rem, 6.2vw, 1.7rem); line-height: 1.9; }
     .divider { display: flex; align-items: center; gap: 10px; margin: 6px auto 10px; width: 70%; color: var(--gold); }
@@ -100,12 +95,12 @@
     .num { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 3.1rem; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
     .of { font-size: 0.8rem; color: var(--ink-soft); }
     .bead { fill: rgba(234, 244, 246, 0.16); transition: fill 0.25s ease, r 0.25s ease; }
-    .bead.on { fill: var(--gold); filter: drop-shadow(0 0 5px rgba(230, 199, 121, 0.75)); }
+    .bead.on { fill: var(--gold); filter: drop-shadow(0 0 5px rgba(95, 212, 203, 0.75)); }
     .bead.pop { animation: pop 0.35s var(--ease-out); transform-box: fill-box; transform-origin: center; }
     @keyframes pop { 0% { transform: scale(1.9); } 100% { transform: scale(1); } }
-    .done .core { box-shadow: inset 0 0 0 1px var(--gold), 0 0 34px rgba(230, 199, 121, 0.45); animation: glow 1.6s ease-in-out 2; }
+    .done .core { box-shadow: inset 0 0 0 1px var(--gold), 0 0 34px rgba(95, 212, 203, 0.45); animation: glow 1.6s ease-in-out 2; }
     .done .num { color: var(--gold); }
-    @keyframes glow { 50% { box-shadow: inset 0 0 0 1px var(--gold), 0 0 52px rgba(230, 199, 121, 0.7); } }
+    @keyframes glow { 50% { box-shadow: inset 0 0 0 1px var(--gold), 0 0 52px rgba(95, 212, 203, 0.7); } }
     .hint { font-size: 0.8rem; color: var(--ink-soft); margin: 4px 0 0; min-height: 1.2em; }
     .done-msg { font-family: "Outfit", sans-serif; color: var(--gold); font-weight: 600; font-size: 0.95rem; }
 
@@ -116,7 +111,7 @@
       transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease;
     }
     .btn:active { transform: scale(0.97); }
-    .done .btn { background: linear-gradient(180deg, #f0d68f, #d7b15a); color: #2a1f05; border-color: transparent; box-shadow: 0 8px 24px -8px rgba(230, 199, 121, 0.6); }
+    .done .btn { background: linear-gradient(180deg, #6fdcd3, #4cc3ba); color: #062a27; border-color: transparent; box-shadow: 0 8px 24px -8px rgba(95, 212, 203, 0.6); }
 
     /* Prayer: the same boxes as the app's prayer row, marked right here */
     .adhan { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 0.85rem; color: var(--gold); margin: 4px 0 0; font-variant-numeric: tabular-nums; }
@@ -126,7 +121,7 @@
     }
     .chip {
       position: relative; width: 58px; height: 58px; border-radius: 16px; display: grid; place-content: center; gap: 0;
-      border: 1.5px dashed rgba(230, 199, 121, 0.5); background: transparent; color: var(--cream); cursor: pointer;
+      border: 1.5px dashed rgba(95, 212, 203, 0.5); background: transparent; color: var(--cream); cursor: pointer;
       font-family: "Outfit", sans-serif; touch-action: manipulation; transition: background 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
     }
     .chip:active { transform: scale(0.94); }
@@ -136,9 +131,9 @@
     .chip--f { border-style: solid; }
     .chip--t { border-style: solid; border-radius: 50%; }
     .chip--t svg { width: 26px; height: 26px; fill: currentColor; stroke: currentColor; stroke-width: 1.6; color: var(--gold); }
-    .chip.on { background: linear-gradient(180deg, #f0d68f, #d7b15a); border-color: transparent; color: #2a1f05; box-shadow: 0 6px 18px -6px rgba(230, 199, 121, 0.7); }
-    .chip.on i, .chip.on svg { color: #2a1f05; }
-    .chip.on2 { box-shadow: 0 0 0 3px #04232c, 0 0 0 5px var(--gold), 0 6px 18px -6px rgba(230, 199, 121, 0.7); }
+    .chip.on { background: linear-gradient(180deg, #6fdcd3, #4cc3ba); border-color: transparent; color: #062a27; box-shadow: 0 6px 18px -6px rgba(95, 212, 203, 0.7); }
+    .chip.on i, .chip.on svg { color: #062a27; }
+    .chip.on2 { box-shadow: 0 0 0 3px #04232c, 0 0 0 5px var(--gold), 0 6px 18px -6px rgba(95, 212, 203, 0.7); }
     .chip .dots { position: absolute; inset-block-end: 5px; inset-inline: 0; display: flex; justify-content: center; gap: 3px; }
     .chip .dots span { width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: 0.25; }
     .chip.on .dots span:first-child, .chip.on2 .dots span { opacity: 0.9; }
@@ -147,10 +142,10 @@
     body.prayer .counter, body.prayer .hint { display: none; }
     body.prayer .tl { font-family: "Outfit", sans-serif; font-size: 1.15rem; }
     body.prayer .mean { margin-top: 10px; font-size: 0.92rem; color: var(--ink); }
-    .btn.gold { background: linear-gradient(180deg, #f0d68f, #d7b15a); color: #2a1f05; border-color: transparent; box-shadow: 0 8px 24px -8px rgba(230, 199, 121, 0.6); flex: 1.6; }
+    .btn.gold { background: linear-gradient(180deg, #6fdcd3, #4cc3ba); color: #062a27; border-color: transparent; box-shadow: 0 8px 24px -8px rgba(95, 212, 203, 0.6); flex: 1.6; }
     .btn.gold:disabled { opacity: 0.45; box-shadow: none; cursor: default; }
     .done .chips { animation: glowbox 1.4s ease-in-out 1; }
-    @keyframes glowbox { 50% { box-shadow: inset 0 0 0 1px var(--gold), 0 0 34px rgba(230, 199, 121, 0.45); } }
+    @keyframes glowbox { 50% { box-shadow: inset 0 0 0 1px var(--gold), 0 0 34px rgba(95, 212, 203, 0.45); } }
 
     @media (prefers-reduced-motion: reduce) {
       .card, .scrim { transition: none; }
@@ -165,7 +160,7 @@
       <svg xmlns="http://www.w3.org/2000/svg">
         <defs>
           <pattern id="girih" width="56" height="56" patternUnits="userSpaceOnUse">
-            <g fill="none" stroke="#e6c779" stroke-width="0.8" stroke-opacity="0.55">
+            <g fill="none" stroke="#5fd4cb" stroke-width="0.8" stroke-opacity="0.55">
               <path d="M28 6 L34 22 L50 28 L34 34 L28 50 L22 34 L6 28 L22 22 Z"/>
               <rect x="17" y="17" width="22" height="22" transform="rotate(45 28 28)"/>
               <rect x="17" y="17" width="22" height="22"/>
