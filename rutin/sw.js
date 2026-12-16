@@ -1,6 +1,6 @@
 // Offline support for the web version. Network first, so a new deploy is picked up on the
 // next load; the cache is only the fallback when there is no connection.
-const CACHE = 'istiqamah-shell-v7';
+const CACHE = 'istiqamah-shell-v8';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'daily.js', 'countries.js', 'dhikr-popup.html', 'dhikr-popup.js', 'borders.json', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'logo.svg', 'banks/ziraat.jpg', 'banks/albaraka.svg', 'banks/kuveyt.png', 'banks/papara.png', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -20,7 +20,9 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
 
   event.respondWith(
-    fetch(request)
+    // no-cache: GitHub Pages lets browsers keep pages 10 minutes; revalidate so a deploy shows at once
+    // (a page request is refetched by its URL: some browsers refuse options on a navigation request)
+    fetch(request.mode === 'navigate' ? request.url : request, { cache: 'no-cache' })
       .then(response => {
         if (response.ok) {
           const copy = response.clone();

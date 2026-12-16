@@ -9527,4 +9527,18 @@ document.addEventListener('DOMContentLoaded', () => {
   if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname !== 'localhost') {
     navigator.serviceWorker.register('sw.js').catch(e => console.warn('Service worker registration failed:', e));
   }
+
+  // The phone app stays in memory for days and never reloads by itself. Coming back after a
+  // minute away, it checks whether a newer version is live and reloads into it.
+  let hiddenAt = 0;
+  document.addEventListener('visibilitychange', async () => {
+    if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
+    if (!hiddenAt || Date.now() - hiddenAt < 60000 || location.protocol !== 'https:') return;
+    try {
+      const html = await (await fetch('./', { cache: 'no-store' })).text();
+      const live = (html.match(/app\.js\?v=([\d.]+)/) || [])[1];
+      const mine = ((document.querySelector('script[src*="app.js?v="]') || {}).src || '').split('v=')[1];
+      if (live && mine && live !== mine) location.reload();
+    } catch (e) { /* offline: keep what is open */ }
+  });
 });
