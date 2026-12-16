@@ -683,6 +683,13 @@ const TRANSLATIONS = {
     market_loading: "Loading…",
     fard_state_none: "not marked",
     fard_state_jamaat: "with the congregation",
+    goal_title: "40-day takbir goal",
+    goal_of: "/ {t} days",
+    goal_best: "Best {n}",
+    goal_today: "Today {n}/5 with the opening takbir",
+    goal_today_done: "Today complete, the streak goes on",
+    goal_reached: "40 days reached, mashallah!",
+    ov_today_routine: "Today's routine",
     fard_state_tekbir: "with the congregation, caught the opening takbir",
     chip_legend_jamaat: "Fard, 1 tap: with the congregation",
     chip_legend_tekbir: "2 taps: caught the opening takbir",
@@ -1339,6 +1346,13 @@ const TRANSLATIONS = {
     market_loading: "Yükleniyor…",
     fard_state_none: "işaretlenmedi",
     fard_state_jamaat: "cemaatle",
+    goal_title: "40 gün iftitah tekbiri hedefi",
+    goal_of: "/ {t} gün",
+    goal_best: "En iyi {n}",
+    goal_today: "Bugün {n}/5 vakit iftitah tekbiriyle",
+    goal_today_done: "Bugün tamam, seri devam ediyor",
+    goal_reached: "40 gün tamam, mâşallah!",
+    ov_today_routine: "Bugünkü rutin",
     fard_state_tekbir: "cemaatle, iftitah tekbirine yetişildi",
     chip_legend_jamaat: "Farz, 1 dokunuş: cemaatle",
     chip_legend_tekbir: "2 dokunuş: iftitah tekbirine yetiştim",
@@ -1995,6 +2009,13 @@ const TRANSLATIONS = {
     market_loading: "جارٍ التحميل…",
     fard_state_none: "غير محدد",
     fard_state_jamaat: "مع الجماعة",
+    goal_title: "هدف الأربعين: تكبيرة الإحرام",
+    goal_of: "/ {t} يومًا",
+    goal_best: "الأفضل {n}",
+    goal_today: "اليوم {n}/5 مع تكبيرة الإحرام",
+    goal_today_done: "اكتمل اليوم، السلسلة مستمرة",
+    goal_reached: "اكتملت الأربعون، ما شاء الله!",
+    ov_today_routine: "روتين اليوم",
     fard_state_tekbir: "مع الجماعة، مع إدراك تكبيرة الإحرام",
     chip_legend_jamaat: "الفرض، نقرة واحدة: مع الجماعة",
     chip_legend_tekbir: "نقرتان: إدراك تكبيرة الإحرام",
@@ -4722,6 +4743,62 @@ const CalendarEngine = {
 };
 
 // ================= STREAK & COMPLETION ENGINE =================
+// The 40-day goal: every fard of the day with the congregation, catching the opening takbir.
+// A day counts when all five are at level 2; today only adds once it is complete, it never breaks the run.
+const TakbirGoal = {
+  TARGET: 40,
+  full(day) { return PRAYER_SLOTS.every(p => jamaatLevel(day, p.key) === 2); },
+  run(endDate) {
+    let n = 0;
+    const d = new Date(endDate);
+    while (STATE.db[formatDateKey(d)] && this.full(STATE.db[formatDateKey(d)])) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  },
+  best() {
+    let best = 0;
+    let cur = 0;
+    let prev = null;
+    Object.keys(STATE.db).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort().forEach(k => {
+      if (!this.full(STATE.db[k])) { cur = 0; prev = null; return; }
+      const [y, m, d] = k.split('-').map(Number);
+      const t = Date.UTC(y, m - 1, d);
+      cur = prev !== null && t - prev === 86400000 ? cur + 1 : 1;
+      prev = t;
+      if (cur > best) best = cur;
+    });
+    return best;
+  },
+  render() {
+    const box = document.getElementById('ov-goal');
+    if (!box) return;
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    const today = new Date(STATE.todayDate);
+    const todayData = STATE.db[formatDateKey(today)] || {};
+    const yesterday = new Date(today);
+    yesterday.setDate(yesterday.getDate() - 1);
+    const doneToday = this.full(todayData);
+    const days = doneToday ? this.run(today) : this.run(yesterday);
+    const best = Math.max(this.best(), days);
+    document.getElementById('goal-days').textContent = days;
+    document.getElementById('goal-of').textContent = dict.goal_of.replace('{t}', this.TARGET);
+    document.getElementById('goal-fill').style.width = `${Math.min(100, (days / this.TARGET) * 100)}%`;
+    document.getElementById('goal-best').textContent = best ? dict.goal_best.replace('{n}', best) : '';
+    box.classList.toggle('is-reached', days >= this.TARGET);
+    const row = document.getElementById('goal-today');
+    row.replaceChildren(...PRAYER_SLOTS.map(p => {
+      const lv = jamaatLevel(todayData, p.key);
+      const el = document.createElement('span');
+      el.className = `goal-pr goal-pr--${lv}`;
+      el.textContent = dict[p.name];
+      el.title = `${dict[p.name]} · ${lv === 2 ? dict.fard_state_tekbir : lv === 1 ? dict.fard_state_jamaat : dict.fard_state_none}`;
+      return el;
+    }));
+    const tekbirs = PRAYER_SLOTS.filter(p => jamaatLevel(todayData, p.key) === 2).length;
+    document.getElementById('goal-note').textContent = days >= this.TARGET ? dict.goal_reached
+      : doneToday ? dict.goal_today_done : dict.goal_today.replace('{n}', tekbirs);
+  }
+};
+
 const StreakEngine = {
   calculateDailyPercentage(dayData) {
     const keys = trackedKeys(dayData);
@@ -6134,15 +6211,11 @@ const UIController = {
     document.getElementById('day-count-text').textContent = countText;
 
     // The overview page shows the same progress
-    const ovCircle = document.getElementById('ov-progress-circle');
-    if (ovCircle) {
-      ovCircle.style.strokeDasharray = `${circ} ${circ}`;
-      ovCircle.style.strokeDashoffset = circ - (percentage / 100) * circ;
-      ovCircle.classList.toggle('is-perfect', percentage === 100);
+    if (document.getElementById('ov-percent')) {
       document.getElementById('ov-percent').textContent = `${percentage}%`;
-      document.getElementById('ov-status').textContent = message;
-      document.getElementById('ov-count').textContent = countText;
+      document.getElementById('ov-count').textContent = `${dict.ov_today_routine} · ${done}/${keys.length}`;
     }
+    TakbirGoal.render();
 
     this.updateSectionCounts(dayData);
     Rewards.render();
@@ -7317,6 +7390,7 @@ const UIController = {
     const lang = STATE.language;
     document.getElementById('ov-date').textContent = CalendarEngine.getGregorianString(STATE.activeDate);
     document.getElementById('ov-hijri').textContent = CalendarEngine.getHijriString(STATE.activeDate);
+    TakbirGoal.render();
     const verse = dailyItem(typeof DAILY_VERSES !== 'undefined' ? DAILY_VERSES : null, STATE.activeDate);
     if (verse) {
       document.getElementById('ayah-arabic').textContent = verse.arabic;

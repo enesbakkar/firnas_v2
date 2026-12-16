@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9.6">
+  <link rel="stylesheet" href="style.css?v=9.8">
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=1">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
   <link rel="apple-touch-icon" href="icon-192.png?v=5">
@@ -203,20 +203,20 @@
                     <span class="streak-chip streak-chip--best" data-i18n-title="focus_personal_best"><svg class="icon"><use href="#i-trophy"/></svg><b id="best-streak">0</b></span>
                   </div>
                 </div>
-                <div class="day-summary">
-                  <div class="ring">
-                    <svg viewBox="0 0 80 80" aria-hidden="true">
-                      <circle class="ring-track" cx="40" cy="40" r="34"/>
-                      <circle class="ring-value" id="ov-progress-circle" cx="40" cy="40" r="34"/>
-                    </svg>
-                    <span id="ov-percent">0%</span>
+                <div class="goal" id="ov-goal">
+                  <div class="goal-head">
+                    <span class="goal-title" data-i18n="goal_title">40-day takbir goal</span>
+                    <span class="goal-best" id="goal-best"></span>
                   </div>
-                  <div class="day-summary-text">
-                    <p id="ov-status"></p>
-                    <span id="ov-count" class="muted"></span>
-                  </div>
+                  <div class="goal-count"><b id="goal-days">0</b><span id="goal-of">/ 40</span></div>
+                  <div class="goal-bar" aria-hidden="true"><i id="goal-fill"></i></div>
+                  <div class="goal-today" id="goal-today"></div>
+                  <p class="goal-note" id="goal-note"></p>
                 </div>
-<div class="mini-stats">
+                <div class="mini-stats">
+                  <button type="button" class="mini-stat tab-trigger-btn" data-target-tab="today-tab">
+                    <b id="ov-percent">0%</b><span id="ov-count" data-i18n="ov_today_routine">Today's routine</span>
+                  </button>
                   <button type="button" class="mini-stat tab-trigger-btn" data-target-tab="progress-tab">
                     <b id="brief-yesterday-score">–</b><span data-i18n="brief_yesterday_score">Yesterday's Routine</span>
                   </button>
@@ -1337,6 +1337,6 @@
 
   <script src="daily.js?v=1" defer></script>
   <script src="countries.js?v=3" defer></script>
-  <script src="app.js?v=8.7" defer></script>
+  <script src="app.js?v=8.8" defer></script>
 </body>
 </html>
