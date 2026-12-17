@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Horizon Routine Tracker Mobile PWA & Android Application",
   "scripts": {
+    "test": "node --test tests/logic.test.js",
     "cap:sync": "npx cap sync",
     "cap:open": "npx cap open android"
   },

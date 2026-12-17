@@ -1,7 +1,7 @@
 // Offline support for the web version. Network first, so a new deploy is picked up on the
 // next load; the cache is only the fallback when there is no connection.
-const CACHE = 'istiqamah-shell-v8';
-const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'daily.js', 'countries.js', 'dhikr-popup.html', 'dhikr-popup.js', 'borders.json', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'logo.svg', 'banks/ziraat.jpg', 'banks/albaraka.svg', 'banks/kuveyt.png', 'banks/papara.png', 'manifest.json', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'istiqamah-shell-v9';
+const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'js/core.js', 'js/i18n.js', 'js/helpers.js', 'js/reminders.js', 'js/modules.js', 'js/data.js', 'js/sync.js', 'daily.js', 'countries.js', 'dhikr-popup.html', 'dhikr-popup.js', 'borders.json', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'logo.svg', 'banks/ziraat.jpg', 'banks/albaraka.svg', 'banks/kuveyt.png', 'banks/papara.png', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
