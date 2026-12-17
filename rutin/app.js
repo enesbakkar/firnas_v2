@@ -686,6 +686,28 @@ const TRANSLATIONS = {
     fard_state_none: "not marked",
     fard_state_jamaat: "with the congregation",
     goal_title: "40-day takbir goal",
+    read_today: "Read today",
+    read_hifz: "Memorized today",
+    read_of_quran: "/ {n} pages",
+    read_of_hifz: "/ {n}",
+    read_of_book: "/ {n} pages",
+    read_khatm: "Khatm: {p} / {t} pages",
+    read_khatm_unset: "Khatm: set the page you are on",
+    read_eta: "done in ~{d} days at this pace",
+    read_khatms: "{n} khatm finished",
+    read_edit: "Edit",
+    read_page_now: "Page you are on now (0–604)",
+    read_target_quran: "Pages a day",
+    read_target_hifz: "Memorization a day",
+    read_save: "Save",
+    read_cancel: "Cancel",
+    read_book_add: "Add the book you are reading",
+    read_book_title: "Book title",
+    read_book_total: "Total pages",
+    read_book_page: "Page you are on now",
+    read_target_book: "Pages a day",
+    read_book_pages: "{p} / {t} pages",
+    read_shelf: "Finished this year: {n} · {list}",
     remaining_title: "Still to do",
     remaining_done: "Everything is done today, mashallah",
     goal_cal_label: "40 squares, one per day: a day with all five prayers on the opening takbir fills the next one; a day short of five starts over",
@@ -1354,6 +1376,28 @@ const TRANSLATIONS = {
     fard_state_none: "işaretlenmedi",
     fard_state_jamaat: "cemaatle",
     goal_title: "40 gün iftitah tekbiri hedefi",
+    read_today: "Bugün okunan",
+    read_hifz: "Bugün ezber",
+    read_of_quran: "/ {n} sayfa",
+    read_of_hifz: "/ {n}",
+    read_of_book: "/ {n} sayfa",
+    read_khatm: "Hatim: {p} / {t} sayfa",
+    read_khatm_unset: "Hatim: kaçıncı sayfada olduğunu gir",
+    read_eta: "bu hızla ~{d} günde biter",
+    read_khatms: "{n} hatim bitti",
+    read_edit: "Düzenle",
+    read_page_now: "Şu an kaçıncı sayfadasın (0–604)",
+    read_target_quran: "Günlük sayfa",
+    read_target_hifz: "Günlük ezber",
+    read_save: "Kaydet",
+    read_cancel: "Vazgeç",
+    read_book_add: "Okuduğun kitabı ekle",
+    read_book_title: "Kitabın adı",
+    read_book_total: "Toplam sayfa",
+    read_book_page: "Şu an kaçıncı sayfadasın",
+    read_target_book: "Günlük sayfa",
+    read_book_pages: "{p} / {t} sayfa",
+    read_shelf: "Bu yıl biten: {n} · {list}",
     remaining_title: "Kalanlar",
     remaining_done: "Bugün hepsi tamam, mâşallah",
     goal_cal_label: "40 kare, her biri bir gün: beş vaktin hepsi iftitah tekbiriyle kılınırsa sıradaki kare dolar; beşte beş olmayan gün seriyi sıfırlar",
@@ -2022,6 +2066,28 @@ const TRANSLATIONS = {
     fard_state_none: "غير محدد",
     fard_state_jamaat: "مع الجماعة",
     goal_title: "هدف الأربعين: تكبيرة الإحرام",
+    read_today: "قرأت اليوم",
+    read_hifz: "حفظت اليوم",
+    read_of_quran: "/ {n} صفحة",
+    read_of_hifz: "/ {n}",
+    read_of_book: "/ {n} صفحة",
+    read_khatm: "الختمة: {p} / {t} صفحة",
+    read_khatm_unset: "الختمة: أدخل الصفحة التي وصلت إليها",
+    read_eta: "تنتهي بعد ~{d} يومًا بهذا المعدل",
+    read_khatms: "ختمات منجزة: {n}",
+    read_edit: "تعديل",
+    read_page_now: "الصفحة التي وصلت إليها (0–604)",
+    read_target_quran: "صفحات يوميًا",
+    read_target_hifz: "حفظ يوميًا",
+    read_save: "حفظ",
+    read_cancel: "إلغاء",
+    read_book_add: "أضف الكتاب الذي تقرؤه",
+    read_book_title: "عنوان الكتاب",
+    read_book_total: "عدد الصفحات",
+    read_book_page: "الصفحة التي وصلت إليها",
+    read_target_book: "صفحات يوميًا",
+    read_book_pages: "{p} / {t} صفحة",
+    read_shelf: "كتب أنهيتها هذا العام: {n} · {list}",
     remaining_title: "المتبقي",
     remaining_done: "أنجزت كل شيء اليوم، ما شاء الله",
     goal_cal_label: "40 مربعًا، لكل يوم مربع: يمتلئ التالي إذا أدركت تكبيرة الإحرام في الصلوات الخمس، واليوم الناقص يعيد العدّ",
@@ -4761,6 +4827,189 @@ const CalendarEngine = {
 // ================= STREAK & COMPLETION ENGINE =================
 // The 40-day goal: every fard of the day with the congregation, catching the opening takbir.
 // A day counts when all five are at level 2; today only adds once it is complete, it never breaks the run.
+// Reading: pages a day go into the day's record (quran_pages, hifz_count, book_pages), so they sync with
+// the routines. Where the khatm and the book stand is worked out from those days and a start point kept here.
+const Reading = {
+  KEY: 'hrt_reading',
+  MUSHAF: 604,
+  DAY_FIELDS: { quran: 'quran_pages', hifz: 'hifz_count', book: 'book_pages' },
+  ROUTINE: { quran: 'quran_devotion', hifz: 'daily_hifz', book: 'intellectual_growth' },
+
+  read() {
+    let s = null;
+    try { s = JSON.parse(localStorage.getItem(this.KEY)); } catch (e) { s = null; }
+    s = s && typeof s === 'object' ? s : {};
+    s.targets = { quran: 40, hifz: 1, book: 20, ...(s.targets || {}) };
+    s.books = Array.isArray(s.books) ? s.books : [];
+    return s;
+  },
+  write(s) { localStorage.setItem(this.KEY, JSON.stringify(s)); },
+  toRecords() {
+    const raw = localStorage.getItem(this.KEY);
+    if (raw === null) return {};
+    try { return { reading: JSON.parse(raw) }; } catch (e) { return {}; }
+  },
+  fromRecords(values) {
+    if (values && values.reading) this.write(values.reading);
+  },
+
+  // Pages logged in [fromKey, toKey], both "YYYY-MM-DD"
+  sum(field, fromKey, toKey) {
+    return Object.keys(STATE.db).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k) && k >= fromKey && k <= toKey)
+      .reduce((n, k) => n + (Number(STATE.db[k][field]) || 0), 0);
+  },
+  // Pages a day over the last 14 days that had any reading
+  pace(field, todayKey) {
+    const from = new Date(todayKey + 'T12:00:00');
+    from.setDate(from.getDate() - 13);
+    const days = Object.keys(STATE.db).filter(k => k >= formatDateKey(from) && k <= todayKey && Number(STATE.db[k][field]) > 0);
+    return days.length ? this.sum(field, formatDateKey(from), todayKey) / days.length : 0;
+  },
+  // Page of the mushaf reached and khatms finished since the start point
+  khatm(s, todayKey) {
+    if (!s.quranStart) return null;
+    const total = s.quranStart.page - 1 + this.sum('quran_pages', s.quranStart.date, todayKey);
+    return { done: Math.floor(total / this.MUSHAF), page: total % this.MUSHAF };
+  },
+  book(s, todayKey) {
+    if (!s.book) return null;
+    const read = Math.max(0, Math.min(s.book.total, s.book.offset + this.sum('book_pages', s.book.date, todayKey)));
+    return { ...s.book, read };
+  },
+
+  // Change a day's count, then tick or untick the routine through its own checkbox (sounds, streak, sync)
+  set(kind, value) {
+    const key = formatDateKey(STATE.activeDate);
+    const day = StorageManager.getDayState(key);
+    const n = Math.max(0, Math.min(999, Math.round(Number(value) || 0)));
+    if (n) day[this.DAY_FIELDS[kind]] = n; else delete day[this.DAY_FIELDS[kind]];
+    StorageManager.saveDayState(key, day);
+    const s = this.read();
+    if (kind === 'book') this.finishBook(s, key);
+    const cb = document.querySelector(`#today-tab .task-checkbox[data-key="${this.ROUTINE[kind]}"]`);
+    if (cb && (n >= s.targets[kind]) !== cb.checked) cb.click();
+    else UIController.updateProgressRing(day);
+  },
+
+  // A book read to its last page moves to the finished list
+  finishBook(s, key) {
+    const b = this.book(s, key);
+    if (!b || b.read < b.total) return;
+    s.books.push({ title: b.title, total: b.total, done: key });
+    delete s.book;
+    this.write(s);
+  },
+
+  render() {
+    const panel = document.getElementById('read-quran');
+    if (!panel) return;
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    const s = this.read();
+    const key = formatDateKey(STATE.activeDate);
+    const day = STATE.db[key] || {};
+    ['quran', 'hifz', 'book'].forEach(kind => {
+      const input = document.getElementById(`read-${kind}-n`);
+      if (input && document.activeElement !== input) input.value = Number(day[this.DAY_FIELDS[kind]]) || 0;
+      const of = document.getElementById(`read-${kind}-of`);
+      if (of) of.textContent = dict[`read_of_${kind}`].replace('{n}', s.targets[kind]);
+      const bar = document.getElementById(`read-${kind}-bar`);
+      if (bar) bar.style.width = Math.min(100, ((Number(day[this.DAY_FIELDS[kind]]) || 0) / s.targets[kind]) * 100) + '%';
+    });
+
+    const k = this.khatm(s, key);
+    const kt = document.getElementById('read-khatm');
+    if (!k) kt.textContent = dict.read_khatm_unset;
+    else {
+      const left = this.MUSHAF - k.page;
+      const pace = this.pace('quran_pages', key);
+      let text = dict.read_khatm.replace('{p}', k.page).replace('{t}', this.MUSHAF);
+      if (pace > 0) text += ' · ' + dict.read_eta.replace('{d}', Math.ceil(left / pace));
+      if (k.done) text += ' · ' + dict.read_khatms.replace('{n}', k.done);
+      kt.textContent = text;
+    }
+    document.getElementById('read-khatm-bar').style.width = k ? (k.page / this.MUSHAF) * 100 + '%' : '0%';
+
+    const b = this.book(s, key);
+    document.getElementById('read-book-on').hidden = !b;
+    document.getElementById('read-book-none').hidden = !!b;
+    if (b) {
+      document.getElementById('read-book-title').textContent = b.title;
+      const pace = this.pace('book_pages', key);
+      let text = dict.read_book_pages.replace('{p}', b.read).replace('{t}', b.total);
+      if (pace > 0) text += ' · ' + dict.read_eta.replace('{d}', Math.ceil((b.total - b.read) / pace));
+      document.getElementById('read-book-meta').textContent = text;
+      document.getElementById('read-book-total').style.width = (b.read / b.total) * 100 + '%';
+    }
+    const year = key.slice(0, 4);
+    const done = s.books.filter(x => (x.done || '').startsWith(year));
+    const shelf = document.getElementById('read-shelf');
+    shelf.textContent = done.length ? dict.read_shelf.replace('{n}', done.length).replace('{list}', done.map(x => x.title).join(', ')) : '';
+  },
+
+  openForm(kind) {
+    const s = this.read();
+    const key = formatDateKey(STATE.activeDate);
+    const form = document.getElementById(`read-${kind}-form`);
+    form.hidden = !form.hidden;
+    if (form.hidden) return;
+    if (kind === 'quran') {
+      const k = this.khatm(s, key);
+      form.elements.page.value = k ? k.page : '';
+      form.elements.target.value = s.targets.quran;
+      form.elements.hifz.value = s.targets.hifz;
+    } else {
+      const b = this.book(s, key);
+      form.elements.title.value = b ? b.title : '';
+      form.elements.total.value = b ? b.total : '';
+      form.elements.page.value = b ? b.read : '';
+      form.elements.target.value = s.targets.book;
+    }
+    form.elements[0].focus();
+  },
+
+  saveForm(kind, form) {
+    const s = this.read();
+    const key = formatDateKey(STATE.activeDate);
+    const int = (v, min, max) => Math.max(min, Math.min(max, Math.round(Number(v) || 0)));
+    if (kind === 'quran') {
+      // "I'm on page p now": the start point is set so that today's pages end exactly there
+      const page = int(form.elements.page.value, 0, this.MUSHAF);
+      const prior = s.quranStart ? this.khatm(s, key).done : 0;
+      s.quranStart = { date: key, page: prior * this.MUSHAF + page + 1 - (Number((STATE.db[key] || {}).quran_pages) || 0) };
+      s.targets.quran = int(form.elements.target.value, 1, 604);
+      s.targets.hifz = int(form.elements.hifz.value, 1, 50);
+    } else {
+      const title = form.elements.title.value.trim().slice(0, 120);
+      const total = int(form.elements.total.value, 1, 20000);
+      if (!title) { form.elements.title.focus(); return; }
+      const page = int(form.elements.page.value, 0, total);
+      s.book = { title, total, date: key, offset: page - (Number((STATE.db[key] || {}).book_pages) || 0) };
+      s.targets.book = int(form.elements.target.value, 1, 999);
+    }
+    this.write(s);
+    form.hidden = true;
+    if (kind === 'book') this.finishBook(this.read(), key);
+    this.render();
+  },
+
+  setup() {
+    ['quran', 'hifz', 'book'].forEach(kind => {
+      const input = document.getElementById(`read-${kind}-n`);
+      if (!input) return;
+      input.addEventListener('change', () => this.set(kind, input.value));
+      document.querySelectorAll(`[data-read-step="${kind}"]`).forEach(btn => btn.addEventListener('click', () => {
+        this.set(kind, (Number(input.value) || 0) + Number(btn.dataset.step));
+      }));
+    });
+    ['quran', 'book'].forEach(kind => {
+      document.querySelectorAll(`[data-read-edit="${kind}"]`).forEach(btn => btn.addEventListener('click', () => this.openForm(kind)));
+      const form = document.getElementById(`read-${kind}-form`);
+      form.addEventListener('submit', e => { e.preventDefault(); this.saveForm(kind, form); });
+      form.querySelector('[data-read-cancel]').addEventListener('click', () => { form.hidden = true; });
+    });
+  }
+};
+
 const TakbirGoal = {
   TARGET: 40,
   full(day) { return PRAYER_SLOTS.every(p => jamaatLevel(day, p.key) === 2); },
@@ -5340,7 +5589,7 @@ const SyncEngine = {
       acc: finance.accounts || {},
       cal,
       sport: Sport.toRecords(),
-      prefs: Reminders.toRecords()
+      prefs: { ...Reminders.toRecords(), ...Reading.toRecords() }
     };
   },
 
@@ -5527,7 +5776,7 @@ const SyncEngine = {
     const googleEvents = this.readJSON('hrt_calendar', []).filter(e => e && !e.isLocal);
     localStorage.setItem('hrt_calendar', JSON.stringify([...Object.values(values.cal), ...googleEvents]));
     if (Object.keys(values.sport).length) Sport.fromRecords(values.sport);
-    if (Object.keys(values.prefs).length) Reminders.fromRecords(values.prefs);
+    if (Object.keys(values.prefs).length) { Reminders.fromRecords(values.prefs); Reading.fromRecords(values.prefs); }
     const best = Math.max(payload.best_streak || 0, parseInt(localStorage.getItem('hrt_best_streak') || '0', 10));
     localStorage.setItem('hrt_best_streak', String(best));
 
@@ -5923,6 +6172,7 @@ const UIController = {
     this.setupNavigation();
     this.setupDateNavigator();
     this.setupChecklist();
+    Reading.setup();
     this.setupMonthSelector();
     this.setupPasscodeSettings();
     this.setupBackupSettings();
@@ -6264,6 +6514,7 @@ const UIController = {
     TakbirGoal.render();
 
     this.updateSectionCounts(dayData);
+    Reading.render();
     this.renderRemaining(dayData);
     Rewards.render();
     this.renderWeek();

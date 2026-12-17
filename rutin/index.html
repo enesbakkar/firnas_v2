@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=10.3">
+  <link rel="stylesheet" href="style.css?v=10.5">
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=1">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
   <link rel="apple-touch-icon" href="icon-192.png?v=5">
@@ -507,6 +507,39 @@
               <span class="section-count" data-count-keys="quran_devotion,daily_hifz,tafsir_reading,arabic_calligraphy"></span>
             </div>
             <div class="card list-card">
+              <div class="read-panel" id="read-quran">
+                <div class="read-row">
+                  <span class="read-label" data-i18n="read_today"></span>
+                  <div class="read-stepper">
+                    <button type="button" class="read-step" data-read-step="quran" data-step="-1" aria-label="-1">−</button>
+                    <input type="number" id="read-quran-n" class="read-n" inputmode="numeric" min="0" max="999" data-i18n-aria="read_today">
+                    <button type="button" class="read-step" data-read-step="quran" data-step="1" aria-label="+1">+</button>
+                  </div>
+                  <span class="read-of" id="read-quran-of"></span>
+                </div>
+                <div class="read-bar"><span id="read-quran-bar"></span></div>
+                <div class="read-meta">
+                  <span id="read-khatm"></span>
+                  <button type="button" class="link-btn" data-read-edit="quran" data-i18n="read_edit">Edit</button>
+                </div>
+                <div class="read-bar read-bar--thin"><span id="read-khatm-bar"></span></div>
+                <form class="read-form" id="read-quran-form" hidden>
+                  <label class="read-field"><span data-i18n="read_page_now"></span><input name="page" type="number" inputmode="numeric" min="0" max="604"></label>
+                  <label class="read-field"><span data-i18n="read_target_quran"></span><input name="target" type="number" inputmode="numeric" min="0" max="604"></label>
+                  <label class="read-field"><span data-i18n="read_target_hifz"></span><input name="hifz" type="number" inputmode="numeric" min="0" max="50"></label>
+                  <div class="read-form-actions"><button type="button" class="btn btn-secondary btn-sm" data-read-cancel data-i18n="read_cancel">Cancel</button><button type="submit" class="btn btn-primary btn-sm" data-i18n="read_save">Save</button></div>
+                </form>
+                <div class="read-row">
+                  <span class="read-label" data-i18n="read_hifz"></span>
+                  <div class="read-stepper">
+                    <button type="button" class="read-step" data-read-step="hifz" data-step="-1" aria-label="-1">−</button>
+                    <input type="number" id="read-hifz-n" class="read-n" inputmode="numeric" min="0" max="99" data-i18n-aria="read_hifz">
+                    <button type="button" class="read-step" data-read-step="hifz" data-step="1" aria-label="+1">+</button>
+                  </div>
+                  <span class="read-of" id="read-hifz-of"></span>
+                </div>
+                <div class="read-bar"><span id="read-hifz-bar"></span></div>
+              </div>
               <label class="habit-row"><input type="checkbox" id="quran-devotion" class="task-checkbox" data-key="quran_devotion"><span class="check"></span><span class="habit-icon" aria-hidden="true"><svg class="icon"><use href="#i-h-quran"/></svg></span><span class="habit-text"><strong data-i18n="habit_quran_devotion_title">Quran Devotion</strong><small data-i18n="habit_quran_devotion_desc">Daily Wird</small></span></label>
               <label class="habit-row"><input type="checkbox" id="daily-hifz" class="task-checkbox" data-key="daily_hifz"><span class="check"></span><span class="habit-icon" aria-hidden="true"><svg class="icon"><use href="#i-h-hifz"/></svg></span><span class="habit-text"><strong data-i18n="habit_daily_hifz_title">Daily memorization</strong><small data-i18n="habit_daily_hifz_desc">A verse, hadith or dua</small></span></label>
               <label class="habit-row"><input type="checkbox" id="tafsir-reading" class="task-checkbox" data-key="tafsir_reading"><span class="check"></span><span class="habit-icon" aria-hidden="true"><svg class="icon"><use href="#i-h-tafsir"/></svg></span><span class="habit-text"><strong data-i18n="habit_tafsir_reading_title">Tafsir reading</strong><small data-i18n="habit_tafsir_reading_desc">A page of tafsir every day</small></span></label>
@@ -539,6 +572,32 @@
               <span class="section-count" data-count-keys="intellectual_growth,english_video,physical_training"></span>
             </div>
             <div class="card list-card">
+              <div class="read-panel" id="read-book">
+                <button type="button" class="read-add" id="read-book-none" data-read-edit="book"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="read_book_add">Add the book you are reading</span></button>
+                <div id="read-book-on" hidden>
+                  <div class="read-meta"><strong id="read-book-title"></strong><button type="button" class="link-btn" data-read-edit="book" data-i18n="read_edit">Edit</button></div>
+                  <div class="read-row">
+                    <span class="read-label" data-i18n="read_today"></span>
+                    <div class="read-stepper">
+                      <button type="button" class="read-step" data-read-step="book" data-step="-1" aria-label="-1">−</button>
+                      <input type="number" id="read-book-n" class="read-n" inputmode="numeric" min="0" max="999" data-i18n-aria="read_today">
+                      <button type="button" class="read-step" data-read-step="book" data-step="1" aria-label="+1">+</button>
+                    </div>
+                    <span class="read-of" id="read-book-of"></span>
+                  </div>
+                  <div class="read-bar"><span id="read-book-bar"></span></div>
+                    <div class="read-meta"><span id="read-book-meta"></span></div>
+                  <div class="read-bar read-bar--thin"><span id="read-book-total"></span></div>
+                </div>
+                <form class="read-form" id="read-book-form" hidden>
+                  <label class="read-field"><span data-i18n="read_book_title"></span><input name="title" type="text" maxlength="120" autocomplete="off" ></label>
+                  <label class="read-field"><span data-i18n="read_book_total"></span><input name="total" type="number" inputmode="numeric" min="0" max="20000"></label>
+                  <label class="read-field"><span data-i18n="read_book_page"></span><input name="page" type="number" inputmode="numeric" min="0" max="20000"></label>
+                  <label class="read-field"><span data-i18n="read_target_book"></span><input name="target" type="number" inputmode="numeric" min="0" max="999"></label>
+                  <div class="read-form-actions"><button type="button" class="btn btn-secondary btn-sm" data-read-cancel data-i18n="read_cancel">Cancel</button><button type="submit" class="btn btn-primary btn-sm" data-i18n="read_save">Save</button></div>
+                </form>
+                <p class="read-shelf" id="read-shelf"></p>
+              </div>
               <label class="habit-row"><input type="checkbox" id="intellectual-growth" class="task-checkbox" data-key="intellectual_growth"><span class="check"></span><span class="habit-icon" aria-hidden="true"><svg class="icon"><use href="#i-h-book"/></svg></span><span class="habit-text"><strong data-i18n="habit_intellectual_growth_title">Intellectual Growth</strong><small data-i18n="habit_intellectual_growth_desc">Book Reading</small></span></label>
               <label class="habit-row"><input type="checkbox" id="english-video" class="task-checkbox" data-key="english_video"><span class="check"></span><span class="habit-icon" aria-hidden="true"><svg class="icon"><use href="#i-h-play"/></svg></span><span class="habit-text"><strong data-i18n="habit_english_video_title">English video</strong><small data-i18n="habit_english_video_desc">Listening practice</small></span></label>
               <label class="habit-row"><input type="checkbox" id="physical-training" class="task-checkbox" data-key="physical_training"><span class="check"></span><span class="habit-icon" aria-hidden="true"><svg class="icon"><use href="#i-cat-sport"/></svg></span><span class="habit-text"><strong data-i18n="habit_physical_training_title">Physical Training</strong><small data-i18n="habit_physical_training_desc">Workout / Sport</small></span></label>
@@ -1349,6 +1408,6 @@
 
   <script src="daily.js?v=1" defer></script>
   <script src="countries.js?v=3" defer></script>
-  <script src="app.js?v=9.3" defer></script>
+  <script src="app.js?v=9.4" defer></script>
 </body>
 </html>

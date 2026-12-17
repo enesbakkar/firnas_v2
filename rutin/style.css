@@ -1679,3 +1679,32 @@ body.atlas-open #mod-bar { display: none; }
 /* Progress ranking: the same line icons as the routines */
 .habit-rank-details .item-icon { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--chip-soft); color: var(--accent); }
 .habit-rank-details .item-icon .icon { width: 16px; height: 16px; }
+
+/* Reading: pages today, khatm and the current book, on top of their routine cards */
+.read-panel { display: grid; gap: 8px; padding: 14px; border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--chip-soft) 45%, transparent); }
+.read-row { display: flex; align-items: center; gap: 10px; }
+.read-label { flex: 1; min-width: 0; font-size: 0.88rem; font-weight: 600; }
+.read-stepper { display: inline-flex; align-items: center; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+.read-step { width: 38px; height: 38px; font-size: 1.15rem; font-weight: 600; color: var(--accent); border-radius: 12px; }
+.read-step:active { background: var(--chip-soft); }
+.read-n { width: 52px; height: 38px; border: 0; background: transparent; text-align: center; font: 700 1rem var(--font-display, inherit); color: var(--text); -moz-appearance: textfield; }
+.read-n::-webkit-outer-spin-button, .read-n::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.read-of { min-width: 64px; font-size: 0.8rem; color: var(--faint); font-weight: 600; }
+.read-bar { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.read-bar--thin { height: 4px; }
+.read-bar > span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--chip); transition: width 0.3s ease; }
+.read-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.8rem; color: var(--muted, var(--faint)); }
+.read-meta strong { font-size: 0.92rem; color: var(--text); }
+.read-meta .link-btn { flex: none; font-size: 0.8rem; }
+#read-quran > .read-row:nth-of-type(n+2) { margin-top: 6px; }
+.read-form { display: grid; gap: 8px; padding: 10px; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+.read-form[hidden] { display: none; }
+.read-field { display: grid; gap: 4px; font-size: 0.78rem; font-weight: 600; color: var(--faint); }
+.read-field input { height: 38px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; font-size: 0.92rem; }
+.read-form-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.read-add { display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 12px; border-radius: 12px; font-size: 0.88rem; font-weight: 600; color: var(--accent); border: 1.5px dashed color-mix(in srgb, var(--accent) 45%, transparent); }
+.read-add .icon { width: 18px; height: 18px; }
+.read-shelf { font-size: 0.78rem; color: var(--faint); }
+.read-shelf:empty { display: none; }
+.read-stepper .read-n { flex: none; width: 48px; min-width: 0; min-height: 0; height: 38px; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+.read-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
