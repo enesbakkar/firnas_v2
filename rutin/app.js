@@ -684,6 +684,15 @@ const TRANSLATIONS = {
     fard_state_none: "not marked",
     fard_state_jamaat: "with the congregation",
     goal_title: "40-day takbir goal",
+    remaining_title: "Still to do",
+    remaining_done: "Everything is done today, mashallah",
+    sec_wake: "On waking",
+    sec_sport: "Sport",
+    sec_morning: "Morning",
+    sec_day: "During the day",
+    sec_evening: "Evening",
+    goal_cal_label: "The last 40 days: the darker a square, the more prayers caught the opening takbir",
+    goal_weak: "Missed most: {p} · {n} of {d} days",
     goal_of: "/ {t} days",
     goal_best: "Best {n}",
     goal_today: "Today {n}/5 with the opening takbir",
@@ -1347,6 +1356,15 @@ const TRANSLATIONS = {
     fard_state_none: "işaretlenmedi",
     fard_state_jamaat: "cemaatle",
     goal_title: "40 gün iftitah tekbiri hedefi",
+    remaining_title: "Kalanlar",
+    remaining_done: "Bugün hepsi tamam, mâşallah",
+    sec_wake: "Uyanınca",
+    sec_sport: "Spor",
+    sec_morning: "Sabah",
+    sec_day: "Gün içinde",
+    sec_evening: "Akşam",
+    goal_cal_label: "Son 40 gün: kare ne kadar koyuysa o gün o kadar çok vakitte iftitah tekbirine yetişildi",
+    goal_weak: "En çok kaçan vakit: {p} · son {d} günde {n} kez",
     goal_of: "/ {t} gün",
     goal_best: "En iyi {n}",
     goal_today: "Bugün {n}/5 vakit iftitah tekbiriyle",
@@ -2010,6 +2028,15 @@ const TRANSLATIONS = {
     fard_state_none: "غير محدد",
     fard_state_jamaat: "مع الجماعة",
     goal_title: "هدف الأربعين: تكبيرة الإحرام",
+    remaining_title: "المتبقي",
+    remaining_done: "أنجزت كل شيء اليوم، ما شاء الله",
+    sec_wake: "عند الاستيقاظ",
+    sec_sport: "الرياضة",
+    sec_morning: "الصباح",
+    sec_day: "خلال النهار",
+    sec_evening: "المساء",
+    goal_cal_label: "آخر 40 يومًا: كلما اشتد لون المربع زادت الصلوات مع تكبيرة الإحرام",
+    goal_weak: "الأكثر فواتًا: {p} · {n} من {d} يومًا",
     goal_of: "/ {t} يومًا",
     goal_best: "الأفضل {n}",
     goal_today: "اليوم {n}/5 مع تكبيرة الإحرام",
@@ -4796,6 +4823,35 @@ const TakbirGoal = {
     const tekbirs = PRAYER_SLOTS.filter(p => jamaatLevel(todayData, p.key) === 2).length;
     document.getElementById('goal-note').textContent = days >= this.TARGET ? dict.goal_reached
       : doneToday ? dict.goal_today_done : dict.goal_today.replace('{n}', tekbirs);
+    this.renderCalendar(today, dict);
+  },
+
+  // The last 40 days, one square each (darker = more prayers with the takbir), and the prayer missed most
+  renderCalendar(today, dict) {
+    const cal = document.getElementById('goal-cal');
+    const weak = document.getElementById('goal-weak');
+    if (!cal || !weak) return;
+    const misses = PRAYER_SLOTS.map(() => 0);
+    let tracked = 0;
+    const cells = [];
+    for (let i = this.TARGET - 1; i >= 0; i--) {
+      const d = new Date(today);
+      d.setDate(d.getDate() - i);
+      const day = STATE.db[formatDateKey(d)];
+      const n = day ? PRAYER_SLOTS.filter(p => jamaatLevel(day, p.key) === 2).length : 0;
+      // today still counts as open: its missing prayers aren't misses yet
+      if (day && i > 0) { tracked++; PRAYER_SLOTS.forEach((p, k) => { if (jamaatLevel(day, p.key) !== 2) misses[k]++; }); }
+      const el = document.createElement('span');
+      el.className = `goal-cell goal-cell--${n}${i === 0 ? ' is-today' : ''}`;
+      el.title = `${d.toLocaleDateString(STATE.language, { day: 'numeric', month: 'short' })} · ${n}/5`;
+      cells.push(el);
+    }
+    cal.replaceChildren(...cells);
+    cal.setAttribute('aria-label', dict.goal_cal_label);
+    const worst = misses.indexOf(Math.max(...misses));
+    weak.textContent = tracked && misses[worst] > 0
+      ? dict.goal_weak.replace('{p}', dict[PRAYER_SLOTS[worst].name]).replace('{n}', misses[worst]).replace('{d}', tracked)
+      : '';
   }
 };
 
@@ -6218,6 +6274,7 @@ const UIController = {
     TakbirGoal.render();
 
     this.updateSectionCounts(dayData);
+    this.renderRemaining(dayData);
     Rewards.render();
     this.renderWeek();
   },
@@ -6319,6 +6376,43 @@ const UIController = {
   },
 
   // Section counters ("3 / 14") and per-prayer status ("done" / "1 left").
+  // "Still to do": every routine of the day not marked yet, in the page's (day) order. A tap marks it
+  // through its own checkbox, so the fard and the meals behave exactly as on the page.
+  renderRemaining(dayData) {
+    const list = document.getElementById('remaining-list');
+    if (!list) return;
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    const tracked = trackedKeys(dayData);
+    const items = [...document.querySelectorAll('#today-tab .today-section:not(.today-section--summary) .task-checkbox')]
+      .filter(cb => tracked.includes(cb.dataset.key) && dayData[cb.dataset.key] !== true && !cb.closest('[data-feature]:not(section)')?.matches('.no-journal [data-feature~="journal"], .no-calendar [data-feature~="calendar"]'));
+    list.replaceChildren(...items.map(cb => {
+      const row = cb.closest('.prayer-row');
+      const chip = cb.closest('.chip');
+      let label;
+      if (row) {
+        const name = row.querySelector('.prayer-name strong').textContent;
+        label = chip && chip.classList.contains('chip--tasbih') ? `${name} 📿` : `${name} ${chip ? chip.querySelector('span').textContent.trim() : ''}`;
+      } else {
+        const own = cb.closest('label');
+        label = (own.querySelector('.habit-text strong') || own.querySelector('.meal-name') || own).textContent.trim();
+      }
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'remaining-item' + (chip && chip.classList.contains('chip--fard') ? ' is-fard' : '');
+      b.textContent = label;
+      b.addEventListener('click', () => cb.click());
+      return b;
+    }));
+    document.getElementById('remaining-count').textContent = items.length ? String(items.length) : '';
+    document.getElementById('remaining').classList.toggle('is-empty', !items.length);
+    if (!items.length) {
+      const done = document.createElement('p');
+      done.className = 'remaining-done';
+      done.textContent = dict.remaining_done;
+      list.appendChild(done);
+    }
+  },
+
   updateSectionCounts(dayData) {
     const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
     document.querySelectorAll('[data-count-keys]').forEach(el => {

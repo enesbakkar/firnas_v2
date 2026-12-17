@@ -1264,14 +1264,13 @@ body.atlas-open #mod-bar { display: none; }
   .today-section--summary > .section-head, .today-section--overview > .section-head { display: none; }
   .today-section--overview { order: 1; }
   .today-section--reward { order: 2; }
-  .today-section--market { order: 2; }
   .today-section--verse { order: 3; }
   .today-section--hadith { order: 4; }
-
   .today-section--week { order: 5; }
   .today-section--month { order: 6; }
-  .today-section--journal { order: 7; }
-  .today-section--agenda { order: 8; }
+  .today-section--market { order: 7; }
+  .today-section--journal { order: 8; }
+  .today-section--agenda { order: 9; }
 
   .day-card { gap: 12px; padding: 14px; }
   .ring { width: 60px; height: 60px; }
@@ -1592,17 +1591,6 @@ body.atlas-open #mod-bar { display: none; }
 .overview-card .btn-primary { background: var(--hero-accent); color: #062a27; }
 .overview-card .btn-primary:hover { background: #7fe0d8; }
 
-/* Phone: the verse and the hadith come right after the summary, the markets last.
-   Desktop keeps the DOM order in its two balanced columns. */
-@media (max-width: 1023px) {
-  .today-section--verse { order: 1; }
-  .today-section--hadith { order: 2; }
-  .today-section--week { order: 3; }
-  .today-section--month { order: 4; }
-  .today-section--market { order: 5; }
-  .today-section--journal, .today-section--agenda { order: 6; }
-}
-
 /* Routine boxes in the summary's turquoise */
 :root { --chip: #4fcdc3; --chip-ink: #062a27; --chip-soft: rgba(79, 205, 195, 0.2); --tekbir: #0d7f8a; --tekbir-ink: #ffffff; }
 :root[data-theme="night"] { --chip: #5fd4cb; --chip-soft: rgba(95, 212, 203, 0.16); --tekbir: #178f87; }
@@ -1635,3 +1623,30 @@ body.atlas-open #mod-bar { display: none; }
 .goal.is-reached .goal-count b { color: var(--hero-accent); }
 .overview-card .mini-stat b { font-size: 1.05rem; }
 .overview-card .mini-stats, .no-calendar .overview-card .mini-stats:has(> [data-feature="calendar"]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* 40-day takbir calendar: 20 squares a row, oldest first */
+.goal-cal { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 3px; margin-top: 4px; direction: ltr; }
+.goal-cell { aspect-ratio: 1; border-radius: 3px; background: rgba(255, 255, 255, 0.08); }
+.goal-cell--1 { background: rgba(95, 212, 203, 0.22); }
+.goal-cell--2 { background: rgba(95, 212, 203, 0.38); }
+.goal-cell--3 { background: rgba(95, 212, 203, 0.55); }
+.goal-cell--4 { background: rgba(95, 212, 203, 0.75); }
+.goal-cell--5 { background: var(--hero-accent); }
+.goal-cell.is-today { box-shadow: 0 0 0 1.5px #fff; }
+.goal-weak { font-size: 0.78rem; color: rgba(238, 245, 246, 0.72); }
+.goal-weak:empty { display: none; }
+
+/* Routines: what is still open today, in the order of the day */
+.remaining { display: grid; gap: 10px; margin-top: 12px; }
+.remaining-head { display: flex; align-items: baseline; justify-content: space-between; }
+.remaining-head strong { font-family: var(--font-display); font-size: 0.95rem; }
+.remaining-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.remaining-item {
+  padding: 7px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; line-height: 1.2;
+  background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--border);
+  transition: background-color 0.15s, transform 0.1s;
+}
+.remaining-item:hover { background: var(--chip-soft); }
+.remaining-item:active { transform: scale(0.95); }
+.remaining-item.is-fard { box-shadow: inset 0 0 0 1.5px var(--chip); }
+.remaining-done { font-size: 0.85rem; color: var(--accent-text); font-weight: 600; }
