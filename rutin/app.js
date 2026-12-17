@@ -361,16 +361,17 @@ const HABIT_DISPLAY_NAMES = {
   fin_flow: "FinFlow (Expense)"
 };
 
+// Line icons from the page's SVG sprite (index.html)
 const HABIT_ICONS = {
-  fajr_sunnah: "🕌", fajr_fard: "🕌", morning_dhikr: "📿", quran_devotion: "📖",
-  intellectual_growth: "📚", physical_training: "🏋️", nutritional_fuel: "🍳", horizon_sync: "🎯",
-  duha_prayer: "☀️", dhuhr_sunnah1: "🕌", dhuhr_fard: "🕌", dhuhr_sunnah2: "🕌",
-  asr_sunnah: "🕌", asr_fard: "🕌", evening_dhikr: "📿", maghrib_fard: "🕌",
-  maghrib_sunnah: "🕌", isha_sunnah1: "🕌", isha_fard: "🕌", isha_sunnah2: "🕌",
-  witr_prayer: "🕌", mind_log: "📝", fin_flow: "💰",
-  fajr_tasbih: "📿", dhuhr_tasbih: "📿", asr_tasbih: "📿", maghrib_tasbih: "📿", isha_tasbih: "📿",
-  tafsir_reading: "📜", daily_hifz: "🧠", arabic_calligraphy: "✒️", english_video: "🎧",
-  snack_morning: "🍎", lunch: "🍽️", snack_afternoon: "🍎", dinner: "🍽️"
+  fajr_sunnah: "i-h-mosque", fajr_fard: "i-h-mosque", morning_dhikr: "i-h-sunrise", quran_devotion: "i-h-quran",
+  intellectual_growth: "i-h-book", physical_training: "i-cat-sport", nutritional_fuel: "i-cat-cafe", horizon_sync: "i-h-target",
+  duha_prayer: "i-h-sunrise", dhuhr_sunnah1: "i-h-mosque", dhuhr_fard: "i-h-mosque", dhuhr_sunnah2: "i-h-mosque",
+  asr_sunnah: "i-h-mosque", asr_fard: "i-h-mosque", evening_dhikr: "i-h-moon", maghrib_fard: "i-h-mosque",
+  maghrib_sunnah: "i-h-mosque", isha_sunnah1: "i-h-mosque", isha_fard: "i-h-mosque", isha_sunnah2: "i-h-mosque",
+  witr_prayer: "i-h-mosque", mind_log: "i-journal", fin_flow: "i-wallet",
+  fajr_tasbih: "i-tasbih", dhuhr_tasbih: "i-tasbih", asr_tasbih: "i-tasbih", maghrib_tasbih: "i-tasbih", isha_tasbih: "i-tasbih",
+  tafsir_reading: "i-h-tafsir", daily_hifz: "i-h-hifz", arabic_calligraphy: "i-h-pen", english_video: "i-h-play",
+  snack_morning: "i-snack", lunch: "i-cat-food", snack_afternoon: "i-snack", dinner: "i-cat-food"
 };
 
 const TRANSLATIONS = {
@@ -7317,14 +7318,14 @@ const UIController = {
     const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
     if (topHabitKey && maxPct > 0) {
       const localizedName = dict[`habit_${topHabitKey}_title`] || HABIT_DISPLAY_NAMES[topHabitKey];
-      this.dom.kpiTopHabit.textContent = `${HABIT_ICONS[topHabitKey]} ${localizedName} (${maxPct}%)`;
+      this.dom.kpiTopHabit.textContent = `${localizedName} (${maxPct}%)`;
     } else {
       this.dom.kpiTopHabit.textContent = dict.kpi_top_none || "None yet";
     }
 
     if (focusHabitKey && maxPct > 0) {
       const localizedName = dict[`habit_${focusHabitKey}_title`] || HABIT_DISPLAY_NAMES[focusHabitKey];
-      this.dom.kpiFocusHabit.textContent = `${HABIT_ICONS[focusHabitKey]} ${localizedName} (${minPct}%)`;
+      this.dom.kpiFocusHabit.textContent = `${localizedName} (${minPct}%)`;
     } else {
       this.dom.kpiFocusHabit.textContent = dict.kpi_focus_none || "None yet";
     }
@@ -7475,7 +7476,7 @@ const UIController = {
 
       row.innerHTML = `
         <div class="habit-rank-details">
-          <span class="item-icon">${item.icon}</span>
+          <span class="item-icon" aria-hidden="true"><svg class="icon"><use href="#${item.icon || 'i-check'}"/></svg></span>
           <span class="habit-rank-name truncate-text" title="${item.name}">${item.name}</span>
         </div>
         <div class="progress-bar-container">

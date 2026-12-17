@@ -472,7 +472,11 @@ input:focus-visible + .check, .chip input:focus-visible + span { outline: 2px so
 }
 
 .habit-row { cursor: pointer; }
-.habit-icon { font-size: 1.15rem; flex: none; width: 24px; text-align: center; }
+.habit-icon {
+  flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+  background: var(--chip-soft); color: var(--accent);
+}
+.habit-icon .icon { width: 18px; height: 18px; }
 .habit-text { flex: 1; min-width: 0; }
 .habit-text strong { display: block; font-weight: 600; font-size: 0.95rem; }
 .habit-text small { color: var(--faint); font-size: 0.78rem; }
@@ -1671,3 +1675,7 @@ body.atlas-open #mod-bar { display: none; }
 .rem-chip:hover, .rem-item:hover { background: var(--chip-soft); }
 .rem-chip:active, .rem-item:active { transform: scale(0.94); }
 .remaining-done { font-size: 0.85rem; color: var(--accent-text); font-weight: 600; }
+
+/* Progress ranking: the same line icons as the routines */
+.habit-rank-details .item-icon { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--chip-soft); color: var(--accent); }
+.habit-rank-details .item-icon .icon { width: 16px; height: 16px; }
