@@ -4900,6 +4900,25 @@ const Reading = {
     this.write(s);
   },
 
+  KINDS: { quran_devotion: 'quran', daily_hifz: 'hifz', intellectual_growth: 'book' },
+
+  open(kind) {
+    const modal = document.getElementById('read-modal');
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    modal.querySelectorAll('[data-read-block]').forEach(el => { el.hidden = el.dataset.readBlock !== kind; });
+    modal.querySelectorAll('.read-form').forEach(f => { f.hidden = true; });
+    document.getElementById('read-modal-title').textContent = dict[`habit_${this.ROUTINE[kind]}_title`];
+    this.render();
+    modal.classList.add('active');
+    this._back = document.activeElement;
+    const s = this.read();
+    if (kind === 'book' && !this.book(s, formatDateKey(STATE.activeDate))) this.openForm('book');
+  },
+  close() {
+    document.getElementById('read-modal').classList.remove('active');
+    if (this._back && this._back.focus) this._back.focus();
+  },
+
   render() {
     const panel = document.getElementById('read-quran');
     if (!panel) return;
@@ -4914,6 +4933,16 @@ const Reading = {
       if (of) of.textContent = dict[`read_of_${kind}`].replace('{n}', s.targets[kind]);
       const bar = document.getElementById(`read-${kind}-bar`);
       if (bar) bar.style.width = Math.min(100, ((Number(day[this.DAY_FIELDS[kind]]) || 0) / s.targets[kind]) * 100) + '%';
+    });
+
+    Object.entries(this.KINDS).forEach(([routine, kind]) => {
+      const row = document.querySelector(`#today-tab .task-checkbox[data-key="${routine}"]`)?.closest('.habit-row');
+      if (!row) return;
+      let sum = row.querySelector('.read-sum');
+      if (!sum) { sum = document.createElement('span'); sum.className = 'read-sum'; row.appendChild(sum); }
+      const n = Number(day[this.DAY_FIELDS[kind]]) || 0;
+      sum.textContent = `${n}/${s.targets[kind]}`;
+      sum.classList.toggle('is-done', n >= s.targets[kind]);
     });
 
     const k = this.khatm(s, key);
@@ -4951,6 +4980,7 @@ const Reading = {
     const key = formatDateKey(STATE.activeDate);
     const form = document.getElementById(`read-${kind}-form`);
     form.hidden = !form.hidden;
+    if (kind === 'book') document.getElementById('read-book-none').hidden = !form.hidden || !!this.book(s, key);
     if (form.hidden) return;
     if (kind === 'quran') {
       const k = this.khatm(s, key);
@@ -4993,6 +5023,21 @@ const Reading = {
   },
 
   setup() {
+    // A tap on these routines opens the sheet; the check box itself still ticks it by hand
+    Object.entries(this.KINDS).forEach(([routine, kind]) => {
+      const row = document.querySelector(`#today-tab .task-checkbox[data-key="${routine}"]`)?.closest('.habit-row');
+      if (!row) return;
+      row.classList.add('has-sheet');
+      row.addEventListener('click', e => {
+        if (e.target.closest('input, .check')) return;
+        e.preventDefault();
+        this.open(kind);
+      });
+    });
+    const modal = document.getElementById('read-modal');
+    modal.querySelector('[data-read-close]').addEventListener('click', () => this.close());
+    modal.addEventListener('click', e => { if (e.target === modal) this.close(); });
+    modal.addEventListener('keydown', e => { if (e.key === 'Escape') this.close(); });
     ['quran', 'hifz', 'book'].forEach(kind => {
       const input = document.getElementById(`read-${kind}-n`);
       if (!input) return;
@@ -5005,7 +5050,7 @@ const Reading = {
       document.querySelectorAll(`[data-read-edit="${kind}"]`).forEach(btn => btn.addEventListener('click', () => this.openForm(kind)));
       const form = document.getElementById(`read-${kind}-form`);
       form.addEventListener('submit', e => { e.preventDefault(); this.saveForm(kind, form); });
-      form.querySelector('[data-read-cancel]').addEventListener('click', () => { form.hidden = true; });
+      form.querySelector('[data-read-cancel]').addEventListener('click', () => { form.hidden = true; this.render(); });
     });
   }
 };
@@ -6139,6 +6184,7 @@ const UIController = {
     apply('data-i18n-aria', (el, v) => el.setAttribute('aria-label', v));
     apply('data-i18n-title', (el, v) => el.setAttribute('title', v));
     this.refreshGoogleButton();
+    Reading.render();
 
     if (STATE.authenticated) {
       this.setupMonthSelector();
@@ -6659,7 +6705,10 @@ const UIController = {
         const own = cb.closest('label');
         const icon = own.querySelector('.habit-icon, .meal-dot');
         const name = (own.querySelector('.habit-text strong') || own.querySelector('.meal-name')).textContent;
-        items.push(button('rem-item', cb, `<span class="rem-icon" aria-hidden="true">${icon ? icon.innerHTML : ''}</span><span>${escapeHTML(name)}</span>`));
+        const item = button('rem-item', cb, `<span class="rem-icon" aria-hidden="true">${icon ? icon.innerHTML : ''}</span><span>${escapeHTML(name)}</span>`);
+        const kind = Reading.KINDS[cb.dataset.key];
+        if (kind) item.addEventListener('click', e => { e.stopImmediatePropagation(); Reading.open(kind); }, { capture: true });
+        items.push(item);
         total++;
       });
       if (!items.length) return null;
