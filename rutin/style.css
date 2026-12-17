@@ -1636,45 +1636,6 @@ body.atlas-open #mod-bar { display: none; }
 .goal-weak { font-size: 0.78rem; color: rgba(238, 245, 246, 0.72); }
 .goal-weak:empty { display: none; }
 
-/* Routines: what is still open today, grouped like the page */
-.remaining { display: grid; gap: 12px; margin-top: 12px; padding: 14px 14px 16px; }
-.remaining-head { display: flex; align-items: center; justify-content: space-between; }
-.remaining-head strong { font-family: var(--font-display); font-size: 1rem; }
-.remaining-count {
-  min-width: 26px; padding: 2px 8px; border-radius: 999px; text-align: center;
-  font-size: 0.78rem; font-weight: 700; background: var(--chip-soft); color: var(--accent-text);
-}
-.remaining-count:empty { display: none; }
-.remaining-list { display: grid; gap: 12px; }
-.rem-group { display: grid; gap: 6px; }
-.rem-group + .rem-group { padding-top: 12px; border-top: 1px solid var(--border); }
-.rem-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
-.rem-items { display: flex; flex-wrap: wrap; gap: 6px; }
-.rem-prayer {
-  display: inline-flex; align-items: center; gap: 4px; padding: 3px 3px 3px 10px;
-  border-radius: 12px; background: var(--surface-2);
-}
-[dir="rtl"] .rem-prayer { padding: 3px 10px 3px 3px; }
-.rem-prayer-name { font-size: 0.8rem; font-weight: 700; margin-inline-end: 2px; }
-.rem-chip {
-  display: inline-flex; align-items: center; justify-content: center; gap: 1px; min-width: 34px; height: 30px; padding: 0 6px;
-  border-radius: 9px; font-size: 0.78rem; font-weight: 700; color: var(--text); background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--border);
-}
-.rem-chip i { font-style: normal; font-size: 0.66rem; opacity: 0.7; }
-.rem-chip .icon { width: 16px; height: 16px; color: var(--accent); }
-.rem-chip--fard { box-shadow: inset 0 0 0 1.5px var(--chip); }
-.rem-item {
-  display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px 0 8px;
-  border-radius: 12px; font-size: 0.8rem; font-weight: 600; color: var(--text); background: var(--surface-2);
-}
-[dir="rtl"] .rem-item { padding: 0 8px 0 12px; }
-.rem-icon { display: inline-flex; font-size: 1rem; line-height: 1; }
-.rem-icon .icon { width: 16px; height: 16px; color: var(--accent); }
-.rem-chip, .rem-item { transition: background-color 0.15s, transform 0.1s; }
-.rem-chip:hover, .rem-item:hover { background: var(--chip-soft); }
-.rem-chip:active, .rem-item:active { transform: scale(0.94); }
-.remaining-done { font-size: 0.85rem; color: var(--accent-text); font-weight: 600; }
 
 /* Progress ranking: the same line icons as the routines */
 .habit-rank-details .item-icon { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--chip-soft); color: var(--accent); }
@@ -1717,3 +1678,25 @@ body.atlas-open #mod-bar { display: none; }
 .read-shelf:empty { display: none; }
 .read-stepper .read-n { flex: none; width: 48px; min-width: 0; min-height: 0; height: 38px; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
 .read-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Routines day card: percentage, a bar and one tile per section */
+.day-progress { display: grid; gap: 8px; }
+.day-progress-head { display: flex; align-items: baseline; gap: 10px; }
+.day-pct { font-family: var(--font-display); font-size: 2rem; font-weight: 700; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.day-count { flex: 1; font-size: 0.85rem; font-weight: 600; color: var(--faint); font-variant-numeric: tabular-nums; }
+.day-progress-head .btn { align-self: center; }
+.day-bar { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.day-bar > span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--chip); transition: width 0.4s ease; }
+.day-bar > span.is-perfect { background: var(--success); }
+.day-msg { font-size: 0.85rem; color: var(--muted); }
+.day-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.day-group {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 5px 8px; padding: 9px 10px 10px;
+  border-radius: 12px; background: var(--surface-2); text-align: start; color: var(--text);
+}
+.day-group-name { grid-column: 1 / -1; min-width: 0; font-size: 0.74rem; font-weight: 600; line-height: 1.25; color: var(--muted); }
+.day-group b { grid-column: 2; grid-row: 2; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.day-group i { grid-column: 1; grid-row: 2; height: 4px; border-radius: 999px; background: linear-gradient(90deg, var(--chip) var(--p, 0%), color-mix(in srgb, var(--border) 70%, transparent) var(--p, 0%)); }
+[dir="rtl"] .day-group i { background: linear-gradient(270deg, var(--chip) var(--p, 0%), color-mix(in srgb, var(--border) 70%, transparent) var(--p, 0%)); }
+.day-group.is-done { background: var(--chip-soft); }
+.day-group.is-done b { color: var(--accent-text); }

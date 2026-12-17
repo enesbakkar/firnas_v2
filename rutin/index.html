@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=10.6">
+  <link rel="stylesheet" href="style.css?v=10.7">
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=1">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
   <link rel="apple-touch-icon" href="icon-192.png?v=5">
@@ -403,24 +403,16 @@
                   <button id="next-day-btn" class="icon-btn" data-i18n-aria="day_next" aria-label="Next day"><svg class="icon"><use href="#i-chevron-end"/></svg></button>
                 </div>
 
-                <div class="day-summary">
-                  <div class="ring">
-                    <svg viewBox="0 0 80 80" aria-hidden="true">
-                      <circle class="ring-track" cx="40" cy="40" r="34"/>
-                      <circle class="ring-value" id="progress-circle" cx="40" cy="40" r="34"/>
-                    </svg>
-                    <span id="progress-percent-text">0%</span>
+                <div class="day-progress">
+                  <div class="day-progress-head">
+                    <span class="day-pct" id="progress-percent-text">0%</span>
+                    <span class="day-count" id="day-count-text"></span>
+                    <button id="today-btn" class="btn btn-secondary btn-sm" data-i18n="focus_today">Today</button>
                   </div>
-                  <div class="day-summary-text">
-                    <p id="daily-status-inspirational"></p>
-                    <span id="day-count-text" class="muted"></span>
-                  </div>
-                  <button id="today-btn" class="btn btn-secondary btn-sm" data-i18n="focus_today">Today</button>
+                  <div class="day-bar"><span id="progress-bar"></span></div>
+                  <p class="day-msg" id="daily-status-inspirational"></p>
                 </div>
-              </div>
-              <div class="card remaining" id="remaining">
-                <div class="remaining-head"><strong data-i18n="remaining_title">Still to do</strong><span class="remaining-count" id="remaining-count"></span></div>
-                <div class="remaining-list" id="remaining-list"></div>
+                <div class="day-groups" id="day-groups"></div>
               </div>
             </section>
 
@@ -1420,6 +1412,6 @@
 
   <script src="daily.js?v=1" defer></script>
   <script src="countries.js?v=3" defer></script>
-  <script src="app.js?v=9.5" defer></script>
+  <script src="app.js?v=9.6" defer></script>
 </body>
 </html>

@@ -708,8 +708,6 @@ const TRANSLATIONS = {
     read_target_book: "Pages a day",
     read_book_pages: "{p} / {t} pages",
     read_shelf: "Finished this year: {n} · {list}",
-    remaining_title: "Still to do",
-    remaining_done: "Everything is done today, mashallah",
     goal_cal_label: "40 squares, one per day: a day with all five prayers on the opening takbir fills the next one; a day short of five starts over",
     goal_weak: "Missed most: {p} · {n} of {d} days",
     goal_of: "/ {t} days",
@@ -1398,8 +1396,6 @@ const TRANSLATIONS = {
     read_target_book: "Günlük sayfa",
     read_book_pages: "{p} / {t} sayfa",
     read_shelf: "Bu yıl biten: {n} · {list}",
-    remaining_title: "Kalanlar",
-    remaining_done: "Bugün hepsi tamam, mâşallah",
     goal_cal_label: "40 kare, her biri bir gün: beş vaktin hepsi iftitah tekbiriyle kılınırsa sıradaki kare dolar; beşte beş olmayan gün seriyi sıfırlar",
     goal_weak: "En çok kaçan vakit: {p} · son {d} günde {n} kez",
     goal_of: "/ {t} gün",
@@ -2088,8 +2084,6 @@ const TRANSLATIONS = {
     read_target_book: "صفحات يوميًا",
     read_book_pages: "{p} / {t} صفحة",
     read_shelf: "كتب أنهيتها هذا العام: {n} · {list}",
-    remaining_title: "المتبقي",
-    remaining_done: "أنجزت كل شيء اليوم، ما شاء الله",
     goal_cal_label: "40 مربعًا، لكل يوم مربع: يمتلئ التالي إذا أدركت تكبيرة الإحرام في الصلوات الخمس، واليوم الناقص يعيد العدّ",
     goal_weak: "الأكثر فواتًا: {p} · {n} من {d} يومًا",
     goal_of: "/ {t} يومًا",
@@ -4839,7 +4833,7 @@ const Reading = {
     let s = null;
     try { s = JSON.parse(localStorage.getItem(this.KEY)); } catch (e) { s = null; }
     s = s && typeof s === 'object' ? s : {};
-    s.targets = { quran: 40, hifz: 1, book: 20, ...(s.targets || {}) };
+    s.targets = { quran: 40, hifz: 1, book: 10, ...(s.targets || {}) };
     s.books = Array.isArray(s.books) ? s.books : [];
     return s;
   },
@@ -6088,7 +6082,7 @@ const UIController = {
     gregorianDate: document.getElementById('gregorian-date-display'),
     hijriDate: document.getElementById('hijri-date-display'),
     
-    progressCircle: document.getElementById('progress-circle'),
+    progressBar: document.getElementById('progress-bar'),
     progressPercent: document.getElementById('progress-percent-text'),
     
     tabBtns: document.querySelectorAll('.tab-btn'),
@@ -6537,18 +6531,15 @@ const UIController = {
     const done = keys.filter(k => dayData[k] === true).length;
 
     this.dom.progressPercent.textContent = `${percentage}%`;
-    const circle = this.dom.progressCircle;
-    const circ = 2 * Math.PI * Number(circle.getAttribute('r'));
-    circle.style.strokeDasharray = `${circ} ${circ}`;
-    circle.style.strokeDashoffset = circ - (percentage / 100) * circ;
-    circle.classList.toggle('is-perfect', percentage === 100);
+    this.dom.progressBar.style.width = `${percentage}%`;
+    this.dom.progressBar.classList.toggle('is-perfect', percentage === 100);
 
     let message = dict.inspire_welcome;
     if (percentage === 100) message = dict.inspire_perfect;
     else if (percentage >= 70) message = dict.inspire_almost;
     else if (percentage >= 40) message = dict.inspire_solid;
     else if (percentage > 0) message = dict.inspire_small;
-    const countText = dict.day_count.replace('{done}', done).replace('{total}', keys.length);
+    const countText = `⁦${done} / ${keys.length}⁩`;
     document.getElementById('daily-status-inspirational').textContent = message;
     document.getElementById('day-count-text').textContent = countText;
 
@@ -6561,7 +6552,7 @@ const UIController = {
 
     this.updateSectionCounts(dayData);
     Reading.render();
-    this.renderRemaining(dayData);
+    this.renderDayGroups(dayData);
     Rewards.render();
     this.renderWeek();
   },
@@ -6663,74 +6654,29 @@ const UIController = {
   },
 
   // Section counters ("3 / 14") and per-prayer status ("done" / "1 left").
-  // "Still to do": what is not marked yet, grouped like the page. A prayer shows its missing rakats on one
-  // line; every tap goes through the item's own checkbox, so the fard levels and meals behave as on the page.
-  renderRemaining(dayData) {
-    const list = document.getElementById('remaining-list');
-    if (!list) return;
-    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+  // Day card: one tile per routine section with its count and a thin bar; a tap scrolls to the section
+  renderDayGroups(dayData) {
+    const box = document.getElementById('day-groups');
+    if (!box) return;
     const tracked = trackedKeys(dayData);
-    const open = cb => tracked.includes(cb.dataset.key) && dayData[cb.dataset.key] !== true
-      && !(cb.closest('[data-feature]') && !FEATURES[cb.closest('[data-feature]').dataset.feature]);
-    const button = (cls, cb, html) => {
+    box.replaceChildren(...[...document.querySelectorAll('#today-tab .today-section:not(.today-section--summary)')].map(sec => {
+      const keys = sec.querySelector('.section-head .section-count').getAttribute('data-count-keys').split(',').filter(k => tracked.includes(k));
+      if (!keys.length) return null;
+      const done = keys.filter(k => dayData[k] === true).length;
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = cls;
-      b.innerHTML = html; // markup cloned from the page's own labels, never user input
-      b.setAttribute('aria-label', cb.getAttribute('aria-label') || b.textContent.trim());
-      b.addEventListener('click', () => cb.click());
+      b.className = 'day-group' + (done === keys.length ? ' is-done' : '');
+      const name = document.createElement('span');
+      name.className = 'day-group-name';
+      name.textContent = sec.querySelector('.section-head h2').textContent;
+      const n = document.createElement('b');
+      n.textContent = `⁦${done}/${keys.length}⁩`;
+      const bar = document.createElement('i');
+      bar.style.setProperty('--p', `${(done / keys.length) * 100}%`);
+      b.append(name, n, bar);
+      b.addEventListener('click', () => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }));
       return b;
-    };
-    let total = 0;
-    const groups = [...document.querySelectorAll('#today-tab .today-section:not(.today-section--summary)')].map(sec => {
-      const items = [];
-      sec.querySelectorAll('.prayer-row').forEach(row => {
-        const cbs = [...row.querySelectorAll('.task-checkbox')].filter(open);
-        if (!cbs.length) return;
-        const wrap = document.createElement('div');
-        wrap.className = 'rem-prayer';
-        const name = document.createElement('span');
-        name.className = 'rem-prayer-name';
-        name.textContent = row.querySelector('.prayer-name strong').textContent;
-        wrap.append(name, ...cbs.map(cb => {
-          const chip = cb.closest('.chip');
-          const kind = ['fard', 'sunnah', 'tasbih'].find(k => chip.classList.contains('chip--' + k)) || 'sunnah';
-          return button('rem-chip rem-chip--' + kind, cb, chip.querySelector('span').innerHTML);
-        }));
-        items.push(wrap);
-        total += cbs.length;
-      });
-      sec.querySelectorAll('.habit-row .task-checkbox, .meal .task-checkbox').forEach(cb => {
-        if (!open(cb)) return;
-        const own = cb.closest('label');
-        const icon = own.querySelector('.habit-icon, .meal-dot');
-        const name = (own.querySelector('.habit-text strong') || own.querySelector('.meal-name')).textContent;
-        const item = button('rem-item', cb, `<span class="rem-icon" aria-hidden="true">${icon ? icon.innerHTML : ''}</span><span>${escapeHTML(name)}</span>`);
-        const kind = Reading.KINDS[cb.dataset.key];
-        if (kind) item.addEventListener('click', e => { e.stopImmediatePropagation(); Reading.open(kind); }, { capture: true });
-        items.push(item);
-        total++;
-      });
-      if (!items.length) return null;
-      const g = document.createElement('div');
-      g.className = 'rem-group';
-      const label = document.createElement('span');
-      label.className = 'rem-label';
-      label.textContent = sec.querySelector('.section-head h2').textContent;
-      const box = document.createElement('div');
-      box.className = 'rem-items';
-      box.append(...items);
-      g.append(label, box);
-      return g;
-    }).filter(Boolean);
-    list.replaceChildren(...groups);
-    document.getElementById('remaining-count').textContent = total ? String(total) : '';
-    if (!total) {
-      const done = document.createElement('p');
-      done.className = 'remaining-done';
-      done.textContent = dict.remaining_done;
-      list.appendChild(done);
-    }
+    }).filter(Boolean));
   },
 
   updateSectionCounts(dayData) {
