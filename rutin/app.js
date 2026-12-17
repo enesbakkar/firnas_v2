@@ -686,11 +686,6 @@ const TRANSLATIONS = {
     goal_title: "40-day takbir goal",
     remaining_title: "Still to do",
     remaining_done: "Everything is done today, mashallah",
-    sec_wake: "On waking",
-    sec_sport: "Sport",
-    sec_morning: "Morning",
-    sec_day: "During the day",
-    sec_evening: "Evening",
     goal_cal_label: "The last 40 days: the darker a square, the more prayers caught the opening takbir",
     goal_weak: "Missed most: {p} · {n} of {d} days",
     goal_of: "/ {t} days",
@@ -1358,11 +1353,6 @@ const TRANSLATIONS = {
     goal_title: "40 gün iftitah tekbiri hedefi",
     remaining_title: "Kalanlar",
     remaining_done: "Bugün hepsi tamam, mâşallah",
-    sec_wake: "Uyanınca",
-    sec_sport: "Spor",
-    sec_morning: "Sabah",
-    sec_day: "Gün içinde",
-    sec_evening: "Akşam",
     goal_cal_label: "Son 40 gün: kare ne kadar koyuysa o gün o kadar çok vakitte iftitah tekbirine yetişildi",
     goal_weak: "En çok kaçan vakit: {p} · son {d} günde {n} kez",
     goal_of: "/ {t} gün",
@@ -2030,11 +2020,6 @@ const TRANSLATIONS = {
     goal_title: "هدف الأربعين: تكبيرة الإحرام",
     remaining_title: "المتبقي",
     remaining_done: "أنجزت كل شيء اليوم، ما شاء الله",
-    sec_wake: "عند الاستيقاظ",
-    sec_sport: "الرياضة",
-    sec_morning: "الصباح",
-    sec_day: "خلال النهار",
-    sec_evening: "المساء",
     goal_cal_label: "آخر 40 يومًا: كلما اشتد لون المربع زادت الصلوات مع تكبيرة الإحرام",
     goal_weak: "الأكثر فواتًا: {p} · {n} من {d} يومًا",
     goal_of: "/ {t} يومًا",
@@ -4839,8 +4824,8 @@ const TakbirGoal = {
       d.setDate(d.getDate() - i);
       const day = STATE.db[formatDateKey(d)];
       const n = day ? PRAYER_SLOTS.filter(p => jamaatLevel(day, p.key) === 2).length : 0;
-      // today still counts as open: its missing prayers aren't misses yet
-      if (day && i > 0) { tracked++; PRAYER_SLOTS.forEach((p, k) => { if (jamaatLevel(day, p.key) !== 2) misses[k]++; }); }
+      // today is still open, and a day with no fard marked is unknown, not missed
+      if (day && i > 0 && PRAYER_SLOTS.some(p => jamaatLevel(day, p.key) > 0)) { tracked++; PRAYER_SLOTS.forEach((p, k) => { if (jamaatLevel(day, p.key) !== 2) misses[k]++; }); }
       const el = document.createElement('span');
       el.className = `goal-cell goal-cell--${n}${i === 0 ? ' is-today' : ''}`;
       el.title = `${d.toLocaleDateString(STATE.language, { day: 'numeric', month: 'short' })} · ${n}/5`;
@@ -6376,36 +6361,66 @@ const UIController = {
   },
 
   // Section counters ("3 / 14") and per-prayer status ("done" / "1 left").
-  // "Still to do": every routine of the day not marked yet, in the page's (day) order. A tap marks it
-  // through its own checkbox, so the fard and the meals behave exactly as on the page.
+  // "Still to do": what is not marked yet, grouped like the page. A prayer shows its missing rakats on one
+  // line; every tap goes through the item's own checkbox, so the fard levels and meals behave as on the page.
   renderRemaining(dayData) {
     const list = document.getElementById('remaining-list');
     if (!list) return;
     const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
     const tracked = trackedKeys(dayData);
-    const items = [...document.querySelectorAll('#today-tab .today-section:not(.today-section--summary) .task-checkbox')]
-      .filter(cb => tracked.includes(cb.dataset.key) && dayData[cb.dataset.key] !== true && !cb.closest('[data-feature]:not(section)')?.matches('.no-journal [data-feature~="journal"], .no-calendar [data-feature~="calendar"]'));
-    list.replaceChildren(...items.map(cb => {
-      const row = cb.closest('.prayer-row');
-      const chip = cb.closest('.chip');
-      let label;
-      if (row) {
-        const name = row.querySelector('.prayer-name strong').textContent;
-        label = chip && chip.classList.contains('chip--tasbih') ? `${name} 📿` : `${name} ${chip ? chip.querySelector('span').textContent.trim() : ''}`;
-      } else {
-        const own = cb.closest('label');
-        label = (own.querySelector('.habit-text strong') || own.querySelector('.meal-name') || own).textContent.trim();
-      }
+    const open = cb => tracked.includes(cb.dataset.key) && dayData[cb.dataset.key] !== true
+      && !(cb.closest('[data-feature]') && !FEATURES[cb.closest('[data-feature]').dataset.feature]);
+    const button = (cls, cb, html) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'remaining-item' + (chip && chip.classList.contains('chip--fard') ? ' is-fard' : '');
-      b.textContent = label;
+      b.className = cls;
+      b.innerHTML = html; // markup cloned from the page's own labels, never user input
+      b.setAttribute('aria-label', cb.getAttribute('aria-label') || b.textContent.trim());
       b.addEventListener('click', () => cb.click());
       return b;
-    }));
-    document.getElementById('remaining-count').textContent = items.length ? String(items.length) : '';
-    document.getElementById('remaining').classList.toggle('is-empty', !items.length);
-    if (!items.length) {
+    };
+    let total = 0;
+    const groups = [...document.querySelectorAll('#today-tab .today-section:not(.today-section--summary)')].map(sec => {
+      const items = [];
+      sec.querySelectorAll('.prayer-row').forEach(row => {
+        const cbs = [...row.querySelectorAll('.task-checkbox')].filter(open);
+        if (!cbs.length) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'rem-prayer';
+        const name = document.createElement('span');
+        name.className = 'rem-prayer-name';
+        name.textContent = row.querySelector('.prayer-name strong').textContent;
+        wrap.append(name, ...cbs.map(cb => {
+          const chip = cb.closest('.chip');
+          const kind = ['fard', 'sunnah', 'tasbih'].find(k => chip.classList.contains('chip--' + k)) || 'sunnah';
+          return button('rem-chip rem-chip--' + kind, cb, chip.querySelector('span').innerHTML);
+        }));
+        items.push(wrap);
+        total += cbs.length;
+      });
+      sec.querySelectorAll('.habit-row .task-checkbox, .meal .task-checkbox').forEach(cb => {
+        if (!open(cb)) return;
+        const own = cb.closest('label');
+        const icon = own.querySelector('.habit-icon, .meal-dot');
+        const name = (own.querySelector('.habit-text strong') || own.querySelector('.meal-name')).textContent;
+        items.push(button('rem-item', cb, `<span class="rem-icon" aria-hidden="true">${icon ? icon.innerHTML : ''}</span><span>${escapeHTML(name)}</span>`));
+        total++;
+      });
+      if (!items.length) return null;
+      const g = document.createElement('div');
+      g.className = 'rem-group';
+      const label = document.createElement('span');
+      label.className = 'rem-label';
+      label.textContent = sec.querySelector('.section-head h2').textContent;
+      const box = document.createElement('div');
+      box.className = 'rem-items';
+      box.append(...items);
+      g.append(label, box);
+      return g;
+    }).filter(Boolean);
+    list.replaceChildren(...groups);
+    document.getElementById('remaining-count').textContent = total ? String(total) : '';
+    if (!total) {
       const done = document.createElement('p');
       done.className = 'remaining-done';
       done.textContent = dict.remaining_done;
