@@ -1743,3 +1743,33 @@ body.atlas-open #mod-bar { display: none; }
 .shelf-book summary::-webkit-details-marker { display: none; }
 .shelf-book summary small { color: var(--faint); font-weight: 500; }
 .shelf-book[open] summary { margin-bottom: 8px; }
+
+/* Each routine section has its own colour, so the sections and their day-card tiles tell apart at a glance */
+:root { --sec-prayers: #0b8f89; --sec-dhikr: #6a55d4; --sec-quran: #23995a; --sec-meals: #6f8f1e; --sec-learning: #2a72cc; --sec-close: #c43f78; }
+:root[data-theme="night"] { --sec-prayers: #3fd0c6; --sec-dhikr: #a08cff; --sec-quran: #4fd58c; --sec-meals: #a3c44a; --sec-learning: #5fa2ff; --sec-close: #ff6fa8; }
+.today-section--prayers { --sec: var(--sec-prayers); }
+.today-section--dhikr { --sec: var(--sec-dhikr); }
+.today-section--quran { --sec: var(--sec-quran); }
+.today-section--meals { --sec: var(--sec-meals); }
+.today-section--learning { --sec: var(--sec-learning); }
+.today-section--close { --sec: var(--sec-close); }
+#today-tab .today-section[class*="--"] > .section-head h2 { display: flex; align-items: center; gap: 8px; color: var(--sec, var(--muted)); }
+#today-tab .today-section[class*="--"] > .section-head h2::before { content: ""; width: 4px; height: 1em; border-radius: 2px; background: var(--sec, transparent); }
+#today-tab .today-section .habit-icon { background: color-mix(in srgb, var(--sec, var(--accent)) 14%, transparent); color: var(--sec, var(--accent)); }
+#today-tab .today-section input:checked + .check { background: var(--sec, var(--accent)); border-color: var(--sec, var(--accent)); }
+.meal input:checked + .meal-dot { background: var(--sec, var(--success)); border-color: var(--sec, var(--success)); color: #fff; }
+:root[data-theme="night"] .meal input:checked + .meal-dot { color: #1b2400; }
+.meal input:checked ~ .meal-name { color: var(--sec, var(--success)); }
+.day-group { box-shadow: inset 3px 0 0 var(--sec, transparent); }
+[dir="rtl"] .day-group { box-shadow: inset -3px 0 0 var(--sec, transparent); }
+.day-group-name { color: var(--sec, var(--muted)); }
+.day-group i { background: linear-gradient(90deg, var(--sec, var(--chip)) var(--p, 0%), color-mix(in srgb, var(--border) 70%, transparent) var(--p, 0%)); }
+[dir="rtl"] .day-group i { background: linear-gradient(270deg, var(--sec, var(--chip)) var(--p, 0%), color-mix(in srgb, var(--border) 70%, transparent) var(--p, 0%)); }
+.day-group.is-done { background: color-mix(in srgb, var(--sec, var(--chip)) 14%, transparent); }
+.day-group.is-done b { color: var(--sec, var(--accent-text)); }
+/* Prayers: tasbih back in gold, so fard (teal), sunnah (light) and tasbih read as three different things */
+.chip--tasbih > span { border-color: color-mix(in srgb, var(--gold) 50%, var(--border)); color: var(--gold); }
+.chip--tasbih input:checked + span, :root[data-theme="night"] .chip--tasbih input:checked + span { background: var(--gold); border-color: var(--gold); color: #fff; }
+:root[data-theme="night"] .chip--tasbih input:checked + span { color: #1d1503; }
+.chip-legend .legend-tasbih .icon { color: var(--gold); }
+#today-tab .read-sum.is-done { background: var(--sec, var(--chip)); color: #fff; }

@@ -726,6 +726,7 @@ const UIController = {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'day-group' + (done === keys.length ? ' is-done' : '');
+      b.style.setProperty('--sec', getComputedStyle(sec).getPropertyValue('--sec'));
       const name = document.createElement('span');
       name.className = 'day-group-name';
       name.textContent = sec.querySelector('.section-head h2').textContent;
