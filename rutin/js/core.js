@@ -16,6 +16,9 @@ function parseDateKey(key) {
   return new Date(y, m - 1, d);
 }
 
+// Journal moods are stored as these emoji (older entries too); the screen shows a word and a colour.
+const MOOD_TYPES = { "🤩": "awesome", "🙂": "good", "😐": "neutral", "😴": "tired", "😔": "bad" };
+
 // ================= PASSCODE (PBKDF2) =================
 // Stored only on the device as hrt_passcode = {v, alg, iter, salt, hash} (base64). No hash of any
 // passcode ships with the app: a device without a stored passcode asks the user to create one.

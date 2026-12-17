@@ -605,7 +605,19 @@ input:focus-visible + .check, .chip input:focus-visible + span { outline: 2px so
   display: grid; justify-items: center; gap: 2px; padding: 8px 2px; min-height: 60px; min-width: 0;
   border: 1.5px solid var(--border); border-radius: var(--radius-sm); background: var(--surface);
 }
-.mood-btn > span { font-size: 1.4rem; line-height: 1.2; }
+.mood-btn { min-height: 52px; }
+.mood-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--border-strong); }
+.mood-btn[data-mood-type="awesome"] .mood-dot { background: var(--success); }
+.mood-btn[data-mood-type="good"] .mood-dot { background: color-mix(in srgb, var(--success) 55%, var(--surface)); }
+.mood-btn[data-mood-type="neutral"] .mood-dot { background: var(--accent); }
+.mood-btn[data-mood-type="tired"] .mood-dot { background: var(--warn); }
+.mood-btn[data-mood-type="bad"] .mood-dot { background: var(--danger); }
+.journal-date { width: auto; max-width: 11.5rem; padding: 6px 10px; font-size: 0.85rem; }
+.journal-status { align-self: center; font-size: 0.8rem; color: var(--faint); }
+.mood-word { font-size: 0.75rem; font-weight: 600; color: var(--muted); }
+.mood-word[data-mood-type="awesome"], .mood-word[data-mood-type="good"] { color: var(--success); }
+.mood-word[data-mood-type="tired"] { color: var(--warn); }
+.mood-word[data-mood-type="bad"] { color: var(--danger); }
 .mood-btn small { font-size: 0.68rem; color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mood-btn.active { border-color: var(--accent); background: var(--accent-soft); }
 .mood-btn.active small { color: var(--accent-text); font-weight: 700; }
@@ -1720,3 +1732,14 @@ body.atlas-open #mod-bar { display: none; }
 .review-row--down { border-inline-start-color: var(--warn); }
 .review-row--focus { border-inline-start-color: var(--accent); }
 .review-row--empty span { font-size: 0.85rem; color: var(--text); }
+
+/* Book notes and the finished shelf */
+.read-note { display: grid; gap: 4px; margin-top: 6px; font-size: 0.8rem; color: var(--muted, var(--faint)); }
+.read-note textarea, .shelf-book textarea { width: 100%; resize: vertical; font: inherit; font-size: 0.88rem; color: var(--text); padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); }
+.read-shelf-list { display: grid; gap: 6px; }
+.read-shelf-list:empty { display: none; }
+.shelf-book { border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+.shelf-book summary { display: flex; justify-content: space-between; gap: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600; list-style: none; }
+.shelf-book summary::-webkit-details-marker { display: none; }
+.shelf-book summary small { color: var(--faint); font-weight: 500; }
+.shelf-book[open] summary { margin-bottom: 8px; }

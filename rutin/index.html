@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=10.8">
+  <link rel="stylesheet" href="style.css?v=10.9">
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=1">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
   <link rel="apple-touch-icon" href="icon-192.png?v=5">
@@ -875,33 +875,25 @@
             <div class="card journal-editor-panel">
               <div class="card-head card-head--row">
                 <h1 data-i18n="journal_title">Mind Log</h1>
-                <span class="badge" id="journal-active-date-display"></span>
+                <input type="date" id="journal-date-input" class="journal-date" form="journal-form" data-i18n-aria="journal_date" required>
               </div>
               <form id="journal-form" class="form">
-                <div class="field">
-                  <label for="journal-date-input" data-i18n="journal_date">Date</label>
-                  <input type="date" id="journal-date-input" required>
-                </div>
-                <div class="field">
+                                <div class="field">
                   <span class="label" data-i18n="journal_mood">Your Mood Today</span>
                   <div class="mood-row" role="group">
-                    <button type="button" class="mood-btn" data-mood="🤩" data-mood-type="awesome"><span aria-hidden="true">🤩</span><small data-i18n="mood_awesome">Awesome</small></button>
-                    <button type="button" class="mood-btn" data-mood="🙂" data-mood-type="good"><span aria-hidden="true">🙂</span><small data-i18n="mood_good">Good</small></button>
-                    <button type="button" class="mood-btn" data-mood="😐" data-mood-type="neutral"><span aria-hidden="true">😐</span><small data-i18n="mood_neutral">Neutral</small></button>
-                    <button type="button" class="mood-btn" data-mood="😴" data-mood-type="tired"><span aria-hidden="true">😴</span><small data-i18n="mood_tired">Tired</small></button>
-                    <button type="button" class="mood-btn" data-mood="😔" data-mood-type="bad"><span aria-hidden="true">😔</span><small data-i18n="mood_bad">Bad</small></button>
+                    <button type="button" class="mood-btn" data-mood="🤩" data-mood-type="awesome"><i class="mood-dot" aria-hidden="true"></i><small data-i18n="mood_awesome">Awesome</small></button>
+                    <button type="button" class="mood-btn" data-mood="🙂" data-mood-type="good"><i class="mood-dot" aria-hidden="true"></i><small data-i18n="mood_good">Good</small></button>
+                    <button type="button" class="mood-btn" data-mood="😐" data-mood-type="neutral"><i class="mood-dot" aria-hidden="true"></i><small data-i18n="mood_neutral">Neutral</small></button>
+                    <button type="button" class="mood-btn" data-mood="😴" data-mood-type="tired"><i class="mood-dot" aria-hidden="true"></i><small data-i18n="mood_tired">Tired</small></button>
+                    <button type="button" class="mood-btn" data-mood="😔" data-mood-type="bad"><i class="mood-dot" aria-hidden="true"></i><small data-i18n="mood_bad">Bad</small></button>
                   </div>
                 </div>
                 <div class="field">
                   <label for="journal-content-input" data-i18n="journal_summary">Daily Summary</label>
                   <textarea id="journal-content-input" rows="8" data-i18n-placeholder="journal_placeholder" required></textarea>
                 </div>
-                <div class="field">
-                  <label for="journal-tags-input" data-i18n="journal_tags">Tags (comma separated)</label>
-                  <input type="text" id="journal-tags-input" data-i18n-placeholder="journal_tags_placeholder">
-                </div>
-                <div class="form-actions">
-                  <button type="submit" class="btn btn-primary" data-i18n="journal_save">Save</button>
+                                <div class="form-actions">
+                  <span class="journal-status" id="journal-status" aria-live="polite"></span>
                   <button type="button" id="journal-delete-btn" class="btn btn-danger-ghost" data-i18n="journal_delete" hidden>Delete</button>
                 </div>
               </form>
@@ -1279,6 +1271,7 @@
                   <div class="read-bar"><span id="read-book-bar"></span></div>
                     <div class="read-meta"><span id="read-book-meta"></span></div>
                   <div class="read-bar read-bar--thin"><span id="read-book-total"></span></div>
+                  <label class="read-note"><span data-i18n="read_note">Notes</span><textarea id="read-book-note" rows="4" maxlength="20000" data-i18n-placeholder="read_note_ph"></textarea></label>
                 </div>
                 <form class="read-form" id="read-book-form" hidden>
                   <label class="read-field"><span data-i18n="read_book_title"></span><input name="title" type="text" maxlength="120" autocomplete="off" ></label>
@@ -1288,6 +1281,7 @@
                   <div class="read-form-actions"><button type="button" class="btn btn-secondary btn-sm" data-read-cancel data-i18n="read_cancel">Cancel</button><button type="submit" class="btn btn-primary btn-sm" data-i18n="read_save">Save</button></div>
                 </form>
                 <p class="read-shelf" id="read-shelf"></p>
+                <div class="read-shelf-list" id="read-shelf-list"></div>
               </div>
     </div>
   </div>
@@ -1430,13 +1424,13 @@
   <script src="daily.js?v=1" defer></script>
   <script src="countries.js?v=3" defer></script>
   <!-- One version for every script below: the phone reloads when app.js?v= changes, so bump them together -->
-  <script src="js/core.js?v=10.1" defer></script>
-  <script src="js/i18n.js?v=10.1" defer></script>
-  <script src="js/helpers.js?v=10.1" defer></script>
-  <script src="js/reminders.js?v=10.1" defer></script>
-  <script src="js/modules.js?v=10.1" defer></script>
-  <script src="js/data.js?v=10.1" defer></script>
-  <script src="js/sync.js?v=10.1" defer></script>
-  <script src="app.js?v=10.1" defer></script>
+  <script src="js/core.js?v=10.2" defer></script>
+  <script src="js/i18n.js?v=10.2" defer></script>
+  <script src="js/helpers.js?v=10.2" defer></script>
+  <script src="js/reminders.js?v=10.2" defer></script>
+  <script src="js/modules.js?v=10.2" defer></script>
+  <script src="js/data.js?v=10.2" defer></script>
+  <script src="js/sync.js?v=10.2" defer></script>
+  <script src="app.js?v=10.2" defer></script>
 </body>
 </html>

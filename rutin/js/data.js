@@ -318,7 +318,10 @@ const Reading = {
     s.books = Array.isArray(s.books) ? s.books : [];
     return s;
   },
-  write(s) { localStorage.setItem(this.KEY, JSON.stringify(s)); },
+  write(s) {
+    localStorage.setItem(this.KEY, JSON.stringify(s));
+    if (typeof SyncEngine !== 'undefined' && SyncEngine.markChanged) SyncEngine.markChanged();
+  },
   toRecords() {
     const raw = localStorage.getItem(this.KEY);
     if (raw === null) return {};
@@ -370,7 +373,7 @@ const Reading = {
   finishBook(s, key) {
     const b = this.book(s, key);
     if (!b || b.read < b.total) return;
-    s.books.push({ title: b.title, total: b.total, done: key });
+    s.books.push({ title: b.title, total: b.total, done: key, ...(b.note ? { note: b.note } : {}) });
     delete s.book;
     this.write(s);
   },
@@ -443,11 +446,35 @@ const Reading = {
       if (pace > 0) text += ' · ' + dict.read_eta.replace('{d}', Math.ceil((b.total - b.read) / pace));
       document.getElementById('read-book-meta').textContent = text;
       document.getElementById('read-book-total').style.width = (b.read / b.total) * 100 + '%';
+      const note = document.getElementById('read-book-note');
+      if (document.activeElement !== note) note.value = b.note || '';
     }
     const year = key.slice(0, 4);
     const done = s.books.filter(x => (x.done || '').startsWith(year));
     const shelf = document.getElementById('read-shelf');
-    shelf.textContent = done.length ? dict.read_shelf.replace('{n}', done.length).replace('{list}', done.map(x => x.title).join(', ')) : '';
+    shelf.textContent = done.length ? dict.read_shelf.replace('{n}', done.length) : '';
+    this.renderShelf(s, dict);
+  },
+
+  // Every finished book, newest first, each opening to its notes
+  renderShelf(s, dict) {
+    const list = document.getElementById('read-shelf-list');
+    if (!list || list.contains(document.activeElement)) return;
+    const open = new Set([...list.querySelectorAll('details[open]')].map(d => d.dataset.i));
+    list.innerHTML = s.books.map((x, i) => ({ x, i })).reverse().map(({ x, i }) => `
+      <details class="shelf-book" data-i="${i}"${open.has(String(i)) ? ' open' : ''}>
+        <summary><span>${escapeHTML(x.title)}</span><small>${x.done ? parseDateKey(x.done).toLocaleDateString(appLocale(), { month: 'short', year: 'numeric' }) : ''}</small></summary>
+        <textarea rows="4" maxlength="20000" data-shelf-note="${i}" placeholder="${escapeHTML(dict.read_note_ph)}" aria-label="${escapeHTML(dict.read_note)}">${escapeHTML(x.note || '')}</textarea>
+      </details>`).join('');
+  },
+
+  // Notes save a moment after typing stops
+  saveNote(i, text) {
+    const s = this.read();
+    const target = i === null ? s.book : s.books[i];
+    if (!target) return;
+    if (text.trim()) target.note = text; else delete target.note;
+    this.write(s);
   },
 
   openForm(kind) {
@@ -488,7 +515,8 @@ const Reading = {
       const total = int(form.elements.total.value, 1, 20000);
       if (!title) { form.elements.title.focus(); return; }
       const page = int(form.elements.page.value, 0, total);
-      s.book = { title, total, date: key, offset: page - (Number((STATE.db[key] || {}).book_pages) || 0) };
+      const note = s.book && s.book.note;
+      s.book = { title, total, date: key, offset: page - (Number((STATE.db[key] || {}).book_pages) || 0), ...(note ? { note } : {}) };
       s.targets.book = int(form.elements.target.value, 1, 999);
     }
     this.write(s);
@@ -521,6 +549,15 @@ const Reading = {
         this.set(kind, (Number(input.value) || 0) + Number(btn.dataset.step));
       }));
     });
+    const noteTimers = {}; // one per note, so typing in one never drops another's pending save
+    const noteInput = (i, el) => { clearTimeout(noteTimers[i]); noteTimers[i] = setTimeout(() => this.saveNote(i, el.value), 600); };
+    const noteFlush = (i, el) => { clearTimeout(noteTimers[i]); this.saveNote(i, el.value); };
+    const bookNote = document.getElementById('read-book-note');
+    bookNote.addEventListener('input', () => noteInput(null, bookNote));
+    bookNote.addEventListener('blur', () => noteFlush(null, bookNote));
+    const shelfList = document.getElementById('read-shelf-list');
+    shelfList.addEventListener('input', e => { if (e.target.dataset.shelfNote) noteInput(Number(e.target.dataset.shelfNote), e.target); });
+    shelfList.addEventListener('focusout', e => { if (e.target.dataset.shelfNote) noteFlush(Number(e.target.dataset.shelfNote), e.target); });
     ['quran', 'book'].forEach(kind => {
       document.querySelectorAll(`[data-read-edit="${kind}"]`).forEach(btn => btn.addEventListener('click', () => this.openForm(kind)));
       const form = document.getElementById(`read-${kind}-form`);

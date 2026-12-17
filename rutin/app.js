@@ -138,11 +138,10 @@ const UIController = {
     journalForm: document.getElementById('journal-form'),
     journalDateInput: document.getElementById('journal-date-input'),
     journalContentInput: document.getElementById('journal-content-input'),
-    journalTagsInput: document.getElementById('journal-tags-input'),
     journalHistoryList: document.getElementById('journal-history-list'),
     journalDeleteBtn: document.getElementById('journal-delete-btn'),
     journalNewBtn: document.getElementById('journal-new-btn'),
-    journalActiveDateDisplay: document.getElementById('journal-active-date-display'),
+    journalStatus: document.getElementById('journal-status'),
 
     // Finance DOM elements
     financeForm: document.getElementById('finance-transaction-form'),
@@ -699,7 +698,7 @@ const UIController = {
     }
     const entry = STATE.journal[key];
     const date = parseDateKey(key).toLocaleDateString(appLocale(), { weekday: 'long', day: 'numeric', month: 'long' });
-    box.innerHTML = `<div class="last-journal-head"><span>${escapeHTML(date)}</span><span aria-hidden="true">${escapeHTML(entry.mood || '')}</span></div><p>${escapeHTML(entry.content || '')}</p>`;
+    box.innerHTML = `<div class="last-journal-head"><span>${escapeHTML(date)}</span><span class="mood-word" data-mood-type="${MOOD_TYPES[entry.mood] || 'neutral'}">${dict['mood_' + (MOOD_TYPES[entry.mood] || 'neutral')]}</span></div><p>${escapeHTML(entry.content || '')}</p>`;
   },
 
   // Events of the selected day, shown on Today.
@@ -2313,13 +2312,49 @@ const UIController = {
 
 
   setupJournalTab() {
-    const moodMap = {
-      "🤩": "awesome",
-      "🙂": "good",
-      "😐": "neutral",
-      "😴": "tired",
-      "😔": "bad"
+    const moodMap = MOOD_TYPES;
+    // The entry saves itself a moment after typing stops, for the date it was typed on.
+    let timer = null;
+    let pendingKey = null;
+    const save = () => {
+      clearTimeout(timer);
+      timer = null;
+      const dateKey = pendingKey;
+      pendingKey = null;
+      const content = this.dom.journalContentInput.value;
+      if (!dateKey || !content.trim()) return;
+      const prev = STATE.journal[dateKey];
+      const activeBtn = document.querySelector('.mood-btn.active');
+      STATE.journal[dateKey] = {
+        mood: activeBtn ? activeBtn.getAttribute('data-mood') : '😐',
+        content,
+        tags: prev ? (prev.tags || '') : '',
+        updatedAt: new Date().toISOString()
+      };
+      StorageManager.saveJournal();
+      const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+      this.dom.journalStatus.textContent = dict.journal_saved;
+      this.dom.journalDeleteBtn.hidden = false;
+      this.renderJournalList();
+      this.renderLastJournal();
+      const dayData = StorageManager.getDayState(dateKey);
+      if (!dayData.mind_log) {
+        dayData.mind_log = true;
+        StorageManager.saveDayState(dateKey, dayData);
+        this.loadDateData();
+      }
     };
+    const queue = (delay) => {
+      pendingKey = pendingKey || this.dom.journalDateInput.value;
+      this.dom.journalStatus.textContent = '';
+      clearTimeout(timer);
+      timer = setTimeout(save, delay);
+    };
+    this.flushJournal = () => { if (timer) save(); };
+    this.dom.journalContentInput.addEventListener('input', () => queue(800));
+    this.dom.journalContentInput.addEventListener('blur', () => this.flushJournal());
+    window.addEventListener('pagehide', () => this.flushJournal());
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') this.flushJournal(); });
 
     const updateMoodTheme = (mood) => {
       const editorPanel = document.querySelector('.journal-editor-panel');
@@ -2336,11 +2371,13 @@ const UIController = {
         btn.classList.add('active');
         const mood = btn.getAttribute('data-mood');
         updateMoodTheme(mood);
+        queue(0);
       });
     });
 
     // Picking another date loads that day's entry
     this.dom.journalDateInput.addEventListener('change', () => {
+      this.flushJournal();
       if (!this.dom.journalDateInput.value) return;
       STATE.activeDate = parseDateKey(this.dom.journalDateInput.value);
       this.loadDateData();
@@ -2350,7 +2387,9 @@ const UIController = {
     // Handle new button
     if (this.dom.journalNewBtn) {
       this.dom.journalNewBtn.addEventListener('click', () => {
+        this.flushJournal();
         this.dom.journalForm.reset();
+        this.dom.journalStatus.textContent = '';
         this.dom.journalDateInput.value = formatDateKey(STATE.todayDate);
         moodBtns.forEach(b => b.classList.remove('active'));
         const defMood = document.querySelector('.mood-btn[data-mood="😐"]');
@@ -2366,6 +2405,9 @@ const UIController = {
         const dateKey = this.dom.journalDateInput.value;
         const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
         if (STATE.journal[dateKey] && confirm(dict.journal_delete_confirm)) {
+          clearTimeout(timer);
+          timer = null;
+          pendingKey = null;
           delete STATE.journal[dateKey];
           StorageManager.saveJournal();
           AudioFeedback.playSuccess();
@@ -2375,55 +2417,32 @@ const UIController = {
       });
     }
 
-    // Form Submit
-    if (this.dom.journalForm) {
-      this.dom.journalForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const dateKey = this.dom.journalDateInput.value;
-        const content = this.dom.journalContentInput.value;
-        const tags = this.dom.journalTagsInput.value;
-
-        const activeBtn = document.querySelector('.mood-btn.active');
-        const currentMood = activeBtn ? activeBtn.getAttribute('data-mood') : '😐';
-
-        STATE.journal[dateKey] = {
-          mood: currentMood,
-          content: content,
-          tags: tags,
-          updatedAt: new Date().toISOString()
-        };
-
-        StorageManager.saveJournal();
-        AudioFeedback.playSuccess();
-        this.renderJournal();
-        
-        // Auto check checklist journal task
-        const dayData = StorageManager.getDayState(dateKey);
-        dayData.mind_log = true;
-        StorageManager.saveDayState(dateKey, dayData);
-        this.loadDateData();
-      });
-    }
+    if (this.dom.journalForm) this.dom.journalForm.addEventListener('submit', (e) => { e.preventDefault(); this.flushJournal(); });
   },
 
   renderJournal() {
     const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
     const activeDateKey = formatDateKey(STATE.activeDate);
-    this.dom.journalActiveDateDisplay.textContent = CalendarEngine.getGregorianString(STATE.activeDate);
     this.dom.journalDateInput.value = activeDateKey;
+    this.dom.journalStatus.textContent = '';
 
-    const moodMap = { "🤩": "awesome", "🙂": "good", "😐": "neutral", "😴": "tired", "😔": "bad" };
+    const moodMap = MOOD_TYPES;
     const entry = STATE.journal[activeDateKey];
     const activeMood = entry ? entry.mood : "😐";
 
     this.dom.journalContentInput.value = entry ? entry.content : '';
-    this.dom.journalTagsInput.value = entry ? (entry.tags || '') : '';
     this.dom.journalDeleteBtn.hidden = !entry;
     document.querySelectorAll('.mood-btn').forEach(b => {
       b.classList.toggle('active', b.getAttribute('data-mood') === activeMood);
     });
     document.querySelector('.journal-editor-panel').setAttribute('data-active-mood', moodMap[activeMood] || 'neutral');
+    this.renderJournalList();
+  },
 
+  renderJournalList() {
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    const activeDateKey = formatDateKey(STATE.activeDate);
+    const moodMap = MOOD_TYPES;
     const list = this.dom.journalHistoryList;
     list.innerHTML = '';
     const sortedKeys = Object.keys(STATE.journal).sort().reverse();
@@ -2436,9 +2455,7 @@ const UIController = {
       const item = STATE.journal[k];
       const content = item.content || '';
       const tags = (item.tags || '').split(',').map(t => t.trim()).filter(Boolean);
-      const tagsHtml = tags.length
-        ? tags.map(t => `<span class="journal-item-tag">${escapeHTML(t)}</span>`).join('')
-        : `<span class="journal-item-tag">${dict.journal_no_tags}</span>`;
+      const tagsHtml = tags.map(t => `<span class="journal-item-tag">${escapeHTML(t)}</span>`).join('');
 
       const row = document.createElement('div');
       row.className = `journal-list-item ${k === activeDateKey ? 'active' : ''}`;
@@ -2446,12 +2463,13 @@ const UIController = {
       row.innerHTML = `
         <div class="item-header">
           <span>${parseDateKey(k).toLocaleDateString(appLocale(), { day: 'numeric', month: 'short', year: 'numeric' })}</span>
-          <span class="item-mood">${escapeHTML(item.mood || '')}</span>
+          <span class="mood-word" data-mood-type="${moodMap[item.mood] || 'neutral'}">${dict['mood_' + (moodMap[item.mood] || 'neutral')]}</span>
         </div>
         <h4>${escapeHTML(content.substring(0, 60))}${content.length > 60 ? '…' : ''}</h4>
-        <div class="item-tags-container">${tagsHtml}</div>
+        ${tagsHtml ? `<div class="item-tags-container">${tagsHtml}</div>` : ''}
       `;
       row.addEventListener('click', () => {
+        this.flushJournal();
         STATE.activeDate = parseDateKey(k);
         this.loadDateData();
         this.renderJournal();

@@ -72,6 +72,18 @@ test('book: progress is clamped and a finished book moves to the shelf', () => {
   assert.deepStrictEqual(s.books.map(b => ({ ...b })), [{ title: 'Mesnevî', total: 160, done: '2026-12-10' }]);
 });
 
+test('book notes: kept when the book is finished, and saved on a finished book', () => {
+  app.store.clear();
+  const s = { targets: {}, books: [], book: { title: 'Mesnevî', total: 10, date: '2026-12-09', offset: 10, note: 'Dinle neyden' } };
+  Reading.finishBook(s, '2026-12-10');
+  assert.strictEqual(s.books[0].note, 'Dinle neyden');
+  Reading.write(s);
+  Reading.saveNote(0, 'ikinci okuma');
+  assert.strictEqual(Reading.read().books[0].note, 'ikinci okuma');
+  Reading.saveNote(0, '   ');
+  assert.strictEqual('note' in Reading.read().books[0], false, 'an emptied note is removed');
+});
+
 test('reading defaults: 40 Quran pages, 1 hifz, 10 book pages', () => {
   app.store.clear();
   assert.deepStrictEqual({ ...Reading.read().targets }, { quran: 40, hifz: 1, book: 10 });
