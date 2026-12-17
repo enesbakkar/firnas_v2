@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=10.0">
+  <link rel="stylesheet" href="style.css?v=10.1">
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=1">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
   <link rel="apple-touch-icon" href="icon-192.png?v=5">
@@ -414,13 +414,19 @@
               </div>
             </section>
 
-            <!-- Prayers -->
+            <!-- Prayers: witr first, it is prayed before fajr -->
             <section class="today-section today-section--prayers">
             <div class="section-head">
               <h2 data-i18n="section_prayers">Prayers</h2>
-              <span class="section-count" data-count-keys="fajr_sunnah,fajr_fard,duha_prayer,dhuhr_sunnah1,dhuhr_fard,dhuhr_sunnah2,asr_sunnah,asr_fard,maghrib_fard,maghrib_sunnah,isha_sunnah1,isha_fard,isha_sunnah2,witr_prayer,fajr_tasbih,dhuhr_tasbih,asr_tasbih,maghrib_tasbih,isha_tasbih"></span>
+              <span class="section-count" data-count-keys="witr_prayer,fajr_sunnah,fajr_fard,fajr_tasbih,duha_prayer,dhuhr_sunnah1,dhuhr_fard,dhuhr_sunnah2,dhuhr_tasbih,asr_sunnah,asr_fard,asr_tasbih,maghrib_fard,maghrib_sunnah,maghrib_tasbih,isha_sunnah1,isha_fard,isha_sunnah2,isha_tasbih"></span>
             </div>
             <div class="card list-card prayers">
+              <div class="prayer-row">
+                <div class="prayer-name"><strong data-i18n="prayer_witr">Witr</strong><small class="prayer-status" data-count-keys="witr_prayer"></small></div>
+                <div class="chips">
+                  <label class="chip chip--fard"><input type="checkbox" id="witr-prayer" class="task-checkbox" data-key="witr_prayer" data-i18n-aria="habit_witr_prayer_title"><span><b>3</b><i data-i18n="abbr_wajib">W</i></span></label>
+                </div>
+              </div>
               <div class="prayer-row">
                 <div class="prayer-name"><strong data-i18n="prayer_fajr">Fajr</strong><small class="prayer-status" data-count-keys="fajr_sunnah,fajr_fard,fajr_tasbih"></small></div>
                 <div class="chips">
@@ -469,28 +475,33 @@
                   <label class="chip chip--tasbih" data-i18n-title="habit_isha_tasbih_title" title="isha_tasbih"><input type="checkbox" id="isha-tasbih" class="task-checkbox" data-key="isha_tasbih" data-i18n-aria="habit_isha_tasbih_title"><span><svg class="icon" aria-hidden="true"><use href="#i-tasbih"/></svg></span></label>
                 </div>
               </div>
-              <div class="prayer-row">
-                <div class="prayer-name"><strong data-i18n="prayer_witr">Witr</strong><small class="prayer-status" data-count-keys="witr_prayer"></small></div>
-                <div class="chips">
-                  <label class="chip chip--fard"><input type="checkbox" id="witr-prayer" class="task-checkbox" data-key="witr_prayer" data-i18n-aria="habit_witr_prayer_title"><span><b>3</b><i data-i18n="abbr_wajib">W</i></span></label>
-                </div>
-              </div>
             </div>
-
             </section>
 
-            <!-- Dhikr & Quran -->
+            <!-- Dhikr -->
             <section class="today-section today-section--dhikr">
             <div class="section-head">
-              <h2 data-i18n="section_dhikr">Dhikr &amp; Quran</h2>
-              <span class="section-count" data-count-keys="morning_dhikr,quran_devotion,evening_dhikr"></span>
+              <h2 data-i18n="section_dhikr">Dhikr</h2>
+              <span class="section-count" data-count-keys="morning_dhikr,evening_dhikr"></span>
             </div>
             <div class="card list-card">
               <label class="habit-row"><input type="checkbox" id="morning-dhikr" class="task-checkbox" data-key="morning_dhikr"><span class="check"></span><span class="habit-icon" aria-hidden="true">📿</span><span class="habit-text"><strong data-i18n="habit_morning_dhikr_title">Morning Dhikr</strong><small data-i18n="habit_morning_dhikr_desc">Morning Remembrance</small></span></label>
-              <label class="habit-row"><input type="checkbox" id="quran-devotion" class="task-checkbox" data-key="quran_devotion"><span class="check"></span><span class="habit-icon" aria-hidden="true">📖</span><span class="habit-text"><strong data-i18n="habit_quran_devotion_title">Quran Devotion</strong><small data-i18n="habit_quran_devotion_desc">Daily Wird</small></span></label>
               <label class="habit-row"><input type="checkbox" id="evening-dhikr" class="task-checkbox" data-key="evening_dhikr"><span class="check"></span><span class="habit-icon" aria-hidden="true">📿</span><span class="habit-text"><strong data-i18n="habit_evening_dhikr_title">Evening Dhikr</strong><small data-i18n="habit_evening_dhikr_desc">Evening Remembrance</small></span></label>
             </div>
+            </section>
 
+            <!-- Quran: reading, memorization, tafsir, writing -->
+            <section class="today-section today-section--quran">
+            <div class="section-head">
+              <h2 data-i18n="section_quran">The Holy Quran</h2>
+              <span class="section-count" data-count-keys="quran_devotion,daily_hifz,tafsir_reading,arabic_calligraphy"></span>
+            </div>
+            <div class="card list-card">
+              <label class="habit-row"><input type="checkbox" id="quran-devotion" class="task-checkbox" data-key="quran_devotion"><span class="check"></span><span class="habit-icon" aria-hidden="true">📖</span><span class="habit-text"><strong data-i18n="habit_quran_devotion_title">Quran Devotion</strong><small data-i18n="habit_quran_devotion_desc">Daily Wird</small></span></label>
+              <label class="habit-row"><input type="checkbox" id="daily-hifz" class="task-checkbox" data-key="daily_hifz"><span class="check"></span><span class="habit-icon" aria-hidden="true">🧠</span><span class="habit-text"><strong data-i18n="habit_daily_hifz_title">Daily memorization</strong><small data-i18n="habit_daily_hifz_desc">A verse, hadith or dua</small></span></label>
+              <label class="habit-row"><input type="checkbox" id="tafsir-reading" class="task-checkbox" data-key="tafsir_reading"><span class="check"></span><span class="habit-icon" aria-hidden="true">📜</span><span class="habit-text"><strong data-i18n="habit_tafsir_reading_title">Tafsir reading</strong><small data-i18n="habit_tafsir_reading_desc">A page of tafsir every day</small></span></label>
+              <label class="habit-row"><input type="checkbox" id="arabic-calligraphy" class="task-checkbox" data-key="arabic_calligraphy"><span class="check"></span><span class="habit-icon" aria-hidden="true">✒️</span><span class="habit-text"><strong data-i18n="habit_arabic_calligraphy_title">Arabic calligraphy</strong><small data-i18n="habit_arabic_calligraphy_desc">Writing practice</small></span></label>
+            </div>
             </section>
 
             <!-- Growth -->
@@ -511,43 +522,29 @@
             </div>
             </section>
 
-            <!-- Learning -->
+            <!-- Growth: book, English, sport -->
             <section class="today-section today-section--learning">
             <div class="section-head">
-              <h2 data-i18n="section_learning">Learning</h2>
-              <span class="section-count" data-count-keys="intellectual_growth,tafsir_reading,daily_hifz,arabic_calligraphy,english_video"></span>
+              <h2 data-i18n="section_learning">Growth</h2>
+              <span class="section-count" data-count-keys="intellectual_growth,english_video,physical_training"></span>
             </div>
             <div class="card list-card">
               <label class="habit-row"><input type="checkbox" id="intellectual-growth" class="task-checkbox" data-key="intellectual_growth"><span class="check"></span><span class="habit-icon" aria-hidden="true">📚</span><span class="habit-text"><strong data-i18n="habit_intellectual_growth_title">Intellectual Growth</strong><small data-i18n="habit_intellectual_growth_desc">Book Reading</small></span></label>
-              <label class="habit-row"><input type="checkbox" id="tafsir-reading" class="task-checkbox" data-key="tafsir_reading"><span class="check"></span><span class="habit-icon" aria-hidden="true">📜</span><span class="habit-text"><strong data-i18n="habit_tafsir_reading_title">Tafsir reading</strong><small data-i18n="habit_tafsir_reading_desc">A page of tafsir every day</small></span></label>
-              <label class="habit-row"><input type="checkbox" id="daily-hifz" class="task-checkbox" data-key="daily_hifz"><span class="check"></span><span class="habit-icon" aria-hidden="true">🧠</span><span class="habit-text"><strong data-i18n="habit_daily_hifz_title">Daily memorization</strong><small data-i18n="habit_daily_hifz_desc">A verse, hadith or dua</small></span></label>
-              <label class="habit-row"><input type="checkbox" id="arabic-calligraphy" class="task-checkbox" data-key="arabic_calligraphy"><span class="check"></span><span class="habit-icon" aria-hidden="true">✒️</span><span class="habit-text"><strong data-i18n="habit_arabic_calligraphy_title">Arabic calligraphy</strong><small data-i18n="habit_arabic_calligraphy_desc">Writing practice</small></span></label>
               <label class="habit-row"><input type="checkbox" id="english-video" class="task-checkbox" data-key="english_video"><span class="check"></span><span class="habit-icon" aria-hidden="true">🎧</span><span class="habit-text"><strong data-i18n="habit_english_video_title">English video</strong><small data-i18n="habit_english_video_desc">Listening practice</small></span></label>
-            </div>
-            </section>
-
-            <!-- Sport & planning -->
-            <section class="today-section today-section--growth">
-            <div class="section-head">
-              <h2 data-i18n="section_body">Sport &amp; plan</h2>
-              <span class="section-count" data-count-keys="physical_training,horizon_sync"></span>
-            </div>
-            <div class="card list-card">
               <label class="habit-row"><input type="checkbox" id="physical-training" class="task-checkbox" data-key="physical_training"><span class="check"></span><span class="habit-icon" aria-hidden="true">🏋️</span><span class="habit-text"><strong data-i18n="habit_physical_training_title">Physical Training</strong><small data-i18n="habit_physical_training_desc">Workout / Sport</small></span></label>
-              <label class="habit-row"><input type="checkbox" id="horizon-sync" class="task-checkbox" data-key="horizon_sync"><span class="check"></span><span class="habit-icon" aria-hidden="true">🎯</span><span class="habit-text"><strong data-i18n="habit_horizon_sync_title">Horizon Sync</strong><small data-i18n="habit_horizon_sync_desc">Daily Planning</small></span></label>
             </div>
-
             </section>
 
-            <!-- Day close -->
+            <!-- Goals and money -->
             <section class="today-section today-section--close">
             <div class="section-head">
-              <h2 data-i18n="section_close">Day Close</h2>
-              <span class="section-count" data-count-keys="mind_log,fin_flow"></span>
+              <h2 data-i18n="section_close">Goals & money</h2>
+              <span class="section-count" data-count-keys="horizon_sync,fin_flow,mind_log"></span>
             </div>
             <div class="card list-card">
-              <label data-feature="journal" class="habit-row"><input type="checkbox" id="mind-log" class="task-checkbox" data-key="mind_log"><span class="check"></span><span class="habit-icon" aria-hidden="true">📝</span><span class="habit-text"><strong data-i18n="habit_mind_log_title">Mind Log</strong><small data-i18n="habit_mind_log_desc">Daily Journaling Complete</small></span><span class="tag" data-i18n="tag_auto">auto</span></label>
+              <label class="habit-row"><input type="checkbox" id="horizon-sync" class="task-checkbox" data-key="horizon_sync"><span class="check"></span><span class="habit-icon" aria-hidden="true">🎯</span><span class="habit-text"><strong data-i18n="habit_horizon_sync_title">Horizon Sync</strong><small data-i18n="habit_horizon_sync_desc">Daily Planning</small></span></label>
               <label class="habit-row"><input type="checkbox" id="fin-flow" class="task-checkbox" data-key="fin_flow"><span class="check"></span><span class="habit-icon" aria-hidden="true">💰</span><span class="habit-text"><strong data-i18n="habit_fin_flow_title">FinFlow</strong><small data-i18n="habit_fin_flow_desc">Daily Expenses Logged</small></span><span class="tag" data-i18n="tag_auto">auto</span></label>
+              <label data-feature="journal" class="habit-row"><input type="checkbox" id="mind-log" class="task-checkbox" data-key="mind_log"><span class="check"></span><span class="habit-icon" aria-hidden="true">📝</span><span class="habit-text"><strong data-i18n="habit_mind_log_title">Mind Log</strong><small data-i18n="habit_mind_log_desc">Daily Journaling Complete</small></span><span class="tag" data-i18n="tag_auto">auto</span></label>
             </div>
             </section>
 
@@ -1342,6 +1339,6 @@
 
   <script src="daily.js?v=1" defer></script>
   <script src="countries.js?v=3" defer></script>
-  <script src="app.js?v=9.1" defer></script>
+  <script src="app.js?v=9.2" defer></script>
 </body>
 </html>

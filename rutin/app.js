@@ -463,7 +463,7 @@ const TRANSLATIONS = {
     habit_fajr_fard_title: "Fajr 2 Rakah Fard",
     habit_morning_dhikr_title: "Morning Dhikr",
     habit_morning_dhikr_desc: "Morning Remembrance",
-    habit_quran_devotion_title: "Quran Devotion",
+    habit_quran_devotion_title: "Quran reading",
     habit_quran_devotion_desc: "Daily wird / recitation",
     habit_intellectual_growth_title: "Intellectual Growth",
     habit_intellectual_growth_desc: "Book Reading",
@@ -566,8 +566,9 @@ const TRANSLATIONS = {
     month_select_label: "Select month",
     day_count: "{done} of {total} done",
     section_prayers: "Prayers",
-    section_dhikr: "Dhikr & Quran",
-    section_close: "Day close",
+    section_dhikr: "Dhikr",
+    section_quran: "The Holy Quran",
+    section_close: "Goals & money",
     prayer_fajr: "Fajr",
     prayer_duha: "Duha",
     prayer_dhuhr: "Dhuhr",
@@ -686,7 +687,7 @@ const TRANSLATIONS = {
     goal_title: "40-day takbir goal",
     remaining_title: "Still to do",
     remaining_done: "Everything is done today, mashallah",
-    goal_cal_label: "The last 40 days: the darker a square, the more prayers caught the opening takbir",
+    goal_cal_label: "40 squares, one per day: a day with all five prayers on the opening takbir fills the next one; a day short of five starts over",
     goal_weak: "Missed most: {p} · {n} of {d} days",
     goal_of: "/ {t} days",
     goal_best: "Best {n}",
@@ -698,7 +699,7 @@ const TRANSLATIONS = {
     chip_legend_jamaat: "Fard, 1 tap: with the congregation",
     chip_legend_tekbir: "2 taps: caught the opening takbir",
     section_meals: "Meals",
-    section_learning: "Learning",
+    section_learning: "Growth",
     section_body: "Sport & plan",
     meal_breakfast: "Breakfast",
     meal_snack: "Snack",
@@ -709,11 +710,11 @@ const TRANSLATIONS = {
     habit_lunch_title: "Lunch",
     habit_snack_afternoon_title: "Afternoon snack",
     habit_dinner_title: "Dinner",
-    habit_tafsir_reading_title: "Tafsir reading",
+    habit_tafsir_reading_title: "Tafsir",
     habit_tafsir_reading_desc: "A page of tafsir every day",
-    habit_daily_hifz_title: "Daily memorization",
+    habit_daily_hifz_title: "Memorization",
     habit_daily_hifz_desc: "A verse, hadith or dua",
-    habit_arabic_calligraphy_title: "Arabic calligraphy",
+    habit_arabic_calligraphy_title: "Writing (calligraphy)",
     habit_arabic_calligraphy_desc: "Writing practice (meshq)",
     habit_english_video_title: "English video",
     habit_english_video_desc: "Listening practice",
@@ -1130,7 +1131,7 @@ const TRANSLATIONS = {
     habit_fajr_fard_title: "Sabah 2 Rekat Farz",
     habit_morning_dhikr_title: "Sabah Evradı / Zikir",
     habit_morning_dhikr_desc: "Güne Başlarken Hatırlama",
-    habit_quran_devotion_title: "Kur'an Okuma",
+    habit_quran_devotion_title: "Kur'an okuma",
     habit_quran_devotion_desc: "Günlük vird / tilavet",
     habit_intellectual_growth_title: "Entelektüel Okuma",
     habit_intellectual_growth_desc: "Kitap Okuma",
@@ -1233,8 +1234,9 @@ const TRANSLATIONS = {
     month_select_label: "Ay seç",
     day_count: "{done} / {total} tamamlandı",
     section_prayers: "Namaz",
-    section_dhikr: "Zikir ve Kur'an",
-    section_close: "Gün sonu",
+    section_dhikr: "Zikir",
+    section_quran: "Kur'an-ı Kerim",
+    section_close: "Hedefler ve para",
     prayer_fajr: "Sabah",
     prayer_duha: "Kuşluk",
     prayer_dhuhr: "Öğle",
@@ -1353,7 +1355,7 @@ const TRANSLATIONS = {
     goal_title: "40 gün iftitah tekbiri hedefi",
     remaining_title: "Kalanlar",
     remaining_done: "Bugün hepsi tamam, mâşallah",
-    goal_cal_label: "Son 40 gün: kare ne kadar koyuysa o gün o kadar çok vakitte iftitah tekbirine yetişildi",
+    goal_cal_label: "40 kare, her biri bir gün: beş vaktin hepsi iftitah tekbiriyle kılınırsa sıradaki kare dolar; beşte beş olmayan gün seriyi sıfırlar",
     goal_weak: "En çok kaçan vakit: {p} · son {d} günde {n} kez",
     goal_of: "/ {t} gün",
     goal_best: "En iyi {n}",
@@ -1365,7 +1367,7 @@ const TRANSLATIONS = {
     chip_legend_jamaat: "Farz, 1 dokunuş: cemaatle",
     chip_legend_tekbir: "2 dokunuş: iftitah tekbirine yetiştim",
     section_meals: "Beslenme",
-    section_learning: "Eğitim",
+    section_learning: "Gelişim",
     section_body: "Spor ve Plan",
     meal_breakfast: "Kahvaltı",
     meal_snack: "Ara öğün",
@@ -1376,11 +1378,11 @@ const TRANSLATIONS = {
     habit_lunch_title: "Öğle yemeği",
     habit_snack_afternoon_title: "İkindi ara öğünü",
     habit_dinner_title: "Akşam yemeği",
-    habit_tafsir_reading_title: "Tefsir okuma",
+    habit_tafsir_reading_title: "Tefsir",
     habit_tafsir_reading_desc: "Her gün bir sayfa tefsir",
-    habit_daily_hifz_title: "Günlük ezber",
+    habit_daily_hifz_title: "Ezber",
     habit_daily_hifz_desc: "Âyet, hadis ya da dua",
-    habit_arabic_calligraphy_title: "Arapça hat",
+    habit_arabic_calligraphy_title: "Yazma (hat)",
     habit_arabic_calligraphy_desc: "Meşk / yazı çalışması",
     habit_english_video_title: "İngilizce video",
     habit_english_video_desc: "Dinleme pratiği",
@@ -1792,7 +1794,7 @@ const TRANSLATIONS = {
     habit_fajr_fard_title: "فرض الفجر ركعتين",
     habit_morning_dhikr_title: "أذكار الصباح",
     habit_morning_dhikr_desc: "أوراد الصباح والذكر",
-    habit_quran_devotion_title: "ورد القرآن الكريم",
+    habit_quran_devotion_title: "التلاوة",
     habit_quran_devotion_desc: "الورد اليومي / التلاوة",
     habit_intellectual_growth_title: "القراءة والتعلم",
     habit_intellectual_growth_desc: "قراءة كتاب / نمو معرفي",
@@ -1895,8 +1897,9 @@ const TRANSLATIONS = {
     month_select_label: "اختر الشهر",
     day_count: "أُنجز {done} من {total}",
     section_prayers: "الصلوات",
-    section_dhikr: "الأذكار والقرآن",
-    section_close: "ختام اليوم",
+    section_dhikr: "الأذكار",
+    section_quran: "القرآن الكريم",
+    section_close: "الأهداف والمال",
     prayer_fajr: "الفجر",
     prayer_duha: "الضحى",
     prayer_dhuhr: "الظهر",
@@ -2020,7 +2023,7 @@ const TRANSLATIONS = {
     goal_title: "هدف الأربعين: تكبيرة الإحرام",
     remaining_title: "المتبقي",
     remaining_done: "أنجزت كل شيء اليوم، ما شاء الله",
-    goal_cal_label: "آخر 40 يومًا: كلما اشتد لون المربع زادت الصلوات مع تكبيرة الإحرام",
+    goal_cal_label: "40 مربعًا، لكل يوم مربع: يمتلئ التالي إذا أدركت تكبيرة الإحرام في الصلوات الخمس، واليوم الناقص يعيد العدّ",
     goal_weak: "الأكثر فواتًا: {p} · {n} من {d} يومًا",
     goal_of: "/ {t} يومًا",
     goal_best: "الأفضل {n}",
@@ -2032,7 +2035,7 @@ const TRANSLATIONS = {
     chip_legend_jamaat: "الفرض، نقرة واحدة: مع الجماعة",
     chip_legend_tekbir: "نقرتان: إدراك تكبيرة الإحرام",
     section_meals: "الوجبات",
-    section_learning: "التعلّم",
+    section_learning: "التطوير",
     section_body: "الرياضة والتخطيط",
     meal_breakfast: "الفطور",
     meal_snack: "وجبة خفيفة",
@@ -2043,11 +2046,11 @@ const TRANSLATIONS = {
     habit_lunch_title: "الغداء",
     habit_snack_afternoon_title: "وجبة العصر الخفيفة",
     habit_dinner_title: "العشاء",
-    habit_tafsir_reading_title: "قراءة التفسير",
+    habit_tafsir_reading_title: "التفسير",
     habit_tafsir_reading_desc: "صفحة من التفسير يوميًا",
-    habit_daily_hifz_title: "الحفظ اليومي",
+    habit_daily_hifz_title: "الحفظ",
     habit_daily_hifz_desc: "آية أو حديث أو دعاء",
-    habit_arabic_calligraphy_title: "الخط العربي",
+    habit_arabic_calligraphy_title: "الكتابة (الخط)",
     habit_arabic_calligraphy_desc: "تمرين الكتابة (المشق)",
     habit_english_video_title: "فيديو بالإنجليزية",
     habit_english_video_desc: "تمرين الاستماع",
@@ -4818,20 +4821,21 @@ const TakbirGoal = {
     if (!cal || !weak) return;
     const misses = PRAYER_SLOTS.map(() => 0);
     let tracked = 0;
-    const cells = [];
-    for (let i = this.TARGET - 1; i >= 0; i--) {
+    for (let i = this.TARGET; i >= 1; i--) {
       const d = new Date(today);
       d.setDate(d.getDate() - i);
       const day = STATE.db[formatDateKey(d)];
-      const n = day ? PRAYER_SLOTS.filter(p => jamaatLevel(day, p.key) === 2).length : 0;
       // today is still open, and a day with no fard marked is unknown, not missed
-      if (day && i > 0 && PRAYER_SLOTS.some(p => jamaatLevel(day, p.key) > 0)) { tracked++; PRAYER_SLOTS.forEach((p, k) => { if (jamaatLevel(day, p.key) !== 2) misses[k]++; }); }
-      const el = document.createElement('span');
-      el.className = `goal-cell goal-cell--${n}${i === 0 ? ' is-today' : ''}`;
-      el.title = `${d.toLocaleDateString(STATE.language, { day: 'numeric', month: 'short' })} · ${n}/5`;
-      cells.push(el);
+      if (day && PRAYER_SLOTS.some(p => jamaatLevel(day, p.key) > 0)) { tracked++; PRAYER_SLOTS.forEach((p, k) => { if (jamaatLevel(day, p.key) !== 2) misses[k]++; }); }
     }
-    cal.replaceChildren(...cells);
+    const days = Number(document.getElementById('goal-days').textContent) || 0;
+    const doneToday = this.full(STATE.db[formatDateKey(today)] || {});
+    cal.replaceChildren(...Array.from({ length: this.TARGET }, (_, i) => {
+      const el = document.createElement('span');
+      el.className = 'goal-cell' + (i < days ? ' is-done' : '') + (i === days - (doneToday ? 1 : 0) ? ' is-today' : '');
+      el.title = String(i + 1);
+      return el;
+    }));
     cal.setAttribute('aria-label', dict.goal_cal_label);
     const worst = misses.indexOf(Math.max(...misses));
     weak.textContent = tracked && misses[worst] > 0

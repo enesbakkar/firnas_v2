@@ -1624,15 +1624,11 @@ body.atlas-open #mod-bar { display: none; }
 .overview-card .mini-stat b { font-size: 1.05rem; }
 .overview-card .mini-stats, .no-calendar .overview-card .mini-stats:has(> [data-feature="calendar"]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
-/* 40-day takbir calendar: 20 squares a row, oldest first */
+/* 40-day takbir goal: one square per day of the current run, 20 a row */
 .goal-cal { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 3px; margin-top: 4px; direction: ltr; }
 .goal-cell { aspect-ratio: 1; border-radius: 3px; background: rgba(255, 255, 255, 0.08); }
-.goal-cell--1 { background: rgba(95, 212, 203, 0.22); }
-.goal-cell--2 { background: rgba(95, 212, 203, 0.38); }
-.goal-cell--3 { background: rgba(95, 212, 203, 0.55); }
-.goal-cell--4 { background: rgba(95, 212, 203, 0.75); }
-.goal-cell--5 { background: var(--hero-accent); }
-.goal-cell.is-today { box-shadow: 0 0 0 1.5px #fff; }
+.goal-cell.is-done { background: var(--hero-accent); }
+.goal-cell.is-today { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85); }
 .goal-weak { font-size: 0.78rem; color: rgba(238, 245, 246, 0.72); }
 .goal-weak:empty { display: none; }
 
