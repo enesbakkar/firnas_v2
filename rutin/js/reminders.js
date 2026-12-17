@@ -50,6 +50,7 @@ const Reminders = {
   ID_BASE: 700000,
   DHIKR_CHANNEL: 'istikamet-dhikr-pop',
   DAYS_AHEAD: 7,
+  REVIEW_TIME: '10:00', // Friday: the weekly review on the overview is ready
 
   // The APK's own pop-up over other apps (newer APKs only)
   overlay() {
@@ -301,6 +302,13 @@ const Reminders = {
           out.push({ id: this.ID_BASE + i * 10, at, title: dict.rem_daily_title, body: dict.rem_daily_body, extra: { kind: 'daily', date: key } });
         }
       }
+      // Comes with the daily check-in: one note on Friday that last week's review is ready
+      if (s.daily && WeeklyReview.isDue(day)) {
+        const at = this.at(key, this.REVIEW_TIME, 0);
+        if (at && at.getTime() > now + 5000) {
+          out.push({ id: this.ID_BASE + i * 10 + 6, at, title: dict.rem_review_title, body: dict.rem_review_body, extra: { kind: 'review', date: key } });
+        }
+      }
       const t = s.prayers && times && times.days ? times.days[key] : null;
       if (s.dhikr) {
         const avoid = [];
@@ -309,6 +317,7 @@ const Reminders = {
           if (at) avoid.push(at.getHours() * 60 + at.getMinutes());
         });
         if (s.daily) { const at = this.at(key, s.dailyTime || '21:45', 0); if (at) avoid.push(at.getHours() * 60 + at.getMinutes()); }
+        if (s.daily && WeeklyReview.isDue(day)) { const at = this.at(key, this.REVIEW_TIME, 0); avoid.push(at.getHours() * 60 + at.getMinutes()); }
         this.dhikrMoments(s, key, avoid).forEach((z, n) => {
           const at = this.at(key, '00:00', z.minute);
           if (!at || at.getTime() <= now + 5000) return;
@@ -501,7 +510,8 @@ const Reminders = {
       STATE.activeDate = new Date(y, m - 1, d);
       if (STATE.authenticated) {
         UIController.loadDateData();
-        UIController.showTab('today-tab');
+        UIController.showTab(extra.kind === 'review' ? 'overview-tab' : 'today-tab');
+        if (extra.kind === 'review') { const box = document.getElementById('review-section'); if (box) box.scrollIntoView({ block: 'start' }); }
       }
     });
   },

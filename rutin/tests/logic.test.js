@@ -122,3 +122,12 @@ test('weekly review: an empty week has nothing that dropped', () => {
   assert.strictEqual(r.drop, null);
   assert.strictEqual(r.week.avg, 0);
 });
+
+test('reminders: the weekly review goes out on Fridays at 10:00, with the daily check-in', () => {
+  const Reminders = app.get('Reminders');
+  const s = { ...Reminders.settings(), dhikr: false, prayers: false };
+  const reviews = Reminders.plan(s, null).filter(n => n.extra.kind === 'review');
+  assert.ok(reviews.length >= 1 && reviews.length <= 2, 'one Friday ahead, two on a Friday morning');
+  reviews.forEach(r => { assert.strictEqual(r.at.getDay(), 5); assert.strictEqual(r.at.getHours(), 10); });
+  assert.strictEqual(Reminders.plan({ ...s, daily: false }, null).length, 0, 'off with the daily check-in');
+});
