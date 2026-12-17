@@ -658,6 +658,34 @@ const UIController = {
     document.getElementById('ov-month-focus').textContent = any ? `${name(low.k)} (${low.pct}%)` : dict.kpi_focus_none;
   },
 
+  // Fridays: the week that ended yesterday, what went well, what dropped, and one focus
+  renderWeeklyReview() {
+    const box = document.getElementById('review-section');
+    if (!box) return;
+    box.hidden = !WeeklyReview.isDue(STATE.todayDate);
+    if (box.hidden) return;
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    const r = WeeklyReview.summary(formatDateKey(STATE.todayDate));
+    const t = Reading.read().targets;
+    const iso = s => `\u2066${s}\u2069`;
+    document.getElementById('review-range').textContent = new Intl.DateTimeFormat(appLocale(), { day: 'numeric', month: 'short' })
+      .formatRange(parseDateKey(r.from), parseDateKey(r.to));
+    const diff = r.week.avg - r.prev.avg;
+    document.getElementById('review-avg').innerHTML = `${r.week.avg}%` +
+      (diff ? ` <small class="${diff > 0 ? 'is-up' : 'is-down'}">${diff > 0 ? '▲' : '▼'}${Math.abs(diff)}</small>` : '');
+    document.getElementById('review-tekbir').textContent = iso(`${r.week.tekbir} / ${PRAYER_SLOTS.length * 7}`);
+    document.getElementById('review-quran').textContent = iso(`${r.week.quran} / ${t.quran * 7}`);
+    document.getElementById('review-book').textContent = iso(`${r.week.book} / ${t.book * 7}`);
+    const name = k => dict[`habit_${k}_title`] || HABIT_DISPLAY_NAMES[k];
+    const rows = !Object.values(r.week.pct).some(p => p > 0) ? [['empty', dict.review_empty, '', '']] : [
+      ['good', dict.review_best, name(r.best), `${r.week.pct[r.best]}%`],
+      ...(r.drop && r.drop !== r.focus ? [['down', dict.review_drop, name(r.drop), iso(`${r.prev.pct[r.drop]}% → ${r.week.pct[r.drop]}%`)]] : []),
+      ['focus', dict.review_focus, name(r.focus), `${r.week.pct[r.focus]}%`]
+    ];
+    document.getElementById('review-list').innerHTML = rows.map(([c, label, n, v]) =>
+      `<li class="review-row review-row--${c}"><span>${escapeHTML(label)}</span><b>${escapeHTML(n)}</b><em>${v}</em></li>`).join('');
+  },
+
   // Most recent Mind Log entry up to the selected day.
   renderLastJournal() {
     const box = document.getElementById('ov-journal');
@@ -1827,6 +1855,7 @@ const UIController = {
     document.getElementById('brief-today-events').textContent = STATE.calendar.filter(e => e.date === todayKey).length;
     this.renderTodayAgenda();
     this.renderMonthSummary();
+    this.renderWeeklyReview();
     this.renderLastJournal();
   },
 

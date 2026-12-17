@@ -710,3 +710,47 @@ const StreakEngine = {
     };
   }
 };
+
+// Friday review of the 7 days that end on Thursday, against the 7 days before them
+const WeeklyReview = {
+  isDue(date) { return date.getDay() === 5; },
+  // The 7 day keys that end `offset` days before todayKey
+  range(todayKey, offset) {
+    const d = parseDateKey(todayKey);
+    d.setDate(d.getDate() - offset - 6);
+    return Array.from({ length: 7 }, () => { const k = formatDateKey(d); d.setDate(d.getDate() + 1); return k; });
+  },
+  stats(keys) {
+    const done = {};
+    const seen = {};
+    const s = { avg: 0, tekbir: 0, quran: 0, book: 0, pct: {} };
+    keys.forEach(k => {
+      const day = STATE.db[k] || {};
+      s.avg += StreakEngine.calculateDailyPercentage(day) / keys.length;
+      s.tekbir += PRAYER_SLOTS.filter(p => jamaatLevel(day, p.key) === 2).length;
+      s.quran += Number(day.quran_pages) || 0;
+      s.book += Number(day.book_pages) || 0;
+      trackedKeys(day).filter(r => !RETIRED_KEYS[r]).forEach(r => {
+        seen[r] = (seen[r] || 0) + 1;
+        if (day[r] === true) done[r] = (done[r] || 0) + 1;
+      });
+    });
+    s.avg = Math.round(s.avg);
+    Object.keys(seen).forEach(r => { s.pct[r] = Math.round(((done[r] || 0) / seen[r]) * 100); });
+    return s;
+  },
+  summary(todayKey) {
+    const keys = this.range(todayKey, 1);
+    const week = this.stats(keys);
+    const prev = this.stats(this.range(todayKey, 8));
+    const order = Object.keys(week.pct);
+    const pick = better => order.reduce((a, r) => (better(week.pct[r], week.pct[a]) ? r : a), order[0]);
+    const drops = order.filter(r => r in prev.pct).map(r => ({ r, d: prev.pct[r] - week.pct[r] })).sort((a, b) => b.d - a.d);
+    return {
+      from: keys[0], to: keys[6], week, prev,
+      best: pick((x, y) => x > y),
+      focus: pick((x, y) => x < y),
+      drop: drops[0] && drops[0].d > 0 ? drops[0].r : null
+    };
+  }
+};

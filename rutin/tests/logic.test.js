@@ -76,3 +76,37 @@ test('reading defaults: 40 Quran pages, 1 hifz, 10 book pages', () => {
   app.store.clear();
   assert.deepStrictEqual({ ...Reading.read().targets }, { quran: 40, hifz: 1, book: 10 });
 });
+
+test('weekly review: Friday looks at Friday–Thursday and compares with the week before', () => {
+  const WeeklyReview = app.get('WeeklyReview');
+  assert.strictEqual(WeeklyReview.isDue(new Date(2026, 11, 18)), true, '18 Dec 2026 is a Friday');
+  assert.strictEqual(WeeklyReview.isDue(new Date(2026, 11, 17)), false);
+  const week = WeeklyReview.range('2026-12-18', 1);
+  assert.deepStrictEqual([week[0], week[6]], ['2026-12-11', '2026-12-17']);
+  assert.deepStrictEqual([...WeeklyReview.range('2026-12-18', 8)].slice(-1), ['2026-12-10']);
+
+  const db = {};
+  // before: book read every day; this week: on 2 days, Fajr sunnah every day, takbir 5/5 on 3 days
+  WeeklyReview.range('2026-12-18', 8).forEach(k => { db[k] = { intellectual_growth: true }; });
+  week.forEach((k, i) => {
+    db[k] = { fajr_sunnah: true, quran_pages: 40, book_pages: 10, ...(i < 3 ? tekbirDay() : {}), ...(i < 2 ? { intellectual_growth: true } : {}) };
+  });
+  reset(db, '2026-12-18');
+  const r = WeeklyReview.summary('2026-12-18');
+  assert.strictEqual(r.week.tekbir, 15);
+  assert.strictEqual(r.week.quran, 280);
+  assert.strictEqual(r.week.book, 70);
+  assert.strictEqual(r.week.pct.fajr_sunnah, 100);
+  assert.strictEqual(r.best, 'fajr_sunnah');
+  assert.strictEqual(r.drop, 'intellectual_growth', '100% → 29%');
+  assert.strictEqual(r.week.pct.intellectual_growth, 29);
+  assert.strictEqual(r.week.pct[r.focus], 0);
+  assert.ok(r.week.avg > r.prev.avg);
+});
+
+test('weekly review: an empty week has nothing that dropped', () => {
+  reset({}, '2026-12-18');
+  const r = app.get('WeeklyReview').summary('2026-12-18');
+  assert.strictEqual(r.drop, null);
+  assert.strictEqual(r.week.avg, 0);
+});
