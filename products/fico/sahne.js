@@ -26,12 +26,12 @@ const LAST = 11.5, HOLD = 0.24;
 const ORDER = { prop: 0, motor: 0.08, lid: 0.1, frame: 0.12, camera: 0.2, sensor: 0.2, ai: 0.22, fc: 0.28, battery: 0.34, body: 0 };
 const LINES = [0, 1, 2.2, 4.2, 5.6, 7, 8.6, 17]; // second of the flight at which each line of the code runs
 
-function shotAt(f) {
+function shotAt(f, SHOTS) {
     let i = SHOTS.findIndex(s => s.at > f) - 1;
     if (i < 0) i = SHOTS.length - 2;
     const a = SHOTS[i], b = SHOTS[i + 1], long = b.at - a.at > 1;
     const k = long ? smooth((f - a.at) / (b.at - a.at)) : ramp(f, a.at + HOLD, b.at - HOLD);
-    return Object.fromEntries(["apart", "turn", "lift", "near", "y", "alone", "open"].map(n => [n, mix(a[n] || 0, b[n] || 0, k)]));
+    return Object.fromEntries(["apart", "turn", "lift", "near", "y", "alone", "open", "shiftX", "shiftY", "glowY"].map(n => [n, mix(a[n] || 0, b[n] || 0, k)]));
 }
 
 export function play({ page, host, line, rows, still }) {
@@ -83,7 +83,10 @@ export function play({ page, host, line, rows, still }) {
     const intro = beats[0], order = page.querySelector(".fico-preorder-container"), button = order.firstElementChild;
     const terminal = page.querySelector(".fico-terminal-simulator"), nav = document.querySelector(".navbar");
     const hint = document.getElementById("fp-hint");
-    let introTop = "";
+    const upright = matchMedia("(max-width: 760px), (max-aspect-ratio: 19/20)"); // same as in fico.css
+    let phone = null, buttonY = 0; // shots fitted to a phone screen, filled by fitPhone
+    new ResizeObserver(() => { phone = null; }).observe(page);
+    for (const el of beats) new ResizeObserver(() => { phone = null; }).observe(el);
     // A link reached with the Tab key brings its beat on screen
     page.addEventListener("focusin", e => {
         const i = beats.indexOf(e.target.closest(".fp-beat"));
@@ -92,6 +95,60 @@ export function play({ page, host, line, rows, still }) {
 
     const tmp = new THREE.Vector3(), prev = new THREE.Vector3(), clock = new THREE.Clock();
     let first = true, w = 1, h = 1, p = 0, rpm = 0, time = 0;
+
+    // Pixels FiCo covers in a shot, without any shift. rise: also as high as it flies, with the ball in front
+    function measure(s, far, rise) {
+        for (const [name, list] of Object.entries(parts)) {
+            const k = ramp(s.apart, ORDER[name], ORDER[name] + 0.66);
+            for (const g of list) g.position.copy(g.userData.home).addScaledVector(g.userData.away, k);
+        }
+        root.position.set(0, 0, 0); root.rotation.z = 0;
+        root.updateMatrixWorld(true);
+        const flat = Math.cos(s.lift) * far;
+        camera.clearViewOffset();
+        camera.position.set(Math.sin(s.turn) * flat, s.y + Math.sin(s.lift) * far, Math.cos(s.turn) * flat);
+        camera.lookAt(0, s.y, 0);
+        camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+        const b = { l: Infinity, r: -Infinity, t: Infinity, b: -Infinity };
+        const add = () => {
+            tmp.project(camera);
+            const x = (tmp.x + 1) / 2 * w, y = (1 - tmp.y) / 2 * h;
+            b.l = Math.min(b.l, x); b.r = Math.max(b.r, x); b.t = Math.min(b.t, y); b.b = Math.max(b.b, y);
+        };
+        for (const { o, outer } of meshes) {
+            if (outer && s.alone) continue;
+            if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+            const { min, max } = o.geometry.boundingBox;
+            for (let i = 0; i < 8; i++) for (const up of rise ? [0, 0.95] : [0]) {
+                o.localToWorld(tmp.set(i & 1 ? max.x : min.x, i & 2 ? max.y : min.y, i & 4 ? max.z : min.z));
+                tmp.y += up;
+                add();
+            }
+        }
+        if (rise) { tmp.set(0, GROUND, 2.6); add(); }
+        return b;
+    }
+
+    // Phones: in every shot text and FiCo form one group in the middle, and FiCo gets exactly the room the text leaves
+    function fitPhone(fit) {
+        const top = nav.offsetHeight;
+        phone = SHOTS.map(shot => {
+            const i = BEATS.indexOf(shot.at === 10 ? 7 : shot.at), end = shot.at === 11, rise = i === BEATS.length - 1;
+            const text = end ? 65 : i < 0 ? 0 : beats[i].offsetHeight, gap = end ? 44 : i < 0 ? 0 : i === 1 ? 34 : i ? 16 : 20;
+            const width = (w - 8) * (rise ? 0.85 : 1), free = h - top - (i ? 32 : 84); // the opening keeps room for the scroll hint
+            const room = Math.max(90, free - text - gap);
+            let near = shot.near, b;
+            for (let n = 0; n < 6; n++) {
+                b = measure(shot, fit * near, rise);
+                if (n < 5) near *= Math.max((b.r - b.l) / width, (b.b - b.t) / room);
+            }
+            const tall = b.b - b.t, start = top + 16 + Math.max(0, (free - text - gap - tall) / 2);
+            const middle = start + tall / 2 + (i ? 0 : text + gap);
+            if (end) buttonY = start + tall + gap + text / 2;
+            else if (i >= 0 && shot.at !== 10) beats[i].style.top = `${Math.round(i ? start + tall + gap : start)}px`;
+            return { ...shot, near, shiftX: (b.l + b.r) / 2 / w - 0.5, shiftY: ((b.t + b.b) / 2 - middle) / h, glowY: 0.5 - middle / h };
+        });
+    }
 
     // Straight line from the text to the part it describes
     function drawLine(i, name) {
@@ -113,38 +170,29 @@ export function play({ page, host, line, rows, still }) {
             w = host.clientWidth; h = host.clientHeight;
             renderer.setSize(w, h, false);
             camera.aspect = w / h;
+            phone = null;
         }
         // The scene runs a little behind the wheel, which hides its steps
         p = first || still ? goal : p + (goal - p) * ease(7);
         time += still ? 0 : dt;
 
-        const narrow = w < 760, side = document.documentElement.dir === "rtl" ? -1 : 1;
-        const fit = 3.2 / (Math.tan(Math.PI / 12) * (narrow ? w / h : Math.min(1.25, w / h) * 0.7));
-        const f = p * LAST, s = shotAt(f);
+        const narrow = upright.matches, small = narrow || h < 480, side = document.documentElement.dir === "rtl" ? -1 : 1;
+        const fit = 3.2 / (Math.tan(Math.PI / 12) * (narrow ? w / h : Math.min(1.25, w / h) * (small ? 0.54 : 0.7)));
+        if (narrow && !phone) fitPhone(fit);
+        if (!narrow && beats[0].style.top) for (const el of beats) el.style.top = "";
+        const f = p * LAST, s = shotAt(f, narrow ? phone : SHOTS);
         // Beside the headline first, in the middle seen from above, then beside the texts
         const finale = ramp(f, 10.1, 10.8);
         const beside = ramp(f, 1.2, 1.75) * (1 - finale);
         const start = ramp(s.open, 0.5, 1), aside = Math.max(beside, start);
-        const shiftX = narrow ? 0 : -side * (w / h < 1.4 ? 0.21 : 0.17 + 0.04 * ramp(f, 6.4, 7)) * aside; // more room beside the terminal
-        const top = nav.offsetHeight;
-        let startY = 0.055 - top / 2 / h, introY = "";
-        if (narrow && start > 0) {
-            // Phones: text and drone form one group, centred between the menu and the scroll hint
-            const text = intro.offsetHeight, gap = h * 0.035, free = h - top - 56;
-            const unit = h / (2 * Math.tan(Math.PI / 12) * fit * s.near * 1.08); // pixels per unit of the scene
-            const scale = Math.min(1, (free - 24 - text - gap) / (3.4 * unit)), tall = 3.4 * unit * scale; // FiCo with its shadow is 3.4 units tall
-            const y = Math.round(top + (free - text - gap - tall) / 2);
-            introY = `${y}px`;
-            startY = 0.5 - (y + text + gap + tall / 2 - 0.48 * unit * scale) / h;
-            s.near /= mix(1, scale, start);
-        }
-        if (introY !== introTop && (start > 0 || !narrow)) intro.style.top = introTop = introY;
+        const shiftX = narrow ? s.shiftX : -side * (w / h < 1.4 ? 0.21 : 0.17 + 0.04 * ramp(f, 6.4, 7)) * aside; // more room beside the terminal
+        const startY = 0.055 - nav.offsetHeight / 2 / h;
         hint.style.opacity = 1 - ramp(f, 0.08, 0.35);
-        const shiftY = finale * (narrow ? 0.1 : 0.09) + mix(startY * start, narrow ? 0.2 : h < 700 ? -0.06 * s.alone : 0, f > 9 ? 1 - finale : beside);
+        const shiftY = narrow ? s.shiftY : finale * 0.09 + mix(startY * start, small ? -nav.offsetHeight / 2 / h : h < 700 ? -0.06 * s.alone : 0, f > 9 ? 1 - finale : beside);
         let part = null;
         prev.copy(root.position);
         pin.style.setProperty("--sky", (1 - ramp(f, 1.1, 1.8)).toFixed(3));
-        pin.style.setProperty("--glow", `${(-shiftX * 100).toFixed(1)}%, ${(-shiftY * 100).toFixed(1)}%`);
+        pin.style.setProperty("--glow", `${narrow ? 0 : (-shiftX * 100).toFixed(1)}%, ${(-(narrow ? s.glowY : shiftY) * 100).toFixed(1)}%`);
 
         // The flight: take off, see the red ball, follow it, land
         const sec = (f - 7.05) / 2.75 * 21, step = LINES.filter(x => sec >= x).length - 1;
@@ -156,7 +204,7 @@ export function play({ page, host, line, rows, still }) {
         ball.visible = seen > 0.001;
         ball.position.set(bx, GROUND + 0.26, bz);
         ball.scale.setScalar(Math.max(0.001, seen));
-        root.position.set(bx * (narrow ? 0.4 : 0.6), up + Math.sin(time * 1.5) * 0.05 * rpm, (bz - 2.8) * follow);
+        root.position.set(bx * (narrow ? 0.25 : 0.6), up + Math.sin(time * 1.5) * 0.05 * rpm, (bz - 2.8) * follow);
         rows.forEach((row, i) => {
             row.classList.toggle("fp-now", i === step && sec < 21);
             row.classList.toggle("fp-later", i > step);
@@ -175,10 +223,13 @@ export function play({ page, host, line, rows, still }) {
         terminal.style.opacity = 1 - ramp(f, 10.05, 10.4);
         if (finale > 0) {
             const from = order.getBoundingClientRect(), to = pin.getBoundingClientRect();
-            const dx = to.left + w / 2 - from.left - from.width / 2, dy = to.top + h * (narrow ? 0.7 : 0.83) - from.top - from.height / 2;
+            const dx = to.left + w / 2 - from.left - from.width / 2, dy = to.top + (narrow ? buttonY : h * 0.83) - from.top - from.height / 2;
             button.style.translate = `${dx * finale}px ${dy * finale}px`;
-            button.style.scale = mix(1, narrow ? 1.2 : 1.6, finale);
+            button.style.scale = mix(1, small ? 1.2 : 1.6, finale);
         } else button.style.translate = button.style.scale = "";
+
+        button.style.opacity = small ? finale : 1; // small screens have no room for it beside the code
+        button.style.visibility = small && !finale ? "hidden" : "";
 
         // Lean into the movement
         const vx = still ? 0 : (root.position.x - prev.x) / Math.max(dt, 0.001);
@@ -206,7 +257,7 @@ export function play({ page, host, line, rows, still }) {
         }
 
         // Narrow windows leave less room beside the text
-        const room = narrow ? 1.08 : w / h < 1.4 ? 1 + 0.3 * aside * (1 - s.alone) : 1;
+        const room = narrow ? 1 : w / h < 1.4 ? 1 + 0.3 * aside * (1 - s.alone) : 1;
         const far = fit * s.near * room, flat = Math.cos(s.lift) * far;
         camera.position.set(Math.sin(s.turn) * flat, s.y + Math.sin(s.lift) * far, Math.cos(s.turn) * flat);
         camera.lookAt(0, s.y, 0);
