@@ -6,7 +6,7 @@
     <title data-key="h_baslik">Hakkımızda | Firnas Technologies</title>
     <meta name="description" content="Mazlumlara sahip çıkma, küresel barış ve ümmet bilinciyle insanlık yararına üreten yenilikçi bir teknoloji topluluğuyuz.">
     <meta name="robots" content="noindex, nofollow">
-    <meta name="theme-color" content="#d6e4ea">
+    <meta name="theme-color" content="#07151c">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon-180.png">
     <link rel="canonical" href="https://firnastechnologies.com/demoo/hakkimizda/">
@@ -20,7 +20,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@400..800&family=Readex+Pro:wght@300..600&display=swap">
     <link rel="stylesheet" href="/demoo/stil.css">
-    <noscript><style>.bekle body { visibility: visible } .yedek { display: block }</style></noscript>
+    <noscript><style>.bekle body { visibility: visible } .tuval > .yedek { display: block }</style></noscript>
+    <script>document.documentElement.classList.add("js")</script>
     <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
     <script type="module" src="/demoo/ortak.js"></script>
 </head>
@@ -35,14 +36,46 @@
     <a class="atla" href="#icerik" data-t="atla">İçeriğe geç</a>
     <header class="ust">
         <div class="sar">
-            <a class="logo" href="/demoo/" aria-label="Firnas Technologies, ana sayfa" data-t-attr="aria-label:logo"><img src="/brand/08-yatay-renkli.svg" width="911" height="260" alt=""></a>
-            <button class="menu-ac" type="button" aria-expanded="false" aria-controls="menu"><span data-t="menu">Menü</span></button>
+            <a class="logo" href="/demoo/" aria-label="Firnas Technologies, ana sayfa" data-t-attr="aria-label:logo"><img src="/brand/09-yatay-koyu-zemin-seffaf.svg" width="911" height="260" alt=""></a>
+            <button class="menu-ac" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><span data-t="menu">Menü</span></button>
             <div class="menu" id="menu">
                 <nav aria-label="Ana menü" data-t-attr="aria-label:menu_ad">
-                    <a href="/demoo/#urunler" data-t="nav_urun">Ürünler</a>
-                    <a href="/demoo/#alanlar" data-t="nav_alan">Çalışma alanları</a>
-                    <a href="/demoo/hakkimizda/" aria-current="page" data-t="nav_hak">Hakkımızda</a>
-                    <a href="/demoo/iletisim/" data-t="nav_ilet">İletişim</a>
+                    <ul>
+                        <li>
+                            <button type="button" aria-expanded="false" aria-controls="panel-0"><span data-t="nav_urun">Ürünler</span><svg viewBox="0 0 11 7" aria-hidden="true"><path d="M1 1l4.5 4.5L10 1"/></svg></button>
+                            <div class="panel" id="panel-0">
+                                <ul>
+                                    <li><a href="/demoo/urunler/"><span class="resim"><img src="/demoo/gorsel/zirve.webp" alt="" loading="lazy"></span><span data-t="nav_tum">Tüm ürünler</span><small data-t="m_tum">Üç ürün bir arada</small></a></li>
+                                    <li><a href="/demoo/fico/"><span class="resim"><img src="/demoo/gorsel/k-fico.webp" alt="" loading="lazy"></span>FiCo<small data-t="m_fico">Programlanabilir eğitim dronu</small></a></li>
+                                    <li><a href="/demoo/uska/"><span class="resim"><img src="/demoo/gorsel/k-uska.webp" alt="" loading="lazy"></span>ÜSKA<small data-t="uska_ad">Üstün Kabiliyetli Muharebe Aracı</small></a></li>
+                                    <li><a href="/demoo/muhafiz/"><span class="resim"><img src="/demoo/gorsel/muhafiz.webp" alt="" loading="lazy"></span>MUHAFIZ<small data-t="muh_ad">Takip ve hava savunma sistemi</small></a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li>
+                            <button type="button" aria-expanded="false" aria-controls="panel-1"><span data-t="nav_alan">Çalışma alanları</span><svg viewBox="0 0 11 7" aria-hidden="true"><path d="M1 1l4.5 4.5L10 1"/></svg></button>
+                            <div class="panel" id="panel-1">
+                                <ul class="uc">
+                                    <li><a href="/demoo/otonom-sistemler/"><span class="resim"><img src="/demoo/gorsel/k-otonom.webp" alt="" loading="lazy"></span><span data-t="alan1_h3">Otonom sistemler</span><small data-t="m_oto">Rota planlama ve karar alma</small></a></li>
+                                    <li><a href="/demoo/goruntu-isleme/"><span class="resim"><img src="/demoo/gorsel/k-goruntu.webp" alt="" loading="lazy"></span><span data-t="alan2_h3">Görüntü işleme</span><small data-t="m_gor">Nesne tanıma ve takip</small></a></li>
+                                    <li><a href="/demoo/egitim-teknolojileri/"><span class="resim"><img src="/demoo/gorsel/k-egitim.webp" alt="" loading="lazy"></span><span data-t="alan3_h3">Eğitim teknolojileri</span><small data-t="m_egi">Eğitim platformları ve simülasyonlar</small></a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li>
+                            <button type="button" aria-expanded="false" aria-controls="panel-2" class="burada"><span data-t="nav_kur">Kurumsal</span><svg viewBox="0 0 11 7" aria-hidden="true"><path d="M1 1l4.5 4.5L10 1"/></svg></button>
+                            <div class="panel" id="panel-2">
+                                <ul>
+                                    <li><a href="/demoo/hakkimizda/" aria-current="page"><span class="resim"><img src="/demoo/gorsel/firnas.webp" alt="" loading="lazy"></span><span data-t="nav_hak">Hakkımızda</span><small data-t="m_hak">Adımızın hikâyesi ve hedefimiz</small></a></li>
+                                    <li><a href="/demoo/ekip/"><span class="resim"><img src="/demoo/gorsel/masa.webp" alt="" loading="lazy"></span><span data-t="nav_ekip">Ekibimiz</span><small data-t="m_ekip">Projelerin arkasındaki insanlar</small></a></li>
+                                    <li><a href="/demoo/basarilar/"><span class="resim"><img src="/demoo/gorsel/odul.webp" alt="" loading="lazy"></span><span data-t="nav_bas">Başarılarımız</span><small data-t="m_bas">Ödüller ve yarışmalar</small></a></li>
+                                    <li><a href="/demoo/paydaslar/"><span class="resim"><img src="/demoo/gorsel/sira.webp" alt="" loading="lazy"></span><span data-t="nav_pay">Paydaşlarımız</span><small data-t="m_pay">Bize destek veren kurumlar</small></a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li><a href="/demoo/on-siparis/" data-t="nav_on">Ön sipariş</a></li>
+                        <li><a href="/demoo/iletisim/" data-t="nav_ilet">İletişim</a></li>
+                    </ul>
                 </nav>
                 <div class="diller" role="group" aria-label="Dil" data-t-attr="aria-label:dil">
                     <button type="button" data-lang="tr" lang="tr" aria-label="Türkçe" aria-pressed="true">TR</button>
@@ -54,84 +87,41 @@
     </header>
 
     <main id="icerik" tabindex="-1">
-        <section class="bas">
-            <div class="sar">
-                <div>
-                    <h1 data-t="h_h1">Gökyüzünden ilham, yazılımdan güç alıyoruz</h1>
-                    <p class="giris" data-t="h_p">Mazlumlara sahip çıkma, küresel barış ve ümmet bilinciyle insanlık yararına üreten yenilikçi bir teknoloji topluluğuyuz.</p>
-                </div>
-                <img src="/demoo/gorsel/yildiz.webp" width="982" height="1005" alt="On altı çubuktan oluşan, logonun açısıyla kurulmuş yıldız" data-t-attr="alt:h_yildiz">
-            </div>
+        <section class="acilis">
+            <div class="fon sag"><img src="/demoo/gorsel/firnas.webp" width="1024" height="1024" alt="Sarıklı ve sakallı İbn Firnas'ın, turkuaz kanat ve uçuş çizimleriyle çevrili tasarım portresi" data-t-attr="alt:firnas_alt" fetchpriority="high"></div>
+            <div class="orta"><div class="sar"><div class="ic">
+                <h1 data-t="h_h1">Gökyüzünden ilham, yazılımdan güç alıyoruz</h1>
+                <p class="giris" data-t="h_p">Mazlumlara sahip çıkma, küresel barış ve ümmet bilinciyle insanlık yararına üreten yenilikçi bir teknoloji topluluğuyuz.</p>
+            </div></div></div>
         </section>
-        
-        <section class="bolum yuzey" id="hikaye">
-            <div class="sar odul">
-                <div class="kesik masa"><img src="/asset/work.jpeg" width="1080" height="1080" alt="Dört kişilik ekip, üzerinde notlar ve dizüstü bilgisayar olan bir masada çalışıyor" data-t-attr="alt:e_masa" loading="lazy"></div>
-                <div class="yazi">
-                    <h2 data-t="hk_h2">Bir mucitten kalan cesaret</h2>
-                    <p data-t="hk_p1">Adımız, tarihteki ilk planör uçuşunu gerçekleştiren büyük mucit Abbas Kasım İbn Firnas'tan gelir. 9. yüzyılda Endülüs'te yaşadı. Cesareti ve bilime olan tutkusu, kurumsal vizyonumuzun temelini oluşturur.</p>
-                    <p data-t="hk_p2">Bugün yalnızca donanım sağlamıyoruz. Donanımı zeki kılan algoritmaları ve sistemleri de üreten bir yazılım ve teknoloji şirketiyiz.</p>
-                </div>
-            </div>
+        <section class="hikaye" id="isim">
+            <div class="fon"><div class="tuval" data-sahne="yildiz"><img class="yedek" src="/demoo/gorsel/yildiz.webp" alt=""></div></div>
+            <div class="adim"><div class="orta"><div class="sar"><div class="ic">
+                <h2 data-t="hk_h2">Bir mucitten kalan cesaret</h2>
+                <p data-t="hk_p1">Adımız, tarihteki ilk planör uçuşunu gerçekleştiren büyük mucit Abbas Kasım İbn Firnas'tan gelir. 9. yüzyılda Endülüs'te yaşadı. Cesareti ve bilime olan tutkusu, kurumsal vizyonumuzun temelini oluşturur.</p>
+            </div></div></div></div>
+            <div class="adim"><div class="orta"><div class="sar"><div class="ic">
+                <h2 data-t="yl_h2">Logomuzdaki açı bir yıldıza dönüşür</h2>
+                <p data-t="isim_yildiz">Logomuzdaki 22,5 derecelik kesim on altı kez döndüğünde Endülüs süslemelerindeki yıldız ortaya çıkar.</p>
+            </div></div></div></div>
         </section>
-        
-        <section class="bolum" id="hedef">
-            <div class="sar okul">
+        <section class="bolum yuzey" id="hedef">
+            <div class="sar iki basta">
                 <h2 data-t="hd_h2">Hedefimiz</h2>
                 <div class="soz">
                     <p data-t="hd_p1">Otonom sistemler, yapay zeka entegrasyonu ve eğitim teknolojileri alanlarında mazlum coğrafyalara umut olmak, küresel barışı desteklemek ve ümmetin kalkınmasına katkıda bulunmak.</p>
+                    <p data-t="hk_p2">Bugün yalnızca donanım sağlamıyoruz. Donanımı zeki kılan algoritmaları ve sistemleri de üreten bir yazılım ve teknoloji şirketiyiz.</p>
                     <p data-t="hd_p2">Ülkemizin bağımsız teknoloji hedeflerine katkıda bulunmak için çalışıyoruz.</p>
                 </div>
             </div>
         </section>
-        
-        <section class="bolum yuzey" id="ekip">
-            <div class="sar">
-                <h2 data-t="e_h2">Ekibimiz</h2>
-                <ul class="ekip">
-                    <li>
-                        <div class="portre"><img src="/demoo/gorsel/enes.webp" width="539" height="539" alt="" loading="lazy"></div>
-                        <h3 data-t="e1">Enes Bakkar</h3><p data-t="e1_r">Kurucu</p>
-                        <a class="bag" href="https://www.linkedin.com/in/ens-bkkr/" target="_blank" rel="noopener">LinkedIn</a>
-                    </li>
-                    <li>
-                        <div class="portre"><img src="/demoo/gorsel/mahmud.webp" width="296" height="296" alt="" loading="lazy"></div>
-                        <h3 data-t="e2">Mahmud Bayerli</h3><p data-t="e2_r">Elektronik birim sorumlusu</p>
-                        <a class="bag" href="https://www.linkedin.com/in/mahmut-bayerli/" target="_blank" rel="noopener">LinkedIn</a>
-                    </li>
-                    <li>
-                        <div class="portre"><img src="/asset/serkan_yildirim.webp" width="400" height="400" alt="" loading="lazy"></div>
-                        <h3 data-t="e3">Serkan Yıldırım</h3><p data-t="e3_r">Elektronik donanım geliştirici</p>
-                        <p data-t="e3_o">İstanbul Medeniyet Üniversitesi, elektrik-elektronik mühendisliği 4. sınıf</p>
-                    </li>
-                    <li>
-                        <div class="portre amblem"><img src="/brand/04-amblem-negatif-seffaf.svg" width="358" height="250" alt="" loading="lazy"></div>
-                        <h3 data-t="e4">Yazılım ve otonomi ekibi</h3><p data-t="e4_r">Sistem ve otonomi geliştirme</p>
-                    </li>
-                </ul>
-            </div>
-        </section>
-        
-        <section class="bolum gece" id="basarilar">
-            <div class="sar okul">
-                <h2 data-t="b_h2">Başarılarımız</h2>
-                <ul>
-                    <li><h3 data-t="b0_h3">Uluslararası Proje Birincilik Ödülü</h3><p data-t="b0_p">FiCo projemizle katıldığımız Türkiye Girişimci Buluşması'nda Uluslararası Proje Kategorisi'nde birinci olduk.</p></li>
-                    <li><h3 data-t="bas1_h3">TEKNOFEST Adana</h3><p data-t="bas1_p">Savaşan İHA kategorisinde saha tecrübesi ve teknik liderlik.</p></li>
-                    <li><h3 data-t="bas2_h3">Imagine Tomorrow İnovasyon Yarışması</h3><p data-t="bas2_p">FiCo ekosistemiyle girişimcilik ve iş modeli vizyonu.</p></li>
-                    <li><h3 data-t="bas3_h3">T3 Vakfı ve Deneyap Teknoloji Atölyeleri</h3><p data-t="bas3_p">Esenyurt başta olmak üzere eğitmen mentörlüğü.</p></li>
-                </ul>
-            </div>
-        </section>
-        
-        <section class="son">
-            <div class="sar">
-                <div>
-                    <h2 data-t="son_h2">Okulunuz, kurumunuz ya da projeniz için bize yazın</h2>
-                    <p class="eylem"><a class="dugme koyu" href="/demoo/iletisim/" data-t="son_form">İletişim formu</a><a class="bag" href="mailto:firnastechno@gmail.com">firnastechno@gmail.com</a></p>
-                </div>
-                <img src="/brand/04-amblem-negatif-seffaf.svg" width="358" height="250" alt="" loading="lazy">
-            </div>
+        <section class="bolum">
+            <div class="sar"><h2 data-t="kur_h2">Firnas'ı yakından tanıyın</h2></div>
+            <ul class="pano n3">
+            <li><a href="/demoo/ekip/"><img src="/demoo/gorsel/masa.webp" width="1080" height="1080" alt="" loading="lazy" style="object-position: 50% 30%"><span class="yazi"><h3><span data-t="nav_ekip">Ekibimiz</span></h3><span data-t="m_ekip">Projelerin arkasındaki insanlar</span></span></a></li>
+            <li><a href="/demoo/basarilar/"><img src="/demoo/gorsel/odul.webp" width="1080" height="1080" alt="" loading="lazy" style="object-position: 50% 82%"><span class="yazi"><h3><span data-t="nav_bas">Başarılarımız</span></h3><span data-t="m_bas">Ödüller ve yarışmalar</span></span></a></li>
+            <li><a href="/demoo/paydaslar/"><img src="/demoo/gorsel/sira.webp" width="2000" height="1000" alt="" loading="lazy"><span class="yazi"><h3><span data-t="nav_pay">Paydaşlarımız</span></h3><span data-t="m_pay">Bize destek veren kurumlar</span></span></a></li>
+        </ul>
         </section>
     </main>
 
@@ -141,17 +131,39 @@
                 <img src="/brand/09-yatay-koyu-zemin-seffaf.svg" width="911" height="260" alt="Firnas Technologies" loading="lazy">
                 <p data-t="alt_p">İnsani ve yenilikçi vizyonuyla, kurumsal yazılım ve havacılık çözümleri üreten teknoloji merkezi.</p>
             </div>
-            <nav aria-label="Sayfalar" data-t-attr="aria-label:alt_sayfa">
-                <h2 data-t="alt_sayfa">Sayfalar</h2>
+            <nav aria-label="Ürünler" data-t-attr="aria-label:nav_urun">
+                <h2 data-t="nav_urun">Ürünler</h2>
                 <ul>
+                    <li><a href="/demoo/urunler/"><span data-t="nav_tum">Tüm ürünler</span></a></li>
                     <li><a href="/demoo/fico/">FiCo</a></li>
-                    <li><a href="/demoo/#alanlar" data-t="nav_alan">Çalışma alanları</a></li>
-                    <li><a href="/demoo/hakkimizda/" data-t="nav_hak">Hakkımızda</a></li>
-                    <li><a href="/demoo/iletisim/" data-t="nav_ilet">İletişim</a></li>
+                    <li><a href="/demoo/uska/">ÜSKA</a></li>
+                    <li><a href="/demoo/muhafiz/">MUHAFIZ</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Çalışma alanları" data-t-attr="aria-label:nav_alan">
+                <h2 data-t="nav_alan">Çalışma alanları</h2>
+                <ul>
+                    <li><a href="/demoo/otonom-sistemler/"><span data-t="alan1_h3">Otonom sistemler</span></a></li>
+                    <li><a href="/demoo/goruntu-isleme/"><span data-t="alan2_h3">Görüntü işleme</span></a></li>
+                    <li><a href="/demoo/egitim-teknolojileri/"><span data-t="alan3_h3">Eğitim teknolojileri</span></a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Kurumsal" data-t-attr="aria-label:nav_kur">
+                <h2 data-t="nav_kur">Kurumsal</h2>
+                <ul>
+                    <li><a href="/demoo/hakkimizda/"><span data-t="nav_hak">Hakkımızda</span></a></li>
+                    <li><a href="/demoo/ekip/"><span data-t="nav_ekip">Ekibimiz</span></a></li>
+                    <li><a href="/demoo/basarilar/"><span data-t="nav_bas">Başarılarımız</span></a></li>
+                    <li><a href="/demoo/paydaslar/"><span data-t="nav_pay">Paydaşlarımız</span></a></li>
                 </ul>
             </nav>
             <div>
-                <h2 data-t="alt_sosyal">Sosyal medya</h2>
+                <h2 data-t="nav_ilet">İletişim</h2>
+                <ul>
+                    <li><a href="/demoo/iletisim/" data-t="son_form">İletişim formu</a></li>
+                    <li><a href="/demoo/on-siparis/" data-t="nav_on">Ön sipariş</a></li>
+                    <li><a href="mailto:firnastechno@gmail.com">firnastechno@<wbr>gmail.com</a></li>
+                </ul>
                 <ul class="sosyal">
                     <li><a href="https://www.instagram.com/firnas_technologies/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a></li>
                     <li><a href="https://www.linkedin.com/company/firnas-technologies/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
@@ -159,15 +171,8 @@
                     <li><a href="https://www.youtube.com/@FirnasTechnologies" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-youtube"/></svg>YouTube</a></li>
                 </ul>
             </div>
-            <div>
-                <h2 data-t="alt_posta">E-posta</h2>
-                <ul>
-                    <li><a href="mailto:firnastechno@gmail.com">firnastechno@gmail.com</a></li>
-                    <li><a href="/gizlilik/" data-t="gizlilik">Gizlilik ve KVKK</a></li>
-                </ul>
-            </div>
             <div class="alt-son">
-                <p data-t="haklar">© 2026 Firnas Technologies. Tüm hakları saklıdır.</p>
+                <p><span data-t="haklar">© 2026 Firnas Technologies. Tüm hakları saklıdır.</span> <a href="/gizlilik/" data-t="gizlilik">Gizlilik ve KVKK</a></p>
                 <p data-t="ornek">Bu sayfalar bir tasarım örneğidir. Güncel site: <a href="/">firnastechnologies.com</a></p>
             </div>
         </div>
