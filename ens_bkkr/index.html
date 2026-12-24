@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Enes Bakkar | Firnas Technologies Kurucusu & R&D Lideri</title>
+    <meta name="description" content="Enes Bakkar - Firnas Technologies Kurucusu, Donanım Mimarisi & R&D Lideri. Otonom sistemler, drone aerodinamiği ve FiCo STEM eğitim ekosisteminin tasarımcısı.">
+    <meta name="keywords" content="Enes Bakkar, Firnas Technologies, FiCo, otonom sistemler, mekanik tasarım, donanım AR-GE, drone mimarisi, havacılık mühendisliği, STEM">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="https://firnastechnologies.com/ens_bkkr/">
+
+    <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+    <meta property="og:title" content="Enes Bakkar | Firnas Technologies Kurucusu & R&D Lideri">
+    <meta property="og:description" content="Donanım Mimarisi ve Mekanik Tasarım Lideri. İnsani teknoloji ve otonom sistemler alanında Firnas AR-GE çalışmalarını koordine ediyor.">
+    <meta property="og:image" content="https://firnastechnologies.com/asset/enes_bakkar.jpg">
+    <meta property="og:url" content="https://firnastechnologies.com/ens_bkkr/">
+    <meta property="og:type" content="profile">
+    
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Enes Bakkar | Firnas Technologies Kurucusu">
+    <meta name="twitter:description" content="Firnas Technologies otonom sistemler ve eğitim teknolojileri R&D koordinatörü Enes Bakkar'ın mesleki portfolyosu.">
+    <meta name="twitter:image" content="https://firnastechnologies.com/asset/enes_bakkar.jpg">
+
+    <!-- Google Structured Data (JSON-LD Person Schema) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Enes Bakkar",
+      "jobTitle": "Founder & Hardware R&D Lead",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Firnas Technologies",
+        "url": "https://firnastechnologies.com/"
+      },
+      "url": "https://firnastechnologies.com/ens_bkkr/",
+      "image": "https://firnastechnologies.com/asset/enes_bakkar.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/ens-bkkr/",
+        "https://www.instagram.com/ens_bkkr/",
+        "https://x.com/ens_bkkr",
+        "https://nsosyal.com/ens_bkkr"
+      ]
+    }
+    </script>
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon-180.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css?v=2.4">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Pieces */
+        ul, ol { list-style: none; }
+        .home, .links a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 600; text-decoration: none; white-space: nowrap; }
+        .home { gap: .65rem; font-family: var(--font-display); font-size: clamp(.85rem, 4.2cqi, 1.05rem); }
+        .bar { display: flex; justify-content: space-between; align-items: center; }
+        .lang { display: flex; margin-inline-end: -.5rem; } /* the letters, not their tap areas, end on the panel's edge */
+        .lang a { display: grid; place-items: center; min-width: 36px; min-height: 44px; color: inherit; font-size: .9rem; font-weight: 600; text-decoration: none; opacity: .7; }
+        html[lang="tr"] .lang [lang="tr"], html[lang="en"] .lang [lang="en"], html[lang="ar"] .lang [lang="ar"] { opacity: 1; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+        .logo { display: grid; place-items: center; overflow: hidden; width: 56px; height: 56px; border-radius: 14px; background: #fff; color: var(--primary); font-size: 1.5rem; }
+        .logo img { width: 100%; height: 100%; object-fit: contain; }
+        .logo.pad img { padding: 6px; }
+        .legal { font-size: .875rem; } .legal a { color: inherit; }
+        a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+        h1, h2 { width: fit-content; padding-bottom: .08em; background-image: linear-gradient(90deg, #fff, var(--accent)); font-weight: 900; letter-spacing: -.03em; line-height: 1.05; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        html[dir="rtl"] :is(h1, h2) { background-image: linear-gradient(-90deg, #fff, var(--accent)); font-weight: 700; letter-spacing: 0; line-height: 1.35; }
+        h3 { color: #fff; font-size: 1.2rem; line-height: 1.3; text-wrap: balance; }
+        p { text-wrap: pretty; }
+
+        /* Layout: a wide profile panel that stays, and one three-column grid on the right.
+           Every photo, list and text block sits on those three columns. */
+        html, body { overflow-x: clip; } /* styles.css hides it on both, which breaks position: sticky */
+        body { background: var(--primary-dark); color: #cbd5e1; }
+        .grad-anim-container { position: fixed; z-index: -1; } .gradients-wrapper { opacity: .3; }
+        .wrap { display: grid; grid-template-columns: clamp(340px, 29vw, 600px) minmax(0, 1fr); }
+
+        aside { position: sticky; top: 0; align-self: start; container-type: inline-size; display: flex; flex-direction: column; height: 100dvh; min-height: min-content; padding: 2rem clamp(1.5rem, 2.6vw, 3.5rem); background: rgba(5,20,33,.55); border-inline-end: 1px solid rgba(0,184,212,.2); color: #fff; }
+        .me { display: grid; grid-template-columns: 46% 1fr; column-gap: 7%; width: 100%; max-width: 480px; margin-block: auto; }
+        .face { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+        h1 { align-self: end; margin-bottom: -.16em; font-size: min(13cqi, 4rem); } h1 span { display: block; }
+        .intro, .links { grid-column: 1 / -1; }
+        .intro { margin: 2rem 0; font-size: 1.1rem; line-height: 1.65; }
+        .links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+        .links a { gap: clamp(.5rem, 3cqi, .75rem); width: 100%; min-height: 54px; padding-inline: clamp(.6rem, 5cqi, 1.5rem); font-size: clamp(.9rem, 5.2cqi, 1rem); border-radius: 14px; background: var(--accent); color: var(--primary-dark); transition: background-color .2s ease-out, transform .15s ease-out; }
+        .links a:hover { background: #fff; } .links a:active { transform: scale(.97); }
+        .links i { width: 1.5rem; font-size: 1.35rem; text-align: center; } /* one width, so the icons line up */
+
+        main { --gap: clamp(1.25rem, 1.7vw, 2rem); width: 100%; max-width: 1640px; margin-inline: auto; padding: 4.5rem clamp(1.75rem, 3.4vw, 5rem) 2rem; }
+        section { margin-bottom: clamp(4rem, 5vw, 6rem); }
+        section, dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+        h2, dl { grid-column: 1 / -1; } .two { grid-column: span 2; }
+        h2 { font-size: clamp(2rem, 2.5vw, 2.75rem); }
+        .about p { font-size: 1.0625rem; line-height: 1.75; }
+        .about .lead { margin-bottom: 1.75rem; padding-inline-end: 2rem; color: #fff; font-size: clamp(1.2rem, 1.3vw, 1.5rem); font-weight: 500; line-height: 1.6; }
+        .skills { display: flex; flex-wrap: wrap; gap: .6rem; }
+        .skills li { padding: .65rem .9rem; border-radius: 12px; background: rgba(0,184,212,.12); color: #fff; font-size: .92rem; font-weight: 500; }
+        dl { margin-top: 1rem; padding-top: 2rem; border-top: 1px solid rgba(0,184,212,.25); }
+        dt { margin-bottom: .3rem; color: var(--accent); font-weight: 600; } dd strong { display: block; color: #fff; font-size: 1.2rem; font-weight: 600; }
+
+        .card { border: 1px solid rgba(0,184,212,.2); border-radius: 24px; background: rgba(5,20,33,.5); }
+        figure { position: relative; place-self: stretch; overflow: hidden; border-radius: 24px; }
+        figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        figcaption { position: absolute; inset: auto 0 0; padding: 3rem 1.5rem 1.1rem; background: linear-gradient(transparent, rgba(5,20,33,.9)); color: #fff; font-size: .95rem; text-wrap: balance; }
+        .stage { min-height: 480px; } .stage img { object-position: 75% 84%; } /* keeps the projected award title whole */
+        .tall { aspect-ratio: 3 / 4; } .square { aspect-ratio: 1; }
+        .list { display: grid; padding: .75rem var(--gap); }
+        .list li { display: grid; row-gap: .35rem; align-content: center; padding-block: 1rem; } .list li + li { border-top: 1px solid rgba(0,184,212,.15); }
+        .past li { grid-template-columns: 56px 1fr auto; column-gap: 1.25rem; align-items: center; padding-block: .8rem; }
+        .role { color: var(--accent); font-weight: 600; } .year { white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .fico { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: center; color: #fff; font-family: var(--font-display); font-size: clamp(1.4rem, 1.7vw, 2rem); font-weight: 700; line-height: 1.3; text-decoration: none; text-wrap: balance; transition: border-color .2s ease-out; }
+        .fico img { width: 100%; height: auto; transition: transform .35s cubic-bezier(.16,1,.3,1); } .fico span { padding-inline-end: 2rem; }
+        .fico:hover { border-color: var(--accent); } .fico:hover img { transform: translateY(-6px); }
+        footer { padding: 1.5rem 0 0; background: none; color: #cbd5e1; }
+
+        @media (max-width: 1279px) { /* thirds get too narrow: the big blocks stack, the facts and the last row keep the columns */
+            section:not(.shots) > :not(h2) { grid-column: 1 / -1; } .about .lead { padding: 0; }
+            .tall { aspect-ratio: auto; height: 400px; order: -1; } .tall img { object-position: 50% 22%; } h2 { order: -2; }
+        }
+        @media (max-width: 900px) {
+            .wrap { display: block; }
+            aside { position: static; height: auto; min-height: 0; padding: .75rem 1.25rem 1rem; border: 0; }
+            .me { margin-top: 1.25rem; } .intro { margin-block: 1.5rem; }
+            main { padding: 3rem 1.25rem 1.5rem; }
+        }
+        @media (min-width: 641px) and (max-width: 900px) {
+            .me { grid-template-columns: 240px 1fr; column-gap: 2rem; max-width: none; } .face { grid-row: span 3; height: 0; min-height: 100%; aspect-ratio: auto; } .intro, .links { grid-column: 2; }
+        }
+        @media (max-width: 640px) {
+            section, dl { grid-template-columns: minmax(0, 1fr); } .two { grid-column: auto; }
+            .stage, .tall { min-height: 0; height: 88vw; }
+            .skills { gap: .5rem; } .skills li { padding: .6rem .65rem; font-size: .84rem; }
+            .list { padding-inline: 1.25rem; }
+            .past li { grid-template-columns: 56px 1fr; column-gap: 1rem; } .past .logo { grid-row: span 2; }
+            .fico { grid-template-columns: 1fr; padding: 1.75rem 1.25rem; text-align: center; } .fico img { width: 80%; justify-self: center; } .fico span { padding: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) { .g-circle { animation: none; } .links a, .fico, .fico img { transition: none; } }
+    </style>
+</head>
+
+<body>
+    <div class="grad-anim-container">
+            <svg class="hidden" style="display: none;">
+                <defs>
+                    <filter id="blurMe">
+                        <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+                        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8" result="goo" />
+                        <feBlend in="SourceGraphic" in2="goo" />
+                    </filter>
+                </defs>
+            </svg>
+            <div class="gradients-wrapper">
+                <div class="g-circle g-first"></div>
+                <div class="g-circle g-second"></div>
+                <div class="g-circle g-third"></div>
+                <div class="g-circle g-fourth"></div>
+                <div class="g-circle g-fifth"></div>
+                <div class="g-circle g-interactive" id="g-interactive"></div>
+            </div>
+        </div>
+    <div class="wrap">
+        <aside>
+            <div class="bar">
+                <a href="/" class="home"><img src="/brand/01-amblem-renkli.svg" alt="" width="34" height="24"> Firnas Technologies</a>
+                <nav class="lang" aria-label="Dil / Language">
+                    <a href="?lang=tr" hreflang="tr" lang="tr">TR</a>
+                    <a href="?lang=en" hreflang="en" lang="en">EN</a>
+                    <a href="?lang=ar" hreflang="ar" lang="ar">AR</a>
+                </nav>
+            </div>
+            <div class="me">
+                <img class="face" src="/asset/enes_bakkar.jpg" width="1024" height="1024" alt="Enes Bakkar">
+                <h1><span data-i18n="eb_first">Enes</span> <span data-i18n="eb_last">Bakkar</span></h1>
+                <p class="intro" data-i18n="eb_intro">Firnas Technologies'in kurucusuyum. İstanbul Aydın Üniversitesi'nde bilgisayar mühendisliği okuyorum.</p>
+                <ul class="links">
+                    <li><a href="https://www.linkedin.com/in/ens-bkkr/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i><span>LinkedIn</span></a></li>
+                    <li><a href="https://www.instagram.com/ens_bkkr/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i><span>Instagram</span></a></li>
+                    <li><a href="https://x.com/ens_bkkr" target="_blank" rel="noopener noreferrer"><i class="fab fa-x-twitter"></i><span>X</span></a></li>
+                    <li><a href="https://nsosyal.com/ens_bkkr" target="_blank" rel="noopener noreferrer"><i class="fas fa-circle-nodes"></i><span>N Sosyal</span></a></li>
+                </ul>
+            </div>
+        </aside>
+        <main>
+            <section class="about">
+                <h2 data-i18n="eb_about_title">Hakkımda</h2>
+                <div class="two">
+                    <p class="lead" data-i18n="eb_about_p1">Mekke'de doğdum, Suriye asıllıyım. Firnas Technologies'te mekanik tasarım, donanım mimarisi ve AR-GE çalışmalarından sorumluyum. Havacılık, insansız hava araçları ve otonom sistemlerin mekanik yapısı üzerine uzmanlaştım.</p>
+                    <ul class="skills">
+                        <li data-i18n="eb_skill_1">CAD/CAM Tasarım</li>
+                        <li data-i18n="eb_skill_2">Aerodinamik & Mukavemet</li>
+                        <li data-i18n="eb_skill_3">İHA / Drone Mimarisi</li>
+                        <li data-i18n="eb_skill_4">Karbon Fiber & 3D Üretim</li>
+                        <li data-i18n="eb_skill_5">Robotik Entegrasyon</li>
+                        <li data-i18n="eb_skill_6">Donanım Test & AR-GE</li>
+                        <li data-i18n="eb_skill_7">Otonom Sistemler</li>
+                    </ul>
+                </div>
+                <p data-i18n="eb_about_p2">Programlanabilir eğitim dronumuz <strong>FiCo</strong>'nun karbon fiber kafes gövdesinin ve aerodinamik yapısının özgün tasarımında, mukavemet testlerinde ve donanım entegrasyonunda kritik rol oynadım. İnsani teknoloji ve ümmet kalkınması hedefiyle, yarının teknolojisini üretecek gençler için özgün ve kaliteli donanımlar tasarlamaya devam ediyorum.</p>
+                <dl>
+                    <div><dt data-i18n="eb_fact_school">Okul</dt><dd><strong data-i18n="eb_pos_2_title">İstanbul Aydın Üniversitesi</strong> <span data-i18n="eb_pos_2_role">Bilgisayar Mühendisliği Öğrencisi</span></dd></div>
+                    <div><dt data-i18n="eb_fact_club">Kulüp</dt><dd><strong data-i18n="eb_pos_3_title">İAÜ TEKNOFEST Kulübü</strong> <span data-i18n="eb_pos_3_role">Yönetim Kurulu Üyesi</span></dd></div>
+                    <div><dt data-i18n="eb_fact_langs">Diller</dt><dd><strong data-i18n="eb_langs">Türkçe, Arapça, İngilizce</strong></dd></div>
+                </dl>
+            </section>
+            <section>
+                <h2 data-i18n="eb_achievements">Başarılar</h2>
+                <figure class="two stage"><img src="/asset/tgb_sahne.webp" width="1080" height="1080" alt="" loading="lazy"><figcaption data-i18n="eb_photo_2">Türkiye Girişimci Buluşması ödül töreni</figcaption></figure>
+                <ul class="list card">
+                    <li><h3 data-i18n="ach_tgb_title_short">Uluslararası Proje 1.'lik Ödülü</h3><p data-i18n="ach_tgb_desc_short">FiCo projemizle Türkiye Girişimci Buluşması Uluslararası Proje Kategorisi'nde 1.'lik ödülüne layık görüldük.</p></li>
+                    <li><h3 data-i18n="ach_1_title">TEKNOFEST Adana</h3><p data-i18n="ach_1_desc">Savaşan İHA kategorisinde elde edilen saha tecrübesi ve teknik liderlik.</p></li>
+                    <li><h3 data-i18n="ach_2_title">Imagine Tomorrow İnovasyon Yarışması</h3><p data-i18n="ach_2_desc">Eğitim dronu (FiCo) ekosistemi ile sergilenen girişimcilik ve iş modeli vizyonu.</p></li>
+                </ul>
+            </section>
+            <section>
+                <h2 data-i18n="eb_past_title">Geçmiş Tecrübeler</h2>
+                <ol class="two list past card">
+                    <li><span class="logo pad"><img src="/asset/t3_logo.webp" width="96" height="96" alt=""></span><div><h3 data-i18n="eb_pos_1_title">T3 Vakfı (Türkiye Teknoloji Takımı)</h3><p class="role" data-i18n="eb_pos_1_role">Eğitmen Mentör</p></div><p class="year">2025 – 2026</p></li>
+                    <li><span class="logo pad"><img src="/asset/iyiligin_mucitleri_logo.webp" width="160" height="160" alt=""></span><div><h3 data-i18n="eb_past_1_title">İyiliğin Mucitleri (Genç İHH)</h3><p class="role" data-i18n="eb_past_1_role">İstanbul İl Başkanı</p></div><p class="year">2025 – 2026</p></li>
+                    <li><span class="logo"><i class="fas fa-lightbulb"></i></span><div><h3 data-i18n="eb_past_2_title">Gelecek Üsküdar Girişimcilik Akademisi</h3><p class="role" data-i18n="eb_past_2_role">Eğitmen</p></div><p class="year">2023 – 2024</p></li>
+                    <li><span class="logo pad"><img src="/asset/fablab_uskudar_logo.webp" width="147" height="147" alt=""></span><div><h3 data-i18n="eb_past_3_title">Fablab Üsküdar</h3><p class="role" data-i18n="eb_past_3_role">Stajyer</p></div><p class="year">2023 – 2024</p></li>
+                    <li><span class="logo"><img src="/asset/decetrade_logo.webp" width="143" height="143" alt=""></span><div><h3 data-i18n="eb_past_4_title">Decetrade</h3><p class="role" data-i18n="eb_past_4_role">Kurucu Ortak</p></div><p class="year">2022 – 2024</p></li>
+                    <li><span class="logo"><img src="/asset/bistal_logo.webp" width="147" height="147" alt=""></span><div><h3 data-i18n="eb_past_5_title">Borsa İstanbul Anadolu Lisesi</h3><p class="role" data-i18n="eb_past_5_role">Proje Koordinatörü</p></div><p class="year">2022 – 2024</p></li>
+                </ol>
+                <figure class="tall"><img src="/asset/mem_belgesel_03.jpg" width="895" height="1193" alt="" loading="lazy"><figcaption data-i18n="eb_photo_3">Belgesel gösterimi, Mayıs 2026</figcaption></figure>
+            </section>
+            <section class="shots">
+                <figure class="square"><img src="/asset/x_profil.jpg" width="410" height="410" alt="" loading="lazy"><figcaption data-i18n="eb_photo_1">TEKNOFEST 2025, İstanbul</figcaption></figure>
+                <a class="two fico card" href="/products/fico"><img src="/asset/fico_kesim.webp" width="600" height="400" alt="" loading="lazy"> <span data-i18n="eb_fico_link">Üzerinde çalıştığım drone: FiCo</span></a>
+            </section>
+            <footer><p class="legal"><span data-i18n="footer_rights">&copy; 2026 Firnas Technologies. Tüm hakları saklıdır.</span> <a href="/gizlilik/" data-i18n="footer_privacy">Gizlilik ve KVKK</a></p></footer>
+        </main>
+    </div>
+    <script src="/script.js?v=2.6"></script>
+</body>
+
+</html>

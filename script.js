@@ -181,6 +181,33 @@ const translations = {
         "eb_pos_2_title": "İstanbul Aydın Üniversitesi",
         "eb_pos_2_role": "Bilgisayar Mühendisliği Öğrencisi",
         "eb_close": "Geri Dön / Kapat",
+        "eb_first": "Enes",
+        "eb_last": "Bakkar",
+        "eb_intro": "Firnas Technologies'in kurucusuyum. İstanbul Aydın Üniversitesi'nde bilgisayar mühendisliği okuyorum.",
+        "eb_about_title": "Hakkımda",
+        "eb_fact_school": "Okul",
+        "eb_fact_club": "Kulüp",
+        "eb_fact_langs": "Diller",
+        "eb_langs": "Türkçe, Arapça, İngilizce",
+        "eb_photo_1": "TEKNOFEST 2025, İstanbul",
+        "eb_photo_2": "Türkiye Girişimci Buluşması ödül töreni",
+        "eb_photo_3": "Belgesel gösterimi, Mayıs 2026",
+        "eb_fico_link": "Üzerinde çalıştığım drone: FiCo",
+        "eb_about_p1": "Mekke'de doğdum, Suriye asıllıyım. Firnas Technologies'te mekanik tasarım, donanım mimarisi ve AR-GE çalışmalarından sorumluyum. Havacılık, insansız hava araçları ve otonom sistemlerin mekanik yapısı üzerine uzmanlaştım.",
+        "eb_about_p2": "Programlanabilir eğitim dronumuz <strong>FiCo</strong>'nun karbon fiber kafes gövdesinin ve aerodinamik yapısının özgün tasarımında, mukavemet testlerinde ve donanım entegrasyonunda kritik rol oynadım. İnsani teknoloji ve ümmet kalkınması hedefiyle, yarının teknolojisini üretecek gençler için özgün ve kaliteli donanımlar tasarlamaya devam ediyorum.",
+        "eb_past_title": "Geçmiş Tecrübeler",
+        "eb_past_1_title": "İyiliğin Mucitleri (Genç İHH)",
+        "eb_past_1_role": "İstanbul İl Başkanı",
+        "eb_past_2_title": "Gelecek Üsküdar Girişimcilik Akademisi",
+        "eb_past_2_role": "Eğitmen",
+        "eb_past_3_title": "Fablab Üsküdar",
+        "eb_past_3_role": "Stajyer",
+        "eb_past_4_title": "Decetrade",
+        "eb_past_4_role": "Kurucu Ortak",
+        "eb_past_5_title": "Borsa İstanbul Anadolu Lisesi",
+        "eb_past_5_role": "Proje Koordinatörü",
+        "eb_pos_3_title": "İAÜ TEKNOFEST Kulübü",
+        "eb_pos_3_role": "Yönetim Kurulu Üyesi",
         
         // Mahmud Bayerli Profile Missing Translations
         "mb_name": "Mahmud Bayerli",
@@ -470,6 +497,33 @@ const translations = {
         "eb_pos_2_title": "Istanbul Aydin University",
         "eb_pos_2_role": "Computer Engineering Student",
         "eb_close": "Go Back / Close",
+        "eb_first": "Enes",
+        "eb_last": "Bakkar",
+        "eb_intro": "I'm the founder of Firnas Technologies and I study computer engineering at Istanbul Aydin University.",
+        "eb_about_title": "About me",
+        "eb_fact_school": "School",
+        "eb_fact_club": "Club",
+        "eb_fact_langs": "Languages",
+        "eb_langs": "Turkish, Arabic, English",
+        "eb_photo_1": "TEKNOFEST 2025, Istanbul",
+        "eb_photo_2": "Turkey Entrepreneurs Meeting award ceremony",
+        "eb_photo_3": "Documentary screening, May 2026",
+        "eb_fico_link": "The drone I work on: FiCo",
+        "eb_about_p1": "I was born in Mecca and my family is from Syria. At Firnas Technologies I am responsible for mechanical design, hardware architecture and R&D. I specialize in the mechanical structure of aircraft, unmanned aerial vehicles and autonomous systems.",
+        "eb_about_p2": "I played a critical role in the original design of the carbon-fiber cage frame and aerodynamic structure of <strong>FiCo</strong>, our programmable educational drone, and in its strength tests and hardware integration. With the goals of humanitarian technology and community development, I keep designing original, high-quality hardware for the young people who will build tomorrow's technology.",
+        "eb_past_title": "Past Experience",
+        "eb_past_1_title": "İyiliğin Mucitleri (Genç İHH)",
+        "eb_past_1_role": "Istanbul Provincial Head",
+        "eb_past_2_title": "Gelecek Üsküdar Entrepreneurship Academy",
+        "eb_past_2_role": "Instructor",
+        "eb_past_3_title": "Fablab Üsküdar",
+        "eb_past_3_role": "Intern",
+        "eb_past_4_title": "Decetrade",
+        "eb_past_4_role": "Co-Founder",
+        "eb_past_5_title": "Borsa İstanbul Anatolian High School",
+        "eb_past_5_role": "Project Coordinator",
+        "eb_pos_3_title": "IAU TEKNOFEST Club",
+        "eb_pos_3_role": "Board Member",
         
         // Mahmud Bayerli Profile Missing Translations (EN)
         "mb_name": "Mahmud Bayerli",
@@ -759,6 +813,33 @@ const translations = {
         "eb_pos_2_title": "جامعة إسطنبول أيدن",
         "eb_pos_2_role": "طالب هندسة كمبيوتر",
         "eb_close": "العودة / الإغلاق",
+        "eb_first": "أنس",
+        "eb_last": "بكار",
+        "eb_intro": "مؤسس Firnas Technologies، وأدرس هندسة الكمبيوتر في جامعة إسطنبول أيدن.",
+        "eb_about_title": "نبذة عني",
+        "eb_fact_school": "الجامعة",
+        "eb_fact_club": "النادي",
+        "eb_fact_langs": "اللغات",
+        "eb_langs": "التركية، العربية، الإنجليزية",
+        "eb_photo_1": "تكنوفست 2025، إسطنبول",
+        "eb_photo_2": "حفل جوائز ملتقى رواد الأعمال التركي",
+        "eb_photo_3": "عرض الفيلم الوثائقي، مايو 2026",
+        "eb_fico_link": "الطائرة التي أعمل عليها: FiCo",
+        "eb_about_p1": "وُلدت في مكة المكرمة، وأصولي سورية. في Firnas Technologies أنا مسؤول عن التصميم الميكانيكي وبنية الأجهزة والبحث والتطوير. تخصصت في البنية الميكانيكية للطيران والطائرات بدون طيار والأنظمة المستقلة.",
+        "eb_about_p2": "كان لي دور حاسم في التصميم الأصلي لهيكل القفص المصنوع من ألياف الكربون والبنية الديناميكية الهوائية لطائرتنا التعليمية القابلة للبرمجة <strong>FiCo</strong>، وفي اختبارات القوة وتكامل الأجهزة. وبهدف خدمة التكنولوجيا الإنسانية وتنمية الأمة، أواصل تصميم أجهزة أصلية وعالية الجودة للشباب الذين سيصنعون تكنولوجيا الغد.",
+        "eb_past_title": "الخبرات السابقة",
+        "eb_past_1_title": "İyiliğin Mucitleri (Genç İHH)",
+        "eb_past_1_role": "رئيس فرع إسطنبول",
+        "eb_past_2_title": "أكاديمية Gelecek Üsküdar لريادة الأعمال",
+        "eb_past_2_role": "مدرب",
+        "eb_past_3_title": "Fablab Üsküdar",
+        "eb_past_3_role": "متدرب",
+        "eb_past_4_title": "Decetrade",
+        "eb_past_4_role": "شريك مؤسس",
+        "eb_past_5_title": "ثانوية بورصة إسطنبول الأناضولية",
+        "eb_past_5_role": "منسق مشاريع",
+        "eb_pos_3_title": "نادي TEKNOFEST بجامعة إسطنبول أيدن",
+        "eb_pos_3_role": "عضو مجلس الإدارة",
         
         // Mahmud Bayerli Profile Missing Translations (AR)
         "mb_name": "محمود بايرلي",
@@ -995,7 +1076,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Navbar scroll effect
     const navbar = document.querySelector('.navbar');
-    window.addEventListener('scroll', () => {
+    if (navbar) window.addEventListener('scroll', () => {
         if (window.scrollY > 50) {
             navbar.classList.add('scrolled');
             navbar.style.boxShadow = '0 10px 25px rgba(0, 184, 212, 0.15)';
@@ -1272,7 +1353,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const path = window.location.pathname;
     const firstSegment = path.split('/').filter(Boolean)[0] || '';
     let activePage = (firstSegment === '' || firstSegment === 'index.html') ? 'home' : firstSegment;
-    if (activePage === 'ansbkkr') {
+    if (activePage === 'ansbkkr' || activePage === 'ens_bkkr') {
         activePage = 'enes-bakkar';
     }
 
