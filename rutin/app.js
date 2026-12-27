@@ -3327,11 +3327,6 @@ const UIController = {
     this.renderSummaryCurrencySwitch(curs);
     const targetTxs = monthlyTxs.filter(tx => tx.type === type && isOwnMoney(tx) && txCurrency(tx) === summaryCur);
 
-    const titleHeader = document.getElementById('fin-summary-category-header');
-    if (titleHeader) {
-      titleHeader.textContent = type === 'expense' ? (dict.finance_category_title || "Expenses by Category") : (dict.finance_monthly_income || "Inflow by Category");
-    }
-
     const labelCenter = document.getElementById('fin-donut-center-label');
     if (labelCenter) {
       labelCenter.textContent = type === 'expense' ? (dict.finance_tx_expense || "Expense") : (dict.finance_tx_income || "Income");
@@ -3377,10 +3372,10 @@ const UIController = {
       segment.setAttribute('r', String(r));
       segment.setAttribute('fill', 'transparent');
       segment.setAttribute('stroke', cat.color);
-      segment.setAttribute('stroke-width', '20');
-      
+
+      // The svg is turned a quarter back in CSS, so 0 is the top; slices follow each other clockwise
       const strokeDasharray = `${(cat.percent / 100) * circumference} ${circumference}`;
-      const strokeDashoffset = String(circumference - (accumulatedPercent / 100) * circumference + (circumference / 4));
+      const strokeDashoffset = String(-(accumulatedPercent / 100) * circumference);
       
       segment.setAttribute('stroke-dasharray', strokeDasharray);
       segment.setAttribute('stroke-dashoffset', strokeDashoffset);
@@ -3419,7 +3414,7 @@ const UIController = {
         <div class="badge" style="background:${cat.color}15; color:${cat.color};">${catIcon(cat)}</div>
         <div class="fin-category-progress-details">
           <div class="fin-category-progress-row">
-            <span class="cat-name">${catLabel}<span class="cat-percent">${cat.percent.toFixed(1)}%</span></span>
+            <span class="cat-name">${catLabel}<span class="cat-percent"><bdi dir="ltr">${cat.percent < 1 ? '&lt;1' : Math.round(cat.percent)}%</bdi></span></span>
             <span class="cat-amount" dir="ltr">${formatMoney(cat.total, 2, summaryCur)}</span>
           </div>
           <div class="fin-category-progress-track">
