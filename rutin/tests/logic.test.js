@@ -84,6 +84,30 @@ test('book notes: kept when the book is finished, and saved on a finished book',
   assert.strictEqual('note' in Reading.read().books[0], false, 'an emptied note is removed');
 });
 
+test('finance: the picker lists the most used categories first and "other" last', () => {
+  const tx = [['expense', 'Kafe'], ['expense', 'Kafe'], ['expense', 'Diğer'], ['expense', 'Diğer'], ['expense', 'Diğer'], ['expense', 'Spor'], ['income', 'Burs']]
+    .map(([type, category]) => ({ type, category }));
+  const vals = [...app.get('categoriesByUse')('expense', tx)].map(c => c.val);
+  assert.deepStrictEqual(vals.slice(0, 3), ['Kafe', 'Spor', 'Yemek']);
+  assert.strictEqual(vals[vals.length - 1], 'Diğer');
+  assert.strictEqual(app.get('categoriesByUse')('income', tx)[0].val, 'Burs');
+});
+
+test('finance: held money stays out of the totals and has its own balance', () => {
+  const tx = [['income', 'Emanet', 500], ['expense', 'Emanet', 120.5], ['expense', 'Borç', 50], ['expense', 'Yemek', 10]]
+    .map(([type, category, amount]) => ({ type, category, amount, currency: 'TRY' }));
+  assert.deepStrictEqual(tx.filter(app.get('isOwnMoney')).map(t => t.category), ['Yemek']);
+  assert.strictEqual(app.get('trustBalance')(tx).TRY, 379.5);
+});
+
+test('finance: a transaction without a note shows its category in the current language', () => {
+  const title = app.get('txTitle');
+  const label = app.get('TRANSLATIONS[STATE.language] || TRANSLATIONS.en').cat_meal;
+  assert.strictEqual(title({ type: 'expense', category: 'Yemek', description: 'طعام خارج المنزل' }), label);
+  assert.strictEqual(title({ type: 'expense', category: 'Yemek', description: '' }), label);
+  assert.strictEqual(title({ type: 'expense', category: 'Yemek', description: 'Döner' }), 'Döner');
+});
+
 test('reading defaults: 40 Quran pages, 1 hifz, 10 book pages', () => {
   app.store.clear();
   assert.deepStrictEqual({ ...Reading.read().targets }, { quran: 40, hifz: 1, book: 10 });

@@ -1383,7 +1383,7 @@ const UIController = {
       const items = (tx.items || []).map(it => `<span class="cat-tx-item"><span>${escapeHTML(it.name || '–')}</span>${it.amount ? `<b dir="ltr">${formatMoney(it.amount, 2, cur)}</b>` : ''}</span>`).join('');
       return `<button type="button" class="cat-tx" data-tx="${escapeHTML(tx.id)}">
         <span class="cat-tx-date">${escapeHTML(date)}</span>
-        <span class="cat-tx-main"><span class="cat-tx-desc">${escapeHTML(tx.description || '')}</span><small>${escapeHTML(accountLabel(tx.account))}</small>${items}</span>
+        <span class="cat-tx-main"><span class="cat-tx-desc">${escapeHTML(txTitle(tx))}</span><small>${escapeHTML(accountLabel(tx.account))}</small>${items}</span>
         <b class="cat-tx-amount" dir="ltr">${formatMoney(tx.amount, 2, cur)}</b>
       </button>`;
     }).join('');
@@ -1510,7 +1510,7 @@ const UIController = {
     const startKey = formatDateKey(range.start);
     const endKey = formatDateKey(range.end);
     const txs = STATE.finance.transactions.filter(tx => tx.date >= startKey && tx.date <= endKey);
-    const expenses = txs.filter(tx => tx.type === 'expense');
+    const expenses = txs.filter(tx => tx.type === 'expense' && isOwnMoney(tx));
     const noSpend = p.days.filter(d => this.isNoSpendDay(d.key) && !this.hasExpense(d.key)).length;
     const totals = sumByCurrency(expenses);
     const byCat = {};
@@ -1540,7 +1540,7 @@ const UIController = {
           <div class="sum-ring-center"><b dir="ltr">${formatMoney(totals[mainCur] || 0, 0, mainCur)}</b><span>${escapeHTML(dict.finance_tx_expense)}</span></div>
         </div>
         <div class="sum-stats">
-          <div class="sum-stat"><b>${moneyLinesHTML(sumByCurrency(txs.filter(tx => tx.type === 'income')), 0)}</b><span>${escapeHTML(dict.finance_tx_income)}</span></div>
+          <div class="sum-stat"><b>${moneyLinesHTML(sumByCurrency(txs.filter(tx => tx.type === 'income' && isOwnMoney(tx))), 0)}</b><span>${escapeHTML(dict.finance_tx_income)}</span></div>
           <div class="sum-stat"><b dir="ltr">${noSpend}</b><span>${escapeHTML(dict.fin_nospend_month)}</span></div>
           ${Object.keys(totals).length > 1 ? `<div class="sum-stat"><b>${moneyLinesHTML(totals, 0)}</b><span>${escapeHTML(dict.finance_tx_expense)}</span></div>` : ''}
         </div>
@@ -1848,7 +1848,7 @@ const UIController = {
     document.getElementById('brief-yesterday-score').textContent =
       yesterdayData ? `${StreakEngine.calculateDailyPercentage(yesterdayData)}%` : '–';
 
-    const spent = sumByCurrency(STATE.finance.transactions.filter(tx => tx.date === yesterdayKey && tx.type === 'expense'));
+    const spent = sumByCurrency(STATE.finance.transactions.filter(tx => tx.date === yesterdayKey && tx.type === 'expense' && isOwnMoney(tx)));
     document.getElementById('brief-yesterday-spending').textContent = formatTotals(spent, 0);
 
     const todayKey = formatDateKey(STATE.todayDate);
@@ -2717,7 +2717,7 @@ const UIController = {
           currency: accCurrency(account),
           ...(selectedType === 'transfer' && accCurrency(account) !== accCurrency(targetAccount) ? { targetAmount } : {}),
           ...(items.length ? { items } : {}),
-          description: description || (items.length ? items.map(it => it.name).filter(Boolean).join(', ') : '') || dict[catInfo(category, selectedType).id] || category
+          description: description || (items.length ? items.map(it => it.name).filter(Boolean).join(', ') : '')
         };
 
         if (editing) {
@@ -2905,7 +2905,7 @@ const UIController = {
     grid.innerHTML = '';
     
     const type = STATE.financeSelectedTxType || 'expense';
-    const list = FINANCE_CATEGORIES[type] || [];
+    const list = categoriesByUse(type, STATE.finance.transactions);
     const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
     
     list.forEach(cat => {
@@ -3050,11 +3050,22 @@ const UIController = {
     });
   },
 
+  // Money held for other people: how much of it is still here.
+  renderTrustCard() {
+    const box = document.getElementById('fin-trust');
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    const held = trustBalance(STATE.finance.transactions);
+    const curs = CURRENCY_ORDER.filter(c => held[c]);
+    box.hidden = !curs.length;
+    box.innerHTML = `<div class="fin-nospend-text">${curs.map(c => `<strong>${held[c] > 0 ? dict.fin_trust_held : dict.fin_trust_owed}: <span dir="ltr">${formatMoney(Math.abs(held[c]), 2, c)}</span></strong>`).join('')}<small>${dict.fin_trust_note}</small></div>`;
+  },
+
   renderFinanceDaily() {
     const dailyList = document.getElementById('fin-daily-grouped-list');
     if (!dailyList) return;
     dailyList.innerHTML = '';
     this.renderNoSpendCard();
+    this.renderTrustCard();
 
     const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
     const monthlyTxs = STATE.finance.transactions.filter(tx => tx.date.startsWith(STATE.financeActiveMonth));
@@ -3071,8 +3082,8 @@ const UIController = {
     });
 
     // Monthly totals
-    const totalIncome = sumByCurrency(monthlyTxs.filter(tx => tx.type === 'income'));
-    const totalExpense = sumByCurrency(monthlyTxs.filter(tx => tx.type === 'expense'));
+    const totalIncome = sumByCurrency(monthlyTxs.filter(tx => tx.type === 'income' && isOwnMoney(tx)));
+    const totalExpense = sumByCurrency(monthlyTxs.filter(tx => tx.type === 'expense' && isOwnMoney(tx)));
     const netTotal = {};
     CURRENCY_ORDER.forEach(c => {
       if (totalIncome[c] || totalExpense[c]) netTotal[c] = (totalIncome[c] || 0) - (totalExpense[c] || 0);
@@ -3108,8 +3119,8 @@ const UIController = {
       groupEl.className = 'fin-daily-group';
 
       let headerSums = '';
-      const dayInc = sumByCurrency(txs.filter(tx => tx.type === 'income'));
-      const dayExp = sumByCurrency(txs.filter(tx => tx.type === 'expense'));
+      const dayInc = sumByCurrency(txs.filter(tx => tx.type === 'income' && isOwnMoney(tx)));
+      const dayExp = sumByCurrency(txs.filter(tx => tx.type === 'expense' && isOwnMoney(tx)));
       CURRENCY_ORDER.forEach(c => {
         if (dayInc[c]) headerSums += `<span class="day-income" dir="ltr">+${formatMoney(dayInc[c], 0, c)}</span>`;
       });
@@ -3157,7 +3168,7 @@ const UIController = {
           <div class="fin-daily-tx-left">
             <div class="fin-daily-tx-icon-badge" style="background:${cat.color}15; color:${cat.color};">${catIcon(cat)}</div>
             <div class="fin-daily-tx-details">
-              <span class="fin-daily-tx-desc">${escapeHTML(tx.description)}</span>
+              <span class="fin-daily-tx-desc">${escapeHTML(txTitle(tx))}</span>
               <div class="fin-daily-tx-sub">
                 <span class="acc-tag">${escapeHTML(localizedAccName)}${tx.targetAccount ? ' → ' + escapeHTML(localizedTargetName) : ''}</span>
                 <span>${escapeHTML(localizedCatLabel)}</span>
@@ -3174,7 +3185,7 @@ const UIController = {
         // Tap a transaction to edit it (and add its items)
         itemEl.tabIndex = 0;
         itemEl.setAttribute('role', 'button');
-        itemEl.setAttribute('aria-label', `${dict.fin_edit_tx}: ${tx.description || localizedCatLabel}`);
+        itemEl.setAttribute('aria-label', `${dict.fin_edit_tx}: ${txTitle(tx)}`);
         const edit = (e) => {
           if (e.target.closest('.fin-daily-tx-delete-btn')) return;
           this.openTxEditor(tx);
@@ -3258,8 +3269,8 @@ const UIController = {
       let valuesMarkup = '';
       const compact = (map, sign, cls) => CURRENCY_ORDER.filter(c => map[c])
         .map(c => `<span class="${cls}" dir="ltr">${sign}${c === 'TRY' ? '' : CURRENCIES[c].short}${Math.round(map[c])}</span>`).join('');
-      valuesMarkup += compact(sumByCurrency(dayTxs.filter(tx => tx.type === 'income')), '+', 'income-val');
-      valuesMarkup += compact(sumByCurrency(dayTxs.filter(tx => tx.type === 'expense')), '-', 'expense-val');
+      valuesMarkup += compact(sumByCurrency(dayTxs.filter(tx => tx.type === 'income' && isOwnMoney(tx))), '+', 'income-val');
+      valuesMarkup += compact(sumByCurrency(dayTxs.filter(tx => tx.type === 'expense' && isOwnMoney(tx))), '-', 'expense-val');
       if (dayExpense === 0 && this.isNoSpendDay(dateKey)) valuesMarkup += `<span class="nospend-val" title="${dict.fin_nospend_day}">✓ 0</span>`;
 
       cell.innerHTML = `
@@ -3310,11 +3321,11 @@ const UIController = {
     const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
     const type = STATE.financeSummaryToggleType || 'expense';
     const monthlyTxs = STATE.finance.transactions.filter(tx => tx.date.startsWith(STATE.financeActiveMonth));
-    const curs = CURRENCY_ORDER.filter(c => monthlyTxs.some(tx => tx.type === type && txCurrency(tx) === c));
+    const curs = CURRENCY_ORDER.filter(c => monthlyTxs.filter(isOwnMoney).some(tx => tx.type === type && txCurrency(tx) === c));
     if (!curs.includes(STATE.financeSummaryCurrency)) STATE.financeSummaryCurrency = curs[0] || 'TRY';
     const summaryCur = STATE.financeSummaryCurrency;
     this.renderSummaryCurrencySwitch(curs);
-    const targetTxs = monthlyTxs.filter(tx => tx.type === type && txCurrency(tx) === summaryCur);
+    const targetTxs = monthlyTxs.filter(tx => tx.type === type && isOwnMoney(tx) && txCurrency(tx) === summaryCur);
 
     const titleHeader = document.getElementById('fin-summary-category-header');
     if (titleHeader) {
@@ -3537,7 +3548,7 @@ const UIController = {
       document.getElementById('fin-target-amount-input').value = tx.targetAmount ? String(tx.targetAmount) : '';
     }
     document.getElementById('fin-date-input').value = tx.date;
-    document.getElementById('fin-desc-input').value = tx.description || '';
+    document.getElementById('fin-desc-input').value = tx.description && txTitle(tx) === tx.description ? tx.description : '';
     this.resetTxItems();
     (tx.items || []).forEach(it => this.addTxItemRow(it.name, it.amount ?? ''));
     document.getElementById('fin-modal-title').textContent = dict.fin_edit_tx;

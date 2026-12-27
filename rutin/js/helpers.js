@@ -130,13 +130,16 @@ const FINANCE_CATEGORIES = {
     { id: "cat_books", val: "Kitap & kurs", icon: "edu", color: "#7c3aed" },
     { id: "cat_clothes", val: "Giyim", icon: "clothes", color: "#9333ea" },
     { id: "cat_transport", val: "Ulaşım", icon: "transport", color: "#3b82f6" },
-    { id: "cat_bills", val: "Faturalar", icon: "bills", color: "#ef4444" },
+    { id: "cat_business", val: "İş", icon: "salary", color: "#475569" },
+    { id: "cat_trust", val: "Emanet", icon: "trust", color: "#0f766e" },
+    { id: "cat_debt", val: "Borç", icon: "transfer", color: "#a16207" },
+    { id: "cat_family", val: "Aile", icon: "family", color: "#be185d" },
+    { id: "cat_travel", val: "Seyahat", icon: "travel", color: "#0284c7" },
+    { id: "cat_fees", val: "Banka ücreti", icon: "bank", color: "#64748b" },
     { id: "cat_health", val: "Sağlık", icon: "health", color: "#06b6d4" },
     { id: "cat_tech", val: "Teknoloji", icon: "tech", color: "#0891b2" },
     { id: "cat_gift_out", val: "Hediye & davet", icon: "gift", color: "#e11d48" },
     { id: "cat_charity", val: "Sadaka & bağış", icon: "charity", color: "#15803d" },
-    { id: "cat_entertainment", val: "Eğlence", icon: "entertainment", color: "#8b5cf6" },
-    { id: "cat_invest", val: "Yatırım", icon: "invest", color: "#eab308" },
     { id: "cat_other", val: "Diğer", icon: "other", color: "#6b7280" }
   ],
   income: [
@@ -144,9 +147,9 @@ const FINANCE_CATEGORIES = {
     { id: "cat_scholarship", val: "Burs", icon: "school", color: "#2563eb" },
     { id: "cat_salary", val: "Maaş", icon: "salary", color: "#059669" },
     { id: "cat_exchange", val: "Döviz bozdurma", icon: "transfer", color: "#0e7490" },
-    { id: "cat_freelance", val: "Ek Gelir", icon: "tech", color: "#06b6d4" },
     { id: "cat_gift", val: "Hediye", icon: "gift", color: "#ec4899" },
-    { id: "cat_invest", val: "Yatırım", icon: "invest", color: "#eab308" },
+    { id: "cat_trust", val: "Emanet", icon: "trust", color: "#0f766e" },
+    { id: "cat_debt", val: "Borç", icon: "transfer", color: "#a16207" },
     { id: "cat_other", val: "Diğer", icon: "income", color: "#6b7280" }
   ]
 };
@@ -176,6 +179,35 @@ function recategorize(tx) {
   const rule = CATEGORY_RULES.find(([, re]) => re.test(text));
   if (rule) return rule[0];
   return LEGACY_CATEGORY[tx.category] || tx.category;
+}
+
+// Other people's money kept here (Emanet) and loans are neither earned nor spent: totals leave them out.
+const isOwnMoney = tx => tx.category !== 'Emanet' && tx.category !== 'Borç';
+
+// What is still held for others, per currency (negative: paid from own pocket for them).
+function trustBalance(transactions) {
+  const held = {};
+  transactions.filter(t => t.category === 'Emanet').forEach(t => {
+    const c = txCurrency(t);
+    held[c] = Math.round(((held[c] || 0) + (t.type === 'income' ? t.amount : -t.amount)) * 100) / 100;
+  });
+  return held;
+}
+
+// A transaction saved without a note got its category's name, in the language of that day: show today's.
+function txTitle(tx) {
+  const { id } = catInfo(tx.category, tx.type);
+  const d = tx.description || '';
+  const auto = !d || d === tx.category || (id && Object.values(TRANSLATIONS).some(t => t[id] === d));
+  return auto ? (TRANSLATIONS[STATE.language] || TRANSLATIONS.en)[id] || tx.category : d;
+}
+
+// Most used first, so the usual ones are at the top of the picker; unused ones keep the list's order, "other" stays last.
+function categoriesByUse(type, transactions) {
+  const uses = {};
+  transactions.forEach(t => { if (t.type === type) uses[t.category] = (uses[t.category] || 0) + 1; });
+  const rank = c => (c.id === 'cat_other' ? -1 : uses[c.val] || 0);
+  return [...(FINANCE_CATEGORIES[type] || [])].sort((a, b) => rank(b) - rank(a));
 }
 
 const catInfo = (category, type) => {
