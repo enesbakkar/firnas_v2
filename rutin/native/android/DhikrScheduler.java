@@ -14,6 +14,9 @@ import org.json.JSONObject;
 final class DhikrScheduler {
     static final String ACTION = "com.horizon.rutin.DHIKR";
 
+    private static final long RETRY_EVERY_MS = 60 * 1000;
+    private static final long RETRY_FOR_MS = 90 * 60 * 1000;
+
     private DhikrScheduler() {}
 
     static boolean canExact(Context ctx) {
@@ -68,6 +71,26 @@ final class DhikrScheduler {
             }
         } catch (Exception ignored) { /* bad data: nothing set */ }
         return n;
+    }
+
+    static void cancel(Context ctx, int id) {
+        AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
+        am.cancel(intent(ctx, id, null, null));
+    }
+
+    /** Asks again in a minute. RTC, not RTC_WAKEUP: a sleeping phone is left alone and it fires when the screen comes on. */
+    static void retry(Context ctx, JSONObject item, String labels) {
+        long now = System.currentTimeMillis();
+        if (now - item.optLong("at") > RETRY_FOR_MS) return;
+        try {
+            item.put("retry", true);
+        } catch (Exception e) {
+            return;
+        }
+        AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
+        PendingIntent pi = intent(ctx, item.optInt("id"), item.toString(), labels);
+        if (canExact(ctx)) am.setExact(AlarmManager.RTC, now + RETRY_EVERY_MS, pi);
+        else am.set(AlarmManager.RTC, now + RETRY_EVERY_MS, pi);
     }
 
     static void set(Context ctx, JSONObject item, String labels) {

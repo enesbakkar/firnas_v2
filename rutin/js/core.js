@@ -93,7 +93,7 @@ const PasscodeManager = {
 // ================= JSON BACKUP / RESTORE =================
 // Only user data keys are exported; passcode and Google credentials never leave the device.
 const BackupManager = {
-  KEYS: ['hrt_db', 'hrt_journal', 'hrt_finance', 'hrt_calendar', 'hrt_best_streak', 'hrt_lang', 'hrt_theme', 'hrt_rewards', 'hrt_sport'],
+  KEYS: ['hrt_db', 'hrt_journal', 'hrt_finance', 'hrt_calendar', 'hrt_best_streak', 'hrt_lang', 'hrt_theme', 'hrt_rewards', 'hrt_sport', 'hrt_reading', 'hrt_tesbit', 'hrt_mosques'],
   UNDO_KEY: 'hrt_restore_undo',
 
   build() {
@@ -103,7 +103,7 @@ const BackupManager = {
       if (raw === null) return;
       try { data[k] = JSON.parse(raw); } catch (e) { data[k] = raw; }
     });
-    return { app: 'horizon-tracker', format: 1, exportedAt: new Date().toISOString(), data };
+    return { app: 'horizon-tracker', format: 1, exportedAt: new Date().toISOString(), keys: this.KEYS, data };
   },
 
   toJSON() {
@@ -168,7 +168,8 @@ const BackupManager = {
 
   undo() {
     const prev = JSON.parse(localStorage.getItem(this.UNDO_KEY));
-    this.KEYS.forEach(k => { if (!(k in prev.data)) localStorage.removeItem(k); });
+    // Only what that copy covered: one made by an older version says nothing about newer keys
+    (prev.keys || []).forEach(k => { if (this.KEYS.includes(k) && !(k in prev.data)) localStorage.removeItem(k); });
     this.write(prev.data);
     localStorage.removeItem(this.UNDO_KEY);
   }
@@ -205,6 +206,12 @@ function dailyItem(list, date) {
   if (!Array.isArray(list) || list.length === 0) return null;
   const dayNumber = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
   return list[dayNumber % list.length];
+}
+
+// Countries start over from the first of the list on this day
+const COUNTRIES_FROM = Date.UTC(2026, 11, 31);
+function countryDay(date) {
+  return Math.max(0, Math.round((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - COUNTRIES_FROM) / 86400000));
 }
 
 const ROUTINE_KEYS = [

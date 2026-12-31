@@ -207,6 +207,38 @@ test('azkar shortcut: follows the hour, skips an empty list and one whose routin
   assert.strictEqual(Azkar.now(23, {}), sleep.items.length ? 'sleep' : null);
 });
 
+test('mosques: reads what Google Maps shares and refuses other links', () => {
+  const M = app.get('Mosques');
+  const plain = o => JSON.parse(JSON.stringify(o));
+  assert.deepStrictEqual(plain(M.parse('Süleymaniye Camii\nFatih/İstanbul\nhttps://maps.app.goo.gl/AbC1')), { url: 'https://maps.app.goo.gl/AbC1', name: 'Süleymaniye Camii' });
+  assert.strictEqual(M.parse('https://www.google.com/maps/place/Kocatepe+Camii/@39.9,32.8,17z').name, 'Kocatepe Camii');
+  assert.strictEqual(M.parse('https://maps.app.goo.gl/AbC1').name, '');
+  assert.strictEqual(M.parse('https://google.com.evil.example/maps'), null);
+  assert.strictEqual(M.parse('javascript:alert(1)'), null);
+  app.store.clear();
+  assert.strictEqual(M.nowPrayer(new Date(2027, 0, 5, 13, 0)), 'dhuhr_fard');
+  assert.strictEqual(M.nowPrayer(new Date(2027, 0, 5, 2, 0)), 'isha_fard');
+});
+
+test('countries: start over from the first one, one a day', () => {
+  const day = app.get('countryDay');
+  assert.strictEqual(day(new Date(2026, 11, 31)), 0);
+  assert.strictEqual(day(new Date(2027, 0, 1)), 1);
+  assert.strictEqual(day(new Date(2026, 11, 1)), 0);
+});
+
+test('dhikr reminders: 1 to 6 a day, at least an hour apart', () => {
+  const R = app.get('Reminders');
+  let total = 0;
+  for (let i = 0; i < 200; i++) {
+    const m = R.dhikrMoments(R.settings(), `day-${i}`, []).map(z => z.minute);
+    assert.ok(m.length >= 1 && m.length <= 6);
+    m.slice(1).forEach((x, k) => assert.ok(x - m[k] >= 60));
+    total += m.length;
+  }
+  assert.ok(total / 200 > 2.5 && total / 200 < 4.5, String(total / 200));
+});
+
 test('reading defaults: 40 Quran pages, 1 hifz, 10 book pages', () => {
   app.store.clear();
   assert.deepStrictEqual({ ...Reading.read().targets }, { quran: 40, hifz: 1, book: 10 });

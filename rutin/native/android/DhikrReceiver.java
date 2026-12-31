@@ -18,7 +18,8 @@ import org.json.JSONObject;
 
 /**
  * Fires at a dhikr moment. Phone in use: the dhikr pops up over the open app.
- * Screen off, locked or in a call: a heads-up notification instead.
+ * Screen off, locked or in a call: a heads-up notification instead; a prayer then also pops up
+ * as soon as the phone is in use again.
  */
 public class DhikrReceiver extends BroadcastReceiver {
     static final String CHANNEL = "istikamet-dhikr-pop";
@@ -37,6 +38,7 @@ public class DhikrReceiver extends BroadcastReceiver {
             if (key != null) DhikrOverlayPlugin.addMark(ctx.getApplicationContext(), intent.getStringExtra("date"), new org.json.JSONArray().put(key));
             NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
             if (nm != null) nm.cancel(intent.getIntExtra("id", 0));
+            DhikrScheduler.cancel(ctx, intent.getIntExtra("id", 0));
             return;
         }
         JSONObject item;
@@ -52,10 +54,14 @@ public class DhikrReceiver extends BroadcastReceiver {
         if (canPopUp(app)) {
             try {
                 DhikrOverlay.show(app, item, labels);
+                NotificationManager nm = (NotificationManager) app.getSystemService(Context.NOTIFICATION_SERVICE);
+                if (nm != null) nm.cancel(item.optInt("id"));
                 return;
             } catch (Exception e) { /* window refused: fall back to a notification */ }
         }
-        notify(app, item, labels);
+        if (!item.optBoolean("retry")) notify(app, item, labels);
+        // A prayer still pops up once the phone is unlocked
+        if ("prayer".equals(item.optString("kind")) && Settings.canDrawOverlays(app)) DhikrScheduler.retry(app, item, labels.toString());
     }
 
     private static boolean canPopUp(Context ctx) {

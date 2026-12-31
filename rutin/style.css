@@ -957,6 +957,7 @@ input:focus-visible + .check, .chip input:focus-visible + span { outline: 2px so
 .mod-card--azkar { --mod-bg: linear-gradient(135deg, #0b3d3a 0%, #0f5f59 60%, #17867a 100%); }
 .mod-card--countries { --mod-bg: linear-gradient(135deg, #0e7490 0%, #0891a8 55%, #14b8a6 100%); }
 .mod-card--sport { --mod-bg: linear-gradient(135deg, #064e3b 0%, #047857 55%, #10b981 100%); }
+.mod-card--mosques { --mod-bg: linear-gradient(135deg, #12323a 0%, #14606b 60%, #1f8a93 100%); }
 .mod-card--explore { --mod-bg: linear-gradient(135deg, #0e7490 0%, #0891a8 55%, #14b8a6 100%); }
 .mod-card--atlas { --mod-bg: linear-gradient(135deg, #07130f 0%, #0f3a2b 60%, #1f6b4a 100%); }
 
@@ -994,12 +995,13 @@ body.atlas-open #mod-bar { display: none; }
 /* The four modules as small tiles that fit one screen */
 .mod-launcher--tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .mod-launcher--tiles .mod-card { grid-template-columns: minmax(0, 1fr); align-content: space-between; min-height: 164px; padding: 16px; }
+.mod-launcher--tiles .mod-card:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 128px; }
 .mod-launcher--tiles .mod-card-icon { width: 46px; height: 46px; border-radius: 13px; }
 .mod-launcher--tiles .mod-card-icon .icon { width: 24px; height: 24px; }
 .mod-launcher--tiles .mod-card-text { padding: 0; }
 .mod-launcher--tiles .mod-card-text strong { font-size: 1.15rem; }
 .mod-launcher--tiles .mod-card-text small { font-size: 0.78rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-@media (min-width: 1024px) { .mod-launcher--tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .mod-launcher--tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); } .mod-launcher--tiles .mod-card:last-child:nth-child(odd) { grid-column: auto; } }
 .now-dhikr { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 16px; text-align: start; }
 .now-dhikr strong { flex: 1; min-width: 0; }
 .now-dhikr .chevron { width: 18px; height: 18px; color: var(--muted); }
@@ -1868,6 +1870,16 @@ body.atlas-open #mod-bar { display: none; }
   .tes-col { display: grid; gap: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .tes-fold summary .icon { transition: none; } }
+
+/* Mosques */
+.mos-form { display: grid; gap: 12px; }
+.mos-form .card-head { margin-bottom: 0; }
+.mos-form .read-field input { height: 46px; font-size: 1rem; }
+.mos-form .tes-tip { margin: 0; }
+.mos-prayers { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; }
+.mos-prayers legend { margin-bottom: 6px; font-size: 0.78rem; font-weight: 600; color: var(--faint); }
+.mos-row a { flex: 1; min-width: 0; display: grid; gap: 2px; color: var(--text); text-decoration: none; }
+.mos-row small { font-size: 0.82rem; color: var(--muted); }
 
 /* Dhikr and duas */
 .azkar-page { display: grid; gap: 14px; }

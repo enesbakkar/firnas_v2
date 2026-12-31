@@ -205,6 +205,7 @@ const StorageManager = {
   saveDayState(dateKey, dayData) {
     STATE.db[dateKey] = dayData;
     this.saveDatabase();
+    Reminders.answered(dateKey, dayData);
   },
 
   getPersonalBest() {

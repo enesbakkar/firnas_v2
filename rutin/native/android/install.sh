@@ -18,6 +18,11 @@ if 'DhikrReceiver' not in s:
             '<action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter></receiver>')
     assert '</application>' in s and '</manifest>' in s
     s = s.replace('</application>', recv + '</application>', 1).replace('</manifest>', perms + '</manifest>', 1)
+    # Google Maps > Share > İstikâmet adds a mosque
+    assert '</activity>' in s
+    s = s.replace('</activity>', '<intent-filter><action android:name="android.intent.action.SEND" />'
+                  '<category android:name="android.intent.category.DEFAULT" />'
+                  '<data android:mimeType="text/plain" /></intent-filter></activity>', 1)
     open(p, 'w', encoding='utf-8').write(s)
 PY
 grep -c "DhikrReceiver\|SYSTEM_ALERT_WINDOW" android/app/src/main/AndroidManifest.xml

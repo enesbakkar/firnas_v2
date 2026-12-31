@@ -246,6 +246,7 @@ const UIController = {
     this.setupChecklist();
     Reading.setup();
     Tesbit.setup();
+    Mosques.setup();
     Azkar.setup();
     this.setupMonthSelector();
     this.setupPasscodeSettings();
@@ -332,6 +333,7 @@ const UIController = {
       this.dom.authPortal.classList.add('hidden');
       this.dom.appContainer.classList.remove('hidden');
       this.loadDashboard();
+      Mosques.takeShared();
     };
 
     // The passcode is optional. Without one the app opens directly; on a device's very first launch
@@ -1872,7 +1874,7 @@ const UIController = {
 
   // Modules tab: a launcher of large cards; a module opens only when picked, with a way back.
   renderModule() {
-    const mod = ['azkar', 'sport', 'explore', 'countries', 'atlas'].includes(this.activeModule) ? this.activeModule : null;
+    const mod = ['azkar', 'sport', 'mosques', 'explore', 'countries', 'atlas'].includes(this.activeModule) ? this.activeModule : null;
     this.syncAtlasLayout();
     if (mod !== 'sport') Sport.stopTimer();
     const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
@@ -1881,6 +1883,7 @@ const UIController = {
     document.querySelectorAll('.mod-pane').forEach(p => { p.hidden = p.dataset.module !== mod; });
     if (!mod) {
       document.getElementById('mod-peek-sport').textContent = Sport.peek();
+      document.getElementById('mod-peek-mosques').textContent = Mosques.countText();
       // Progress says so when a reward is waiting to be taken
       const store = Rewards.read();
       const ready = Rewards.status(Rewards.progress()).filter(r => r.earned && !store.claimed[r.id]).length;
@@ -1892,8 +1895,9 @@ const UIController = {
       : { 'today-tab': 'nav_routines', 'overview-tab': 'nav_overview' }[this.moduleFrom] || 'nav_modules'];
     if (mod === 'sport') { Sport.selectedWd = null; Sport.render(); }
     else if (mod === 'azkar') Azkar.render();
+    else if (mod === 'mosques') Mosques.render();
     else if (mod === 'explore') {
-      const c = typeof DAILY_COUNTRIES !== 'undefined' && dailyItem(DAILY_COUNTRIES, new Date());
+      const c = typeof DAILY_COUNTRIES !== 'undefined' && DAILY_COUNTRIES[countryDay(new Date()) % DAILY_COUNTRIES.length];
       if (c) {
         document.getElementById('mod-peek-flag').src = `https://flagcdn.com/${c.cc.toLowerCase()}.svg`;
         document.getElementById('mod-peek-country').textContent = c.name[STATE.language] || c.name.en;
@@ -2007,8 +2011,7 @@ const UIController = {
     if (!nameEl || typeof DAILY_COUNTRIES === 'undefined') return;
     const day = new Date();
     day.setDate(day.getDate() + (this.countryOffset || 0));
-    const c = dailyItem(DAILY_COUNTRIES, day);
-    if (!c) return;
+    const c = DAILY_COUNTRIES[countryDay(day) % DAILY_COUNTRIES.length];
     const lang = STATE.language;
     const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
     const loc = appLocale();
@@ -2019,6 +2022,7 @@ const UIController = {
       ? day.toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long' })
       : dict.country_today;
     document.getElementById('country-next').disabled = (this.countryOffset || 0) >= 0;
+    document.getElementById('country-prev').disabled = countryDay(day) === 0;
 
     const flag = document.getElementById('country-flag');
     flag.src = `https://flagcdn.com/${c.cc.toLowerCase()}.svg`;

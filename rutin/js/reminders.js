@@ -102,6 +102,13 @@ const Reminders = {
     return true;
   },
 
+  // A prayer marked in the app: Android drops its waiting pop-up and notification
+  answered(date, dayData) {
+    const OV = this.overlay();
+    const keys = PRAYER_SLOTS.map(p => p.key).filter(k => dayData[k]);
+    if (OV && OV.answered && keys.length) Promise.resolve(OV.answered({ date, keys })).catch(() => { /* older APK */ });
+  },
+
   // Marks made on the pop-up over other apps, kept by Android until the app opens
   async applyMarks() {
     const OV = this.overlay();
@@ -169,12 +176,12 @@ const Reminders = {
     if (to - from < 30) return [];
     const rand = this.rng(this.deviceSeed() + '|' + key);
     const r = rand();
-    const range = r < 0.25 ? [2, 4] : r < 0.75 ? [5, 8] : [9, 12];
-    const count = Math.min(range[0] + Math.floor(rand() * (range[1] - range[0] + 1)), Math.floor((to - from) / 20));
+    const range = r < 0.25 ? [1, 2] : r < 0.75 ? [3, 4] : [5, 6];
+    const count = Math.min(range[0] + Math.floor(rand() * (range[1] - range[0] + 1)), Math.max(1, Math.floor((to - from) / 60)));
     const picked = [];
     for (let tries = 0; picked.length < count && tries < 400; tries++) {
       const m = from + Math.floor(rand() * (to - from));
-      if (picked.some(p => Math.abs(p - m) < 20)) continue;
+      if (picked.some(p => Math.abs(p - m) < 60)) continue;
       if (avoid.some(a => Math.abs(a - m) < 10)) continue;
       picked.push(m);
     }

@@ -1,5 +1,6 @@
 package com.horizon.rutin;
 
+import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -53,9 +54,56 @@ public class DhikrOverlayPlugin extends Plugin {
 
     // A tap on a dhikr notification opens the app; the page then shows that dhikr big
     private void remember(Intent intent) {
-        if (intent == null || !intent.hasExtra(EXTRA_OPENED)) return;
-        prefs(getContext()).edit().putString("opened", intent.getStringExtra(EXTRA_OPENED)).apply();
+        if (intent == null) return;
+        if (Intent.ACTION_SEND.equals(intent.getAction())) {
+            rememberShared(intent);
+            return;
+        }
+        if (!intent.hasExtra(EXTRA_OPENED)) return;
+        String opened = intent.getStringExtra(EXTRA_OPENED);
+        prefs(getContext()).edit().putString("opened", opened).apply();
         intent.removeExtra(EXTRA_OPENED);
+        try {
+            DhikrScheduler.cancel(getContext(), new JSONObject(opened).optInt("id")); // the page asks it now
+        } catch (Exception ignored) { /* bad data: nothing waiting */ }
+    }
+
+    // "Share" in Google Maps: the place's name and link, kept until the page takes them
+    private void rememberShared(Intent intent) {
+        String text = intent.getStringExtra(Intent.EXTRA_TEXT);
+        intent.setAction(Intent.ACTION_MAIN);
+        // Reopened from the recent apps list: Android hands over the old share once more
+        if (text == null || (intent.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return;
+        prefs(getContext()).edit().putString("shared", text).apply();
+        notifyListeners("shared", new JSObject());
+    }
+
+    @PluginMethod
+    public void takeShared(PluginCall call) {
+        SharedPreferences p = prefs(getContext());
+        JSObject r = new JSObject();
+        r.put("text", p.getString("shared", ""));
+        p.edit().remove("shared").apply();
+        call.resolve(r);
+    }
+
+    /** Prayers marked in the app: no pop-up or notification is left waiting for them */
+    @PluginMethod
+    public void answered(PluginCall call) {
+        String date = call.getString("date", "");
+        String keys = call.getArray("keys", new JSArray()).toString();
+        NotificationManager nm = (NotificationManager) getContext().getSystemService(Context.NOTIFICATION_SERVICE);
+        try {
+            JSONArray items = new JSONArray(prefs(getContext()).getString("items", "[]"));
+            for (int k = 0; k < items.length(); k++) {
+                JSONObject item = items.getJSONObject(k);
+                String key = item.optString("key");
+                if (key.isEmpty() || !date.equals(item.optString("date")) || !keys.contains("\"" + key + "\"")) continue;
+                DhikrScheduler.cancel(getContext(), item.optInt("id"));
+                if (nm != null) nm.cancel(item.optInt("id"));
+            }
+        } catch (Exception ignored) { /* bad data: nothing waiting */ }
+        call.resolve();
     }
 
     static SharedPreferences prefs(Context ctx) {
