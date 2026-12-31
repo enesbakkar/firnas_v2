@@ -250,6 +250,19 @@ test('journal: a scored day shows its score, an older one its mood, and it stays
   assert.ok(!app.get('trackedKeys')({}).includes('mind_log'));
 });
 
+test('reminders: the journal is asked every evening, except on a day already written', () => {
+  const Reminders = app.get('Reminders');
+  const STATE = app.get('STATE');
+  const s = { ...Reminders.settings(), dhikr: false, prayers: false, daily: false };
+  const plan = () => Reminders.plan(s, null).filter(n => n.extra.kind === 'journal');
+  const before = plan();
+  assert.ok(before.length >= 7);
+  before.forEach(n => assert.strictEqual(n.at.getHours() * 60 + n.at.getMinutes(), 22 * 60 + 30));
+  STATE.journal = { [before[1].extra.date]: { score: 7 } };
+  assert.ok(!plan().some(n => n.extra.date === before[1].extra.date));
+  STATE.journal = {};
+});
+
 test('reading defaults: 40 Quran pages, 1 hifz, 10 book pages', () => {
   app.store.clear();
   assert.deepStrictEqual({ ...Reading.read().targets }, { quran: 40, hifz: 1, book: 10 });
@@ -295,5 +308,5 @@ test('reminders: the weekly review goes out on Fridays at 10:00, with the daily 
   const reviews = Reminders.plan(s, null).filter(n => n.extra.kind === 'review');
   assert.ok(reviews.length >= 1 && reviews.length <= 2, 'one Friday ahead, two on a Friday morning');
   reviews.forEach(r => { assert.strictEqual(r.at.getDay(), 5); assert.strictEqual(r.at.getHours(), 10); });
-  assert.strictEqual(Reminders.plan({ ...s, daily: false }, null).length, 0, 'off with the daily check-in');
+  assert.strictEqual(Reminders.plan({ ...s, daily: false, journal: false }, null).length, 0, 'off with the daily check-in');
 });

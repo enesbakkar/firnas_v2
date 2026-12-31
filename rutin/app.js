@@ -2393,6 +2393,7 @@ const UIController = {
       const picked = document.querySelector('#journal-score .active');
       const entry = { score: picked ? Number(picked.dataset.score) : 0, good: inputs.good.value, bad: inputs.bad.value, content: inputs.content.value };
       if (!dateKey || !(entry.score || (entry.good + entry.bad + entry.content).trim())) return;
+      if (!STATE.journal[dateKey]) setTimeout(() => Reminders.reschedule(false).catch(() => {})); // written: no reminder tonight
       STATE.journal[dateKey] = { ...STATE.journal[dateKey], ...entry, updatedAt: new Date().toISOString() };
       StorageManager.saveJournal();
       const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;

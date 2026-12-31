@@ -139,7 +139,7 @@ const Reminders = {
   settings() {
     let s = null;
     try { s = JSON.parse(localStorage.getItem(this.KEY)); } catch (e) { s = null; }
-    s = Object.assign({ daily: true, dailyTime: '21:45', prayers: true, fajrAfter: 45, otherAfter: 20, maghribAfter: 15, cityId: '', cityName: '', districtId: '', districtName: '',
+    s = Object.assign({ daily: true, dailyTime: '21:45', journal: true, journalTime: '22:30', prayers: true, fajrAfter: 45, otherAfter: 20, maghribAfter: 15, cityId: '', cityName: '', districtId: '', districtName: '',
       dhikr: true, dhikrFrom: '06:00', dhikrTo: '22:00', dhikrCats: DHIKR_CATS.slice() }, s || {});
     // v2 offsets: the old shared 15 min becomes 20 for dhuhr/asr/isha, maghrib keeps its own 15
     if (!s.offV2) { if (Number(s.otherAfter) === 15) s.otherAfter = 20; s.offV2 = true; }
@@ -309,6 +309,13 @@ const Reminders = {
           out.push({ id: this.ID_BASE + i * 10, at, title: dict.rem_daily_title, body: dict.rem_daily_body, extra: { kind: 'daily', date: key } });
         }
       }
+      // The journal: not on a day that is already written
+      if (s.journal && !STATE.journal[key]) {
+        const at = this.at(key, s.journalTime, 0);
+        if (at && at.getTime() > now + 5000) {
+          out.push({ id: this.ID_BASE + i * 10 + 7, at, title: dict.rem_journal_title, body: dict.rem_journal_body, extra: { kind: 'journal', date: key } });
+        }
+      }
       // Comes with the daily check-in: one note on Friday that last week's review is ready
       if (s.daily && WeeklyReview.isDue(day)) {
         const at = this.at(key, this.REVIEW_TIME, 0);
@@ -324,6 +331,7 @@ const Reminders = {
           if (at) avoid.push(at.getHours() * 60 + at.getMinutes());
         });
         if (s.daily) { const at = this.at(key, s.dailyTime || '21:45', 0); if (at) avoid.push(at.getHours() * 60 + at.getMinutes()); }
+        if (s.journal) { const at = this.at(key, s.journalTime, 0); if (at) avoid.push(at.getHours() * 60 + at.getMinutes()); }
         if (s.daily && WeeklyReview.isDue(day)) { const at = this.at(key, this.REVIEW_TIME, 0); avoid.push(at.getHours() * 60 + at.getMinutes()); }
         this.dhikrMoments(s, key, avoid).forEach((z, n) => {
           const at = this.at(key, '00:00', z.minute);
@@ -517,7 +525,7 @@ const Reminders = {
       STATE.activeDate = new Date(y, m - 1, d);
       if (STATE.authenticated) {
         UIController.loadDateData();
-        UIController.showTab(extra.kind === 'review' ? 'overview-tab' : 'today-tab');
+        UIController.showTab(({ review: 'overview-tab', journal: 'journal-tab' })[extra.kind] || 'today-tab');
         if (extra.kind === 'review') { const box = document.getElementById('review-section'); if (box) box.scrollIntoView({ block: 'start' }); }
       }
     });
@@ -531,6 +539,8 @@ const Reminders = {
     const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
     document.getElementById('rem-daily-on').checked = s.daily;
     document.getElementById('rem-daily-time').value = s.dailyTime;
+    document.getElementById('rem-journal-on').checked = s.journal;
+    document.getElementById('rem-journal-time').value = s.journalTime;
     document.getElementById('rem-prayer-on').checked = s.prayers;
     document.getElementById('rem-fajr-off').value = s.fajrAfter;
     document.getElementById('rem-other-off').value = s.otherAfter;
@@ -644,6 +654,8 @@ const Reminders = {
     const update = (patch, ask) => { this.save(Object.assign(this.settings(), patch)); this.apply(ask); };
     document.getElementById('rem-daily-on').addEventListener('change', e => update({ daily: e.target.checked }, true));
     document.getElementById('rem-daily-time').addEventListener('change', e => { if (/^\d{2}:\d{2}$/.test(e.target.value)) update({ dailyTime: e.target.value }); });
+    document.getElementById('rem-journal-on').addEventListener('change', e => update({ journal: e.target.checked }, true));
+    document.getElementById('rem-journal-time').addEventListener('change', e => { if (/^\d{2}:\d{2}$/.test(e.target.value)) update({ journalTime: e.target.value }); });
     document.getElementById('rem-prayer-on').addEventListener('change', e => update({ prayers: e.target.checked }, true));
     const minutes = (v) => Math.min(Math.max(parseInt(v, 10) || 0, 0), 180);
     document.getElementById('rem-fajr-off').addEventListener('change', e => update({ fajrAfter: minutes(e.target.value) }));
