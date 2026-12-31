@@ -433,16 +433,5 @@ const Tesbit = {
         document.getElementById('tes-form-msg').textContent = ok ? this.t().tes_already : this.t().tes_bad;
       }
     });
-    // A tap on the memorization and revision routines opens the module; their check box still ticks by hand
-    ['daily_hifz', 'quran_devotion'].forEach(routine => {
-      const row = document.querySelector(`#today-tab .task-checkbox[data-key="${routine}"]`)?.closest('.habit-row');
-      if (!row) return;
-      row.classList.add('has-sheet');
-      row.addEventListener('click', e => {
-        if (e.target.closest('input, .check')) return;
-        e.preventDefault();
-        this.open();
-      });
-    });
   }
 };

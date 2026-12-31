@@ -27,6 +27,21 @@ const Azkar = {
     return cat.items.filter((it, i) => (n[`${cat.id}:${i}`] || 0) >= (it.n || 1)).length;
   },
 
+  // The list to offer at this hour, or null when there is nothing (left) to say.
+  // shortcut: fixed hours, take the prayer times when the afternoon start feels wrong
+  now(hour, day) {
+    const id = hour >= 4 && hour < 12 ? 'morning' : hour >= 15 && hour < 21 ? 'evening' : hour >= 21 || hour < 4 ? 'sleep' : null;
+    const cat = AZKAR.find(c => c.id === id);
+    if (!cat || !cat.items.length || day[`${id}_dhikr`]) return null;
+    return this.done(cat) < cat.items.length ? id : null;
+  },
+  openAt(id, from) {
+    this.kind = AZKAR.find(c => c.id === id).kind;
+    this.open = { [id]: true };
+    UIController.openModuleFrom(from, 'azkar');
+    document.querySelector(`[data-azk-cat="${id}"]`).scrollIntoView({ block: 'center' });
+  },
+
   render() {
     const root = document.getElementById('azkar-root');
     if (!root) return;

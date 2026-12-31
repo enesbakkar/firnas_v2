@@ -196,6 +196,17 @@ test('azkar data: ids are unique and every text has its Turkish meaning and sour
   assert.strictEqual(list.filter(c => c.kind === 'dua').length, 19);
 });
 
+test('azkar shortcut: follows the hour, skips an empty list and one whose routine is ticked', () => {
+  const Azkar = app.get('Azkar');
+  app.store.clear();
+  assert.strictEqual(Azkar.now(7, {}), 'morning');
+  assert.strictEqual(Azkar.now(7, { morning_dhikr: true }), null);
+  assert.strictEqual(Azkar.now(13, {}), null);
+  assert.strictEqual(Azkar.now(17, {}), 'evening');
+  const sleep = app.get('AZKAR').find(c => c.id === 'sleep');
+  assert.strictEqual(Azkar.now(23, {}), sleep.items.length ? 'sleep' : null);
+});
+
 test('reading defaults: 40 Quran pages, 1 hifz, 10 book pages', () => {
   app.store.clear();
   assert.deepStrictEqual({ ...Reading.read().targets }, { quran: 40, hifz: 1, book: 10 });

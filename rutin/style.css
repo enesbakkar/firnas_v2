@@ -236,7 +236,7 @@ input:focus-visible + .check, .chip input:focus-visible + span { outline: 2px so
 .section-count { font-size: 0.8rem; color: var(--faint); font-weight: 600; }
 
 .split { display: grid; gap: 16px; margin-top: 16px; }
-.content > .tab-pane > .card + .card, .split + .card { margin-top: 16px; }
+.content > .tab-pane > .card + .card, .progress-pane > .card + .card, .split + .card { margin-top: 16px; }
 
 /* ================= LOCK SCREEN ================= */
 .auth {
@@ -939,7 +939,7 @@ input:focus-visible + .check, .chip input:focus-visible + span { outline: 2px so
 }
 
 /* Country of the day */
-.mod-pane[hidden], .mod-home[hidden], .mod-bar[hidden] { display: none; }
+.mod-pane[hidden], .mod-home[hidden], .mod-bar[hidden], .progress-pane[hidden], #progress-month[hidden], .now-dhikr[hidden] { display: none; }
 .mod-launcher { display: grid; gap: 14px; }
 .mod-card {
   position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 16px; align-items: center;
@@ -953,12 +953,11 @@ input:focus-visible + .check, .chip input:focus-visible + span { outline: 2px so
 .mod-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .mod-card--progress { --mod-bg: linear-gradient(135deg, #0b2f4f 0%, #1d5f8a 60%, #2a86b5 100%); }
 .mod-back--progress { margin-bottom: 12px; }
-@media (min-width: 1024px) { .mod-card--progress, .mod-back--progress { display: none; } }
+@media (min-width: 1024px) { .mod-back.mod-back--progress { display: none; } }
 .mod-card--azkar { --mod-bg: linear-gradient(135deg, #0b3d3a 0%, #0f5f59 60%, #17867a 100%); }
-.mod-card--summary { --mod-bg: linear-gradient(135deg, #0b2f4f 0%, #0e7490 100%); }
 .mod-card--countries { --mod-bg: linear-gradient(135deg, #0e7490 0%, #0891a8 55%, #14b8a6 100%); }
 .mod-card--sport { --mod-bg: linear-gradient(135deg, #064e3b 0%, #047857 55%, #10b981 100%); }
-.mod-card--rewards { --mod-bg: linear-gradient(135deg, #0b2f4f 0%, #7a5a12 70%, #b8860b 100%); }
+.mod-card--explore { --mod-bg: linear-gradient(135deg, #0e7490 0%, #0891a8 55%, #14b8a6 100%); }
 .mod-card--atlas { --mod-bg: linear-gradient(135deg, #07130f 0%, #0f3a2b 60%, #1f6b4a 100%); }
 
 /* Islamic atlas: the /2050/ page in a frame that fills everything outside the navigation, edge to
@@ -974,7 +973,6 @@ body.atlas-open #mod-bar { display: none; }
 .atlas-frame { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; background: #070b0a; }
 .atlas-offline { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; color: #a7b8b0; text-align: center; }
 @media (min-width: 1024px) { body.atlas-open .content { padding: 0; } }
-.mod-chip--hot { background: #fbbf24; color: #3b2a00; }
 .mod-card-icon { width: 58px; height: 58px; border-radius: 16px; display: grid; place-items: center; background: rgba(255, 255, 255, 0.16); }
 .mod-card-icon .icon { width: 30px; height: 30px; }
 .mod-card-text { display: grid; gap: 4px; min-width: 0; padding-inline-end: 24px; }
@@ -993,6 +991,19 @@ body.atlas-open #mod-bar { display: none; }
 .mod-back { display: inline-flex; align-items: center; gap: 4px; min-height: 38px; padding: 0 12px 0 6px; border-radius: 999px; background: var(--surface-2); color: var(--text); font-weight: 600; font-size: 0.85rem; }
 .mod-back .icon { width: 18px; height: 18px; }
 @media (min-width: 768px) { .mod-launcher { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mod-card { min-height: 210px; } }
+/* The four modules as small tiles that fit one screen */
+.mod-launcher--tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mod-launcher--tiles .mod-card { grid-template-columns: minmax(0, 1fr); align-content: space-between; min-height: 164px; padding: 16px; }
+.mod-launcher--tiles .mod-card-icon { width: 46px; height: 46px; border-radius: 13px; }
+.mod-launcher--tiles .mod-card-icon .icon { width: 24px; height: 24px; }
+.mod-launcher--tiles .mod-card-text { padding: 0; }
+.mod-launcher--tiles .mod-card-text strong { font-size: 1.15rem; }
+.mod-launcher--tiles .mod-card-text small { font-size: 0.78rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+@media (min-width: 1024px) { .mod-launcher--tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.now-dhikr { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 16px; text-align: start; }
+.now-dhikr strong { flex: 1; min-width: 0; }
+.now-dhikr .chevron { width: 18px; height: 18px; color: var(--muted); }
+[dir="rtl"] .now-dhikr .chevron { transform: scaleX(-1); }
 @media (prefers-reduced-motion: reduce) { .mod-card { transition: none; } }
 .country-page { display: grid; gap: 14px; min-width: 0; }
 .country-page > .card { margin-bottom: 0; min-width: 0; }
@@ -1414,7 +1425,7 @@ body.atlas-open #mod-bar { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-.mod-pane[data-module="rewards"] .rewards-card #rewards-title { display: none; }
+.progress-pane .rewards-card #rewards-title { display: none; }
 
 /* Reminders */
 .rem-toggle { display: flex; align-items: center; gap: 10px; font-weight: 600; margin: 6px 0; cursor: pointer; }

@@ -202,6 +202,13 @@
         <!-- ================= OVERVIEW (first page) ================= -->
         <section id="overview-tab" class="tab-pane active-pane">
           <div class="today-flow">
+            <!-- The dhikr whose time it is now -->
+            <button type="button" class="card now-dhikr" id="now-dhikr" hidden>
+              <span class="habit-icon" aria-hidden="true"><svg class="icon"><use id="now-dhikr-icon" href="#i-h-sunrise"/></svg></span>
+              <strong id="now-dhikr-text"></strong>
+              <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron-end"/></svg>
+            </button>
+
             <!-- Overall summary of the selected day -->
             <section class="today-section today-section--overview">
               <div class="section-head">
@@ -276,7 +283,7 @@
                   <span class="reward-cond" data-i18n="reward_earned_title">You earned a reward</span>
                   <strong id="reward-banner-text"></strong>
                 </div>
-                <button type="button" id="reward-go-btn" class="btn btn-gold btn-sm tab-trigger-btn" data-target-tab="modules-tab" data-module="rewards" data-i18n="reward_go">See rewards</button>
+                <button type="button" id="reward-go-btn" class="btn btn-gold btn-sm tab-trigger-btn" data-target-tab="progress-tab" data-view="rewards" data-i18n="reward_go">See rewards</button>
               </div>
             </section>
 
@@ -586,60 +593,53 @@
                 <p data-i18n="modules_subtitle">Pick a module to open.</p>
               </div>
             </div>
-            <div class="mod-launcher">
-              <button type="button" class="mod-card mod-card--progress tab-trigger-btn" data-target-tab="progress-tab">
-                <span class="mod-card-icon"><svg class="icon"><use href="#i-progress"/></svg></span>
-                <span class="mod-card-text">
-                  <strong data-i18n="nav_progress">Progress</strong>
-                  <small data-i18n="analytics_subtitle">Monthly scores, trends and habit consistency.</small>
-                </span>
-                <svg class="icon mod-card-go" aria-hidden="true"><use href="#i-chevron-end"/></svg>
-              </button>
+            <div class="mod-launcher mod-launcher--tiles">
               <button type="button" class="mod-card mod-card--azkar" data-open-module="azkar">
                 <span class="mod-card-icon"><svg class="icon"><use href="#i-tasbih"/></svg></span>
                 <span class="mod-card-text">
                   <strong data-i18n="mod_azkar">Dhikr</strong>
-                  <small data-i18n="mod_azkar_desc">Your dhikr and duas, each in its own list</small>
+                  <small data-i18n="mod_azkar_desc">Dhikr and duas</small>
                 </span>
-                <span class="mod-card-peek">
-                  <span class="mod-chip" data-i18n="azk_zikr">Dhikr</span>
-                  <span class="mod-chip" data-i18n="azk_dua">Duas</span>
-                </span>
-                <svg class="icon mod-card-go" aria-hidden="true"><use href="#i-chevron-end"/></svg>
               </button>
               <button type="button" class="mod-card mod-card--sport" data-open-module="sport">
                 <span class="mod-card-icon"><svg class="icon"><use href="#i-cat-sport"/></svg></span>
                 <span class="mod-card-text">
                   <strong data-i18n="mod_sport">Sport</strong>
-                  <small data-i18n="mod_sport_desc">Your training plan, weights and body weight</small>
+                  <small id="mod-peek-sport"></small>
                 </span>
-                <span class="mod-card-peek"><span class="mod-chip" id="mod-peek-sport"></span></span>
-                <svg class="icon mod-card-go" aria-hidden="true"><use href="#i-chevron-end"/></svg>
               </button>
-              <button type="button" class="mod-card mod-card--summary" data-open-module="summary">
-                <span class="mod-card-icon"><svg class="icon"><use href="#i-summary"/></svg></span>
+              <button type="button" class="mod-card mod-card--progress tab-trigger-btn" data-target-tab="progress-tab">
+                <span class="mod-card-icon"><svg class="icon"><use href="#i-progress"/></svg></span>
                 <span class="mod-card-text">
-                  <strong data-i18n="mod_summary">Summary</strong>
-                  <small data-i18n="mod_summary_desc">Your weekly and monthly report, and rewards</small>
+                  <strong data-i18n="nav_progress">Progress</strong>
+                  <small id="mod-peek-progress"></small>
                 </span>
-                <span class="mod-card-peek">
-                  <span class="mod-chip" data-i18n="sum_week">Weekly</span>
-                  <span class="mod-chip" data-i18n="sum_month">Monthly</span>
-                </span>
-                <svg class="icon mod-card-go" aria-hidden="true"><use href="#i-chevron-end"/></svg>
               </button>
-              <button type="button" class="mod-card mod-card--rewards" data-open-module="rewards">
-                <span class="mod-card-icon"><svg class="icon"><use href="#i-trophy"/></svg></span>
+              <button type="button" class="mod-card mod-card--explore" data-open-module="explore">
+                <span class="mod-card-icon"><svg class="icon"><use href="#i-globe"/></svg></span>
                 <span class="mod-card-text">
-                  <strong data-i18n="mod_rewards">Rewards</strong>
-                  <small data-i18n="mod_rewards_desc">Halal rewards you earn with steady days</small>
+                  <strong data-i18n="mod_explore">Explore</strong>
+                  <small data-i18n="mod_explore_desc">Countries and the atlas</small>
                 </span>
-                <span class="mod-card-peek">
-                  <span class="mod-chip" id="mod-peek-earned"></span>
-                  <span class="mod-chip mod-chip--hot" id="mod-peek-ready" hidden></span>
-                </span>
-                <svg class="icon mod-card-go" aria-hidden="true"><use href="#i-chevron-end"/></svg>
               </button>
+            </div>
+          </div>
+
+          <!-- Open module: back to the launcher -->
+          <div class="mod-bar" id="mod-bar" hidden>
+            <button type="button" class="mod-back" id="mod-back"><svg class="icon"><use href="#i-chevron-start"/></svg><span id="mod-back-label"></span></button>
+            <h1 id="mod-title"></h1>
+          </div>
+
+          <div class="mod-pane" data-module="azkar" hidden>
+            <div class="azkar-page" id="azkar-root"></div>
+          </div>
+          <div class="mod-pane" data-module="sport" hidden>
+            <div class="sport-page" id="sport-root"></div>
+          </div>
+
+          <div class="mod-pane" data-module="explore" hidden>
+            <div class="mod-launcher">
               <button type="button" class="mod-card mod-card--countries" data-open-module="countries">
                 <span class="mod-card-icon"><svg class="icon"><use href="#i-globe"/></svg></span>
                 <span class="mod-card-text">
@@ -667,63 +667,13 @@
             </div>
           </div>
 
-          <!-- Open module: back to the launcher -->
-          <div class="mod-bar" id="mod-bar" hidden>
-            <button type="button" class="mod-back" id="mod-back"><svg class="icon"><use href="#i-chevron-start"/></svg><span data-i18n="nav_modules">Modules</span></button>
-            <h1 id="mod-title"></h1>
-          </div>
-
-          <div class="mod-pane" data-module="azkar" hidden>
-            <div class="azkar-page" id="azkar-root"></div>
-          </div>
-          <div class="mod-pane" data-module="sport" hidden>
-            <div class="sport-page" id="sport-root"></div>
-          </div>
-
-          <div class="mod-pane" data-module="summary" hidden>
-          <div class="summary-layout">
-            <div class="card sum-head">
-              <div class="segmented segmented--sm" id="sum-kind">
-                <button type="button" class="active" data-kind="week" data-i18n="sum_week">Weekly</button>
-                <button type="button" data-kind="month" data-i18n="sum_month">Monthly</button>
-              </div>
-              <div class="sum-period">
-                <button type="button" id="sum-prev" class="icon-btn" data-i18n-aria="sum_prev" aria-label="Previous period"><svg class="icon"><use href="#i-chevron-start"/></svg></button>
-                <strong id="sum-label"></strong>
-                <button type="button" id="sum-next" class="icon-btn" data-i18n-aria="sum_next" aria-label="Next period"><svg class="icon"><use href="#i-chevron-end"/></svg></button>
-              </div>
-            </div>
-            <div class="card sum-hero" id="sum-hero"></div>
-            <div class="card sum-chart" id="sum-chart"></div>
-            <div class="sum-block sum-block--routines">
-            <div class="sum-section-head"><h2 data-i18n="sum_routines">Routines</h2><small data-i18n="sum_tap_ring">Tap a ring for details</small></div>
-            <div class="card sum-groups" id="sum-groups"></div>
-            </div>
-            <div class="sum-block sum-block--finance">
-            <div class="sum-section-head"><h2 data-i18n="nav_finance_short">Finance</h2><small data-i18n="sum_tap_hint">Tap a row for details</small></div>
-            <div class="card sum-finance" id="sum-finance"></div>
-            </div>
-          </div>
-          </div>
-
-          <div class="mod-pane" data-module="rewards" hidden>
-          <section class="card rewards-card" aria-labelledby="rewards-title">
-            <div class="card-head">
-              <h2 id="rewards-title" data-i18n="section_rewards">Rewards</h2>
-              <p class="rewards-sub" data-i18n="rewards_sub">Halal rewards that help you grow. Tap the pencil to change any of them.</p>
-            </div>
-            <ol class="rewards-list" id="rewards-list"></ol>
-            <button type="button" class="link-btn rewards-toggle" id="rewards-toggle" hidden>Show all</button>
-          </section>
-          </div>
-
           <!-- The atlas is its own page (/2050/); it loads only when the module is first opened, and
                then fills everything outside the navigation. Its bar carries the way back. -->
           <div class="mod-pane atlas-pane" data-module="atlas" hidden>
             <iframe id="atlas-frame" class="atlas-frame" data-i18n-title="mod_atlas" title="Islamic Atlas" allow="fullscreen"></iframe>
             <div class="atlas-offline" id="atlas-offline" hidden>
               <p data-i18n="atlas_offline">The atlas needs an internet connection.</p>
-              <button type="button" class="btn btn-sm" id="atlas-offline-back" data-i18n="nav_modules">Modules</button>
+              <button type="button" class="btn btn-sm" id="atlas-offline-back" data-i18n="mod_explore">Explore</button>
             </div>
           </div>
 
@@ -812,14 +762,20 @@
           <div class="page-head">
             <div>
               <h1 data-i18n="analytics_title">Performance Analytics</h1>
-              <p data-i18n="analytics_subtitle">Monthly scores, trends and habit consistency.</p>
-            </div>
-            <label class="select-wrap">
+              </div>
+            <label class="select-wrap" id="progress-month">
               <span class="sr-only" data-i18n="month_select_label">Select month</span>
               <select id="month-selector" class="month-sync-select"></select>
             </label>
           </div>
 
+          <div class="segmented" id="progress-views">
+            <button type="button" class="active" data-view="stats" data-i18n="progress_stats">Details</button>
+            <button type="button" data-view="summary" data-i18n="mod_summary">Summary</button>
+            <button type="button" data-view="rewards" data-i18n="mod_rewards">Rewards</button>
+          </div>
+
+          <div class="progress-pane" data-view="stats">
 
           <div class="kpi-grid">
             <div class="card kpi"><span data-i18n="analytics_kpi_avg">Avg Daily Score</span><b id="kpi-avg-score">0%</b></div>
@@ -905,6 +861,44 @@
               <i class="legend-dot score-0"></i><i class="legend-dot score-low"></i><i class="legend-dot score-med"></i><i class="legend-dot score-100"></i>
               <span data-i18n="analytics_heatmap_more">More</span>
             </div>
+          </div>
+          </div>
+
+          <div class="progress-pane" data-view="summary" hidden>
+          <div class="summary-layout">
+            <div class="card sum-head">
+              <div class="segmented segmented--sm" id="sum-kind">
+                <button type="button" class="active" data-kind="week" data-i18n="sum_week">Weekly</button>
+                <button type="button" data-kind="month" data-i18n="sum_month">Monthly</button>
+              </div>
+              <div class="sum-period">
+                <button type="button" id="sum-prev" class="icon-btn" data-i18n-aria="sum_prev" aria-label="Previous period"><svg class="icon"><use href="#i-chevron-start"/></svg></button>
+                <strong id="sum-label"></strong>
+                <button type="button" id="sum-next" class="icon-btn" data-i18n-aria="sum_next" aria-label="Next period"><svg class="icon"><use href="#i-chevron-end"/></svg></button>
+              </div>
+            </div>
+            <div class="card sum-hero" id="sum-hero"></div>
+            <div class="card sum-chart" id="sum-chart"></div>
+            <div class="sum-block sum-block--routines">
+            <div class="sum-section-head"><h2 data-i18n="sum_routines">Routines</h2><small data-i18n="sum_tap_ring">Tap a ring for details</small></div>
+            <div class="card sum-groups" id="sum-groups"></div>
+            </div>
+            <div class="sum-block sum-block--finance">
+            <div class="sum-section-head"><h2 data-i18n="nav_finance_short">Finance</h2><small data-i18n="sum_tap_hint">Tap a row for details</small></div>
+            <div class="card sum-finance" id="sum-finance"></div>
+            </div>
+          </div>
+          </div>
+
+          <div class="progress-pane" data-view="rewards" hidden>
+          <section class="card rewards-card" aria-labelledby="rewards-title">
+            <div class="card-head">
+              <h2 id="rewards-title" data-i18n="section_rewards">Rewards</h2>
+              <p class="rewards-sub" data-i18n="rewards_sub">Halal rewards that help you grow. Tap the pencil to change any of them.</p>
+            </div>
+            <ol class="rewards-list" id="rewards-list"></ol>
+            <button type="button" class="link-btn rewards-toggle" id="rewards-toggle" hidden>Show all</button>
+          </section>
           </div>
         </section>
 

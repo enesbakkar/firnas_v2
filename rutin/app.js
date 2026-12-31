@@ -487,6 +487,7 @@ const UIController = {
       this.renderNotionGrid();
       this.renderAnalytics();
       this.renderHeatmap();
+      this.setProgressView('stats');
       // Show the most recent weeks first (scroll offsets are negative in RTL).
       const scroller = document.querySelector('.heatmap-scroll');
       if (scroller) scroller.scrollLeft = document.documentElement.dir === 'rtl' ? -scroller.scrollWidth : scroller.scrollWidth;
@@ -512,14 +513,16 @@ const UIController = {
     this.dom.tabBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         // The Modules tab always starts at its launcher
-        if (btn.getAttribute('data-tab') === 'modules-tab') this.activeModule = null;
+        if (btn.getAttribute('data-tab') === 'modules-tab') { this.activeModule = null; this.moduleFrom = null; }
         this.showTab(btn.getAttribute('data-tab'));
       });
     });
     document.querySelectorAll('.tab-trigger-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        this.activeModule = btn.dataset.module || null;
+        this.activeModule = null;
+        this.moduleFrom = null;
         this.showTab(btn.getAttribute('data-target-tab'));
+        if (btn.dataset.view) this.setProgressView(btn.dataset.view);
       });
     });
   },
@@ -1819,6 +1822,7 @@ const UIController = {
     document.getElementById('ov-date').textContent = CalendarEngine.getGregorianString(STATE.activeDate);
     document.getElementById('ov-hijri').textContent = CalendarEngine.getHijriString(STATE.activeDate);
     TakbirGoal.render();
+    this.renderNowDhikr();
     const verse = dailyItem(typeof DAILY_VERSES !== 'undefined' ? DAILY_VERSES : null, STATE.activeDate);
     if (verse) {
       document.getElementById('ayah-arabic').textContent = verse.arabic;
@@ -1868,7 +1872,7 @@ const UIController = {
 
   // Modules tab: a launcher of large cards; a module opens only when picked, with a way back.
   renderModule() {
-    const mod = ['azkar', 'sport', 'summary', 'countries', 'rewards', 'atlas'].includes(this.activeModule) ? this.activeModule : null;
+    const mod = ['azkar', 'sport', 'explore', 'countries', 'atlas'].includes(this.activeModule) ? this.activeModule : null;
     this.syncAtlasLayout();
     if (mod !== 'sport') Sport.stopTimer();
     const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
@@ -1876,31 +1880,25 @@ const UIController = {
     document.getElementById('mod-bar').hidden = !mod;
     document.querySelectorAll('.mod-pane').forEach(p => { p.hidden = p.dataset.module !== mod; });
     if (!mod) {
-      // Today's country on its card, so the launcher already says something
-      if (typeof DAILY_COUNTRIES !== 'undefined') {
-        const c = dailyItem(DAILY_COUNTRIES, new Date());
-        if (c) {
-          const flag = document.getElementById('mod-peek-flag');
-          flag.src = `https://flagcdn.com/${c.cc.toLowerCase()}.svg`;
-          document.getElementById('mod-peek-country').textContent = c.name[STATE.language] || c.name.en;
-        }
-      }
       document.getElementById('mod-peek-sport').textContent = Sport.peek();
-      // Rewards: how many are earned, and whether one is waiting to be taken
+      // Progress says so when a reward is waiting to be taken
       const store = Rewards.read();
-      const items = Rewards.status(Rewards.progress());
-      const earned = items.filter(r => r.earned).length;
-      const ready = items.filter(r => r.earned && !store.claimed[r.id]).length;
-      document.getElementById('mod-peek-earned').textContent = dict.mod_rewards_earned.replace('{n}', earned).replace('{t}', items.length);
-      const readyEl = document.getElementById('mod-peek-ready');
-      readyEl.hidden = !ready;
-      readyEl.textContent = dict.mod_rewards_ready.replace('{n}', ready);
+      const ready = Rewards.status(Rewards.progress()).filter(r => r.earned && !store.claimed[r.id]).length;
+      document.getElementById('mod-peek-progress').textContent = ready ? dict.mod_rewards_ready.replace('{n}', ready) : dict.mod_progress_desc;
       return;
     }
     document.getElementById('mod-title').textContent = dict[`mod_${mod}`];
-    if (mod === 'sport') { Sport.selectedWd = null; Sport.render(); } else if (mod === 'summary') this.renderPeriodSummary();
+    document.getElementById('mod-back-label').textContent = dict[this.moduleParent() ? 'mod_explore'
+      : { 'today-tab': 'nav_routines', 'overview-tab': 'nav_overview' }[this.moduleFrom] || 'nav_modules'];
+    if (mod === 'sport') { Sport.selectedWd = null; Sport.render(); }
     else if (mod === 'azkar') Azkar.render();
-    else if (mod === 'rewards') Rewards.render();
+    else if (mod === 'explore') {
+      const c = typeof DAILY_COUNTRIES !== 'undefined' && dailyItem(DAILY_COUNTRIES, new Date());
+      if (c) {
+        document.getElementById('mod-peek-flag').src = `https://flagcdn.com/${c.cc.toLowerCase()}.svg`;
+        document.getElementById('mod-peek-country').textContent = c.name[STATE.language] || c.name.en;
+      }
+    }
     else if (mod === 'atlas') this.renderAtlas();
     else this.renderCountry();
   },
@@ -1912,8 +1910,8 @@ const UIController = {
     const frame = document.getElementById('atlas-frame');
     const loaded = !!frame.getAttribute('src');
     document.getElementById('atlas-offline').hidden = loaded || navigator.onLine;
-    if (loaded) frame.contentWindow.postMessage({ type: 'atlas-2050:label', label: dict.nav_modules }, location.origin);
-    else if (navigator.onLine) frame.src = '../2050/?embed=1&back=' + encodeURIComponent(dict.nav_modules);
+    if (loaded) frame.contentWindow.postMessage({ type: 'atlas-2050:label', label: dict.mod_explore }, location.origin);
+    else if (navigator.onLine) frame.src = '../2050/?embed=1&back=' + encodeURIComponent(dict.mod_explore);
   },
 
   // The atlas fills everything outside the navigation; every other page keeps the padded layout
@@ -1928,14 +1926,71 @@ const UIController = {
     window.scrollTo(0, 0);
   },
 
+  // Opened from a routine or the home page: the way back leads there, not to the launcher
+  openModuleFrom(tab, mod) {
+    this.activeModule = mod;
+    this.moduleFrom = tab;
+    this.showTab('modules-tab');
+  },
+  moduleParent() { return ['countries', 'atlas'].includes(this.activeModule) ? 'explore' : null; },
+  closeModule() {
+    const from = this.moduleFrom;
+    if (!from) { this.openModule(this.moduleParent()); return; }
+    this.activeModule = null;
+    this.moduleFrom = null;
+    this.showTab(from);
+  },
+
+  setProgressView(view) {
+    document.querySelectorAll('#progress-views button').forEach(b => {
+      b.classList.toggle('active', b.dataset.view === view);
+      b.setAttribute('aria-pressed', b.dataset.view === view);
+    });
+    document.querySelectorAll('.progress-pane').forEach(p => { p.hidden = p.dataset.view !== view; });
+    document.getElementById('progress-month').hidden = view !== 'stats';
+    if (view === 'summary') this.renderPeriodSummary();
+    else if (view === 'rewards') Rewards.render();
+  },
+
+  // Home page: one line for the dhikr of this hour, gone once its routine is ticked
+  renderNowDhikr() {
+    const id = Azkar.now(new Date().getHours(), StorageManager.getDayState(formatDateKey(STATE.todayDate)));
+    const btn = document.getElementById('now-dhikr');
+    btn.hidden = !id;
+    if (!id) return;
+    btn.dataset.cat = id;
+    document.getElementById('now-dhikr-text').textContent = (TRANSLATIONS[STATE.language] || TRANSLATIONS.en)[`azk_now_${id}`];
+    document.getElementById('now-dhikr-icon').setAttribute('href', id === 'morning' ? '#i-h-sunrise' : '#i-h-moon');
+  },
+
   setupModules() {
     document.querySelectorAll('[data-open-module]').forEach(b => b.addEventListener('click', () => this.openModule(b.dataset.openModule)));
-    document.getElementById('mod-back').addEventListener('click', () => this.openModule(null));
+    document.getElementById('mod-back').addEventListener('click', () => this.closeModule());
+    document.getElementById('progress-views').addEventListener('click', e => { if (e.target.dataset.view) this.setProgressView(e.target.dataset.view); });
+    document.getElementById('now-dhikr').addEventListener('click', e => Azkar.openAt(e.currentTarget.dataset.cat, 'overview-tab'));
+    // A tap on these routines opens the module where they are done; their check box still ticks by hand
+    const opens = {
+      daily_hifz: () => Tesbit.open(),
+      quran_devotion: () => Tesbit.open(),
+      morning_dhikr: () => Azkar.openAt('morning', 'today-tab'),
+      evening_dhikr: () => Azkar.openAt('evening', 'today-tab'),
+      physical_training: () => this.openModuleFrom('today-tab', 'sport')
+    };
+    Object.entries(opens).forEach(([routine, open]) => {
+      const row = document.querySelector(`#today-tab .task-checkbox[data-key="${routine}"]`)?.closest('.habit-row');
+      if (!row) return;
+      row.classList.add('has-sheet');
+      row.addEventListener('click', e => {
+        if (e.target.closest('input, .check')) return;
+        e.preventDefault();
+        open();
+      });
+    });
     // The atlas draws the way back in its own bar and reports the click
-    document.getElementById('atlas-offline-back').addEventListener('click', () => this.openModule(null));
+    document.getElementById('atlas-offline-back').addEventListener('click', () => this.closeModule());
     window.addEventListener('message', (e) => {
       const frame = document.getElementById('atlas-frame');
-      if (e.origin === location.origin && e.source === frame.contentWindow && e.data && e.data.type === 'atlas-2050:back') this.openModule(null);
+      if (e.origin === location.origin && e.source === frame.contentWindow && e.data && e.data.type === 'atlas-2050:back') this.closeModule();
     });
     window.addEventListener('online', () => { if (this.activeModule === 'atlas') this.renderAtlas(); });
     this.countryOffset = 0;
