@@ -3,10 +3,12 @@
 // into the day's record (hifz: ayah ranges, rev: ticks), so it syncs with the routines; weak pages and the surahs whose tafsir is done are kept here.
 const Tesbit = {
   KEY: 'hrt_tesbit',
+  START: '2027-01-01',
   KNOWN: [5105, 6236],   // memorized before the module: al-Mujadila to an-Nas
   RECENT: 10,            // the newest pages, read twice a day
   JUZ_PAGES: 20,
   JUZ_A_DAY: 2,
+  folds: {},             // which drop-downs are open
 
   // ---------- The mushaf ----------
   _pageOf: null,
@@ -59,7 +61,7 @@ const Tesbit = {
     if (values && values.tesbit) localStorage.setItem(this.KEY, JSON.stringify(values.tesbit));
   },
   logDays() {
-    return Object.keys(STATE.db).filter(k => Array.isArray(STATE.db[k].hifz) && STATE.db[k].hifz.length).sort();
+    return Object.keys(STATE.db).filter(k => k >= this.START && Array.isArray(STATE.db[k].hifz) && STATE.db[k].hifz.length).sort();
   },
   // 1 for every memorized ayah; `before` leaves out that day and the ones after it
   known(before) {
@@ -132,7 +134,7 @@ const Tesbit = {
     return { recent: recent.sort((a, b) => a - b), juz, start: round[0], done: { r: rev.r || [], j: rev.j || [] } };
   },
   revisionStart(key, old) {
-    const last = Object.keys(STATE.db).filter(k => k < key && STATE.db[k].rev && (STATE.db[k].rev.j || []).some(Boolean)).sort().pop();
+    const last = Object.keys(STATE.db).filter(k => k >= this.START && k < key && STATE.db[k].rev && (STATE.db[k].rev.j || []).some(Boolean)).sort().pop();
     if (!last) return old[0];
     const { juz, done } = this.revision(last);
     const read = juz[done.j.lastIndexOf(1)] || [];
@@ -150,7 +152,7 @@ const Tesbit = {
     }))];
     const today = (STATE.db[key] || {}).hifz || [];
     const next = this.next(this.known());
-    const current = surahs(today.length ? today : next ? [next] : []);
+    const current = key < this.START ? [] : surahs(today.length ? today : next ? [next] : []);
     const learned = surahs(this.logDays().flatMap(k => STATE.db[k].hifz));
     const all = [...new Set([...current, ...learned, ...surahs([this.KNOWN]).reverse()])];
     return {
@@ -169,6 +171,7 @@ const Tesbit = {
 
   // ---------- When it ends ----------
   forecast(key) {
+    if (key < this.START) key = this.START;
     const known = this.known();
     let left = 0;
     for (let id = 1; id <= 6236; id++) if (!known[id]) left += this.pageShare(id);
@@ -253,97 +256,119 @@ const Tesbit = {
     return a === b ? a : `${a} – ${b}`;
   },
   date: d => d.toLocaleDateString(appLocale(), { day: 'numeric', month: 'long', year: 'numeric' }),
-  peek() {
-    const { done } = this.forecast(this.key());
-    return this.t().tes_peek.replace('{n}', Math.floor(done));
-  },
 
   render() {
     const root = document.getElementById('tesbit-root');
-    if (!root || root.closest('.mod-pane').hidden) return;
+    if (!root || !root.closest('.tab-pane').classList.contains('active-pane')) return;
     const dict = this.t();
-    const key = this.key();
+    const e = escapeHTML;
+    // Before the first day the screen shows that day's plan, with nothing to tick yet
+    const early = this.key() < this.START;
+    const key = early ? this.START : this.key();
     const log = (STATE.db[key] || {}).hifz || [];
     const known = this.known();
     const next = this.next(known);
     const f = this.forecast(key);
     const rev = this.revision(key);
     const { weak } = this.read();
-    const taf = this.tafsirPlan(key);
-    const tafRow = (n, sub) => check(`data-tes-tafsir="${n}"`, taf.done.includes(n), dict.tes_taf_of.replace('{s}', this.surahName(n)), sub);
-    const check = (attr, on, title, sub) => `
-      <label class="habit-row"><input type="checkbox" ${attr}${on ? ' checked' : ''}><span class="check"></span>
-        <span class="habit-text"><strong>${escapeHTML(title)}</strong><small>${escapeHTML(sub)}</small></span></label>`;
+    const taf = this.tafsirPlan(this.key());
+    const day = parseDateKey(key).toLocaleDateString(appLocale(), { day: 'numeric', month: 'long', weekday: 'long' });
+    const tick = (attr, on, label) => `<label class="tes-tick"><input type="checkbox" ${attr}${on ? ' checked' : ''}${early && !attr.includes('tafsir') ? ' disabled' : ''} aria-label="${e(label)}"><span class="check"></span></label>`;
+    const row = (title, sub, ticks) => `<div class="tes-row"><span class="habit-text"><strong>${e(title)}</strong><small>${e(sub)}</small></span>${ticks}</div>`;
+    const tafRow = (n, sub) => {
+      const title = dict.tes_taf_of.replace('{s}', this.surahName(n));
+      return row(title, sub, tick(`data-tes-tafsir="${n}"`, taf.done.includes(n), title));
+    };
+    const fold = (id, title, count, body) => `<details class="tes-fold" data-tes-fold="${id}"${this.folds[id] ? ' open' : ''}>
+      <summary><span>${e(title)}</span><small>${e(count)}</small><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>${body}</details>`;
+    // The portion in large: surah, ayahs and page, with the Arabic name beside it
+    const portion = r => {
+      const from = this.locate(r[0]);
+      const to = this.locate(r[1]);
+      const one = from.surah === to.surah;
+      const ayahs = one ? dict.tes_ayahs.replace('{a}', from.ayah === to.ayah ? from.ayah : `${from.ayah}–${to.ayah}`) : this.label(r);
+      return `<div class="tes-portion"><div><strong>${e(one ? this.surahName(from.surah) : `${this.surahName(from.surah)} – ${this.surahName(to.surah)}`)}</strong>
+        <span>${e(ayahs)} · ${e(this.pageLabel(this.pageOf(r[0]), this.pageOf(r[1])))}</span></div>${STATE.language === 'ar' ? '' : `<b lang="ar" dir="rtl">${MUSHAF_NAMES.ar[from.surah - 1]}</b>`}</div>`;
+    };
 
-    const rest = next && this.surahRest(log.length ? [0, next[0] - 1] : next, known);
-    const restBtn = rest ? `<button type="button" class="btn btn-secondary btn-sm" data-tes-rest="${rest[0][0]}-${rest[rest.length - 1][1]}">${
-      escapeHTML(dict.tes_finish.replace('{s}', this.surahName(this.locate(rest[0][0]).surah)).replace('{n}', rest.reduce((n, [a, b]) => n + b - a + 1, 0)))}</button>` : '';
+    const rest = next && !early && this.surahRest(log.length ? [0, next[0] - 1] : next, known);
+    const juzPct = j => {
+      const [p1, p2] = this.juzPages(j);
+      return Math.round(100 - (this.pages(this.missing(this.pageRange(p1)[0], this.pageRange(p2)[1], known)) / (p2 - p1 + 1)) * 100);
+    };
+    const juz = Array.from({ length: 30 }, (_, i) => ({ n: i + 1, pct: juzPct(i + 1) }));
+    const ticks = [...rev.juz.map((_, i) => rev.done.j[i]), ...(rev.recent.length ? [0, 1].map(i => rev.done.r[i]) : [])];
+    const scroll = root.querySelector('.tes-list')?.scrollTop || 0;
 
     root.innerHTML = `
-      <section class="card tes-hero">
-        <div class="tes-hero-main"><b>${Math.floor(f.done)}<small> / 604</small></b><span>${escapeHTML(dict.tes_memorized)}</span></div>
-        <div class="tes-hero-date"><span>${escapeHTML(f.plan ? dict.tes_finish_date : dict.tes_complete)}</span>${f.plan ? `<b>${escapeHTML(this.date(f.plan))}</b>` : ''}
-          ${f.own ? `<small>${escapeHTML(dict.tes_own.replace('{d}', this.date(f.own)).replace('{n}', (Math.round(f.pace * 10) / 10).toLocaleString(appLocale())))}</small>` : ''}</div>
-        <div class="read-bar"><span style="width:${(f.done / 604) * 100}%"></span></div>
+      <section class="tes-hero">
+        <div class="tes-hero-top">
+          <div><b>${Math.floor(f.done)}<small> / 604</small></b><span>${e(dict.tes_memorized)}</span></div>
+          <div class="tes-hero-date"><span>${e(f.plan ? dict.tes_finish_date : dict.tes_complete)}</span>${f.plan ? `<b>${e(this.date(f.plan))}</b>` : ''}</div>
+        </div>
+        <div class="tes-strip" aria-hidden="true">${juz.map(j => `<i style="--p:${j.pct}%"></i>`).join('')}</div>
+        ${f.own ? `<p>${e(dict.tes_own.replace('{d}', this.date(f.own)).replace('{n}', (Math.round(f.pace * 10) / 10).toLocaleString(appLocale())))}</p>` : ''}
       </section>
 
       <div class="tes-cols">
-      <section class="card">
-        <div class="card-head card-head--row"><h2>${escapeHTML(dict.tes_today)}</h2><small class="muted">${escapeHTML(parseDateKey(key).toLocaleDateString(appLocale(), { day: 'numeric', month: 'long', weekday: 'long' }))}</small></div>
-        ${log.map((r, i) => check(`data-tes-undo="${i}"`, true, this.label(r), this.pageLabel(this.pageOf(r[0]), this.pageOf(r[1])))).join('')}
-        ${!log.length && next ? `${check(`data-tes-add="${next.join('-')}"`, false, this.label(next), this.pageLabel(this.pageOf(next[0]), this.pageOf(next[1])))}
-          <p class="tes-tip">${escapeHTML(dict.tes_tip)}</p>` : ''}
-        ${log.length && next ? `<p class="tes-tip">${escapeHTML(dict.tes_tomorrow)} <b>${escapeHTML(this.label(next))}</b></p>` : ''}
-        ${next ? `<div class="tes-actions">${restBtn}<button type="button" class="btn btn-secondary btn-sm" data-tes-form><svg class="icon"><use href="#i-plus"/></svg>${escapeHTML(dict.tes_more)}</button></div>
+      <div class="tes-col">
+      <section class="card tes-today">
+        <div class="card-head card-head--row"><h2>${e(early ? dict.tes_first : dict.tes_today)}</h2><small class="muted">${e(day)}</small></div>
+        ${log.map((r, i) => `<div class="tes-done">${portion(r)}<div class="tes-done-bar"><span><svg class="icon" aria-hidden="true"><use href="#i-check-mark"/></svg>${e(dict.tes_add)}</span><button type="button" class="link-btn" data-tes-undo="${i}">${e(dict.tes_undo)}</button></div></div>`).join('')}
+        ${!log.length && next ? `${portion(next)}
+          <button type="button" class="btn btn-primary tes-main" data-tes-add="${next.join('-')}"${early ? ' disabled' : ''}>${e(early ? dict.tes_starts.replace('{d}', day) : dict.tes_add)}</button>
+          <p class="tes-tip">${e(dict.tes_tip)}</p>` : ''}
+        ${log.length && next ? `<p class="tes-tip">${e(dict.tes_tomorrow)} <b>${e(this.label(next))}</b></p>` : ''}
+        ${next && !early ? `<div class="tes-actions">${rest ? `<button type="button" class="btn btn-secondary btn-sm" data-tes-rest="${rest[0][0]}-${rest[rest.length - 1][1]}">${
+          e(dict.tes_finish.replace('{s}', this.surahName(this.locate(rest[0][0]).surah)).replace('{n}', rest.reduce((n, [a, b]) => n + b - a + 1, 0)))}</button>` : ''}<button type="button" class="btn btn-secondary btn-sm" data-tes-form><svg class="icon"><use href="#i-plus"/></svg>${e(dict.tes_more)}</button></div>
         <form class="read-form" id="tes-form" hidden>
-          <label class="read-field"><span>${escapeHTML(dict.tes_surah)}</span><select name="surah"></select></label>
+          <label class="read-field"><span>${e(dict.tes_surah)}</span><select name="surah"></select></label>
           <div class="tes-ayahs">
-            <label class="read-field"><span>${escapeHTML(dict.tes_from)}</span><input name="from" type="number" inputmode="numeric" min="1" required></label>
-            <label class="read-field"><span>${escapeHTML(dict.tes_to)}</span><input name="to" type="number" inputmode="numeric" min="1" required></label>
+            <label class="read-field"><span>${e(dict.tes_from)}</span><input name="from" type="number" inputmode="numeric" min="1" required></label>
+            <label class="read-field"><span>${e(dict.tes_to)}</span><input name="to" type="number" inputmode="numeric" min="1" required></label>
           </div>
           <p class="tes-tip" id="tes-form-msg" role="status"></p>
-          <div class="read-form-actions"><button type="button" class="btn btn-secondary btn-sm" data-tes-form>${escapeHTML(dict.read_cancel)}</button><button type="submit" class="btn btn-primary btn-sm">${escapeHTML(dict.tes_add)}</button></div>
+          <div class="read-form-actions"><button type="button" class="btn btn-secondary btn-sm" data-tes-form>${e(dict.read_cancel)}</button><button type="submit" class="btn btn-primary btn-sm">${e(dict.tes_add)}</button></div>
         </form>` : ''}
       </section>
 
-      <section class="card">
-        <div class="card-head"><h2>${escapeHTML(dict.tes_rev)}</h2></div>
-        ${rev.juz.map((pages, i) => check(`data-tes-rev="j-${i}"`, rev.done.j[i], dict.tes_juz_n.replace('{n}', i + 1), `${this.pageList(pages)} · ${this.surahSpan(pages)}`)).join('')}
-        ${rev.recent.length ? [0, 1].map(i => check(`data-tes-rev="r-${i}"`, rev.done.r[i], dict.tes_recent.replace('{n}', rev.recent.length).replace('{i}', i + 1), this.pageList(rev.recent))).join('')
-          : `<p class="tes-tip">${escapeHTML(dict.tes_recent_none)}</p>`}
-        ${weak.length ? `<h3 class="tes-sub">${escapeHTML(dict.tes_weak)}</h3>${weak.map(p => `
-          <div class="tes-weak"><span><b>${escapeHTML(this.pageLabel(p, p))}</b> ${escapeHTML(this.label(this.pageRange(p)))}</span><button type="button" class="link-btn" data-tes-weak="${p}">${escapeHTML(dict.tes_strong)}</button></div>`).join('')}` : ''}
+      <section class="card tes-tafsir">
+        <div class="card-head"><h2>${e(dict.tes_taf)}</h2></div>
+        ${taf.current.map(n => tafRow(n, dict.tes_taf_today)).join('')}
+        ${taf.waiting ? tafRow(taf.waiting, dict.tes_taf_waiting) : ''}
+        ${fold('taf', dict.tes_taf_all, dict.tes_taf_count.replace('{n}', taf.all.filter(n => taf.done.includes(n)).length).replace('{t}', taf.all.length),
+          `<div class="tes-list">${taf.all.map(n => `<label><input type="checkbox" data-tes-tafsir="${n}"${taf.done.includes(n) ? ' checked' : ''}><span class="check"></span><span>${e(this.surahName(n))}</span></label>`).join('')}</div>`)}
       </section>
       </div>
 
-      <section class="card">
-        <div class="card-head card-head--row"><h2>${escapeHTML(dict.tes_taf)}</h2><small class="muted">${escapeHTML(dict.tes_taf_count.replace('{n}', taf.all.filter(n => taf.done.includes(n)).length).replace('{t}', taf.all.length))}</small></div>
-        ${taf.current.map(n => tafRow(n, dict.tes_taf_today)).join('')}
-        ${taf.waiting ? tafRow(taf.waiting, dict.tes_taf_waiting) : ''}
-        <h3 class="tes-sub">${escapeHTML(dict.tes_taf_all)}</h3>
-        <div class="tes-surahs">${taf.all.map(n => `<button type="button" class="tes-pg${taf.done.includes(n) ? ' is-full' : ''}" data-tes-tafsir="${n}" aria-pressed="${taf.done.includes(n)}">${escapeHTML(this.surahName(n))}</button>`).join('')}</div>
+      <div class="tes-col">
+      <section class="card tes-rev">
+        <div class="card-head card-head--row"><h2>${e(early ? dict.tes_first_rev : dict.tes_rev)}</h2>${early ? '' : `<small class="read-sum${ticks.every(Boolean) ? ' is-done' : ''}">${ticks.filter(Boolean).length}/${ticks.length}</small>`}</div>
+        ${rev.juz.map((pages, i) => row(this.surahSpan(pages), `${dict.tes_juz_n.replace('{n}', i + 1)} · ${this.pageList(pages)}`, tick(`data-tes-rev="j-${i}"`, rev.done.j[i], this.surahSpan(pages)))).join('')}
+        ${rev.recent.length ? row(dict.tes_recent.replace('{n}', rev.recent.length), `${dict.tes_twice} · ${this.pageList(rev.recent)}`,
+          [0, 1].map(i => tick(`data-tes-rev="r-${i}"`, rev.done.r[i], `${dict.tes_recent.replace('{n}', rev.recent.length)}, ${i + 1}`)).join(''))
+          : `<p class="tes-tip">${e(dict.tes_recent_none)}</p>`}
+        ${weak.length ? `<h3 class="tes-sub">${e(dict.tes_weak)}</h3>${weak.map(p => `
+          <div class="tes-row"><span class="habit-text"><strong>${e(this.label(this.pageRange(p)))}</strong><small>${e(this.pageLabel(p, p))}</small></span><button type="button" class="link-btn" data-tes-weak="${p}">${e(dict.tes_strong)}</button></div>`).join('')}` : ''}
       </section>
 
-      <section class="card">
-        <div class="card-head"><h2>${escapeHTML(dict.tes_map)}</h2><p>${escapeHTML(dict.tes_map_hint)}</p></div>
-        <div class="tes-map">${Array.from({ length: 30 }, (_, i) => {
-          const j = i + 1;
-          const [p1, p2] = this.juzPages(j);
-          const a = this.pageRange(p1)[0];
-          const b = this.pageRange(p2)[1];
-          const pct = Math.round(100 - (this.pages(this.missing(a, b, known)) / (p2 - p1 + 1)) * 100);
-          return `<button type="button" class="tes-juz${pct === 100 ? ' is-full' : ''}" data-tes-juz="${j}" aria-pressed="${this.openJuz === j}" style="--p:${pct}%" aria-label="${escapeHTML(dict.tes_juz.replace('{n}', j))}, ${pct}%"><b>${j}</b></button>`;
-        }).join('')}</div>
-        ${this.openJuz ? `<h3 class="tes-sub">${escapeHTML(dict.tes_juz.replace('{n}', this.openJuz))}</h3><div class="tes-pages">${(() => {
+      <section class="card tes-mapcard">
+        ${fold('map', dict.tes_map, dict.tes_map_count.replace('{n}', juz.filter(j => j.pct === 100).length), `
+        <p class="tes-tip">${e(dict.tes_map_hint)}</p>
+        <div class="tes-map">${juz.map(j => `<button type="button" class="tes-juz${j.pct === 100 ? ' is-full' : ''}" data-tes-juz="${j.n}" aria-pressed="${this.openJuz === j.n}" style="--p:${j.pct}%" aria-label="${e(dict.tes_juz.replace('{n}', j.n))}, ${j.pct}%"><b>${j.n}</b></button>`).join('')}</div>
+        ${this.openJuz ? `<h3 class="tes-sub">${e(dict.tes_juz.replace('{n}', this.openJuz))}</h3><div class="tes-pages">${(() => {
           const [p1, p2] = this.juzPages(this.openJuz);
           return Array.from({ length: p2 - p1 + 1 }, (_, i) => p1 + i).map(p => {
             const [a, b] = this.pageRange(p);
             const full = !this.missing(a, b, known).length;
             const isWeak = weak.includes(p);
-            return `<button type="button" class="tes-pg${full ? ' is-full' : ''}${isWeak ? ' is-weak' : ''}" ${full ? `data-tes-weak="${p}" aria-pressed="${isWeak}"` : 'disabled'} title="${escapeHTML(this.label([a, b]))}">${p}</button>`;
+            return `<button type="button" class="tes-pg${full ? ' is-full' : ''}${isWeak ? ' is-weak' : ''}" ${full ? `data-tes-weak="${p}" aria-pressed="${isWeak}"` : 'disabled'} title="${e(this.label([a, b]))}">${p}</button>`;
           }).join('');
-        })()}</div>` : ''}
-      </section>`;
+        })()}</div>` : ''}`)}
+      </section>
+      </div>
+      </div>`;
+    root.querySelector('.tes-list').scrollTop = scroll;
   },
 
   fillForm() {
@@ -368,8 +393,7 @@ const Tesbit = {
   },
 
   open() {
-    document.querySelector('[data-tab="modules-tab"]').click();
-    UIController.openModule('tesbit');
+    UIController.showTab('tesbit-tab');
   },
 
   setup() {
@@ -377,9 +401,7 @@ const Tesbit = {
     if (!root) return;
     root.addEventListener('change', e => {
       const d = e.target.dataset;
-      if (d.tesAdd) this.add(...d.tesAdd.split('-').map(Number));
-      else if (d.tesUndo) this.remove(Number(d.tesUndo));
-      else if (d.tesRev) this.tickRevision(d.tesRev[0], Number(d.tesRev.slice(2)), e.target.checked);
+      if (d.tesRev) this.tickRevision(d.tesRev[0], Number(d.tesRev.slice(2)), e.target.checked);
       else if (d.tesTafsir) this.toggleTafsir(Number(d.tesTafsir));
       else if (e.target.name === 'surah') this.fillAyahs();
     });
@@ -387,9 +409,9 @@ const Tesbit = {
       const btn = e.target.closest('button');
       if (!btn) return;
       const d = btn.dataset;
-      if (d.tesRest) this.add(...d.tesRest.split('-').map(Number));
+      if (d.tesAdd || d.tesRest) this.add(...(d.tesAdd || d.tesRest).split('-').map(Number));
+      else if (d.tesUndo) this.remove(Number(d.tesUndo));
       else if (d.tesWeak) this.toggleWeak(Number(d.tesWeak));
-      else if (d.tesTafsir) this.toggleTafsir(Number(d.tesTafsir));
       else if (d.tesJuz) { this.openJuz = this.openJuz === Number(d.tesJuz) ? null : Number(d.tesJuz); this.render(); }
       else if ('tesForm' in d) {
         const form = document.getElementById('tes-form');
@@ -397,6 +419,9 @@ const Tesbit = {
         if (!form.hidden) this.fillForm();
       }
     });
+    root.addEventListener('toggle', e => {
+      if (e.target.dataset.tesFold) this.folds[e.target.dataset.tesFold] = e.target.open;
+    }, true);
     root.addEventListener('submit', e => {
       e.preventDefault();
       const { surah, from, to } = e.target.elements;

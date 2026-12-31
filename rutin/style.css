@@ -951,7 +951,9 @@ input:focus-visible + .check, .chip input:focus-visible + span { outline: 2px so
 .mod-card:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(8, 40, 64, 0.24); }
 .mod-card:active { transform: scale(0.985); }
 .mod-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.mod-card--tesbit { --mod-bg: linear-gradient(135deg, #0b3d2e 0%, #14694a 60%, #23995a 100%); }
+.mod-card--progress { --mod-bg: linear-gradient(135deg, #0b2f4f 0%, #1d5f8a 60%, #2a86b5 100%); }
+.mod-back--progress { margin-bottom: 12px; }
+@media (min-width: 1024px) { .mod-card--progress, .mod-back--progress { display: none; } }
 .mod-card--summary { --mod-bg: linear-gradient(135deg, #0b2f4f 0%, #0e7490 100%); }
 .mod-card--countries { --mod-bg: linear-gradient(135deg, #0e7490 0%, #0891a8 55%, #14b8a6 100%); }
 .mod-card--sport { --mod-bg: linear-gradient(135deg, #064e3b 0%, #047857 55%, #10b981 100%); }
@@ -1791,33 +1793,66 @@ body.atlas-open #mod-bar { display: none; }
 #today-tab .read-sum.is-done { background: var(--sec, var(--chip)); color: #fff; }
 
 /* Tesbit: memorizing the Quran */
-.tesbit-page { display: grid; gap: 16px; }
-.tes-hero { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 14px 24px; }
-.tes-hero-main b { display: block; font-family: var(--font-display); font-size: 2.4rem; font-weight: 600; line-height: 1.1; }
-.tes-hero-main small { font-size: 1.05rem; color: var(--muted); font-weight: 500; }
-.tes-hero span, .tes-hero-date small { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
-.tes-hero-date { display: grid; gap: 2px; justify-items: end; text-align: end; }
-.tes-hero-date b { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; }
-.tes-hero .read-bar { grid-column: 1 / -1; height: 8px; }
-.tes-cols { display: grid; gap: 16px; align-items: start; }
-.tesbit-page .habit-row { padding-inline: 4px; }
-.tes-tip { margin: 8px 4px 0; font-size: 0.84rem; color: var(--muted); }
+.tesbit-page { display: grid; gap: 14px; }
+.tesbit-page .card { margin: 0; }
+.tes-hero { padding: 20px; border-radius: var(--radius); color: #fff; background: linear-gradient(135deg, #0b3d2e 0%, #125c43 60%, #1a7a4c 100%); box-shadow: var(--shadow); }
+.tes-hero-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.tes-hero b { display: block; font-family: var(--font-display); font-size: 2.5rem; font-weight: 600; line-height: 1.05; }
+.tes-hero b small { font-size: 1rem; font-weight: 500; opacity: 0.8; }
+.tes-hero span, .tes-hero p { font-size: 0.8rem; opacity: 0.88; }
+.tes-hero p { margin-top: 10px; }
+.tes-hero-date { text-align: end; }
+.tes-hero-date b { margin-top: 2px; font-size: 1.15rem; line-height: 1.3; }
+.tes-strip { display: grid; grid-template-columns: repeat(30, 1fr); gap: 3px; margin-top: 18px; }
+.tes-strip i { height: 14px; border-radius: 3px; background: linear-gradient(to top, #f5c66b var(--p), rgba(255, 255, 255, 0.2) var(--p)); }
+.tes-cols, .tes-col { display: contents; }
+.tes-today { order: 1; } .tes-rev { order: 2; } .tes-tafsir { order: 3; } .tes-mapcard { order: 4; }
+.tes-portion { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.tes-portion strong { display: block; font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; line-height: 1.2; }
+.tes-portion span { font-size: 0.88rem; color: var(--muted); }
+.tes-portion > b { font-family: var(--font-quran); font-size: 1.9rem; font-weight: 400; line-height: 1.4; color: var(--accent-text); white-space: nowrap; }
+.tes-main { width: 100%; min-height: 50px; margin-top: 16px; font-size: 1rem; font-weight: 600; }
+.tes-main:disabled { color: var(--muted); background: var(--surface-2); opacity: 1; cursor: default; }
+.tes-done { padding: 14px; border-radius: 12px; background: var(--surface-2); }
+.tes-done + .tes-done { margin-top: 8px; }
+.tes-done-bar { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+.tes-done-bar span { display: inline-flex; align-items: center; gap: 6px; font-size: 0.86rem; font-weight: 600; color: var(--success); }
+.tes-done-bar .icon { width: 16px; height: 16px; }
+.tes-tip { margin-top: 10px; font-size: 0.82rem; color: var(--muted); }
 .tes-tip b { color: var(--text); }
 .tes-tip:empty { display: none; }
 .tes-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .tesbit-page .read-form { margin-top: 12px; }
 .tes-ayahs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .tes-sub { margin: 18px 0 8px; font-size: 0.9rem; font-weight: 600; }
-.tes-weak { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 4px; font-size: 0.88rem; border-top: 1px solid var(--border); }
-.tes-weak .link-btn { flex: none; }
-.tes-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; }
-.tes-juz, .tes-pg { min-height: 46px; border-radius: 10px; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--muted); background: var(--surface-2); }
+.tes-row { display: flex; align-items: center; gap: 4px; min-height: 60px; padding: 6px 0; border-top: 1px solid var(--border); }
+.card-head + .tes-row { border-top: 0; }
+.tes-row .link-btn { flex: none; }
+.tes-tick { position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-inline-end: -8px; cursor: pointer; }
+.tes-tick + .tes-tick { margin-inline-start: 0; }
+.tes-tick input, .tes-list input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.tes-tick:has(input:disabled) { opacity: 0.4; cursor: default; }
+.tes-fold summary { display: flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; list-style: none; font-weight: 600; }
+.tes-fold summary::-webkit-details-marker { display: none; }
+.tes-fold summary small { margin-inline-start: auto; font-size: 0.82rem; font-weight: 500; color: var(--muted); }
+.tes-fold summary .icon { width: 18px; height: 18px; color: var(--muted); transition: transform 0.18s ease; }
+.tes-fold[open] summary .icon { transform: rotate(180deg); }
+.tes-tafsir .tes-fold { margin-top: 8px; padding-inline: 14px; border-radius: 12px; background: var(--surface-2); }
+.tes-mapcard { padding-block: 6px; }
+.tes-mapcard summary span { font-family: var(--font-display); font-size: 1.05rem; }
+.tes-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; max-height: 308px; padding-bottom: 10px; overflow-y: auto; overscroll-behavior: contain; position: relative; }
+.tes-list label { position: relative; display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 0.92rem; cursor: pointer; }
+.tes-list .check { width: 22px; height: 22px; }
+.tes-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; margin-block: 12px; }
+.tes-juz, .tes-pg { min-height: 44px; border-radius: 10px; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--muted); background: var(--surface-2); }
 .tes-juz { background: linear-gradient(to top, color-mix(in srgb, var(--accent) 45%, var(--surface-2)) var(--p), var(--surface-2) var(--p)); }
-.tes-juz.is-full, .tes-pg.is-full { background: var(--accent); color: #fff; }
+.tes-juz.is-full, .tes-pg.is-full { background: var(--accent); color: var(--accent-ink); }
 .tes-juz[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
-.tes-pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px; }
-.tes-surahs { display: flex; flex-wrap: wrap; gap: 6px; }
-.tes-surahs .tes-pg { min-height: 44px; padding: 0 12px; font-size: 0.86rem; }
+.tes-pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px; margin-bottom: 12px; }
 .tes-pg.is-weak { background: var(--danger); }
 .tes-pg:disabled { opacity: 0.6; cursor: default; }
-@media (min-width: 900px) { .tes-cols { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) {
+  .tes-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .tes-col { display: grid; gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .tes-fold summary .icon { transition: none; } }

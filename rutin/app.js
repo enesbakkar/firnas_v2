@@ -468,7 +468,9 @@ const UIController = {
 
   showTab(targetTab) {
     document.querySelectorAll('.tab-btn').forEach(b => {
-      b.classList.toggle('active', b.getAttribute('data-tab') === targetTab);
+      // On the phone Progress has no button of its own: it is opened from Modules
+      const tab = targetTab === 'progress-tab' && b.closest('.tabbar') ? 'modules-tab' : targetTab;
+      b.classList.toggle('active', b.getAttribute('data-tab') === tab);
     });
     this.dom.tabPanes.forEach(pane => pane.classList.toggle('active-pane', pane.id === targetTab));
     window.scrollTo(0, 0);
@@ -476,6 +478,8 @@ const UIController = {
     if (targetTab === 'overview-tab') setTimeout(() => { MarketRates.render(); MarketRates.refreshIfDue(); });
     if (targetTab === 'overview-tab' || targetTab === 'today-tab') {
       this.renderToday();
+    } else if (targetTab === 'tesbit-tab') {
+      Tesbit.render();
     } else if (targetTab === 'modules-tab') {
       this.renderModule();
     } else if (targetTab === 'progress-tab') {
@@ -513,7 +517,7 @@ const UIController = {
     });
     document.querySelectorAll('.tab-trigger-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        if (btn.dataset.module) this.activeModule = btn.dataset.module;
+        this.activeModule = btn.dataset.module || null;
         this.showTab(btn.getAttribute('data-target-tab'));
       });
     });
@@ -538,6 +542,7 @@ const UIController = {
   },
 
   loadDateData() {
+    Tesbit.render();
     const key = formatDateKey(STATE.activeDate);
 
     this.dom.gregorianDate.textContent = CalendarEngine.getGregorianString(STATE.activeDate);
@@ -1862,7 +1867,7 @@ const UIController = {
 
   // Modules tab: a launcher of large cards; a module opens only when picked, with a way back.
   renderModule() {
-    const mod = ['tesbit', 'sport', 'summary', 'countries', 'rewards', 'atlas'].includes(this.activeModule) ? this.activeModule : null;
+    const mod = ['sport', 'summary', 'countries', 'rewards', 'atlas'].includes(this.activeModule) ? this.activeModule : null;
     this.syncAtlasLayout();
     if (mod !== 'sport') Sport.stopTimer();
     const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
@@ -1879,7 +1884,6 @@ const UIController = {
           document.getElementById('mod-peek-country').textContent = c.name[STATE.language] || c.name.en;
         }
       }
-      document.getElementById('mod-peek-tesbit').textContent = Tesbit.peek();
       document.getElementById('mod-peek-sport').textContent = Sport.peek();
       // Rewards: how many are earned, and whether one is waiting to be taken
       const store = Rewards.read();
@@ -1893,8 +1897,7 @@ const UIController = {
       return;
     }
     document.getElementById('mod-title').textContent = dict[`mod_${mod}`];
-    if (mod === 'tesbit') Tesbit.render();
-    else if (mod === 'sport') { Sport.selectedWd = null; Sport.render(); } else if (mod === 'summary') this.renderPeriodSummary();
+    if (mod === 'sport') { Sport.selectedWd = null; Sport.render(); } else if (mod === 'summary') this.renderPeriodSummary();
     else if (mod === 'rewards') Rewards.render();
     else if (mod === 'atlas') this.renderAtlas();
     else this.renderCountry();

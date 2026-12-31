@@ -129,6 +129,16 @@ test('tesbit: the plan goes from adh-Dhariyat down, then juz 26 from its start',
   assert.strictEqual(Tesbit.forecast('2028-12-01').left, 0);
 });
 
+test('tesbit: nothing before the first day counts, and its surah is not asked for yet', () => {
+  const Tesbit = app.get('Tesbit');
+  reset({ '2026-12-31': { hifz: [[Tesbit.ayahId(51, 1), Tesbit.ayahId(51, 30)]], rev: { s: 542, r: [0, 0], j: [1, 1] } } }, '2026-12-31');
+  assert.strictEqual(Tesbit.next(Tesbit.known())[0], Tesbit.ayahId(51, 1));
+  assert.strictEqual(Tesbit.revision('2027-01-01').start, 542);
+  assert.strictEqual(formatKey(Tesbit.forecast('2026-12-31').plan), '2028-06-24');
+  const t = Tesbit.tafsirPlan('2026-12-31');
+  assert.deepStrictEqual([t.current.length, t.all.length], [0, 57]);
+});
+
 test('tesbit: revision takes two juz a day and goes on where the last day stopped', () => {
   const Tesbit = app.get('Tesbit');
   const plain = x => JSON.parse(JSON.stringify(x));
