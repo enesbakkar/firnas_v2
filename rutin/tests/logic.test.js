@@ -47,6 +47,16 @@ test('daily percentage counts tracked routines only', () => {
   assert.ok(trackedKeys({}).every(k => ROUTINE_KEYS.includes(k)));
 });
 
+test('flame: a routine keeps its own run, today does not break it, and milestones move on', () => {
+  const Flame = app.get('Flame');
+  reset({ '2026-12-07': { lunch: true }, '2026-12-08': { lunch: true, dinner: true }, '2026-12-09': { lunch: true, dinner: true }, '2026-12-10': { dinner: true } });
+  assert.deepStrictEqual({ ...Flame.run(['lunch']) }, { n: 3, today: false });
+  assert.deepStrictEqual({ ...Flame.run(['dinner']) }, { n: 3, today: true });
+  assert.deepStrictEqual({ ...Flame.run(['lunch', 'dinner']) }, { n: 2, today: false });
+  assert.deepStrictEqual([...Flame.runs()].map(r => r.id).sort(), ['dinner', 'lunch']);
+  assert.deepStrictEqual([0, 3, 40, 365, 800].map(n => Flame.next(n)), [3, 7, 60, 730, 1095]);
+});
+
 test('general streak: 100% days in a row, still alive until today ends', () => {
   const almost = fullDay();
   delete almost[trackedKeys(almost)[0]];

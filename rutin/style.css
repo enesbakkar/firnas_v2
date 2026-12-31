@@ -322,20 +322,58 @@ input:focus-visible + .check, .chip input:focus-visible + span { outline: 2px so
 }
 .topbar-btn:hover, .topbar-btn.active { background: var(--bar-hover); }
 .topbar-btn .icon { width: 21px; height: 21px; }
-.streak-chip, .streak-pill {
-  display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px;
-  background: var(--bar-hover); font-size: 0.85rem; font-weight: 700;
-}
-.streak-pill .icon, .streak-chip .icon { width: 15px; height: 15px; }
-.streak-pill--current .icon, .streak-chip--current .icon { color: #f59e0b; }
-.streak-pill--best .icon, .streak-chip--best .icon { color: var(--accent-text); }
-.streak-chip { background: var(--surface-2); color: var(--text); }
+.flame-pill { display: inline-flex; align-items: center; gap: 5px; height: 36px; padding: 0 12px; border-radius: 999px; background: var(--bar-hover); color: var(--bar-text); font-weight: 700; font-variant-numeric: tabular-nums; }
+.flame-pill .icon { width: 18px; height: 18px; }
+[data-flame] .icon { transition: color 0.3s ease; }
+.flame-pill[data-flame="out"] .icon, .streak--current[data-flame="out"] .icon { color: var(--bar-muted); }
+[data-flame="risk"] .icon { color: #ffb454; }
+[data-flame="lit"] .icon { color: #ffb454; fill: #f97316; }
+
+/* The streak card */
+.flame-card { display: grid; gap: 14px; --fire: #d9660b; }
+:root[data-theme="night"] .flame-card { --fire: #ffb454; }
+.flame-card[data-state="lit"] { background: linear-gradient(135deg, color-mix(in srgb, #f97316 16%, var(--surface)), var(--surface) 70%); }
+.flame-top { display: flex; align-items: center; gap: 14px; }
+.flame-art { flex: none; width: 76px; height: 76px; overflow: visible; transform-origin: 50% 100%; }
+.flame-base { fill: var(--surface-2); stroke: var(--border-strong); stroke-width: 0.7; }
+.flame-card:not([data-state="out"]) .flame-base { fill: color-mix(in srgb, #f97316 20%, var(--surface)); stroke: #f97316; }
+.flame-full { fill: url(#flame-color); }
+.flame-card[data-state="out"] .flame-full { fill: color-mix(in srgb, var(--muted) 55%, var(--surface)); }
+.flame-party[hidden] { display: none; }
+#flame-level { transition: y 0.5s ease, height 0.5s ease; }
+.flame-card[data-state="lit"] .flame-art { filter: drop-shadow(0 0 12px rgba(249, 115, 22, 0.55)); animation: flame-breathe 1.8s ease-in-out infinite; }
+@keyframes flame-breathe { 50% { transform: scale(1.05, 1.08); } }
+.flame-text { flex: 1; min-width: 0; }
+.flame-count { display: flex; align-items: baseline; gap: 6px; }
+.flame-count b { font-family: var(--font-display); font-size: 2.6rem; font-weight: 700; line-height: 1; }
+.flame-card:not([data-state="out"]) .flame-count b { color: var(--fire); }
+.flame-count span { font-weight: 600; color: var(--muted); }
+.flame-text p { margin-top: 6px; font-size: 0.88rem; line-height: 1.45; }
+.flame-best { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; font-size: 0.85rem; color: var(--muted); }
+.flame-best .icon { width: 16px; height: 16px; }
+.flame-goal { display: grid; gap: 6px; }
+.flame-goal small { font-size: 0.8rem; color: var(--muted); }
+.flame-bar { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.flame-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #f97316, #fbbf24); transition: width 0.4s ease; }
+.flame-card h3 { margin-bottom: 8px; font-size: 0.85rem; font-weight: 600; }
+.flame-runs { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.flame-runs li { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px; border-radius: 10px; background: var(--surface-2); font-size: 0.9rem; }
+.flame-runs li > .icon { width: 18px; height: 18px; color: var(--muted); }
+.flame-runs li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.flame-runs b { display: inline-flex; align-items: center; gap: 4px; color: var(--fire); font-variant-numeric: tabular-nums; }
+.flame-runs b .icon { width: 16px; height: 16px; }
+.flame-runs .is-done b .icon { fill: currentColor; }
+
+.flame-party { position: fixed; inset: 0; z-index: 1200; display: grid; place-content: center; justify-items: center; gap: 10px; padding: 24px; text-align: center; color: #fff; background: rgba(6, 20, 25, 0.86); cursor: pointer; }
+.flame-party svg { width: 150px; height: 150px; overflow: visible; fill: url(#flame-party-color); filter: drop-shadow(0 0 28px rgba(249, 115, 22, 0.7)); transform-origin: 50% 100%; animation: flame-rise 0.7s cubic-bezier(0.2, 1.3, 0.4, 1), flame-breathe 1.8s 0.7s ease-in-out infinite; }
+@keyframes flame-rise { from { transform: scale(0.2); opacity: 0; } }
+.flame-party strong { font-family: var(--font-display); font-size: 2rem; }
+@media (prefers-reduced-motion: reduce) { .flame-party svg, .flame-card .flame-art { animation: none !important; } }
 
 .overview-card { display: grid; gap: 14px; }
 .overview-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .overview-date strong { display: block; font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; }
 .overview-date span { font-size: 0.85rem; color: var(--accent-text); font-weight: 500; }
-.overview-streaks { display: flex; gap: 6px; flex: none; }
 .overview-card .btn .chevron { width: 18px; height: 18px; }
 [dir="rtl"] .overview-card .btn .chevron { transform: scaleX(-1); }
 
@@ -1373,7 +1411,6 @@ body.atlas-open #mod-bar { display: none; }
   .streak b { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; line-height: 1.1; }
   .streak span { font-size: 0.68rem; color: var(--bar-muted); line-height: 1.2; }
   .streak .icon { width: 16px; height: 16px; }
-  .streak--current .icon { color: #ffb454; }
   .streak--best .icon { color: #7dd3e8; }
 
   .sidebar-nav { display: grid; gap: 4px; }
@@ -1621,7 +1658,6 @@ body.atlas-open #mod-bar { display: none; }
 }
 .overview-card .overview-date strong { color: #fff; }
 .overview-card .overview-date span { color: var(--hero-accent); }
-.overview-card .streak-chip { background: rgba(255, 255, 255, 0.08); color: #eef5f6; }
 .overview-card .ring-track { stroke: rgba(255, 255, 255, 0.1); }
 .overview-card .ring-value { stroke: var(--hero-accent); }
 .overview-card .ring > span, .overview-card .day-summary-text p { color: #fff; }

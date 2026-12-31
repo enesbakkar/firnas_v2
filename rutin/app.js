@@ -467,6 +467,8 @@ const UIController = {
     const sideBest = document.getElementById('sidebar-best-streak');
     if (sideCurrent) sideCurrent.textContent = streaks.current;
     if (sideBest) sideBest.textContent = streaks.best;
+    document.getElementById('topbar-streak').textContent = streaks.current;
+    Flame.render(streaks);
   },
 
   showTab(targetTab) {
@@ -805,6 +807,7 @@ const UIController = {
           if (percentage === 100) {
             AudioFeedback.playSuccess();
             this.triggerProgressCelebration();
+            if (key === formatDateKey(STATE.todayDate)) Flame.celebrate();
           }
         }
         

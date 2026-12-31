@@ -710,6 +710,73 @@ const StreakEngine = {
   }
 };
 
+// The streak made visible: a flame that fills with today's routines, the next milestone, and the single
+// routines that are on a run of their own. The rule stays: only a 100% day keeps the streak.
+const Flame = {
+  MILESTONES: [3, 7, 14, 21, 30, 40, 60, 90, 120, 180, 270, 365],
+
+  next(n) { return this.MILESTONES.find(m => m > n) || (Math.floor(n / 365) + 1) * 365; },
+
+  // Days in a row a set of routines was all done. Today never breaks a run: it is still in progress.
+  run(keys) {
+    const done = date => { const day = STATE.db[formatDateKey(date)]; return !!day && keys.every(k => day[k] === true); };
+    const d = new Date(STATE.todayDate);
+    const today = done(d);
+    let n = today ? 1 : 0;
+    for (d.setDate(d.getDate() - 1); done(d); d.setDate(d.getDate() - 1)) n++;
+    return { n, today };
+  },
+
+  // The longest runs right now; the five fard prayers count as one, their sunnahs and tasbihs stay out
+  runs() {
+    const single = ROUTINE_KEYS.filter(k => !RETIRED_KEYS[k] && !/_(fard|sunnah\d?|tasbih)$/.test(k)).map(k => ({ id: k, keys: [k] }));
+    return [{ id: 'fard', keys: PRAYER_SLOTS.map(p => p.key) }, ...single]
+      .map(r => ({ ...r, ...this.run(r.keys) })).filter(r => r.n >= 2).sort((a, b) => b.n - a.n).slice(0, 3);
+  },
+
+  render(streaks) {
+    const box = document.getElementById('flame-card');
+    if (!box) return;
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    const day = StorageManager.getDayState(formatDateKey(STATE.todayDate));
+    const keys = trackedKeys(day);
+    const left = keys.filter(k => day[k] !== true).length;
+    const n = streaks.current;
+    const state = !left ? 'lit' : n ? 'risk' : 'out';
+    box.dataset.state = state;
+    document.querySelectorAll('[data-flame]').forEach(el => { el.dataset.flame = state; });
+    const h = 21 * (keys.length - left) / keys.length;
+    const level = document.getElementById('flame-level');
+    level.setAttribute('y', 22.5 - h);
+    level.setAttribute('height', h);
+    const goal = this.next(n);
+    const from = this.MILESTONES.filter(m => m <= n).pop() || 0;
+    document.getElementById('flame-note').textContent = dict[`flame_${state}`].replace('{left}', left);
+    document.getElementById('flame-fill').style.width = `${((n - from) / (goal - from)) * 100}%`;
+    document.getElementById('flame-next').textContent = dict.flame_next.replace('{t}', goal).replace('{n}', goal - n);
+    const runs = this.runs();
+    document.getElementById('flame-runs-box').hidden = !runs.length;
+    document.getElementById('flame-runs').innerHTML = runs.map(r => `<li class="${r.today ? 'is-done' : ''}">
+      <svg class="icon" aria-hidden="true"><use href="#${r.id === 'fard' ? 'i-h-mosque' : HABIT_ICONS[r.id]}"/></svg>
+      <span>${escapeHTML(r.id === 'fard' ? dict.sum_group_fard : dict[`habit_${r.id}_title`])}</span>
+      <b><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg>${r.n}</b></li>`).join('');
+  },
+
+  // Today just reached 100%: the flame over the screen for a moment
+  celebrate() {
+    const box = document.getElementById('flame-party');
+    const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
+    const n = StreakEngine.computeStreaks().current;
+    document.getElementById('flame-party-title').textContent = (n === 1 ? dict.flame_party_first
+      : this.MILESTONES.includes(n) ? dict.flame_party_mile : dict.flame_party).replace('{n}', n);
+    box.hidden = false;
+    clearTimeout(this._party);
+    this._party = setTimeout(() => { box.hidden = true; }, 3500);
+    box.onclick = () => { box.hidden = true; };
+    if (navigator.vibrate) navigator.vibrate([40, 60, 40]);
+  }
+};
+
 // Friday review of the 7 days that end on Thursday, against the 7 days before them
 const WeeklyReview = {
   isDue(date) { return date.getDay() === 5; },

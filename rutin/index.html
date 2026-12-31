@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=11.8">
+  <link rel="stylesheet" href="style.css?v=11.9">
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=1">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
   <link rel="apple-touch-icon" href="icon-192.png?v=5">
@@ -136,6 +136,13 @@
     </div>
   </div>
 
+  <!-- Today is complete -->
+  <div class="flame-party" id="flame-party" role="status" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="flame-party-color" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f97316"/><stop offset="1" stop-color="#fcd34d"/></linearGradient></defs><path d="M12 22c4 0 7-2.9 7-7 0-3.2-2-5.5-3.5-7.5-.5 2-1.7 3-3 3.5C13 8 12 4.5 9 2c.3 3.500-4 6.500-4 12.500C5 19 8 22 12 22Z"/></svg>
+    <strong id="flame-party-title"></strong>
+    <span data-i18n="flame_party_sub">Every routine of today is done.</span>
+  </div>
+
   <!-- ================= APP ================= -->
   <div id="app-container" class="app hidden">
 
@@ -150,7 +157,7 @@
       </div>
 
       <div class="streaks">
-        <div class="streak streak--current">
+        <div class="streak streak--current" data-flame="out">
           <svg class="icon"><use href="#i-flame"/></svg>
           <b id="sidebar-current-streak">0</b>
           <span data-i18n="focus_current_streak">Current Streak</span>
@@ -191,6 +198,7 @@
           <strong data-i18n="brand_name">İstikâmet</strong>
         </div>
         <div class="topbar-actions">
+          <button type="button" class="flame-pill tab-trigger-btn" data-target-tab="overview-tab" data-flame="out" data-i18n-title="focus_current_streak"><svg class="icon"><use href="#i-flame"/></svg><b id="topbar-streak">0</b></button>
           <button type="button" class="sync-pill tab-trigger-btn" data-target-tab="settings-tab" id="topbar-sync" hidden><span class="sync-dot"></span></button>
           <button data-feature="calendar" type="button" class="topbar-btn tab-btn" data-tab="calendar-tab" data-i18n-aria="nav_calendar" aria-label="Agenda"><svg class="icon"><use href="#i-calendar"/></svg></button>
           <button type="button" class="topbar-btn tab-btn" data-tab="settings-tab" data-i18n-aria="nav_settings" aria-label="Settings"><svg class="icon"><use href="#i-settings"/></svg></button>
@@ -209,6 +217,29 @@
               <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron-end"/></svg>
             </button>
 
+            <!-- The streak: a flame that fills with today's routines -->
+            <section class="today-section">
+              <div class="card flame-card" id="flame-card" data-state="out">
+                <div class="flame-top">
+                  <svg class="flame-art" viewBox="0 0 24 24" aria-hidden="true">
+                    <defs><linearGradient id="flame-color" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f97316"/><stop offset="1" stop-color="#fcd34d"/></linearGradient>
+                      <clipPath id="flame-clip"><rect id="flame-level" x="0" y="22.500" width="24" height="0"/></clipPath></defs>
+                    <path class="flame-base" d="M12 22c4 0 7-2.9 7-7 0-3.2-2-5.5-3.5-7.5-.5 2-1.7 3-3 3.5C13 8 12 4.5 9 2c.3 3.500-4 6.500-4 12.500C5 19 8 22 12 22Z"/><path class="flame-full" d="M12 22c4 0 7-2.9 7-7 0-3.2-2-5.5-3.5-7.5-.5 2-1.7 3-3 3.5C13 8 12 4.5 9 2c.3 3.500-4 6.500-4 12.500C5 19 8 22 12 22Z" clip-path="url(#flame-clip)"/>
+                  </svg>
+                  <div class="flame-text">
+                    <div class="flame-count"><b id="current-streak">0</b><span data-i18n="flame_days">day streak</span></div>
+                    <p id="flame-note"></p>
+                  </div>
+                  <span class="flame-best" data-i18n-title="focus_personal_best"><svg class="icon"><use href="#i-trophy"/></svg><b id="best-streak">0</b></span>
+                </div>
+                <div class="flame-goal"><div class="flame-bar" aria-hidden="true"><i id="flame-fill"></i></div><small id="flame-next"></small></div>
+                <div id="flame-runs-box" hidden>
+                  <h3 data-i18n="flame_runs">On a run</h3>
+                  <ul class="flame-runs" id="flame-runs"></ul>
+                </div>
+              </div>
+            </section>
+
             <!-- Overall summary of the selected day -->
             <section class="today-section today-section--overview">
               <div class="section-head">
@@ -219,10 +250,6 @@
                   <div class="overview-date">
                     <strong id="ov-date"></strong>
                     <span id="ov-hijri"></span>
-                  </div>
-                  <div class="overview-streaks">
-                    <span class="streak-chip streak-chip--current" data-i18n-title="focus_current_streak"><svg class="icon"><use href="#i-flame"/></svg><b id="current-streak">0</b></span>
-                    <span class="streak-chip streak-chip--best" data-i18n-title="focus_personal_best"><svg class="icon"><use href="#i-trophy"/></svg><b id="best-streak">0</b></span>
                   </div>
                 </div>
                 <div class="goal" id="ov-goal">
@@ -1438,18 +1465,18 @@
   <script src="daily.js?v=1" defer></script>
   <script src="countries.js?v=3" defer></script>
   <!-- One version for every script below: the phone reloads when app.js?v= changes, so bump them together -->
-  <script src="js/core.js?v=10.8" defer></script>
-  <script src="js/i18n.js?v=10.8" defer></script>
-  <script src="js/helpers.js?v=10.8" defer></script>
-  <script src="js/reminders.js?v=10.8" defer></script>
-  <script src="js/modules.js?v=10.8" defer></script>
-  <script src="js/data.js?v=10.8" defer></script>
-  <script src="js/mushaf.js?v=10.8" defer></script>
-  <script src="js/tesbit.js?v=10.8" defer></script>
-  <script src="js/azkar-data.js?v=10.8" defer></script>
-  <script src="js/azkar.js?v=10.8" defer></script>
-  <script src="js/mosques.js?v=10.8" defer></script>
-  <script src="js/sync.js?v=10.8" defer></script>
-  <script src="app.js?v=10.8" defer></script>
+  <script src="js/core.js?v=10.9" defer></script>
+  <script src="js/i18n.js?v=10.9" defer></script>
+  <script src="js/helpers.js?v=10.9" defer></script>
+  <script src="js/reminders.js?v=10.9" defer></script>
+  <script src="js/modules.js?v=10.9" defer></script>
+  <script src="js/data.js?v=10.9" defer></script>
+  <script src="js/mushaf.js?v=10.9" defer></script>
+  <script src="js/tesbit.js?v=10.9" defer></script>
+  <script src="js/azkar-data.js?v=10.9" defer></script>
+  <script src="js/azkar.js?v=10.9" defer></script>
+  <script src="js/mosques.js?v=10.9" defer></script>
+  <script src="js/sync.js?v=10.9" defer></script>
+  <script src="app.js?v=10.9" defer></script>
 </body>
 </html>
