@@ -1,6 +1,6 @@
 // ================= TESBIT: MEMORIZING THE QURAN =================
 // A page of new memorization a day plus the revision that keeps the rest. What was memorized and revised goes
-// into the day's record (hifz: ayah ranges, rev: ticks), so it syncs with the routines; weak pages are kept here.
+// into the day's record (hifz: ayah ranges, rev: ticks), so it syncs with the routines; weak pages and the surahs whose tafsir is done are kept here.
 const Tesbit = {
   KEY: 'hrt_tesbit',
   KNOWN: [5105, 6236],   // memorized before the module: al-Mujadila to an-Nas
@@ -44,7 +44,7 @@ const Tesbit = {
   read() {
     let s = null;
     try { s = JSON.parse(localStorage.getItem(this.KEY)); } catch (e) { s = null; }
-    return { weak: [], ...(s || {}) };
+    return { weak: [], tafsir: [], ...(s || {}) };
   },
   write(s) {
     localStorage.setItem(this.KEY, JSON.stringify(s));
@@ -137,6 +137,34 @@ const Tesbit = {
     const { juz, done } = this.revision(last);
     const read = juz[done.j.lastIndexOf(1)] || [];
     return (read[read.length - 1] || 0) + 1;
+  },
+
+  // ---------- Tafsir ----------
+  // Every surah in memory, even in part, needs its tafsir read or watched: today's surah, and one of those still
+  // waiting (the ones learned here first, then the old ones from an-Nas on)
+  tafsirPlan(key) {
+    const { tafsir } = this.read();
+    const surahs = ranges => [...new Set(ranges.flatMap(([a, b]) => {
+      const from = this.locate(a).surah;
+      return Array.from({ length: this.locate(b).surah - from + 1 }, (_, i) => from + i);
+    }))];
+    const today = (STATE.db[key] || {}).hifz || [];
+    const next = this.next(this.known());
+    const current = surahs(today.length ? today : next ? [next] : []);
+    const learned = surahs(this.logDays().flatMap(k => STATE.db[k].hifz));
+    const all = [...new Set([...current, ...learned, ...surahs([this.KNOWN]).reverse()])];
+    return {
+      current,
+      waiting: all.find(n => !current.includes(n) && !tafsir.includes(n)),
+      all: all.sort((a, b) => a - b),
+      done: tafsir
+    };
+  },
+  toggleTafsir(surah) {
+    const s = this.read();
+    s.tafsir = s.tafsir.includes(surah) ? s.tafsir.filter(n => n !== surah) : [...s.tafsir, surah];
+    this.write(s);
+    this.render();
   },
 
   // ---------- When it ends ----------
@@ -241,6 +269,8 @@ const Tesbit = {
     const f = this.forecast(key);
     const rev = this.revision(key);
     const { weak } = this.read();
+    const taf = this.tafsirPlan(key);
+    const tafRow = (n, sub) => check(`data-tes-tafsir="${n}"`, taf.done.includes(n), dict.tes_taf_of.replace('{s}', this.surahName(n)), sub);
     const check = (attr, on, title, sub) => `
       <label class="habit-row"><input type="checkbox" ${attr}${on ? ' checked' : ''}><span class="check"></span>
         <span class="habit-text"><strong>${escapeHTML(title)}</strong><small>${escapeHTML(sub)}</small></span></label>`;
@@ -285,6 +315,14 @@ const Tesbit = {
           <div class="tes-weak"><span><b>${escapeHTML(this.pageLabel(p, p))}</b> ${escapeHTML(this.label(this.pageRange(p)))}</span><button type="button" class="link-btn" data-tes-weak="${p}">${escapeHTML(dict.tes_strong)}</button></div>`).join('')}` : ''}
       </section>
       </div>
+
+      <section class="card">
+        <div class="card-head card-head--row"><h2>${escapeHTML(dict.tes_taf)}</h2><small class="muted">${escapeHTML(dict.tes_taf_count.replace('{n}', taf.all.filter(n => taf.done.includes(n)).length).replace('{t}', taf.all.length))}</small></div>
+        ${taf.current.map(n => tafRow(n, dict.tes_taf_today)).join('')}
+        ${taf.waiting ? tafRow(taf.waiting, dict.tes_taf_waiting) : ''}
+        <h3 class="tes-sub">${escapeHTML(dict.tes_taf_all)}</h3>
+        <div class="tes-surahs">${taf.all.map(n => `<button type="button" class="tes-pg${taf.done.includes(n) ? ' is-full' : ''}" data-tes-tafsir="${n}" aria-pressed="${taf.done.includes(n)}">${escapeHTML(this.surahName(n))}</button>`).join('')}</div>
+      </section>
 
       <section class="card">
         <div class="card-head"><h2>${escapeHTML(dict.tes_map)}</h2><p>${escapeHTML(dict.tes_map_hint)}</p></div>
@@ -342,6 +380,7 @@ const Tesbit = {
       if (d.tesAdd) this.add(...d.tesAdd.split('-').map(Number));
       else if (d.tesUndo) this.remove(Number(d.tesUndo));
       else if (d.tesRev) this.tickRevision(d.tesRev[0], Number(d.tesRev.slice(2)), e.target.checked);
+      else if (d.tesTafsir) this.toggleTafsir(Number(d.tesTafsir));
       else if (e.target.name === 'surah') this.fillAyahs();
     });
     root.addEventListener('click', e => {
@@ -350,6 +389,7 @@ const Tesbit = {
       const d = btn.dataset;
       if (d.tesRest) this.add(...d.tesRest.split('-').map(Number));
       else if (d.tesWeak) this.toggleWeak(Number(d.tesWeak));
+      else if (d.tesTafsir) this.toggleTafsir(Number(d.tesTafsir));
       else if (d.tesJuz) { this.openJuz = this.openJuz === Number(d.tesJuz) ? null : Number(d.tesJuz); this.render(); }
       else if ('tesForm' in d) {
         const form = document.getElementById('tes-form');

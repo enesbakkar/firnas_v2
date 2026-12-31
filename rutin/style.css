@@ -1816,6 +1816,8 @@ body.atlas-open #mod-bar { display: none; }
 .tes-juz.is-full, .tes-pg.is-full { background: var(--accent); color: #fff; }
 .tes-juz[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tes-pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px; }
+.tes-surahs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tes-surahs .tes-pg { min-height: 44px; padding: 0 12px; font-size: 0.86rem; }
 .tes-pg.is-weak { background: var(--danger); }
 .tes-pg:disabled { opacity: 0.6; cursor: default; }
 @media (min-width: 900px) { .tes-cols { grid-template-columns: 1fr 1fr; } }

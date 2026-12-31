@@ -150,6 +150,20 @@ test('tesbit: part of a surah counts once and the plan goes on after it', () => 
   assert.strictEqual(Tesbit.next(Tesbit.known())[0], Tesbit.ayahId(52, 1));
 });
 
+test('tesbit: tafsir asks for the surah of the day, then what is waiting, the old ones too', () => {
+  const Tesbit = app.get('Tesbit');
+  const id = (s, a) => Tesbit.ayahId(s, a);
+  reset({}, '2027-01-01');
+  let t = Tesbit.tafsirPlan('2027-01-01');
+  assert.deepStrictEqual([[...t.current], t.waiting, t.all.length], [[51], 114, 58], '57 old surahs and adh-Dhariyat');
+  Tesbit.toggleTafsir(114);
+  assert.strictEqual(Tesbit.tafsirPlan('2027-01-01').waiting, 113);
+  STATE.db['2027-01-01'] = { hifz: [[id(51, 1), id(51, 60)]] };
+  t = Tesbit.tafsirPlan('2027-01-02');
+  assert.deepStrictEqual([[...t.current], t.waiting], [[52], 51], 'the surah just finished comes before the old ones');
+  assert.deepStrictEqual([...Tesbit.toRecords().tesbit.tafsir], [114]);
+});
+
 test('reading defaults: 40 Quran pages, 1 hifz, 10 book pages', () => {
   app.store.clear();
   assert.deepStrictEqual({ ...Reading.read().targets }, { quran: 40, hifz: 1, book: 10 });
