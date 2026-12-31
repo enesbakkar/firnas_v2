@@ -595,6 +595,18 @@
                 </span>
                 <svg class="icon mod-card-go" aria-hidden="true"><use href="#i-chevron-end"/></svg>
               </button>
+              <button type="button" class="mod-card mod-card--azkar" data-open-module="azkar">
+                <span class="mod-card-icon"><svg class="icon"><use href="#i-tasbih"/></svg></span>
+                <span class="mod-card-text">
+                  <strong data-i18n="mod_azkar">Dhikr</strong>
+                  <small data-i18n="mod_azkar_desc">Your dhikr and duas, each in its own list</small>
+                </span>
+                <span class="mod-card-peek">
+                  <span class="mod-chip" data-i18n="azk_zikr">Dhikr</span>
+                  <span class="mod-chip" data-i18n="azk_dua">Duas</span>
+                </span>
+                <svg class="icon mod-card-go" aria-hidden="true"><use href="#i-chevron-end"/></svg>
+              </button>
               <button type="button" class="mod-card mod-card--sport" data-open-module="sport">
                 <span class="mod-card-icon"><svg class="icon"><use href="#i-cat-sport"/></svg></span>
                 <span class="mod-card-text">
@@ -661,6 +673,9 @@
             <h1 id="mod-title"></h1>
           </div>
 
+          <div class="mod-pane" data-module="azkar" hidden>
+            <div class="azkar-page" id="azkar-root"></div>
+          </div>
           <div class="mod-pane" data-module="sport" hidden>
             <div class="sport-page" id="sport-root"></div>
           </div>
@@ -1415,6 +1430,8 @@
   <script src="js/data.js?v=10.7" defer></script>
   <script src="js/mushaf.js?v=10.7" defer></script>
   <script src="js/tesbit.js?v=10.7" defer></script>
+  <script src="js/azkar-data.js?v=10.7" defer></script>
+  <script src="js/azkar.js?v=10.7" defer></script>
   <script src="js/sync.js?v=10.7" defer></script>
   <script src="app.js?v=10.7" defer></script>
 </body>

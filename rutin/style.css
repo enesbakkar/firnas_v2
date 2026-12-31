@@ -954,6 +954,7 @@ input:focus-visible + .check, .chip input:focus-visible + span { outline: 2px so
 .mod-card--progress { --mod-bg: linear-gradient(135deg, #0b2f4f 0%, #1d5f8a 60%, #2a86b5 100%); }
 .mod-back--progress { margin-bottom: 12px; }
 @media (min-width: 1024px) { .mod-card--progress, .mod-back--progress { display: none; } }
+.mod-card--azkar { --mod-bg: linear-gradient(135deg, #0b3d3a 0%, #0f5f59 60%, #17867a 100%); }
 .mod-card--summary { --mod-bg: linear-gradient(135deg, #0b2f4f 0%, #0e7490 100%); }
 .mod-card--countries { --mod-bg: linear-gradient(135deg, #0e7490 0%, #0891a8 55%, #14b8a6 100%); }
 .mod-card--sport { --mod-bg: linear-gradient(135deg, #064e3b 0%, #047857 55%, #10b981 100%); }
@@ -1856,3 +1857,19 @@ body.atlas-open #mod-bar { display: none; }
   .tes-col { display: grid; gap: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .tes-fold summary .icon { transition: none; } }
+
+/* Dhikr and duas */
+.azkar-page { display: grid; gap: 14px; }
+.azkar-page .card, .azkar-page .segmented { margin: 0; }
+.azk-card .card-head { margin-bottom: 4px; }
+.azk-card .tes-fold + .tes-fold { border-top: 1px solid var(--border); }
+.azk-card .tes-fold > .tes-tip { margin: 0 0 14px; }
+.azk-items { display: grid; gap: 8px; margin-bottom: 10px; }
+.azk-item { display: grid; gap: 8px; justify-items: start; width: 100%; padding: 14px; border-radius: 12px; background: var(--surface-2); text-align: start; }
+.azk-item:active { transform: scale(0.99); }
+.azk-item.is-done { opacity: 0.6; }
+.azk-ar { justify-self: stretch; font-family: var(--font-quran); font-size: 1.45rem; line-height: 2; text-align: start; white-space: pre-line; }
+.azk-mean { font-size: 0.9rem; }
+.azk-item small { font-size: 0.78rem; color: var(--muted); }
+.azk-item .read-sum { justify-self: end; background: var(--surface); }
+.azk-item .read-sum.is-done { background: var(--chip); }

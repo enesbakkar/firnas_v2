@@ -174,6 +174,21 @@ test('tesbit: tafsir asks for the surah of the day, then what is waiting, the ol
   assert.deepStrictEqual([...Tesbit.toRecords().tesbit.tafsir], [114]);
 });
 
+test('azkar: a tap counts up to the number asked for, and starting again clears only that list', () => {
+  const Azkar = app.get('Azkar');
+  app.store.clear();
+  const a = { id: 'a', items: [{ ar: 'x', n: 2 }, { ar: 'y' }] };
+  const b = { id: 'b', items: [{ ar: 'z' }] };
+  [0, 0, 0, 1].forEach(i => Azkar.tap(a, i));
+  Azkar.tap(b, 0);
+  assert.deepStrictEqual({ ...Azkar.counts() }, { 'a:0': 2, 'a:1': 1, 'b:0': 1 });
+  assert.strictEqual(Azkar.done(a), 2);
+  Azkar.reset(a);
+  assert.deepStrictEqual([Azkar.done(a), Azkar.done(b)], [0, 1]);
+  app.store.set('hrt_azkar', JSON.stringify({ date: '2020-01-01', n: { 'b:0': 1 } }));
+  assert.strictEqual(Azkar.done(b), 0, 'a new day starts from zero');
+});
+
 test('reading defaults: 40 Quran pages, 1 hifz, 10 book pages', () => {
   app.store.clear();
   assert.deepStrictEqual({ ...Reading.read().targets }, { quran: 40, hifz: 1, book: 10 });

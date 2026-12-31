@@ -246,6 +246,7 @@ const UIController = {
     this.setupChecklist();
     Reading.setup();
     Tesbit.setup();
+    Azkar.setup();
     this.setupMonthSelector();
     this.setupPasscodeSettings();
     this.setupBackupSettings();
@@ -1867,7 +1868,7 @@ const UIController = {
 
   // Modules tab: a launcher of large cards; a module opens only when picked, with a way back.
   renderModule() {
-    const mod = ['sport', 'summary', 'countries', 'rewards', 'atlas'].includes(this.activeModule) ? this.activeModule : null;
+    const mod = ['azkar', 'sport', 'summary', 'countries', 'rewards', 'atlas'].includes(this.activeModule) ? this.activeModule : null;
     this.syncAtlasLayout();
     if (mod !== 'sport') Sport.stopTimer();
     const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
@@ -1898,6 +1899,7 @@ const UIController = {
     }
     document.getElementById('mod-title').textContent = dict[`mod_${mod}`];
     if (mod === 'sport') { Sport.selectedWd = null; Sport.render(); } else if (mod === 'summary') this.renderPeriodSummary();
+    else if (mod === 'azkar') Azkar.render();
     else if (mod === 'rewards') Rewards.render();
     else if (mod === 'atlas') this.renderAtlas();
     else this.renderCountry();
