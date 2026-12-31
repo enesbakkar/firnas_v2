@@ -189,6 +189,13 @@ test('azkar: a tap counts up to the number asked for, and starting again clears 
   assert.strictEqual(Azkar.done(b), 0, 'a new day starts from zero');
 });
 
+test('azkar data: ids are unique and every text has its Turkish meaning and source line', () => {
+  const list = app.get('AZKAR');
+  assert.strictEqual(new Set(list.map(c => c.id)).size, list.length);
+  list.forEach(c => c.items.forEach(it => assert.ok(it.ar && it.tr && it.src && it.src.ar && it.src.tr, c.id)));
+  assert.strictEqual(list.filter(c => c.kind === 'dua').length, 19);
+});
+
 test('reading defaults: 40 Quran pages, 1 hifz, 10 book pages', () => {
   app.store.clear();
   assert.deepStrictEqual({ ...Reading.read().targets }, { quran: 40, hifz: 1, book: 10 });

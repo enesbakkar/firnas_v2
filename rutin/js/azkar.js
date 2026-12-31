@@ -38,15 +38,17 @@ const Azkar = {
     const item = (cat, it, i) => {
       const said = n[`${cat.id}:${i}`] || 0;
       const times = it.n || 1;
-      const mean = lang === 'ar' ? '' : it[lang];
-      return `<button type="button" class="azk-item${said >= times ? ' is-done' : ''}" data-azk-tap="${cat.id}:${i}">
-        <span class="azk-ar" lang="ar" dir="rtl">${e(it.ar)}</span>
-        ${mean ? `<span class="azk-mean">${e(mean)}</span>` : ''}${it.note ? `<small>${e(it.note)}</small>` : ''}
+      const ar = (text, cls) => (text ? `<span class="${cls}" lang="ar" dir="rtl">${e(text)}</span>` : '');
+      const latin = lang === 'tr' ? `${it.tl ? `<span class="azk-tl">${e(it.tl)}</span>` : ''}${it.tr ? `<span class="azk-mean">${e(it.tr)}</span>` : ''}` : '';
+      const text = `${ar(it.intro, 'azk-side')}${ar(it.ar, it.plain ? 'azk-ar azk-ar--plain' : 'azk-ar')}${ar(it.after, 'azk-side')}${latin}${
+        it.src ? `<small>${e(it.src[lang] || it.src.ar)}</small>` : ''}`;
+      if (cat.kind === 'dua') return `<div class="azk-item">${text}</div>`;
+      return `<button type="button" class="azk-item${said >= times ? ' is-done' : ''}" data-azk-tap="${cat.id}:${i}">${text}
         <span class="read-sum${said >= times ? ' is-done' : ''}">${said}/${times}</span></button>`;
     };
     const fold = cat => {
       const done = this.done(cat);
-      const count = cat.items.length ? `${done}/${cat.items.length}` : dict.azk_soon;
+      const count = !cat.items.length ? dict.azk_soon : cat.kind === 'dua' ? '' : `${done}/${cat.items.length}`;
       return `<details class="tes-fold" data-azk-cat="${cat.id}"${this.open[cat.id] ? ' open' : ''}>
         <summary><span>${e(cat[lang] || cat.en)}</span><small>${e(count)}</small><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
         ${cat.items.length ? `<div class="azk-items">${cat.items.map((it, i) => item(cat, it, i)).join('')}</div>${
@@ -55,10 +57,8 @@ const Azkar = {
     };
     root.innerHTML = `
       <div class="segmented">${['zikr', 'dua'].map(k => `<button type="button" data-azk-kind="${k}" class="${this.kind === k ? 'active' : ''}" aria-pressed="${this.kind === k}">${e(dict[`azk_${k}`])}</button>`).join('')}</div>
-      ${cats.length ? ['day', 'misc'].map(g => {
-        const list = cats.filter(c => c.group === g);
-        return list.length ? `<section class="card azk-card"><div class="card-head"><h2>${e(dict[`azk_${g}`])}</h2></div>${list.map(fold).join('')}</section>` : '';
-      }).join('') : `<section class="card"><p class="muted">${e(dict.azk_empty)}</p></section>`}`;
+      ${[...new Set(cats.map(c => c.group))].map(g =>
+        `<section class="card azk-card"><div class="card-head"><h2>${e(dict[`azk_${g}`])}</h2></div>${cats.filter(c => c.group === g).map(fold).join('')}</section>`).join('')}`;
   },
 
   setup() {

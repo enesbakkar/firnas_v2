@@ -1869,7 +1869,10 @@ body.atlas-open #mod-bar { display: none; }
 .azk-item:active { transform: scale(0.99); }
 .azk-item.is-done { opacity: 0.6; }
 .azk-ar { justify-self: stretch; font-family: var(--font-quran); font-size: 1.45rem; line-height: 2; text-align: start; white-space: pre-line; }
-.azk-mean { font-size: 0.9rem; }
+.azk-ar--plain { font-size: 1.2rem; line-height: 1.95; }
+.azk-side { justify-self: stretch; font-family: var(--font-quran); font-size: 1.05rem; line-height: 1.85; color: var(--muted); }
+.azk-tl { font-size: 0.86rem; font-style: italic; color: var(--muted); }
+.azk-mean { font-size: 0.9rem; white-space: pre-line; }
 .azk-item small { font-size: 0.78rem; color: var(--muted); }
 .azk-item .read-sum { justify-self: end; background: var(--surface); }
 .azk-item .read-sum.is-done { background: var(--chip); }
