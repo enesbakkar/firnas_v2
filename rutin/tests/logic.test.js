@@ -239,6 +239,17 @@ test('dhikr reminders: 1 to 6 a day, at least an hour apart', () => {
   assert.ok(total / 200 > 2.5 && total / 200 < 4.5, String(total / 200));
 });
 
+test('journal: a scored day shows its score, an older one its mood, and it stays out of the streak', () => {
+  const mark = app.get('journalMark');
+  const d = app.get('TRANSLATIONS').tr;
+  const plain = o => JSON.parse(JSON.stringify(o));
+  assert.deepStrictEqual(plain(mark({ score: 8 }, d)), { type: 'good', label: '8/10' });
+  assert.deepStrictEqual(plain(mark({ score: 4, mood: '🤩' }, d)), { type: 'bad', label: '4/10' });
+  assert.deepStrictEqual(plain(mark({ mood: '😴' }, d)), { type: 'tired', label: d.mood_tired });
+  assert.deepStrictEqual(plain(mark({ good: 'x' }, d)), { type: 'neutral', label: '' });
+  assert.ok(!app.get('trackedKeys')({}).includes('mind_log'));
+});
+
 test('reading defaults: 40 Quran pages, 1 hifz, 10 book pages', () => {
   app.store.clear();
   assert.deepStrictEqual({ ...Reading.read().targets }, { quran: 40, hifz: 1, book: 10 });

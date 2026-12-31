@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=11.7">
+  <link rel="stylesheet" href="style.css?v=11.8">
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=1">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
   <link rel="apple-touch-icon" href="icon-192.png?v=5">
@@ -570,12 +570,11 @@
             <section class="today-section today-section--close">
             <div class="section-head">
               <h2 data-i18n="section_close">Goals & money</h2>
-              <span class="section-count" data-count-keys="horizon_sync,fin_flow,mind_log"></span>
+              <span class="section-count" data-count-keys="horizon_sync,fin_flow"></span>
             </div>
             <div class="card list-card">
               <label class="habit-row"><input type="checkbox" id="horizon-sync" class="task-checkbox" data-key="horizon_sync"><span class="check"></span><span class="habit-icon" aria-hidden="true"><svg class="icon"><use href="#i-h-target"/></svg></span><span class="habit-text"><strong data-i18n="habit_horizon_sync_title">Horizon Sync</strong><small data-i18n="habit_horizon_sync_desc">Daily Planning</small></span></label>
               <label class="habit-row"><input type="checkbox" id="fin-flow" class="task-checkbox" data-key="fin_flow"><span class="check"></span><span class="habit-icon" aria-hidden="true"><svg class="icon"><use href="#i-wallet"/></svg></span><span class="habit-text"><strong data-i18n="habit_fin_flow_title">FinFlow</strong><small data-i18n="habit_fin_flow_desc">Daily Expenses Logged</small></span><span class="tag" data-i18n="tag_auto">auto</span></label>
-              <label data-feature="journal" class="habit-row"><input type="checkbox" id="mind-log" class="task-checkbox" data-key="mind_log"><span class="check"></span><span class="habit-icon" aria-hidden="true"><svg class="icon"><use href="#i-journal"/></svg></span><span class="habit-text"><strong data-i18n="habit_mind_log_title">Mind Log</strong><small data-i18n="habit_mind_log_desc">Daily Journaling Complete</small></span><span class="tag" data-i18n="tag_auto">auto</span></label>
             </div>
             </section>
 
@@ -606,6 +605,13 @@
                 <span class="mod-card-text">
                   <strong data-i18n="mod_sport">Sport</strong>
                   <small id="mod-peek-sport"></small>
+                </span>
+              </button>
+              <button type="button" class="mod-card mod-card--journal tab-trigger-btn" data-target-tab="journal-tab">
+                <span class="mod-card-icon"><svg class="icon"><use href="#i-journal"/></svg></span>
+                <span class="mod-card-text">
+                  <strong data-i18n="nav_journal">Journal</strong>
+                  <small data-i18n="mod_journal_desc">Score, good, bad, summary</small>
                 </span>
               </button>
               <button type="button" class="mod-card mod-card--mosques" data-open-module="mosques">
@@ -818,7 +824,6 @@
                     <th data-i18n="grid_col_sport">Sport</th>
                     <th data-i18n="grid_col_fuel">Fuel</th>
                     <th data-i18n="grid_col_plan">Plan</th>
-                    <th data-feature="journal" data-i18n="grid_col_journal">Journal</th>
                     <th data-i18n="grid_col_expense">Expense</th>
                     <th data-i18n="grid_col_score">Score</th>
                   </tr>
@@ -914,6 +919,7 @@
 
         <!-- ================= JOURNAL ================= -->
         <section id="journal-tab" class="tab-pane">
+          <button type="button" class="mod-back mod-back--progress tab-trigger-btn" data-target-tab="modules-tab"><svg class="icon"><use href="#i-chevron-start"/></svg><span data-i18n="nav_modules">Modules</span></button>
           <div class="journal-grid">
             <div class="card journal-editor-panel">
               <div class="card-head card-head--row">
@@ -921,19 +927,21 @@
                 <input type="date" id="journal-date-input" class="journal-date" form="journal-form" data-i18n-aria="journal_date" required>
               </div>
               <form id="journal-form" class="form">
-                                <div class="field">
-                  <span class="label" data-i18n="journal_mood">Your Mood Today</span>
-                  <div class="mood-row" role="group">
-                    <button type="button" class="mood-btn" data-mood="🤩" data-mood-type="awesome"><i class="mood-dot" aria-hidden="true"></i><small data-i18n="mood_awesome">Awesome</small></button>
-                    <button type="button" class="mood-btn" data-mood="🙂" data-mood-type="good"><i class="mood-dot" aria-hidden="true"></i><small data-i18n="mood_good">Good</small></button>
-                    <button type="button" class="mood-btn" data-mood="😐" data-mood-type="neutral"><i class="mood-dot" aria-hidden="true"></i><small data-i18n="mood_neutral">Neutral</small></button>
-                    <button type="button" class="mood-btn" data-mood="😴" data-mood-type="tired"><i class="mood-dot" aria-hidden="true"></i><small data-i18n="mood_tired">Tired</small></button>
-                    <button type="button" class="mood-btn" data-mood="😔" data-mood-type="bad"><i class="mood-dot" aria-hidden="true"></i><small data-i18n="mood_bad">Bad</small></button>
-                  </div>
+                <div class="field">
+                  <span class="label" id="journal-score-label" data-i18n="journal_score">Score of the day</span>
+                  <div class="score-row" id="journal-score" role="group" aria-labelledby="journal-score-label" dir="ltr"><button type="button" data-score="1" aria-pressed="false">1</button><button type="button" data-score="2" aria-pressed="false">2</button><button type="button" data-score="3" aria-pressed="false">3</button><button type="button" data-score="4" aria-pressed="false">4</button><button type="button" data-score="5" aria-pressed="false">5</button><button type="button" data-score="6" aria-pressed="false">6</button><button type="button" data-score="7" aria-pressed="false">7</button><button type="button" data-score="8" aria-pressed="false">8</button><button type="button" data-score="9" aria-pressed="false">9</button><button type="button" data-score="10" aria-pressed="false">10</button></div>
                 </div>
                 <div class="field">
-                  <label for="journal-content-input" data-i18n="journal_summary">Daily Summary</label>
-                  <textarea id="journal-content-input" rows="8" data-i18n-placeholder="journal_placeholder" required></textarea>
+                  <div class="segmented segmented--sm" id="journal-sides">
+                    <button type="button" class="active" data-side="good" data-i18n="journal_good">What went well</button>
+                    <button type="button" data-side="bad" data-i18n="journal_bad">What went badly</button>
+                  </div>
+                  <textarea id="journal-good-input" rows="4" data-i18n-placeholder="journal_good_ph" data-i18n-aria="journal_good"></textarea>
+                  <textarea id="journal-bad-input" rows="4" data-i18n-placeholder="journal_bad_ph" data-i18n-aria="journal_bad" hidden></textarea>
+                </div>
+                <div class="field">
+                  <label for="journal-content-input" data-i18n="journal_summary">Summary of the day</label>
+                  <textarea id="journal-content-input" rows="5" data-i18n-placeholder="journal_placeholder"></textarea>
                 </div>
                                 <div class="form-actions">
                   <span class="journal-status" id="journal-status" aria-live="polite"></span>
@@ -945,7 +953,7 @@
             <div class="card journal-history-panel">
               <div class="card-head card-head--row">
                 <h2 data-i18n="journal_history">History</h2>
-                <button id="journal-new-btn" class="btn btn-secondary btn-sm"><svg class="icon"><use href="#i-plus"/></svg><span data-i18n="journal_new">New</span></button>
+                <button id="journal-new-btn" class="btn btn-secondary btn-sm"><span data-i18n="journal_new">Today</span></button>
               </div>
               <div class="journal-list" id="journal-history-list"></div>
             </div>
@@ -1240,7 +1248,6 @@
       <button class="tab-btn active" data-tab="overview-tab"><svg class="icon"><use href="#i-today"/></svg><span data-i18n="nav_overview">Overview</span></button>
       <button class="tab-btn" data-tab="today-tab"><svg class="icon"><use href="#i-check"/></svg><span data-i18n="nav_routines">Routines</span></button>
       <button class="tab-btn" data-tab="tesbit-tab"><svg class="icon"><use href="#i-h-quran"/></svg><span data-i18n="mod_tesbit">Tesbit</span></button>
-      <button data-feature="journal" class="tab-btn" data-tab="journal-tab"><svg class="icon"><use href="#i-journal"/></svg><span data-i18n="nav_journal_short">Journal</span></button>
       <button class="tab-btn" data-tab="finance-tab"><svg class="icon"><use href="#i-finance"/></svg><span data-i18n="nav_finance_short">Finance</span></button>
       <button class="tab-btn" data-tab="modules-tab"><svg class="icon"><use href="#i-modules"/></svg><span data-i18n="nav_modules">Modules</span></button>
     </nav>
@@ -1426,18 +1433,18 @@
   <script src="daily.js?v=1" defer></script>
   <script src="countries.js?v=3" defer></script>
   <!-- One version for every script below: the phone reloads when app.js?v= changes, so bump them together -->
-  <script src="js/core.js?v=10.7" defer></script>
-  <script src="js/i18n.js?v=10.7" defer></script>
-  <script src="js/helpers.js?v=10.7" defer></script>
-  <script src="js/reminders.js?v=10.7" defer></script>
-  <script src="js/modules.js?v=10.7" defer></script>
-  <script src="js/data.js?v=10.7" defer></script>
-  <script src="js/mushaf.js?v=10.7" defer></script>
-  <script src="js/tesbit.js?v=10.7" defer></script>
-  <script src="js/azkar-data.js?v=10.7" defer></script>
-  <script src="js/azkar.js?v=10.7" defer></script>
-  <script src="js/mosques.js?v=10.7" defer></script>
-  <script src="js/sync.js?v=10.7" defer></script>
-  <script src="app.js?v=10.7" defer></script>
+  <script src="js/core.js?v=10.8" defer></script>
+  <script src="js/i18n.js?v=10.8" defer></script>
+  <script src="js/helpers.js?v=10.8" defer></script>
+  <script src="js/reminders.js?v=10.8" defer></script>
+  <script src="js/modules.js?v=10.8" defer></script>
+  <script src="js/data.js?v=10.8" defer></script>
+  <script src="js/mushaf.js?v=10.8" defer></script>
+  <script src="js/tesbit.js?v=10.8" defer></script>
+  <script src="js/azkar-data.js?v=10.8" defer></script>
+  <script src="js/azkar.js?v=10.8" defer></script>
+  <script src="js/mosques.js?v=10.8" defer></script>
+  <script src="js/sync.js?v=10.8" defer></script>
+  <script src="app.js?v=10.8" defer></script>
 </body>
 </html>

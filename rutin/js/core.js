@@ -19,6 +19,14 @@ function parseDateKey(key) {
 // Journal moods are stored as these emoji (older entries too); the screen shows a word and a colour.
 const MOOD_TYPES = { "🤩": "awesome", "🙂": "good", "😐": "neutral", "😴": "tired", "😔": "bad" };
 
+// How a journal day is shown: its score out of 10, or the mood word of an older entry
+function journalMark(entry, dict) {
+  const mood = MOOD_TYPES[entry.mood];
+  const type = entry.score ? (entry.score >= 8 ? 'good' : entry.score >= 5 ? 'neutral' : 'bad') : (mood || 'neutral');
+  return { type, label: entry.score ? `${entry.score}/10` : mood ? dict['mood_' + mood] : '' };
+}
+const journalText = entry => entry.content || entry.good || entry.bad || '';
+
 // ================= PASSCODE (PBKDF2) =================
 // Stored only on the device as hrt_passcode = {v, alg, iter, salt, hash} (base64). No hash of any
 // passcode ships with the app: a device without a stored passcode asks the user to create one.
@@ -191,7 +199,7 @@ const STATE = {
   authenticated: false,
   selectedMonth: formatDateKey(new Date()).slice(0, 7), // "YYYY-MM", starts at the current month
   db: {}, // Loaded daily records
-  journal: {}, // Loaded journal entries {"YYYY-MM-DD": {mood, content, tags}}
+  journal: {}, // Loaded journal entries {"YYYY-MM-DD": {score, good, bad, content, tags}}, older ones {mood, content, tags}
   finance: {
     accounts: {},
     transactions: []
@@ -244,12 +252,12 @@ const KEY_SINCE = {
 const MEAL_KEYS = ['nutritional_fuel', 'snack_morning', 'lunch', 'snack_afternoon', 'dinner'];
 
 // Features switched off in the interface. Their code stays: set one to true to bring it back.
-const FEATURES = { journal: false, calendar: false };
+const FEATURES = { journal: true, calendar: false };
 document.documentElement.classList.toggle('no-journal', !FEATURES.journal);
 document.documentElement.classList.toggle('no-calendar', !FEATURES.calendar);
-// Routines no longer tracked from a date on: the Mind Log goes with the journal. Earlier days keep
-// their score (the routine still counts where the day has it).
-const RETIRED_KEYS = FEATURES.journal ? {} : { mind_log: '2026-11-04' };
+// Routines no longer tracked from a date on. Earlier days keep their score (the routine still counts
+// where the day has it). The journal is back, but writing it is not a routine: it never breaks the streak.
+const RETIRED_KEYS = { mind_log: '2026-11-04' };
 
 // Rows of the weekly / monthly summary. Labels come from sum_group_<id>.
 const SUMMARY_GROUPS = [
