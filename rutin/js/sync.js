@@ -396,7 +396,7 @@ const SyncEngine = {
       acc: finance.accounts || {},
       cal,
       sport: Sport.toRecords(),
-      prefs: { ...Reminders.toRecords(), ...Reading.toRecords() }
+      prefs: { ...Reminders.toRecords(), ...Reading.toRecords(), ...Tesbit.toRecords() }
     };
   },
 
@@ -583,7 +583,7 @@ const SyncEngine = {
     const googleEvents = this.readJSON('hrt_calendar', []).filter(e => e && !e.isLocal);
     localStorage.setItem('hrt_calendar', JSON.stringify([...Object.values(values.cal), ...googleEvents]));
     if (Object.keys(values.sport).length) Sport.fromRecords(values.sport);
-    if (Object.keys(values.prefs).length) { Reminders.fromRecords(values.prefs); Reading.fromRecords(values.prefs); }
+    if (Object.keys(values.prefs).length) { Reminders.fromRecords(values.prefs); Reading.fromRecords(values.prefs); Tesbit.fromRecords(values.prefs); }
     const best = Math.max(payload.best_streak || 0, parseInt(localStorage.getItem('hrt_best_streak') || '0', 10));
     localStorage.setItem('hrt_best_streak', String(best));
 

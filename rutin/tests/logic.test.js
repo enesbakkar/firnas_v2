@@ -11,6 +11,7 @@ const TakbirGoal = app.get('TakbirGoal');
 const StreakEngine = app.get('StreakEngine');
 const Reading = app.get('Reading');
 const trackedKeys = app.get('trackedKeys');
+const formatKey = d => app.get('formatDateKey')(d);
 
 const tekbirDay = (miss) => Object.fromEntries(PRAYER_SLOTS.flatMap(p =>
   p.key === miss ? [[p.key, true]] : [[p.key, true], [`${p.key}_tekbir`, true]]));
@@ -53,13 +54,6 @@ test('general streak: 100% days in a row, still alive until today ends', () => {
   assert.deepStrictEqual({ ...StreakEngine.computeStreaks() }, { current: 2, best: 2 }, 'today not done yet: yesterday carries the run');
   reset({ '2026-12-08': fullDay(), '2026-12-10': fullDay() });
   assert.strictEqual(StreakEngine.computeStreaks().current, 1);
-});
-
-test('khatm: page reached and khatms finished from the start point', () => {
-  reset({ '2026-12-01': { quran_pages: 300 }, '2026-12-05': { quran_pages: 40 }, '2026-11-30': { quran_pages: 999 } });
-  const s = { quranStart: { date: '2026-12-01', page: 301 } };
-  assert.deepStrictEqual({ ...Reading.khatm(s, '2026-12-10') }, { done: 1, page: 36 }, '300 + 300 + 40 = 640 = one khatm + 36');
-  assert.strictEqual(Reading.khatm({}, '2026-12-10'), null);
 });
 
 test('book: progress is clamped and a finished book moves to the shelf', () => {
@@ -106,6 +100,54 @@ test('finance: a transaction without a note shows its category in the current la
   assert.strictEqual(title({ type: 'expense', category: 'Yemek', description: 'طعام خارج المنزل' }), label);
   assert.strictEqual(title({ type: 'expense', category: 'Yemek', description: '' }), label);
   assert.strictEqual(title({ type: 'expense', category: 'Yemek', description: 'Döner' }), 'Döner');
+});
+
+test('tesbit: the plan goes from adh-Dhariyat down, then juz 26 from its start', () => {
+  const Tesbit = app.get('Tesbit');
+  reset({}, '2027-01-01');
+  STATE.activeDate = new Date(2027, 0, 1);
+  const id = (s, a) => Tesbit.ayahId(s, a);
+  assert.deepStrictEqual([id(58, 1), id(114, 6)], [...Tesbit.KNOWN]);
+  assert.strictEqual(new Set(Tesbit.order()).size, 6236, 'every ayah once');
+  assert.deepStrictEqual([...Tesbit.next(Tesbit.known())], [id(51, 1), id(51, 30)]);
+  const f = Tesbit.forecast('2027-01-01');
+  assert.strictEqual(f.left, 541);
+  assert.strictEqual(formatKey(f.plan), '2028-06-24');
+
+  // Every day the given portion: al-Hadid ends juz 27, al-Ahqaf follows, and the whole Quran gets done
+  let days = 0;
+  const starts = [];
+  for (let p = Tesbit.next(Tesbit.known()); p; p = Tesbit.next(Tesbit.known())) {
+    starts.push(p[0]);
+    const pages = Tesbit.pages([p]);
+    assert.ok(pages >= 0.5 && pages < 2, 'a portion is about a page: ' + pages);
+    const d = new Date(2027, 0, 1 + days++);
+    STATE.db[formatKey(d)] = { hifz: [p] };
+  }
+  assert.strictEqual(starts[starts.indexOf(id(46, 1)) - 1] < id(58, 1) && starts[starts.indexOf(id(46, 1)) - 1] >= id(57, 1), true);
+  assert.ok(Math.abs(days - 541) <= 6, 'days ' + days);
+  assert.strictEqual(Tesbit.forecast('2028-12-01').left, 0);
+});
+
+test('tesbit: revision takes two juz a day and goes on where the last day stopped', () => {
+  const Tesbit = app.get('Tesbit');
+  const plain = x => JSON.parse(JSON.stringify(x));
+  reset({}, '2027-01-02');
+  const one = Tesbit.revision('2027-01-01');
+  assert.deepStrictEqual(plain(one.juz.map(j => [j[0], j[j.length - 1]])), [[542, 561], [562, 581]]);
+  assert.strictEqual(one.recent.length, 0);
+  STATE.db['2027-01-01'] = { hifz: [[Tesbit.ayahId(51, 1), Tesbit.ayahId(51, 30)]], rev: { s: 542, r: [0, 0], j: [1, 1] } };
+  const two = Tesbit.revision('2027-01-02');
+  assert.deepStrictEqual(plain(two.recent), [520, 521]);
+  assert.deepStrictEqual(plain(two.juz[0].slice(0, 2)), [582, 583]);
+  assert.strictEqual(two.juz[1].includes(604) && two.juz[1].includes(542), true, 'wraps round');
+});
+
+test('tesbit: part of a surah counts once and the plan goes on after it', () => {
+  const Tesbit = app.get('Tesbit');
+  reset({ '2027-01-01': { hifz: [[Tesbit.ayahId(51, 1), Tesbit.ayahId(51, 60)]] } }, '2027-01-02');
+  assert.deepStrictEqual([...Tesbit.missing(Tesbit.ayahId(51, 50), Tesbit.ayahId(52, 2), Tesbit.known())].map(r => [...r]), [[Tesbit.ayahId(52, 1), Tesbit.ayahId(52, 2)]]);
+  assert.strictEqual(Tesbit.next(Tesbit.known())[0], Tesbit.ayahId(52, 1));
 });
 
 test('reading defaults: 40 Quran pages, 1 hifz, 10 book pages', () => {

@@ -245,6 +245,7 @@ const UIController = {
     this.setupDateNavigator();
     this.setupChecklist();
     Reading.setup();
+    Tesbit.setup();
     this.setupMonthSelector();
     this.setupPasscodeSettings();
     this.setupBackupSettings();
@@ -1861,7 +1862,7 @@ const UIController = {
 
   // Modules tab: a launcher of large cards; a module opens only when picked, with a way back.
   renderModule() {
-    const mod = ['sport', 'summary', 'countries', 'rewards', 'atlas'].includes(this.activeModule) ? this.activeModule : null;
+    const mod = ['tesbit', 'sport', 'summary', 'countries', 'rewards', 'atlas'].includes(this.activeModule) ? this.activeModule : null;
     this.syncAtlasLayout();
     if (mod !== 'sport') Sport.stopTimer();
     const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
@@ -1878,6 +1879,7 @@ const UIController = {
           document.getElementById('mod-peek-country').textContent = c.name[STATE.language] || c.name.en;
         }
       }
+      document.getElementById('mod-peek-tesbit').textContent = Tesbit.peek();
       document.getElementById('mod-peek-sport').textContent = Sport.peek();
       // Rewards: how many are earned, and whether one is waiting to be taken
       const store = Rewards.read();
@@ -1891,7 +1893,8 @@ const UIController = {
       return;
     }
     document.getElementById('mod-title').textContent = dict[`mod_${mod}`];
-    if (mod === 'sport') { Sport.selectedWd = null; Sport.render(); } else if (mod === 'summary') this.renderPeriodSummary();
+    if (mod === 'tesbit') Tesbit.render();
+    else if (mod === 'sport') { Sport.selectedWd = null; Sport.render(); } else if (mod === 'summary') this.renderPeriodSummary();
     else if (mod === 'rewards') Rewards.render();
     else if (mod === 'atlas') this.renderAtlas();
     else this.renderCountry();

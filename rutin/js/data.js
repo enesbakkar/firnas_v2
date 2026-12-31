@@ -303,10 +303,9 @@ const CalendarEngine = {
 // The 40-day goal: every fard of the day with the congregation, catching the opening takbir.
 // A day counts when all five are at level 2; today only adds once it is complete, it never breaks the run.
 // Reading: pages a day go into the day's record (quran_pages, hifz_count, book_pages), so they sync with
-// the routines. Where the khatm and the book stand is worked out from those days and a start point kept here.
+// the routines. Quran and memorization are logged by Tesbit; where the book stands is worked out here.
 const Reading = {
   KEY: 'hrt_reading',
-  MUSHAF: 604,
   DAY_FIELDS: { quran: 'quran_pages', hifz: 'hifz_count', book: 'book_pages' },
   ROUTINE: { quran: 'quran_devotion', hifz: 'daily_hifz', book: 'intellectual_growth' },
 
@@ -343,12 +342,6 @@ const Reading = {
     const days = Object.keys(STATE.db).filter(k => k >= formatDateKey(from) && k <= todayKey && Number(STATE.db[k][field]) > 0);
     return days.length ? this.sum(field, formatDateKey(from), todayKey) / days.length : 0;
   },
-  // Page of the mushaf reached and khatms finished since the start point
-  khatm(s, todayKey) {
-    if (!s.quranStart) return null;
-    const total = s.quranStart.page - 1 + this.sum('quran_pages', s.quranStart.date, todayKey);
-    return { done: Math.floor(total / this.MUSHAF), page: total % this.MUSHAF };
-  },
   book(s, todayKey) {
     if (!s.book) return null;
     const read = Math.max(0, Math.min(s.book.total, s.book.offset + this.sum('book_pages', s.book.date, todayKey)));
@@ -378,7 +371,7 @@ const Reading = {
     this.write(s);
   },
 
-  KINDS: { quran_devotion: 'quran', daily_hifz: 'hifz', intellectual_growth: 'book' },
+  KINDS: { intellectual_growth: 'book' },
 
   open(kind) {
     const modal = document.getElementById('read-modal');
@@ -398,22 +391,19 @@ const Reading = {
   },
 
   render() {
-    const panel = document.getElementById('read-quran');
+    const panel = document.getElementById('read-book');
     if (!panel) return;
     const dict = TRANSLATIONS[STATE.language] || TRANSLATIONS.en;
     const s = this.read();
     const key = formatDateKey(STATE.activeDate);
     const day = STATE.db[key] || {};
-    ['quran', 'hifz', 'book'].forEach(kind => {
-      const input = document.getElementById(`read-${kind}-n`);
-      if (input && document.activeElement !== input) input.value = Number(day[this.DAY_FIELDS[kind]]) || 0;
-      const of = document.getElementById(`read-${kind}-of`);
-      if (of) of.textContent = dict[`read_of_${kind}`].replace('{n}', s.targets[kind]);
-      const bar = document.getElementById(`read-${kind}-bar`);
-      if (bar) bar.style.width = Math.min(100, ((Number(day[this.DAY_FIELDS[kind]]) || 0) / s.targets[kind]) * 100) + '%';
-    });
+    const input = document.getElementById('read-book-n');
+    const today = Number(day.book_pages) || 0;
+    if (document.activeElement !== input) input.value = today;
+    document.getElementById('read-book-of').textContent = dict.read_of_book.replace('{n}', s.targets.book);
+    document.getElementById('read-book-bar').style.width = Math.min(100, (today / s.targets.book) * 100) + '%';
 
-    Object.entries(this.KINDS).forEach(([routine, kind]) => {
+    Object.entries(this.ROUTINE).forEach(([kind, routine]) => {
       const row = document.querySelector(`#today-tab .task-checkbox[data-key="${routine}"]`)?.closest('.habit-row');
       if (!row) return;
       let sum = row.querySelector('.read-sum');
@@ -422,19 +412,6 @@ const Reading = {
       sum.textContent = `${n}/${s.targets[kind]}`;
       sum.classList.toggle('is-done', n >= s.targets[kind]);
     });
-
-    const k = this.khatm(s, key);
-    const kt = document.getElementById('read-khatm');
-    if (!k) kt.textContent = dict.read_khatm_unset;
-    else {
-      const left = this.MUSHAF - k.page;
-      const pace = this.pace('quran_pages', key);
-      let text = dict.read_khatm.replace('{p}', k.page).replace('{t}', this.MUSHAF);
-      if (pace > 0) text += ' · ' + dict.read_eta.replace('{d}', Math.ceil(left / pace));
-      if (k.done) text += ' · ' + dict.read_khatms.replace('{n}', k.done);
-      kt.textContent = text;
-    }
-    document.getElementById('read-khatm-bar').style.width = k ? (k.page / this.MUSHAF) * 100 + '%' : '0%';
 
     const b = this.book(s, key);
     document.getElementById('read-book-on').hidden = !b;
@@ -484,18 +461,11 @@ const Reading = {
     form.hidden = !form.hidden;
     if (kind === 'book') document.getElementById('read-book-none').hidden = !form.hidden || !!this.book(s, key);
     if (form.hidden) return;
-    if (kind === 'quran') {
-      const k = this.khatm(s, key);
-      form.elements.page.value = k ? k.page : '';
-      form.elements.target.value = s.targets.quran;
-      form.elements.hifz.value = s.targets.hifz;
-    } else {
-      const b = this.book(s, key);
-      form.elements.title.value = b ? b.title : '';
-      form.elements.total.value = b ? b.total : '';
-      form.elements.page.value = b ? b.read : '';
-      form.elements.target.value = s.targets.book;
-    }
+    const b = this.book(s, key);
+    form.elements.title.value = b ? b.title : '';
+    form.elements.total.value = b ? b.total : '';
+    form.elements.page.value = b ? b.read : '';
+    form.elements.target.value = s.targets.book;
     form.elements[0].focus();
   },
 
@@ -503,22 +473,13 @@ const Reading = {
     const s = this.read();
     const key = formatDateKey(STATE.activeDate);
     const int = (v, min, max) => Math.max(min, Math.min(max, Math.round(Number(v) || 0)));
-    if (kind === 'quran') {
-      // "I'm on page p now": the start point is set so that today's pages end exactly there
-      const page = int(form.elements.page.value, 0, this.MUSHAF);
-      const prior = s.quranStart ? this.khatm(s, key).done : 0;
-      s.quranStart = { date: key, page: prior * this.MUSHAF + page + 1 - (Number((STATE.db[key] || {}).quran_pages) || 0) };
-      s.targets.quran = int(form.elements.target.value, 1, 604);
-      s.targets.hifz = int(form.elements.hifz.value, 1, 50);
-    } else {
-      const title = form.elements.title.value.trim().slice(0, 120);
-      const total = int(form.elements.total.value, 1, 20000);
-      if (!title) { form.elements.title.focus(); return; }
-      const page = int(form.elements.page.value, 0, total);
-      const note = s.book && s.book.note;
-      s.book = { title, total, date: key, offset: page - (Number((STATE.db[key] || {}).book_pages) || 0), ...(note ? { note } : {}) };
-      s.targets.book = int(form.elements.target.value, 1, 999);
-    }
+    const title = form.elements.title.value.trim().slice(0, 120);
+    const total = int(form.elements.total.value, 1, 20000);
+    if (!title) { form.elements.title.focus(); return; }
+    const page = int(form.elements.page.value, 0, total);
+    const note = s.book && s.book.note;
+    s.book = { title, total, date: key, offset: page - (Number((STATE.db[key] || {}).book_pages) || 0), ...(note ? { note } : {}) };
+    s.targets.book = int(form.elements.target.value, 1, 999);
     this.write(s);
     form.hidden = true;
     if (kind === 'book') this.finishBook(this.read(), key);
@@ -541,7 +502,7 @@ const Reading = {
     modal.querySelector('[data-read-close]').addEventListener('click', () => this.close());
     modal.addEventListener('click', e => { if (e.target === modal) this.close(); });
     modal.addEventListener('keydown', e => { if (e.key === 'Escape') this.close(); });
-    ['quran', 'hifz', 'book'].forEach(kind => {
+    ['book'].forEach(kind => {
       const input = document.getElementById(`read-${kind}-n`);
       if (!input) return;
       input.addEventListener('change', () => this.set(kind, input.value));
@@ -558,7 +519,7 @@ const Reading = {
     const shelfList = document.getElementById('read-shelf-list');
     shelfList.addEventListener('input', e => { if (e.target.dataset.shelfNote) noteInput(Number(e.target.dataset.shelfNote), e.target); });
     shelfList.addEventListener('focusout', e => { if (e.target.dataset.shelfNote) noteFlush(Number(e.target.dataset.shelfNote), e.target); });
-    ['quran', 'book'].forEach(kind => {
+    ['book'].forEach(kind => {
       document.querySelectorAll(`[data-read-edit="${kind}"]`).forEach(btn => btn.addEventListener('click', () => this.openForm(kind)));
       const form = document.getElementById(`read-${kind}-form`);
       form.addEventListener('submit', e => { e.preventDefault(); this.saveForm(kind, form); });
