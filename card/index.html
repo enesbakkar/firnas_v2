@@ -49,7 +49,6 @@
   .tile svg { width:22px; height:22px; fill:var(--accent); }
   .row + .row { margin-top:10px; }
 
-  .more { margin-top:22px; color:var(--accent); font-weight:700; text-decoration:none; font-size:.9rem; }
   .qrbtn { margin-top:14px; background:none; border:1px solid var(--line); color:var(--muted); padding:10px 16px; border-radius:12px; font:inherit; font-size:.85rem; cursor:pointer; }
 
   dialog { border:0; border-radius:24px; padding:24px; background:#fff; color:var(--bg); text-align:center; max-width:340px; width:calc(100% - 40px); }
@@ -97,7 +96,6 @@
     <a class="tile" href="https://x.com/ens_bkkr"><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.7 7.6L22 21h-6.2l-4.8-6.3L5.5 21H2.4l7.2-8.2L2 3h6.3l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>X</a>
   </div>
 
-  <a class="more" href="/enes-bakkar/" data-t="more">Tam profili gör →</a>
   <button class="qrbtn" id="qrbtn" type="button" data-t="qr">QR kodu göster</button>
 </main>
 
@@ -119,11 +117,11 @@
 
   var T = {
     tr: { name:'Enes Bakkar', role:'Kurucu & CEO', save:'Rehbere Kaydet', hint:'Fotoğraf ve tüm bilgiler tek dokunuşla kaydedilir.',
-          call:'Ara', mail:'E-posta', more:'Tam profili gör →', qr:'QR kodu göster', close:'Kapat', vcf:'enes-bakkar.vcf' },
+          call:'Ara', mail:'E-posta', qr:'QR kodu göster', close:'Kapat', vcf:'enes-bakkar.vcf' },
     en: { name:'Anas Bakkar', role:'Founder & CEO', save:'Save Contact', hint:'Photo and all details are saved in one tap.',
-          call:'Call', mail:'Email', more:'View full profile →', qr:'Show QR code', close:'Close', vcf:'anas-bakkar.vcf' },
+          call:'Call', mail:'Email', qr:'Show QR code', close:'Close', vcf:'anas-bakkar.vcf' },
     ar: { name:'أنس بكار', role:'المؤسس والرئيس التنفيذي', save:'حفظ جهة الاتصال', hint:'تُحفظ الصورة وجميع البيانات بلمسة واحدة.',
-          call:'اتصال', mail:'البريد', more:'← عرض الملف الكامل', qr:'عرض رمز QR', close:'إغلاق', vcf:'anas-bakkar-ar.vcf' }
+          call:'اتصال', mail:'البريد', qr:'عرض رمز QR', close:'إغلاق', vcf:'anas-bakkar-ar.vcf' }
   };
   function setLang(l) {
     var t = T[l];
