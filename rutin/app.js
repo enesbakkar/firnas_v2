@@ -247,6 +247,7 @@ const UIController = {
     Reading.setup();
     Tesbit.setup();
     Mosques.setup();
+    Edu.setup();
     Azkar.setup();
     this.setupMonthSelector();
     this.setupPasscodeSettings();
@@ -473,8 +474,8 @@ const UIController = {
 
   showTab(targetTab) {
     document.querySelectorAll('.tab-btn').forEach(b => {
-      // On the phone Progress and the journal have no button of their own: they are opened from Modules
-      const tab = ['progress-tab', 'journal-tab'].includes(targetTab) && b.closest('.tabbar') ? 'modules-tab' : targetTab;
+      // On the phone Progress, the journal and Learning have no button of their own: they are opened from Modules
+      const tab = ['progress-tab', 'journal-tab', 'edu-tab'].includes(targetTab) && b.closest('.tabbar') ? 'modules-tab' : targetTab;
       b.classList.toggle('active', b.getAttribute('data-tab') === tab);
     });
     this.dom.tabPanes.forEach(pane => pane.classList.toggle('active-pane', pane.id === targetTab));
@@ -485,6 +486,8 @@ const UIController = {
       this.renderToday();
     } else if (targetTab === 'tesbit-tab') {
       Tesbit.render();
+    } else if (targetTab === 'edu-tab') {
+      Edu.render();
     } else if (targetTab === 'modules-tab') {
       this.renderModule();
     } else if (targetTab === 'progress-tab') {
@@ -551,6 +554,7 @@ const UIController = {
 
   loadDateData() {
     Tesbit.render();
+    Edu.refresh();
     const key = formatDateKey(STATE.activeDate);
 
     this.dom.gregorianDate.textContent = CalendarEngine.getGregorianString(STATE.activeDate);

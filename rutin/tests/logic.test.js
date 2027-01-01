@@ -57,6 +57,59 @@ test('flame: a routine keeps its own run, today does not break it, and milestone
   assert.deepStrictEqual([0, 3, 40, 365, 800].map(n => Flame.next(n)), [3, 7, 60, 730, 1095]);
 });
 
+test('learning plan: weeks, subjects, the streak with break and tired days, and Saturday', () => {
+  const Edu = app.get('Edu');
+  const all = { english_video: true, learn: { done: { arabic: true, talk: true, topic: true } } };
+  // 2027-01-04 is a Monday
+  const db = { '2027-01-11': all, '2027-01-12': { learn: { type: 'break' } }, '2027-01-13': { learn: { type: 'tired', done: { speak: true } } }, '2027-01-14': { english_video: true, learn: { done: { arabic: true, topic: true } } }, '2027-01-15': all };
+  reset(db, '2027-01-16');
+  app.store.set('hrt_learn', JSON.stringify({ start: '2027-01-04' }));
+  const s = Edu.read();
+  const ids = key => [...Edu.tasks(s, key)].map(t => t.topic || t.id);
+  assert.deepStrictEqual(ids('2027-01-03'), []);
+  assert.deepStrictEqual(ids('2027-01-10'), ['video', 'arabic', 'talk'], 'first week: languages only');
+  assert.deepStrictEqual(ids('2027-01-11'), ['video', 'arabic', 'talk', 'siyer']);
+  assert.deepStrictEqual(ids('2027-01-17'), ['video', 'arabic', 'talk', 'review']);
+  assert.deepStrictEqual([...Edu.tasks(s, '2027-01-11')].map(t => t.at), ['18:15', '20:15', '21:00', '21:15']);
+  assert.deepStrictEqual(['2027-01-04', '2027-01-11', '2027-04-04', '2027-04-05'].map(k => Edu.phase(Edu.week(s, k))), [1, 2, 2, 3]);
+  assert.strictEqual(Edu.streak(s, '2027-01-16'), 1, 'Thursday is missing a task');
+  assert.deepStrictEqual([...Edu.missed(s, '2027-01-16')].map(t => t.key + t.id), ['2027-01-14talk']);
+  assert.strictEqual(Edu.missed(s, '2027-01-15').length, 0);
+  STATE.db['2027-01-14'].learn.made = { talk: true };
+  assert.strictEqual(Edu.streak(s, '2027-01-16'), 4, 'made up on Saturday; the break day is passed over');
+});
+
+test('learning notes: reviewed after 1 and 7 days, searched, and synced one by one', () => {
+  const Edu = app.get('Edu');
+  reset({});
+  const notes = [{ id: 'a', date: '2027-01-04', topic: 'siyer', kind: 'day', text: 'İlk vahiy' }, { id: 'b', date: '2027-01-10', topic: 'arabic', kind: 'day', text: 'العقيدة' }];
+  app.store.set('hrt_learn', JSON.stringify({ start: '2027-01-04', notes }));
+  STATE.language = 'tr';
+  const s = Edu.read();
+  assert.deepStrictEqual([...Edu.due(s, '2027-01-11')].map(n => n.id), ['a', 'b']);
+  assert.strictEqual(Edu.due(s, '2027-01-12').length, 0);
+  assert.deepStrictEqual([...Edu.search(s, { q: 'ilk', topic: '' })].map(n => n.id), ['a']);
+  assert.deepStrictEqual([...Edu.search(s, { q: '', topic: 'arabic' })].map(n => n.id), ['b']);
+  STATE.language = 'en';
+  const records = { ...Edu.toRecords() };
+  assert.deepStrictEqual(Object.keys(records), ['learn', 'learn_note_a', 'learn_note_b']);
+  delete records.learn_note_a;
+  Edu.fromRecords(records);
+  assert.deepStrictEqual([...Edu.read().notes].map(n => n.id), ['b']);
+});
+
+test('books: a second book waits, and switching keeps the page of both', () => {
+  reset({ '2026-12-10': { book_pages: 10 } });
+  Reading.addBook({ title: 'A', total: 300, read: 50 });
+  Reading.addBook({ title: 'B', total: 100, read: 5 });
+  STATE.db['2026-12-10'].book_pages = 20;
+  assert.strictEqual(Reading.book(Reading.read(), '2026-12-10').read, 60);
+  Reading.switchBook(0);
+  const s = Reading.read();
+  assert.strictEqual(Reading.book(s, '2026-12-10').read, 5, 'pages read before the switch belong to the other book');
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(s.waiting)), [{ title: 'A', total: 300, read: 60 }]);
+});
+
 test('general streak: 100% days in a row, still alive until today ends', () => {
   const almost = fullDay();
   delete almost[trackedKeys(almost)[0]];

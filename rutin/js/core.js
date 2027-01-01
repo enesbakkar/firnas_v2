@@ -101,7 +101,7 @@ const PasscodeManager = {
 // ================= JSON BACKUP / RESTORE =================
 // Only user data keys are exported; passcode and Google credentials never leave the device.
 const BackupManager = {
-  KEYS: ['hrt_db', 'hrt_journal', 'hrt_finance', 'hrt_calendar', 'hrt_best_streak', 'hrt_lang', 'hrt_theme', 'hrt_rewards', 'hrt_sport', 'hrt_reading', 'hrt_tesbit', 'hrt_mosques'],
+  KEYS: ['hrt_db', 'hrt_journal', 'hrt_finance', 'hrt_calendar', 'hrt_best_streak', 'hrt_lang', 'hrt_theme', 'hrt_rewards', 'hrt_sport', 'hrt_reading', 'hrt_tesbit', 'hrt_mosques', 'hrt_learn'],
   UNDO_KEY: 'hrt_restore_undo',
 
   build() {

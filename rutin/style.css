@@ -980,6 +980,7 @@ input:focus-visible + .check, .chip input:focus-visible + span { outline: 2px so
 .mod-card--progress { --mod-bg: linear-gradient(135deg, #0b2f4f 0%, #1d5f8a 60%, #2a86b5 100%); }
 .mod-back--progress { margin-bottom: 12px; }
 @media (min-width: 1024px) { .mod-back.mod-back--progress { display: none; } }
+.mod-card--edu { --mod-bg: linear-gradient(135deg, #0b2236 0%, #0d5a6e 60%, #0d7f8a 100%); }
 .mod-card--azkar { --mod-bg: linear-gradient(135deg, #0b3d3a 0%, #0f5f59 60%, #17867a 100%); }
 .mod-card--countries { --mod-bg: linear-gradient(135deg, #0e7490 0%, #0891a8 55%, #14b8a6 100%); }
 .mod-card--sport { --mod-bg: linear-gradient(135deg, #064e3b 0%, #047857 55%, #10b981 100%); }
@@ -1903,6 +1904,36 @@ body.atlas-open #mod-bar { display: none; }
 .mos-prayers legend { margin-bottom: 6px; font-size: 0.78rem; font-weight: 600; color: var(--faint); }
 .mos-row a { flex: 1; min-width: 0; display: grid; gap: 2px; color: var(--text); text-decoration: none; }
 .mos-row small { font-size: 0.82rem; color: var(--muted); }
+
+/* Learning plan */
+.edu-page .segmented { margin: 0; }
+.edu-hero { background: linear-gradient(135deg, #0b2236 0%, #0d5a6e 60%, #0d7f8a 100%); }
+.edu-hero b { font-size: 1.7rem; }
+.edu-bar { height: 6px; margin-top: 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
+.edu-bar i { display: block; height: 100%; border-radius: inherit; background: #5fd4cb; }
+.edu-day { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.edu-page > .tes-tip { margin: 0; }
+.edu-tasks { display: grid; gap: 14px; }
+.edu-task { padding-block: 12px 4px; }
+.edu-task.is-done .habit-text strong { color: var(--muted); }
+.edu-task-head { display: flex; align-items: center; gap: 4px; }
+.edu-task-head .habit-text { flex: 1; }
+.edu-timer { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 50px; margin-top: 8px; padding-inline: 16px; }
+.edu-timer b { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; }
+.edu-book { margin-top: 10px; }
+.edu-steps { display: grid; gap: 6px; padding-inline-start: 20px; font-size: 0.9rem; color: var(--muted); }
+.edu-task .tes-fold .btn { margin-block: 12px; }
+.edu-book-title { display: block; margin-bottom: 10px; font: 600 1.25rem/1.5 "Outfit", "IBM Plex Sans Arabic", system-ui, sans-serif; }
+.edu-current .read-bar { margin-bottom: 8px; }
+.edu-page select { width: 100%; height: 46px; padding-inline: 10px 28px; font-size: 1rem; }
+.edu-page .read-field { min-width: 0; align-content: end; }
+.edu-page .read-field input { width: 100%; min-width: 0; }
+.edu-text { font-family: "Inter", "IBM Plex Sans Arabic", system-ui, sans-serif; font-size: 1rem; line-height: 1.7; }
+p.edu-text { white-space: pre-line; overflow-wrap: anywhere; }
+.edu-note { padding: 12px 0; border-top: 1px solid var(--border); }
+.edu-note header { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.edu-note small { flex: 1; font-size: 0.8rem; color: var(--muted); }
+@media (min-width: 1024px) { .edu-tasks { grid-template-columns: 1fr 1fr; align-items: start; } }
 
 /* Dhikr and duas */
 .azkar-page { display: grid; gap: 14px; }

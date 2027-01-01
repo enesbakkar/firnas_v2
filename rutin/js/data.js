@@ -316,6 +316,7 @@ const Reading = {
     s = s && typeof s === 'object' ? s : {};
     s.targets = { quran: 40, hifz: 1, book: 10, ...(s.targets || {}) };
     s.books = Array.isArray(s.books) ? s.books : [];
+    s.waiting = Array.isArray(s.waiting) ? s.waiting : []; // started or planned, {title, total, read, note}
     return s;
   },
   write(s) {
@@ -372,6 +373,33 @@ const Reading = {
     this.write(s);
   },
 
+  // Other books wait with the page they were left at; one is current at a time
+  makeCurrent(s, { title, total, read, note }) {
+    const key = formatDateKey(STATE.todayDate);
+    const b = this.book(s, key);
+    if (b) s.waiting.push({ title: b.title, total: b.total, read: b.read, ...(b.note ? { note: b.note } : {}) });
+    s.book = { title, total, date: key, offset: read - (Number((STATE.db[key] || {}).book_pages) || 0), ...(note ? { note } : {}) };
+  },
+  addBook(book) {
+    const s = this.read();
+    if (s.book) s.waiting.push(book); else this.makeCurrent(s, book);
+    this.write(s);
+    this.render();
+  },
+  switchBook(i) {
+    const s = this.read();
+    const [book] = s.waiting.splice(i, 1);
+    if (!book) return;
+    this.makeCurrent(s, book);
+    this.write(s);
+    this.render();
+  },
+  dropBook(i) {
+    const s = this.read();
+    s.waiting.splice(i, 1);
+    this.write(s);
+  },
+
   KINDS: { intellectual_growth: 'book' },
 
   open(kind) {
@@ -389,6 +417,7 @@ const Reading = {
   close() {
     document.getElementById('read-modal').classList.remove('active');
     if (this._back && this._back.focus) this._back.focus();
+    Edu.refresh();
   },
 
   render() {
